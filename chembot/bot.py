@@ -13,6 +13,7 @@ from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandl
 
 import render
 import solver
+import tts
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("chembot")
@@ -83,6 +84,22 @@ async def cmd_problem(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text("Masala matnini yozing, masalan:\n/masala 10 g CaCO3 parchalansa, necha l CO2 hosil bo'ladi?")
         return
     await handle(update, ctx, "problem", text)
+
+
+async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    """/ovoz [madina|sardor] [matn]: ovoz namunasini yuboradi."""
+    if ALLOWED and update.effective_user.id not in ALLOWED:
+        return
+    args = list(ctx.args)
+    voices = [args.pop(0).lower()] if args and args[0].lower() in tts.VOICES else list(tts.VOICES)
+    text = " ".join(args).strip() or tts.SAMPLE
+    for v in voices:
+        try:
+            audio = await tts.synth(text, v)
+            await update.message.reply_voice(audio, caption=f"Ovoz: {v} ({tts.VOICES[v]})")
+        except Exception as e:  # noqa: BLE001
+            log.exception("ovoz xatolik")
+            await update.message.reply_text(f"Ovoz ({v}) olinmadi: {type(e).__name__}: {str(e)[:200]}")
 
 
 async def users(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
@@ -168,6 +185,7 @@ def main():
     app.add_handler(CommandHandler("stat", stat))
     app.add_handler(CommandHandler("id", myid))
     app.add_handler(CommandHandler("users", users))
+    app.add_handler(CommandHandler("ovoz", cmd_voice))
     app.add_handler(CommandHandler(["nazariya", "theory"], cmd_theory))
     app.add_handler(CommandHandler(["masala", "problem"], cmd_problem))
     app.add_handler(MessageHandler((filters.TEXT & ~filters.COMMAND) | filters.PHOTO, handle))
