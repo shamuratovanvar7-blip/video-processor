@@ -8,6 +8,7 @@ import time
 import edge_tts
 
 VOICES = {
+    "muxlisa": "Muxlisa AI (API)",
     "eleven": "ElevenLabs (API)",
     "aisha": "Aisha AI (API)",
     "madina": "uz-UZ-MadinaNeural",  # ayol ovozi
@@ -232,6 +233,68 @@ def synth_eleven(text, voice_id=None, model=None, timeout=90):
     return r.content
 
 
+# ---------------------------------------------------------------- Muxlisa AI (service.muxlisa.uz)
+MUXLISA_URL = os.getenv("MUXLISA_URL", "https://service.muxlisa.uz/api/v2/tts")
+
+
+def _muxlisa_headers(key):
+    """Avtorizatsiya sarlavhasi hujjatda ko'rinmagani uchun bir nechta usulni sinaydi."""
+    custom = os.getenv("MUXLISA_AUTH_HEADER", "").strip()
+    if custom:
+        prefix = os.getenv("MUXLISA_AUTH_PREFIX", "")
+        return [{custom: prefix + key}]
+    return [{"Authorization": "Bearer " + key}, {"x-api-key": key}, {"X-API-Key": key}, {"Authorization": key}]
+
+
+def synth_muxlisa(text, speaker=None, timeout=90):
+    import base64
+    import json as _json
+
+    import httpx
+
+    key = os.environ["MUXLISA_API_KEY"].strip()
+    body = {os.getenv("MUXLISA_TEXT_FIELD", "text"): text,
+            os.getenv("MUXLISA_SPEAKER_FIELD", "speaker"): speaker or os.getenv("MUXLISA_SPEAKER", "Asomiddin")}
+    extra = os.getenv("MUXLISA_EXTRA", "").strip()
+    if extra:
+        body.update(_json.loads(extra))
+    if len(text) > 7500:
+        raise RuntimeError("Muxlisa: matn juda uzun (8000 belgigacha)")
+    last = None
+    with httpx.Client(timeout=timeout, follow_redirects=True) as c:
+        for h in _muxlisa_headers(key):
+            r = c.post(MUXLISA_URL, headers={**h, "Content-Type": "application/json"}, json=body)
+            if r.status_code in (401, 403):
+                last = r
+                continue
+            break
+        else:
+            raise RuntimeError(f"Muxlisa: kalit qabul qilinmadi ({last.status_code}): {last.text[:150]}")
+        if r.status_code == 402:
+            raise RuntimeError("Muxlisa: balans yetarli emas")
+        if r.status_code >= 400:
+            raise RuntimeError(f"Muxlisa xato {r.status_code}: {r.text[:250]}")
+        ct = r.headers.get("content-type", "")
+        if ct.startswith("audio") or r.content[:4] == b"RIFF" or "octet-stream" in ct:
+            return r.content
+        try:
+            j = r.json()
+        except Exception:  # noqa: BLE001
+            raise RuntimeError("Muxlisa: kutilmagan javob: " + r.text[:200])
+        if isinstance(j, dict):
+            for k in ("audio", "audio_base64", "data", "wav"):
+                if isinstance(j.get(k), str) and len(j[k]) > 200:
+                    return base64.b64decode(j[k])
+        url = _find_audio_url(j)
+        if url:
+            if url.startswith("/"):
+                url = MUXLISA_URL.split("/api/")[0] + url
+            a = c.get(url)
+            a.raise_for_status()
+            return a.content
+        raise RuntimeError("Muxlisa: javobda audio topilmadi: " + str(j)[:200])
+
+
 _CACHE = {}
 
 
@@ -251,4 +314,6 @@ def _synth_sync(text, voice="madina", rate="-5%"):
         return synth_aisha(speak_clean(text))
     if voice == "eleven":
         return synth_eleven(speak_clean(text))
+    if voice == "muxlisa":
+        return synth_muxlisa(speak_clean(text))
     return asyncio.run(synth(speak_clean(text), voice, rate))
