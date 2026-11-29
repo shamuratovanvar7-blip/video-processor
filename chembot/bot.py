@@ -24,6 +24,7 @@ for _n in ("httpx", "httpcore"):
 # Kredit himoyasi
 ALLOWED = {int(x) for x in re.findall(r"\d+", os.getenv("ALLOWED_USERS", ""))}
 VOICE_ON = os.getenv("VOICE_ENABLED", "1") == "1"
+VOICE_FALLBACK = os.getenv("VOICE_FALLBACK", "sardor")  # asosiy ovoz xato bersa, shu ishlatiladi
 VOICE = os.getenv("VOICE", "sardor")  # sardor (erkak), madina (ayol), aisha yoki eleven
 MAX_PER_HOUR = int(os.getenv("MAX_PER_HOUR", "10"))
 _hist = defaultdict(deque)
@@ -235,12 +236,27 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
             await ctx.bot.send_chat_action(msg.chat_id, ChatAction.UPLOAD_VIDEO)
             with tempfile.TemporaryDirectory() as tmp:
                 out = os.path.join(tmp, "yechim.mp4")
-                voice_fn = (lambda t: tts.synth_sync(t, VOICE)) if VOICE_ON else None
+                fb_errors = []
+
+                def voice_fn(t):
+                    try:
+                        return tts.synth_sync(t, VOICE)
+                    except Exception as e:  # noqa: BLE001
+                        if VOICE_FALLBACK and VOICE_FALLBACK != VOICE:
+                            fb_errors.append(f"{type(e).__name__}: {str(e)[:160]}")
+                            return tts.synth_sync(t, VOICE_FALLBACK)
+                        raise
+
+                if not VOICE_ON:
+                    voice_fn = None
                 stats = {}
                 await asyncio.to_thread(render.render_video, data, out, voice_fn, stats)
                 if VOICE_ON and stats.get("voiced", 0) == 0:
                     log.warning("Ovoz qo'shilmadi: %s", stats.get("voice_error"))
-                    note = "\n(ovoz olinmadi, video ovozsiz)"
+                    note = "\n(ovoz olinmadi, video ovozsiz: " + str(stats.get("voice_error"))[:200] + ")"
+                elif fb_errors:
+                    log.warning("Asosiy ovoz (%s) ishlamadi, zaxira ishlatildi: %s", VOICE, fb_errors[0])
+                    note = f"\n(asosiy ovoz {VOICE} ishlamadi, {VOICE_FALLBACK} ishlatildi: {fb_errors[0][:150]})"
                 else:
                     note = ""
                 with open(out, "rb") as fh:
