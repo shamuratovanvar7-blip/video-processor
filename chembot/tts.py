@@ -8,6 +8,7 @@ import time
 import edge_tts
 
 VOICES = {
+    "eleven": "ElevenLabs (API)",
     "aisha": "Aisha AI (API)",
     "madina": "uz-UZ-MadinaNeural",  # ayol ovozi
     "sardor": "uz-UZ-SardorNeural",  # erkak ovozi
@@ -120,8 +121,37 @@ def synth_aisha(text, model=None, mood="Neutral", speed="1.0", timeout=90):
         return a.content
 
 
+# ---------------------------------------------------------------- ElevenLabs
+ELEVEN_BASE = os.getenv("ELEVEN_BASE", "https://api.elevenlabs.io")
+ELEVEN_MODEL = os.getenv("ELEVEN_MODEL", "eleven_v3")  # o'zbek tilini qo'llaydigan model (hujjatdan tekshiring)
+
+
+def synth_eleven(text, voice_id=None, model=None, timeout=90):
+    import httpx
+
+    key = os.environ["ELEVENLABS_API_KEY"].strip()
+    vid = (voice_id or os.environ.get("ELEVEN_VOICE_ID", "")).strip()
+    if not vid:
+        raise RuntimeError("ElevenLabs: ELEVEN_VOICE_ID kiritilmagan (ovoz kutubxonasidan ID oling)")
+    r = httpx.post(f"{ELEVEN_BASE}/v1/text-to-speech/{vid}", timeout=timeout,
+                   headers={"xi-api-key": key, "Accept": "audio/mpeg"},
+                   json={"text": text, "model_id": model or ELEVEN_MODEL,
+                         "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}})
+    if r.status_code in (401, 403):
+        raise RuntimeError("ElevenLabs: API kalit noto'g'ri yoki bu ovozga/modelga ruxsat yo'q (tarifni tekshiring): " + r.text[:150])
+    if r.status_code == 402:
+        raise RuntimeError("ElevenLabs: pullik tarif kerak yoki limit tugagan")
+    if r.status_code >= 400:
+        raise RuntimeError(f"ElevenLabs xato {r.status_code}: {r.text[:200]}")
+    if not r.content:
+        raise RuntimeError("ElevenLabs: bo'sh audio")
+    return r.content
+
+
 def synth_sync(text, voice="madina", rate="-5%"):
     """Oddiy (async bo'lmagan) oqimdan chaqirish uchun (video render oqimi)."""
     if voice == "aisha":
         return synth_aisha(speak_clean(text))
+    if voice == "eleven":
+        return synth_eleven(speak_clean(text))
     return asyncio.run(synth(speak_clean(text), voice, rate))
