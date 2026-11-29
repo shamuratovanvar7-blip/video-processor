@@ -24,7 +24,7 @@ for _n in ("httpx", "httpcore"):
 # Kredit himoyasi
 ALLOWED = {int(x) for x in re.findall(r"\d+", os.getenv("ALLOWED_USERS", ""))}
 VOICE_ON = os.getenv("VOICE_ENABLED", "1") == "1"
-VOICE = os.getenv("VOICE", "madina")  # madina (qiz) yoki sardor
+VOICE = os.getenv("VOICE", "sardor")  # sardor (erkak), madina (ayol), aisha yoki eleven
 MAX_PER_HOUR = int(os.getenv("MAX_PER_HOUR", "10"))
 _hist = defaultdict(deque)
 _stat = {"requests": 0, "input": 0, "output": 0}
