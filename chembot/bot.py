@@ -131,6 +131,12 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
         f = await msg.photo[-1].get_file()
         img = bytes(await f.download_as_bytearray())
     subject = None
+    if mode == "auto" and not img:
+        mv = re.match(r"^\s*ovoz\b[\s:.,\-–—]*(madina|sardor)?\b[\s:.,\-–—]*(.*)$", text, re.I | re.S)
+        if mv and len(text) < 400:
+            ctx.args = ([mv.group(1)] if mv.group(1) else []) + mv.group(2).split()
+            await cmd_voice(update, ctx)
+            return
     if mode == "auto":
         m = re.match(r"^\s*(?:(kimyo|biologiya|bio)\b[\s:.,\-–—]*)?(?:(mavzu|nazariya|masala)\b[\s:.\-–—]*)?", text, re.I)
         if m and (m.group(1) or m.group(2)):
