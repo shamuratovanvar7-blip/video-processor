@@ -189,7 +189,20 @@ def synth_eleven(text, voice_id=None, model=None, timeout=90):
     return r.content
 
 
+_CACHE = {}
+
+
 def synth_sync(text, voice="madina", rate="-5%"):
+    """Kesh bilan: bir xil gap (masalan, yakuniy rahmat) qayta pulga yaratilmaydi."""
+    key = (voice, text.strip())
+    if key not in _CACHE:
+        if len(_CACHE) > 200:
+            _CACHE.clear()
+        _CACHE[key] = _synth_sync(text, voice, rate)
+    return _CACHE[key]
+
+
+def _synth_sync(text, voice="madina", rate="-5%"):
     """Oddiy (async bo'lmagan) oqimdan chaqirish uchun (video render oqimi)."""
     if voice == "aisha":
         return synth_aisha(speak_clean(text))

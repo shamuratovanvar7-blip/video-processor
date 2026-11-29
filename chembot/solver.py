@@ -80,7 +80,18 @@ Sahna: qizdirish -> test_tube; eritma/gaz/cho'kma -> beaker; elektroliz -> elect
 """
 
 
+SHORT_NOTE = """
+QISQA REJIM: har bir "narration" 12-25 so'z bo'lsin (juda qisqa va aniq), "rules_narration" va "answers_narration" ni
+bo'sh qoldir. Faqat eng muhim fikrni ayt, ortiqcha kirish so'zlarisiz.
+"""
+
+
 def _system(mode):
+    base = _system_base(mode)
+    return base + (SHORT_NOTE if os.getenv("NARRATION", "normal").lower() == "short" else "")
+
+
+def _system_base(mode):
     if mode == "problem":
         return HEAD + PROBLEM_RULES + SCHEMA
     if mode == "theory":

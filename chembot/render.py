@@ -595,7 +595,7 @@ def build_slides(data):
             y += max(c.height for c in rowc) + 20
         slides.append(Slide(base, strips, hold=1.8,
                             reveal=[reading_time(fix_text(r), 0.7, 0.022) for r in rules],
-                            say=data.get("rules_narration")))
+                            say=data.get("rules_narration") if os.getenv("VOICE_SUMMARY", "1") == "1" else None))
 
     # 4. Javoblar (2 ustun)
     answers = data.get("answers") or []
@@ -619,7 +619,7 @@ def build_slides(data):
             for c in rowc:
                 strips.append((c, y))
             y += max(c.height for c in rowc) + 10
-        slides.append(Slide(base, strips, hold=2.5, reveal=[0.9 / SPEED] * len(strips), say=data.get("answers_narration")))
+        slides.append(Slide(base, strips, hold=2.5, reveal=[0.9 / SPEED] * len(strips), say=data.get("answers_narration") if os.getenv("VOICE_SUMMARY", "1") == "1" else None))
 
     # 5. Ustozlar sahifasi
     base = background(mode)
