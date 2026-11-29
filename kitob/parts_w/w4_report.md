@@ -1,0 +1,6 @@
+# w4 hisoboti (25 va 31-bet)
+| Bet | Nima edi | Nima qilindi | Natija |
+|---|---|---|---|
+| 25 | Suv / etil spirti / aralashma dumaloq linzalari (xref 1208, 1209, 1210; stakan bilan bitta rasm), legend molekulalari (1211, 1212) raster, xira | Linza ichidagi fokusdagi O (qizil), C (qora), Cl-yashil sharlar rangi bo'yicha aniqlanib o'lchangan gradient bilan vektor (23 ta + legendda 3 ta); ostidagi raster sharlar inpaint qilindi, rasm (stakan, linza foni/halqasi) JPEG 93 bilan almashtirildi | qisman-tuzatildi: sharlar vektor; defokus H atomlari, "xira" ko'k-yashil fon, halqa, stakan raster (asldan xira va fon bilan qo'shilgan) |
+| 31 | Muz / suv / bug' linzalari (xref 1293; 1295+1298; 1297+1299) ichidagi zarrachalar raster | Fokusdagi O sharlari (muz 13, suv 9, bug' 4) vektor; ostidan raster inpaint; oq H atomlari O ustida qolishi uchun alfa-maskali raster qatlam (faqat O doiralari ustida) qo'yildi; xira orqa sharlar, fon, halqa, fotosurat raster | qisman-tuzatildi (ba'zi qisman yopilgan O va barcha H raster qoldi) |
+Fayllar: parts_w/w4.pdf (2 bet), w4_pages.json [25, 31], render/w4_before_25.png, w4_after_25.png, w4_before_31.png, w4_after_31.png. Skriptlar: vec/w4/run25.py, run31.py. Piksel farqi faqat rasm to'rtburchaklari ichida (25: 291-509 x 162-325 pt; 31: 78-537 x 551-630 pt).
