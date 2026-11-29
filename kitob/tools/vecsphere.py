@@ -229,6 +229,8 @@ def analyse(img, spheres, shadow=None):
             excl = cv2.dilate(spec["mask"].astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)
             ringm = cv2.dilate(spec["mask"].astype(np.uint8), np.ones((19, 19), np.uint8)).astype(bool) & ~excl & vis
             spec_edge = np.median(f[ringm], axis=0) if ringm.any() else None
+        for (ix0, iy0, ix1, iy1) in spheres[k].get("ignore", []):      # e.g. an atom letter drawn inside the ball
+            excl[max(0, int(iy0)):int(iy1), max(0, int(ix0)):int(ix1)] = True
         m = vis & _disk(img.shape, cx, cy, r * 0.93) & ~excl
         sm = cv2.GaussianBlur(lum.astype(np.float32), (0, 0), max(1.5, r * 0.04))
         sm[~m] = -1
