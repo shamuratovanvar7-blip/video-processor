@@ -267,6 +267,15 @@ def _muxlisa_headers(key):
     return [{"x-api-key": key}, {"Authorization": "Bearer " + key}, {"Authorization": key}]
 
 
+def _speaker_value(speaker=None):
+    """Muxlisa so'zlovchisi raqam: 0 yoki 1 (qaysi biri qaysi ovoz ekanini eshitib aniqlang)."""
+    v = speaker if speaker is not None else os.getenv("MUXLISA_SPEAKER", "1")
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return 1
+
+
 def synth_muxlisa(text, speaker=None, timeout=90):
     import base64
     import json as _json
@@ -275,7 +284,7 @@ def synth_muxlisa(text, speaker=None, timeout=90):
 
     key = os.environ["MUXLISA_API_KEY"].strip()
     body = {os.getenv("MUXLISA_TEXT_FIELD", "text"): text,
-            os.getenv("MUXLISA_SPEAKER_FIELD", "speaker"): speaker or os.getenv("MUXLISA_SPEAKER", "Asomiddin")}
+            os.getenv("MUXLISA_SPEAKER_FIELD", "speaker"): _speaker_value(speaker)}
     extra = os.getenv("MUXLISA_EXTRA", "").strip()
     if extra:
         body.update(_json.loads(extra))

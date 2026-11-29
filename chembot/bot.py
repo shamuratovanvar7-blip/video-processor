@@ -137,6 +137,9 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             raw = True
         else:
             script = "cyrillic"
+    spk = None
+    if voice == "muxlisa" and args and args[0] in ("0", "1"):
+        spk = int(args.pop(0))
     if args and args[0].lower() == "harf":
         await _voice_letters(update, voice or "madina")
         return
@@ -144,13 +147,15 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         await _voice_letters2(update, voice or "madina")
         return
     text = " ".join(args).strip() or tts.SAMPLE
-    if voice:
-        variants = [(voice, script, raw)]
+    if voice == "muxlisa" and spk is None:
+        variants = [("muxlisa0", script, raw), ("muxlisa1", script, raw)]
+    elif voice:
+        variants = [(voice if spk is None else f"{voice}{spk}", script, raw)]
     else:  # solishtirish: xom, yaxshilangan, kirilcha, erkak ovozi
         variants = [("madina", "latin", True), ("madina", "latin", False),
                     ("madina", "cyrillic", False), ("sardor", "latin", False)]
     for v, sc, rw in variants:
-        label = f"{v}" + (" (xom matn)" if rw else " (yaxshilangan)") + (", kirill" if sc == "cyrillic" else "")
+        label = (f"muxlisa so'zlovchi {v[-1]}" if v.startswith("muxlisa") and v[-1] in "01" else f"{v}") + (" (xom matn)" if rw else " (yaxshilangan)") + (", kirill" if sc == "cyrillic" else "")
         try:
             if v in ("madina", "sardor"):
                 if rw:
@@ -163,7 +168,8 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             elif v == "eleven":
                 audio = await asyncio.to_thread(tts.synth_eleven, tts.speak_clean(text))
             else:
-                raw_a = await asyncio.to_thread(tts.synth_muxlisa, tts.speak_clean(text))
+                sp = int(v[-1]) if v.startswith("muxlisa") and v[-1] in "01" else None
+                raw_a = await asyncio.to_thread(tts.synth_muxlisa, tts.speak_clean(text), sp)
                 audio = await asyncio.to_thread(tts.to_mp3, raw_a)
             await update.message.reply_voice(audio, caption="Ovoz: " + label)
         except Exception as e:  # noqa: BLE001
