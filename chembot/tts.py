@@ -33,6 +33,47 @@ async def synth(text, voice="madina", rate="-5%", pitch="+0Hz"):
 
 _SUBS = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹", "01234567890123456789")
 
+# ---------------------------------------------------------------- talaffuz lug'ati
+# Ovozga yuboriladigan matnda so'zlar "o'qiladigan shaklga" almashtiriladi (ekrandagi yozuv o'zgarmaydi).
+# Qo'shimchalar ham hisobga olinadi: mol -> mo'l, molning -> mo'lning, atomlar -> ato'mlar.
+PRONUNCIATION = {
+    "mol": "mo'l",
+    "atom": "ato'm",
+}
+_SUFFIXES = ("lar", "ning", "ni", "ga", "da", "dan", "dir", "i", "si", "ini", "lari", "larni", "larning",
+             "larga", "larda", "lardan", "ing", "imiz", "iga", "ida", "idan", "ning", "dek", "day", "cha")
+
+
+def _load_extra():
+    """Railway Variables: PRONUNCIATION="kalit=talaffuz;kalit2=talaffuz2" (lug'atni to'ldiradi/o'zgartiradi)."""
+    raw = os.getenv("PRONUNCIATION", "")
+    for pair in re.split(r"[;\n]+", raw):
+        if "=" in pair:
+            k, v = pair.split("=", 1)
+            k, v = k.strip().lower(), v.strip()
+            if k and v:
+                PRONUNCIATION[k] = v
+
+
+_load_extra()
+
+
+def _case_like(src, repl):
+    if src.isupper() and len(src) > 1:
+        return repl.upper()
+    if src[:1].isupper():
+        return repl[:1].upper() + repl[1:]
+    return repl
+
+
+def apply_pronunciation(text):
+    """So'zlarni (qo'shimchalari bilan) talaffuz shakliga almashtiradi."""
+    suf = "|".join(sorted(set(_SUFFIXES), key=len, reverse=True))
+    for stem, repl in PRONUNCIATION.items():
+        pat = re.compile(r"(?<![\w'’ʻ‘])(" + re.escape(stem) + r")((?:" + suf + r")?)(?![\w'’ʻ‘])", re.I)
+        text = pat.sub(lambda m: _case_like(m.group(1), repl) + m.group(2), text)
+    return text
+
 
 def speak_clean(text):
     """Ovozga mos matn: belgilar va markdown olib tashlanadi."""
@@ -41,7 +82,7 @@ def speak_clean(text):
     t = t.replace("≈", " taxminan ").replace("%", " foiz ")
     t = re.sub(r"[*_`#\[\]{}<>|^~]", " ", t)
     t = re.sub(r"\s+", " ", t).strip()
-    return t
+    return apply_pronunciation(t)
 
 
 def to_mp3(data):
