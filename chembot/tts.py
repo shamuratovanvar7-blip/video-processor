@@ -1,4 +1,7 @@
 """Ovoz namunalari (TTS). Microsoft neyron ovozlari (edge-tts)."""
+import asyncio
+import re
+
 import edge_tts
 
 VOICES = {
@@ -21,3 +24,21 @@ async def synth(text, voice="madina", rate="-5%", pitch="+0Hz"):
     if not out:
         raise RuntimeError("Ovoz olinmadi")
     return bytes(out)
+
+
+_SUBS = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹", "01234567890123456789")
+
+
+def speak_clean(text):
+    """Ovozga mos matn: belgilar va markdown olib tashlanadi."""
+    t = str(text).translate(_SUBS)
+    t = t.replace("→", ", ").replace("↑", "").replace("↓", "").replace("·", " ")
+    t = t.replace("≈", " taxminan ").replace("%", " foiz ")
+    t = re.sub(r"[*_`#\[\]{}<>|^~]", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
+def synth_sync(text, voice="madina", rate="-5%"):
+    """Oddiy (async bo'lmagan) oqimdan chaqirish uchun (video render oqimi)."""
+    return asyncio.run(synth(speak_clean(text), voice, rate))

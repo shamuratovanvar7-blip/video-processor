@@ -498,7 +498,8 @@ def draw_scene(frame, name, t, params):
 
 # ---------------------------------------------------------------- slaydlar
 class Slide:
-    def __init__(self, base, items, scene=None, params=None, hold=2.5, reveal=None):
+    def __init__(self, base, items, scene=None, params=None, hold=2.5, reveal=None, say=None):
+        self.say = say  # og'zaki matn (ovoz uchun)
         self.base, self.items = base, items  # items: [(strip, y)]
         self.scene, self.params = scene, params or {}
         self.hold = hold
@@ -572,7 +573,7 @@ def build_slides(data):
         else:
             items = layout_items(st.get("lines", []), 270, 640, size=44, cx=W // 2, maxw=1100)
         reveal = [reading_time(fix_text(l.get("text", ""))) for l in st.get("lines", [])]
-        slides.append(Slide(base, items, scene, st.get("scene_params"), hold=1.0, reveal=reveal))
+        slides.append(Slide(base, items, scene, st.get("scene_params"), hold=1.0, reveal=reveal, say=st.get("narration")))
 
     # 3. Qoidalar (2 ustun)
     rules = data.get("rules") or []
@@ -593,7 +594,8 @@ def build_slides(data):
                 strips.append((c, y))
             y += max(c.height for c in rowc) + 20
         slides.append(Slide(base, strips, hold=1.8,
-                            reveal=[reading_time(fix_text(r), 0.7, 0.022) for r in rules]))
+                            reveal=[reading_time(fix_text(r), 0.7, 0.022) for r in rules],
+                            say=data.get("rules_narration")))
 
     # 4. Javoblar (2 ustun)
     answers = data.get("answers") or []
@@ -617,7 +619,7 @@ def build_slides(data):
             for c in rowc:
                 strips.append((c, y))
             y += max(c.height for c in rowc) + 10
-        slides.append(Slide(base, strips, hold=2.5, reveal=[0.9 / SPEED] * len(strips)))
+        slides.append(Slide(base, strips, hold=2.5, reveal=[0.9 / SPEED] * len(strips), say=data.get("answers_narration")))
 
     # 5. Ustozlar sahifasi
     base = background(mode)
@@ -634,30 +636,103 @@ def build_slides(data):
         y += s.height + 8
     if BRAND_HANDLE:
         items.append((chip_strip(BRAND_HANDLE, 32, ACCENT, WHITE, radius=26, padx=30, pady=10), y + 14))
-    slides.append(Slide(base, items, hold=1.8, reveal=[0.5] + [0.5] * (len(items) - 1)))
+    slides.append(Slide(base, items, hold=1.8, reveal=[0.5] + [0.5] * (len(items) - 1),
+                        say="E'tiboringiz uchun rahmat! Keyingi darsda ko'rishguncha."))
     return slides
 
 
 # ---------------------------------------------------------------- video
-def render_video(data, out_path):
+def _probe_duration(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    return float(out)
+
+
+def _fit_to_audio(sl, dur):
+    """Slayd vaqtini ovoz uzunligiga moslaydi: qatorlar gap bilan birga paydo bo'ladi."""
+    lead, hold = 0.5, 0.8
+    n = len(sl.items)
+    avail = max(dur + 0.4 - lead - hold, 0.5 * n)
+    w = [max(x, 0.3) for x in (sl.reveal or [1.0] * n)]
+    tot = sum(w) or 1.0
+    sl.reveal = [avail * x / tot for x in w]
+    sl.hold = hold
+
+
+def render_video(data, out_path, voice_fn=None, stats=None):
+    """voice_fn(text) -> mp3 bayt. None bo'lsa, ovozsiz video."""
+    import shutil
+    import tempfile
+
+    stats = stats if stats is not None else {}
+    stats.update({"voiced": 0, "slides": 0, "voice_error": None})
     slides = build_slides(data)
-    cmd = [
-        "ffmpeg", "-y", "-loglevel", "error",
-        "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "24",
-        "-movflags", "+faststart", out_path,
-    ]
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    stats["slides"] = len(slides)
+    tmp = tempfile.mkdtemp(prefix="vid_")
     try:
-        for sl in slides:
-            for frame in slide_frames(sl):
-                proc.stdin.write(frame.convert("RGB").tobytes())
+        # 1) ovozlar
+        audio = {}
+        if voice_fn:
+            for i, sl in enumerate(slides):
+                if not sl.say:
+                    continue
+                try:
+                    p = os.path.join(tmp, f"seg{i}.mp3")
+                    with open(p, "wb") as fh:
+                        fh.write(voice_fn(sl.say))
+                    d = _probe_duration(p)
+                    audio[i] = (p, d)
+                    _fit_to_audio(sl, d)
+                except Exception as e:  # noqa: BLE001
+                    stats["voice_error"] = f"{type(e).__name__}: {str(e)[:150]}"
+                    audio.pop(i, None)
+        # 2) kadrlar
+        silent = os.path.join(tmp, "silent.mp4")
+        cmd = [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "24",
+            "-movflags", "+faststart", silent if audio else out_path,
+        ]
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        frames_per_slide = []
+        try:
+            for sl in slides:
+                n = 0
+                for frame in slide_frames(sl):
+                    proc.stdin.write(frame.convert("RGB").tobytes())
+                    n += 1
+                frames_per_slide.append(n)
+        finally:
+            proc.stdin.close()
+            rc = proc.wait()
+        if rc != 0:
+            raise RuntimeError(f"ffmpeg xatolik bilan tugadi (kod {rc})")
+        if not audio:
+            return out_path
+        # 3) ovoz yo'lagi: har slayd uchun ovoz + jimlik, so'ng birlashtirish
+        parts = []
+        for i, n in enumerate(frames_per_slide):
+            D = n / FPS
+            wav = os.path.join(tmp, f"a{i}.wav")
+            if i in audio:
+                af = ["-i", audio[i][0], "-af", f"apad,atrim=0:{D:.3f}"]
+            else:
+                af = ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", f"{D:.3f}"]
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *af, "-ar", "44100", "-ac", "1", wav], check=True)
+            parts.append(wav)
+        lst = os.path.join(tmp, "list.txt")
+        with open(lst, "w") as fh:
+            fh.write("".join(f"file '{p}'\n" for p in parts))
+        track = os.path.join(tmp, "track.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", track], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", track,
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out_path],
+                       check=True)
+        stats["voiced"] = len(audio)
+        return out_path
     finally:
-        proc.stdin.close()
-        rc = proc.wait()
-    if rc != 0:
-        raise RuntimeError(f"ffmpeg xatolik bilan tugadi (kod {rc})")
-    return out_path
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":

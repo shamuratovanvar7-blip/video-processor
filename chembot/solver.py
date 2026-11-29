@@ -56,12 +56,23 @@ SCHEMA = """JSON sxemasi:
    },
    "lines": [             // 2-5 qator, har biri qisqa (<= 45-50 belgi)
      {"text": "...", "style": "equation | note | result | badge | box"}
-   ]
+   ],
+   "narration": "shu qadamni ustoz ovozi bilan tushuntiruvchi og'zaki matn"
   }
  ],
  "rules": ["esda saqlash kerak bo'lgan 3-5 ta qoida/xulosa"],
- "answers": [{"label": "so'ralgan kattalik", "value": "qiymat birligi bilan"}]
+ "rules_narration": "qoidalarni og'zaki aytib berish (1-3 gap)",
+ "answers": [{"label": "so'ralgan kattalik", "value": "qiymat birligi bilan"}],
+ "answers_narration": "javoblarni og'zaki aytib berish (1-2 gap)"
 }
+
+OG'ZAKI MATN ("narration", "rules_narration", "answers_narration") qoidalari:
+- Haqiqiy ustoz sinfda tushuntirgandek, samimiy va tushunarli o'zbek tilida gapir ("Keling, ko'ramiz...", "Demak,...").
+- Har qadam uchun 25-60 so'z. Ekrandagi qatorlarni so'zma-so'z takrorlama, mantiqini tushuntir.
+- Ovoz o'qiydi, shuning uchun BELGILAR YOZMA: formulalarni so'z bilan yoz ("kalsiy karbonat", "es o ikki",
+  "sulfat kislota"), strelka va indekslar o'rniga so'z ishlat ("hosil bo'ladi", "plyus", "teng").
+- Raqamlarni so'z bilan yoz ("nol butun ikki mol", "yuz oltmish gramm", "olti nuqta nol ikki karra o'n yigirma uchinchi daraja").
+- Birliklarni to'liq yoz ("gramm", "litr", "mol", "foiz").
 
 Uslublar: equation = reaksiya/formula (qalin), note = oddiy izoh, result = muhim natija (to'q sariq),
 badge = ko'k yorliq (qisqa), box = to'q ko'k quti (ta'rif/xulosa).

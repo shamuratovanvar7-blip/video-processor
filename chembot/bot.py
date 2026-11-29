@@ -23,6 +23,8 @@ for _n in ("httpx", "httpcore"):
 
 # Kredit himoyasi
 ALLOWED = {int(x) for x in re.findall(r"\d+", os.getenv("ALLOWED_USERS", ""))}
+VOICE_ON = os.getenv("VOICE_ENABLED", "1") == "1"
+VOICE = os.getenv("VOICE", "madina")  # madina (qiz) yoki sardor
 MAX_PER_HOUR = int(os.getenv("MAX_PER_HOUR", "10"))
 _hist = defaultdict(deque)
 _stat = {"requests": 0, "input": 0, "output": 0}
@@ -167,11 +169,18 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
             await ctx.bot.send_chat_action(msg.chat_id, ChatAction.UPLOAD_VIDEO)
             with tempfile.TemporaryDirectory() as tmp:
                 out = os.path.join(tmp, "yechim.mp4")
-                await asyncio.to_thread(render.render_video, data, out)
+                voice_fn = (lambda t: tts.synth_sync(t, VOICE)) if VOICE_ON else None
+                stats = {}
+                await asyncio.to_thread(render.render_video, data, out, voice_fn, stats)
+                if VOICE_ON and stats.get("voiced", 0) == 0:
+                    log.warning("Ovoz qo'shilmadi: %s", stats.get("voice_error"))
+                    note = "\n(ovoz olinmadi, video ovozsiz)"
+                else:
+                    note = ""
                 with open(out, "rb") as fh:
                     await msg.reply_video(fh, width=render.W, height=render.H,
                                           supports_streaming=True,
-                                          caption=data.get("title", "Video"))
+                                          caption=data.get("title", "Video") + note)
             await status.delete()
         except Exception as e:  # noqa: BLE001
             log.exception("xatolik")
