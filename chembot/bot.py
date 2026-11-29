@@ -109,6 +109,20 @@ async def _voice_letters(update: Update):
             await update.message.reply_text(f"{label}: olinmadi: {type(e).__name__}: {str(e)[:150]}")
 
 
+async def _voice_letters2(update: Update):
+    """o' va g' ni yaqin tovushlar bilan almashtirib solishtirish (Microsoft ovozi bu harflarni bilmasa)."""
+    import re as _re
+    variants = [("A) apostrofsiz: o, g", "o", "g"), ("B) ö va ğ", "ö", "ğ"),
+                ("C) u va gh", "u", "gh"), ("D) ö va gh", "ö", "gh")]
+    for label, o_rep, g_rep in variants:
+        txt = tts.respell_og(LETTER_SAMPLE, o_rep, g_rep)
+        try:
+            audio = await tts.synth(txt, "madina", "-8%", "+0Hz", "latin")
+            await update.message.reply_voice(audio, caption=f"{label}\n{txt[:90]}")
+        except Exception as e:  # noqa: BLE001
+            await update.message.reply_text(f"{label}: olinmadi: {type(e).__name__}: {str(e)[:150]}")
+
+
 async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     """ovoz [madina|sardor|aisha|eleven|muxlisa] [kirill] [xom] [matn]: ovoz namunasini yuboradi."""
     if ALLOWED and update.effective_user.id not in ALLOWED:
@@ -124,6 +138,9 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             script = "cyrillic"
     if args and args[0].lower() == "harf":
         await _voice_letters(update)
+        return
+    if args and args[0].lower() == "harf2":
+        await _voice_letters2(update)
         return
     text = " ".join(args).strip() or tts.SAMPLE
     if voice:

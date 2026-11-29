@@ -136,6 +136,20 @@ def to_cyrillic(text):
     return "".join(out)
 
 
+_OG_RE = re.compile(r"([oOgG])['’‘ʻʼ`´]")
+
+
+def respell_og(text, o_rep, g_rep):
+    """o' va g' ni yaqin tovushlar bilan almashtiradi (dvigatel bu harflarni bilmasa)."""
+    def rep(m):
+        base = m.group(1)
+        r = o_rep if base in "oO" else g_rep
+        if not r:
+            return m.group(0)
+        return r.upper() if base.isupper() and len(r) == 1 else (r[:1].upper() + r[1:] if base.isupper() else r)
+    return _OG_RE.sub(rep, text)
+
+
 def to_mp3(data):
     """Istalgan audio baytlarini mp3 ga o'tkazadi (Telegram uchun)."""
     p = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-f", "mp3", "-q:a", "4", "pipe:1"],
@@ -331,6 +345,8 @@ def _synth_sync(text, voice="madina", rate=None, script=None):
     if voice == "muxlisa":
         return synth_muxlisa(speak_clean(text))
     clean = speak_clean(text)
+    if (os.getenv("TTS_O") or os.getenv("TTS_G")) and not (script or os.getenv("TTS_SCRIPT", "latin")).lower().startswith("cyr"):
+        clean = respell_og(clean, os.getenv("TTS_O", ""), os.getenv("TTS_G", ""))
     sentences = speech_prep.split_sentences(clean) if os.getenv("TTS_SPLIT", "1") == "1" else [clean]
     chunks = asyncio.run(_edge_sentences(sentences, voice, rate or RATE(), script))
     return chunks[0] if len(chunks) == 1 else speech_prep.join_audio(chunks, PAUSE_MS())
