@@ -92,7 +92,7 @@ LETTER_SAMPLE = ("O'g'il bola g'oyani o'ylab, tog'da o'zbek tilida so'zlashdi. "
                  "Ma'lumot, qo'l, bo'ladi, g'alaba, o'rganamiz.")
 
 
-async def _voice_letters(update: Update):
+async def _voice_letters(update: Update, voice="madina"):
     """o' va g' harflarini turli apostrof belgilari va kirilcha bilan solishtirish."""
     import speech_prep
     variants = [
@@ -103,13 +103,13 @@ async def _voice_letters(update: Update):
     ]
     for label, txt, sc in variants:
         try:
-            audio = await tts.synth(txt, "madina", "-8%", "+0Hz", sc)
-            await update.message.reply_voice(audio, caption=label)
+            audio = await tts.synth(txt, voice, "-8%", "+0Hz", sc)
+            await update.message.reply_voice(audio, caption=f"{voice}: {label}")
         except Exception as e:  # noqa: BLE001
             await update.message.reply_text(f"{label}: olinmadi: {type(e).__name__}: {str(e)[:150]}")
 
 
-async def _voice_letters2(update: Update):
+async def _voice_letters2(update: Update, voice="madina"):
     """o' va g' ni yaqin tovushlar bilan almashtirib solishtirish (Microsoft ovozi bu harflarni bilmasa)."""
     import re as _re
     variants = [("A) apostrofsiz: o, g", "o", "g"), ("B) ö va ğ", "ö", "ğ"),
@@ -117,8 +117,8 @@ async def _voice_letters2(update: Update):
     for label, o_rep, g_rep in variants:
         txt = tts.respell_og(LETTER_SAMPLE, o_rep, g_rep)
         try:
-            audio = await tts.synth(txt, "madina", "-8%", "+0Hz", "latin")
-            await update.message.reply_voice(audio, caption=f"{label}\n{txt[:90]}")
+            audio = await tts.synth(txt, voice, "-8%", "+0Hz", "latin")
+            await update.message.reply_voice(audio, caption=f"{voice}: {label}\n{txt[:80]}")
         except Exception as e:  # noqa: BLE001
             await update.message.reply_text(f"{label}: olinmadi: {type(e).__name__}: {str(e)[:150]}")
 
@@ -137,10 +137,10 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         else:
             script = "cyrillic"
     if args and args[0].lower() == "harf":
-        await _voice_letters(update)
+        await _voice_letters(update, voice or "madina")
         return
     if args and args[0].lower() == "harf2":
-        await _voice_letters2(update)
+        await _voice_letters2(update, voice or "madina")
         return
     text = " ".join(args).strip() or tts.SAMPLE
     if voice:
