@@ -88,6 +88,27 @@ async def cmd_problem(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     await handle(update, ctx, "problem", text)
 
 
+LETTER_SAMPLE = ("O'g'il bola g'oyani o'ylab, tog'da o'zbek tilida so'zlashdi. "
+                 "Ma'lumot, qo'l, bo'ladi, g'alaba, o'rganamiz.")
+
+
+async def _voice_letters(update: Update):
+    """o' va g' harflarini turli apostrof belgilari va kirilcha bilan solishtirish."""
+    import speech_prep
+    variants = [
+        ("1) oddiy apostrof '", speech_prep.normalize_apostrophes(LETTER_SAMPLE, "ascii"), None),
+        ("2) ʻ belgisi (ʻ)", speech_prep.normalize_apostrophes(LETTER_SAMPLE, "modifier"), None),
+        ("3) ’ belgisi (’)", speech_prep.normalize_apostrophes(LETTER_SAMPLE, "right"), None),
+        ("4) kirilcha (ў, ғ)", LETTER_SAMPLE, "cyrillic"),
+    ]
+    for label, txt, sc in variants:
+        try:
+            audio = await tts.synth(txt, "madina", "-8%", "+0Hz", sc)
+            await update.message.reply_voice(audio, caption=label)
+        except Exception as e:  # noqa: BLE001
+            await update.message.reply_text(f"{label}: olinmadi: {type(e).__name__}: {str(e)[:150]}")
+
+
 async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     """ovoz [madina|sardor|aisha|eleven|muxlisa] [kirill] [xom] [matn]: ovoz namunasini yuboradi."""
     if ALLOWED and update.effective_user.id not in ALLOWED:
@@ -101,6 +122,9 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             raw = True
         else:
             script = "cyrillic"
+    if args and args[0].lower() == "harf":
+        await _voice_letters(update)
+        return
     text = " ".join(args).strip() or tts.SAMPLE
     if voice:
         variants = [(voice, script, raw)]

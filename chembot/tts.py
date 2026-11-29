@@ -90,7 +90,8 @@ def speak_clean(text):
     t = speech_prep.read_formulas(t)       # H2O, Fe2(SO4)3 -> so'z bilan
     t = speech_prep.numbers_to_words(t)    # 10 g, 0,2 mol -> so'z bilan
     t = re.sub(r"\s+", " ", t).strip()
-    return apply_pronunciation(t)
+    t = apply_pronunciation(t)
+    return speech_prep.normalize_apostrophes(t, os.getenv("TTS_APOS", "ascii"))
 
 
 # ---------------------------------------------------------------- lotin -> kirill
@@ -125,7 +126,7 @@ def to_cyrillic(text):
             elif low in _LAT2CYR:
                 c = _LAT2CYR[low]
                 c = c.upper() if ch.isupper() else c
-            elif ch in "'’ʼ" and i > 0 and text[i - 1].isalpha() and i + 1 < n and text[i + 1].isalpha():
+            elif ch in "'’ʼʻ‘`´" and i > 0 and text[i - 1].isalpha() and i + 1 < n and text[i + 1].isalpha():
                 c = "ъ"                                       # tutuq belgisi
             else:
                 c = ch

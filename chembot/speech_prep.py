@@ -280,3 +280,14 @@ def join_audio(chunks, pause_ms=280, sr=24000):
     if p.returncode != 0 or not p.stdout:
         raise RuntimeError("Audioni birlashtirib bo'lmadi")
     return p.stdout
+
+
+# ---------------------------------------------------------------- apostrof (o', g' harflari)
+_APOS_ALL = "'’‘ʻʼ`´"
+_APOS_MODES = {"ascii": "'", "modifier": "\u02bb", "right": "\u2019", "left": "\u2018", "grave": "`"}
+
+
+def normalize_apostrophes(text, mode="ascii"):
+    """o', g', ma'lumot kabi so'zlardagi turli apostrof belgilarini bitta turga keltiradi."""
+    ch = _APOS_MODES.get(mode, "'")
+    return re.sub(r"(?<=[A-Za-z])[" + re.escape(_APOS_ALL) + r"](?=[A-Za-z]|\b)", ch, text)
