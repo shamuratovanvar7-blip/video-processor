@@ -264,7 +264,7 @@ def _muxlisa_headers(key):
     if custom:
         prefix = os.getenv("MUXLISA_AUTH_PREFIX", "")
         return [{custom: prefix + key}]
-    return [{"Authorization": "Bearer " + key}, {"x-api-key": key}, {"X-API-Key": key}, {"Authorization": key}]
+    return [{"x-api-key": key}, {"Authorization": "Bearer " + key}, {"Authorization": key}]
 
 
 def synth_muxlisa(text, speaker=None, timeout=90):
@@ -285,7 +285,8 @@ def synth_muxlisa(text, speaker=None, timeout=90):
     with httpx.Client(timeout=timeout, follow_redirects=True) as c:
         for h in _muxlisa_headers(key):
             r = c.post(MUXLISA_URL, headers={**h, "Content-Type": "application/json"}, json=body)
-            if r.status_code in (401, 403):
+            low = r.text.lower()
+            if r.status_code in (401, 403) or (r.status_code == 400 and ("api-key" in low or "api key" in low or "header" in low)):
                 last = r
                 continue
             break
