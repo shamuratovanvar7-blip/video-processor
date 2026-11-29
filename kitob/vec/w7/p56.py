@@ -2,7 +2,7 @@ import sys; sys.path.insert(0,'/home/user/video-processor/kitob/tools'); sys.pat
 import pymupdf, vz7 as vz
 doc=pymupdf.open('/home/user/video-processor/kitob/Kimyo_1-qism_yakuniy_v7.pdf')
 rect=(55,98,215,308)
-ref,cs=vz.propose(doc,56,rect)
+ref,cs=vz.propose(doc,56,rect,minr=0.02,maxr=0.12,param2=30)
 import numpy as np
 idx=[2,1,0,4,3,9,10,6,30,20,25]
 circ=[cs[i] for i in idx]
