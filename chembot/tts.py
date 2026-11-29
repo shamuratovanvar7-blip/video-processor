@@ -19,9 +19,11 @@ SAMPLE = ("Assalomu alaykum! Bugun biz mol tushunchasini o'rganamiz. "
           "o'n yigirma uchinchi darajali zarrachani o'z ichiga oladi.")
 
 
-async def synth(text, voice="madina", rate="-5%", pitch="+0Hz"):
+async def synth(text, voice="madina", rate="-5%", pitch="+0Hz", script=None):
     """Matnni MP3 bayt ko'rinishida qaytaradi."""
     name = VOICES.get(voice, voice)
+    if (script or os.getenv("TTS_SCRIPT", "latin")).lower().startswith("cyr"):
+        text = to_cyrillic(text)
     out = bytearray()
     async for chunk in edge_tts.Communicate(text, name, rate=rate, pitch=pitch).stream():
         if chunk["type"] == "audio":
@@ -83,6 +85,47 @@ def speak_clean(text):
     t = re.sub(r"[*_`#\[\]{}<>|^~]", " ", t)
     t = re.sub(r"\s+", " ", t).strip()
     return apply_pronunciation(t)
+
+
+# ---------------------------------------------------------------- lotin -> kirill
+_LAT2CYR_SPECIAL = [
+    ("o'", "ў"), ("o‘", "ў"), ("oʻ", "ў"), ("o’", "ў"), ("O'", "Ў"), ("O‘", "Ў"), ("Oʻ", "Ў"), ("O’", "Ў"),
+    ("g'", "ғ"), ("g‘", "ғ"), ("gʻ", "ғ"), ("g’", "ғ"), ("G'", "Ғ"), ("G‘", "Ғ"), ("Gʻ", "Ғ"), ("G’", "Ғ"),
+    ("sh", "ш"), ("Sh", "Ш"), ("SH", "Ш"), ("ch", "ч"), ("Ch", "Ч"), ("CH", "Ч"),
+    ("yo", "ё"), ("Yo", "Ё"), ("yu", "ю"), ("Yu", "Ю"), ("ya", "я"), ("Ya", "Я"),
+    ("ng", "нг"), ("Ng", "Нг"),
+]
+_LAT2CYR = {
+    "a": "а", "b": "б", "d": "д", "e": "е", "f": "ф", "g": "г", "h": "ҳ", "i": "и", "j": "ж",
+    "k": "к", "l": "л", "m": "м", "n": "н", "o": "о", "p": "п", "q": "қ", "r": "р", "s": "с",
+    "t": "т", "u": "у", "v": "в", "x": "х", "y": "й", "z": "з", "c": "к", "w": "в",
+}
+
+
+def to_cyrillic(text):
+    """O'zbek lotin yozuvini kirillga o'tkazadi (talaffuz tajribasi uchun)."""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        for lat, cyr in _LAT2CYR_SPECIAL:
+            if text.startswith(lat, i):
+                out.append(cyr)
+                i += len(lat)
+                break
+        else:
+            ch = text[i]
+            low = ch.lower()
+            if low == "e" and (i == 0 or not text[i - 1].isalpha()):
+                c = "Э" if ch.isupper() else "э"              # so'z boshidagi e -> э
+            elif low in _LAT2CYR:
+                c = _LAT2CYR[low]
+                c = c.upper() if ch.isupper() else c
+            elif ch in "'’ʼ" and i > 0 and text[i - 1].isalpha() and i + 1 < n and text[i + 1].isalpha():
+                c = "ъ"                                       # tutuq belgisi
+            else:
+                c = ch
+            out.append(c)
+            i += 1
+    return "".join(out)
 
 
 def to_mp3(data):

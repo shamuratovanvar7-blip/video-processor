@@ -93,9 +93,14 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     if ALLOWED and update.effective_user.id not in ALLOWED:
         return
     args = list(ctx.args)
-    voices = [args.pop(0).lower()] if args and args[0].lower() in tts.VOICES else ["madina", "sardor"]
+    voices = [args.pop(0).lower()] if args and args[0].lower() in tts.VOICES else None
+    script = None
+    if args and args[0].lower() in ("kirill", "kiril", "cyrillic"):
+        script = "cyrillic"
+        args.pop(0)
     text = " ".join(args).strip() or tts.SAMPLE
-    for v in voices:
+    variants = [(v, script) for v in voices] if voices else [("madina", "latin"), ("madina", "cyrillic"), ("sardor", "latin")]
+    for v, script in variants:
         try:
             if v == "aisha":
                 raw = await asyncio.to_thread(tts.synth_aisha, tts.speak_clean(text))
@@ -103,8 +108,8 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             elif v == "eleven":
                 audio = await asyncio.to_thread(tts.synth_eleven, tts.speak_clean(text))
             else:
-                audio = await tts.synth(text, v)
-            await update.message.reply_voice(audio, caption=f"Ovoz: {v} ({tts.VOICES[v]})")
+                audio = await tts.synth(tts.speak_clean(text), v, script=script)
+            await update.message.reply_voice(audio, caption=f"Ovoz: {v} ({tts.VOICES[v]})" + (", kirill" if script == "cyrillic" else ""))
         except Exception as e:  # noqa: BLE001
             log.exception("ovoz xatolik")
             await update.message.reply_text(f"Ovoz ({v}) olinmadi: {type(e).__name__}: {str(e)[:200]}")
