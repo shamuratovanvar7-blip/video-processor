@@ -175,6 +175,18 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
                 f"Texnik sabab: {detail}")
 
 
+async def on_error(update, ctx: ContextTypes.DEFAULT_TYPE):
+    """Telegram tarmoq xatolarini qisqa yozadi (to'liq Traceback o'rniga)."""
+    err = ctx.error
+    name = type(err).__name__
+    if name == "Conflict":
+        log.warning("Conflict: boshqa bot nusxasi ham ishlayapti (deploy paytida vaqtincha bo'lishi mumkin)")
+    elif name in ("NetworkError", "TimedOut", "RetryAfter"):
+        log.warning("Tarmoq xatosi (o'zi qayta uriniladi): %s: %s", name, str(err)[:150])
+    else:
+        log.error("Kutilmagan xato: %s: %s", name, str(err)[:300], exc_info=err)
+
+
 def main():
     for name in ("TELEGRAM_BOT_TOKEN", "ANTHROPIC_API_KEY"):
         if not os.getenv(name):
@@ -189,7 +201,8 @@ def main():
     app.add_handler(CommandHandler(["nazariya", "theory"], cmd_theory))
     app.add_handler(CommandHandler(["masala", "problem"], cmd_problem))
     app.add_handler(MessageHandler((filters.TEXT & ~filters.COMMAND) | filters.PHOTO, handle))
-    app.run_polling()
+    app.add_error_handler(on_error)
+    app.run_polling(drop_pending_updates=True)
 
 
 if __name__ == "__main__":
