@@ -1,10 +1,14 @@
 """Ovoz namunalari (TTS). Microsoft neyron ovozlari (edge-tts)."""
 import asyncio
+import os
 import re
+import subprocess
+import time
 
 import edge_tts
 
 VOICES = {
+    "aisha": "Aisha AI (API)",
     "madina": "uz-UZ-MadinaNeural",  # ayol ovozi
     "sardor": "uz-UZ-SardorNeural",  # erkak ovozi
 }
@@ -39,6 +43,85 @@ def speak_clean(text):
     return t
 
 
+def to_mp3(data):
+    """Istalgan audio baytlarini mp3 ga o'tkazadi (Telegram uchun)."""
+    p = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-f", "mp3", "-q:a", "4", "pipe:1"],
+                       input=data, capture_output=True)
+    if p.returncode != 0 or not p.stdout:
+        raise RuntimeError("Audioni mp3 ga o'tkazib bo'lmadi")
+    return p.stdout
+
+
+# ---------------------------------------------------------------- Aisha AI (o'zbek kompaniyasi)
+AISHA_BASE = os.getenv("AISHA_BASE", "https://back.aisha.group")
+AISHA_MODEL = os.getenv("AISHA_VOICE", "Gulnoza")  # ovoz nomi (space.aisha.group dan ayol ovozini tanlang)
+
+
+def _find_audio_url(obj):
+    """Javob ichidan audio manzilini qidiradi (hujjatdagi aniq maydon nomi noma'lum)."""
+    if isinstance(obj, str):
+        if re.search(r"\.(wav|mp3|ogg|m4a)(\?|$)", obj, re.I) or obj.startswith(("http://", "https://", "/media")):
+            return obj
+        return None
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if any(x in k.lower() for x in ("audio", "url", "path", "file")):
+                u = _find_audio_url(v)
+                if u:
+                    return u
+        for v in obj.values():
+            u = _find_audio_url(v)
+            if u:
+                return u
+    if isinstance(obj, list):
+        for v in obj:
+            u = _find_audio_url(v)
+            if u:
+                return u
+    return None
+
+
+def synth_aisha(text, model=None, mood="Neutral", speed="1.0", timeout=90):
+    import httpx
+
+    key = os.environ["AISHA_API_KEY"].strip()
+    headers = {"X-Api-Key": key}
+    with httpx.Client(timeout=60, follow_redirects=True) as c:
+        r = c.post(f"{AISHA_BASE}/api/v1/tts/post/", headers=headers,
+                   data={"transcript": text, "language": "uz", "model": model or AISHA_MODEL,
+                         "mood": mood, "speed": speed})
+        if r.status_code in (401, 403):
+            raise RuntimeError("Aisha: API kalit noto'g'ri yoki ruxsat yo'q")
+        if r.status_code == 402:
+            raise RuntimeError("Aisha: hisobda mablag' yetarli emas")
+        r.raise_for_status()
+        ct = r.headers.get("content-type", "")
+        if ct.startswith("audio") or "octet-stream" in ct:
+            return r.content
+        j = r.json()
+        url = _find_audio_url(j)
+        task = j.get("id") or j.get("task_id") if isinstance(j, dict) else None
+        deadline = time.time() + timeout
+        while not url and task and time.time() < deadline:
+            time.sleep(1.5)
+            sj = c.get(f"{AISHA_BASE}/api/v1/tts/status/{task}/", headers=headers).json()
+            state = str(sj.get("status") or sj.get("state") or "").upper()
+            if state == "FAILED":
+                raise RuntimeError("Aisha: ovoz yaratish muvaffaqiyatsiz tugadi")
+            url = _find_audio_url(sj)
+        if not url:
+            raise RuntimeError("Aisha: javobda audio manzili topilmadi: " + str(j)[:200])
+        if url.startswith("/"):
+            url = AISHA_BASE + url
+        a = c.get(url, headers=headers)
+        a.raise_for_status()
+        if not a.content:
+            raise RuntimeError("Aisha: bo'sh audio")
+        return a.content
+
+
 def synth_sync(text, voice="madina", rate="-5%"):
     """Oddiy (async bo'lmagan) oqimdan chaqirish uchun (video render oqimi)."""
+    if voice == "aisha":
+        return synth_aisha(speak_clean(text))
     return asyncio.run(synth(speak_clean(text), voice, rate))

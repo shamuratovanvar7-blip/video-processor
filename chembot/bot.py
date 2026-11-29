@@ -93,11 +93,15 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     if ALLOWED and update.effective_user.id not in ALLOWED:
         return
     args = list(ctx.args)
-    voices = [args.pop(0).lower()] if args and args[0].lower() in tts.VOICES else list(tts.VOICES)
+    voices = [args.pop(0).lower()] if args and args[0].lower() in tts.VOICES else ["madina", "sardor"]
     text = " ".join(args).strip() or tts.SAMPLE
     for v in voices:
         try:
-            audio = await tts.synth(text, v)
+            if v == "aisha":
+                raw = await asyncio.to_thread(tts.synth_aisha, tts.speak_clean(text))
+                audio = await asyncio.to_thread(tts.to_mp3, raw)
+            else:
+                audio = await tts.synth(text, v)
             await update.message.reply_voice(audio, caption=f"Ovoz: {v} ({tts.VOICES[v]})")
         except Exception as e:  # noqa: BLE001
             log.exception("ovoz xatolik")
@@ -134,7 +138,7 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
         img = bytes(await f.download_as_bytearray())
     subject = None
     if mode == "auto" and not img:
-        mv = re.match(r"^\s*ovoz\b[\s:.,\-–—]*(madina|sardor)?\b[\s:.,\-–—]*(.*)$", text, re.I | re.S)
+        mv = re.match(r"^\s*ovoz\b[\s:.,\-–—]*(madina|sardor|aisha)?\b[\s:.,\-–—]*(.*)$", text, re.I | re.S)
         if mv and len(text) < 400:
             ctx.args = ([mv.group(1)] if mv.group(1) else []) + mv.group(2).split()
             await cmd_voice(update, ctx)
