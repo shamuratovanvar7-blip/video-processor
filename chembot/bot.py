@@ -89,33 +89,44 @@ async def cmd_problem(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 
 
 async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
-    """/ovoz [madina|sardor] [matn]: ovoz namunasini yuboradi."""
+    """ovoz [madina|sardor|aisha|eleven|muxlisa] [kirill] [xom] [matn]: ovoz namunasini yuboradi."""
     if ALLOWED and update.effective_user.id not in ALLOWED:
         return
     args = list(ctx.args)
-    voices = [args.pop(0).lower()] if args and args[0].lower() in tts.VOICES else None
-    script = None
-    if args and args[0].lower() in ("kirill", "kiril", "cyrillic"):
-        script = "cyrillic"
-        args.pop(0)
+    voice = args.pop(0).lower() if args and args[0].lower() in tts.VOICES else None
+    script, raw = None, False
+    while args and args[0].lower() in ("kirill", "kiril", "cyrillic", "xom"):
+        a0 = args.pop(0).lower()
+        if a0 == "xom":
+            raw = True
+        else:
+            script = "cyrillic"
     text = " ".join(args).strip() or tts.SAMPLE
-    variants = [(v, script) for v in voices] if voices else [("madina", "latin"), ("madina", "cyrillic"), ("sardor", "latin")]
-    for v, script in variants:
+    if voice:
+        variants = [(voice, script, raw)]
+    else:  # solishtirish: xom, yaxshilangan, kirilcha, erkak ovozi
+        variants = [("madina", "latin", True), ("madina", "latin", False),
+                    ("madina", "cyrillic", False), ("sardor", "latin", False)]
+    for v, sc, rw in variants:
+        label = f"{v}" + (" (xom matn)" if rw else " (yaxshilangan)") + (", kirill" if sc == "cyrillic" else "")
         try:
-            if v == "aisha":
-                raw = await asyncio.to_thread(tts.synth_aisha, tts.speak_clean(text))
-                audio = await asyncio.to_thread(tts.to_mp3, raw)
+            if v in ("madina", "sardor"):
+                if rw:
+                    audio = await tts.synth(text, v, "-5%", "+0Hz", sc)
+                else:
+                    audio = await asyncio.to_thread(tts.synth_sync, text, v, None, sc)
+            elif v == "aisha":
+                raw_a = await asyncio.to_thread(tts.synth_aisha, tts.speak_clean(text))
+                audio = await asyncio.to_thread(tts.to_mp3, raw_a)
             elif v == "eleven":
                 audio = await asyncio.to_thread(tts.synth_eleven, tts.speak_clean(text))
-            elif v == "muxlisa":
-                raw = await asyncio.to_thread(tts.synth_muxlisa, tts.speak_clean(text))
-                audio = await asyncio.to_thread(tts.to_mp3, raw)
             else:
-                audio = await tts.synth(tts.speak_clean(text), v, script=script)
-            await update.message.reply_voice(audio, caption=f"Ovoz: {v} ({tts.VOICES[v]})" + (", kirill" if script == "cyrillic" else ""))
+                raw_a = await asyncio.to_thread(tts.synth_muxlisa, tts.speak_clean(text))
+                audio = await asyncio.to_thread(tts.to_mp3, raw_a)
+            await update.message.reply_voice(audio, caption="Ovoz: " + label)
         except Exception as e:  # noqa: BLE001
             log.exception("ovoz xatolik")
-            await update.message.reply_text(f"Ovoz ({v}) olinmadi: {type(e).__name__}: {str(e)[:200]}")
+            await update.message.reply_text(f"Ovoz ({label}) olinmadi: {type(e).__name__}: {str(e)[:200]}")
 
 
 async def users(update: Update, ctx: ContextTypes.DEFAULT_TYPE):

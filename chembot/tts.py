@@ -7,6 +7,8 @@ import time
 
 import edge_tts
 
+import speech_prep
+
 VOICES = {
     "muxlisa": "Muxlisa AI (API)",
     "eleven": "ElevenLabs (API)",
@@ -81,9 +83,12 @@ def apply_pronunciation(text):
 def speak_clean(text):
     """Ovozga mos matn: belgilar va markdown olib tashlanadi."""
     t = str(text).translate(_SUBS)
-    t = t.replace("→", ", ").replace("↑", "").replace("↓", "").replace("·", " ")
+    t = t.replace("->", ", ").replace("→", ", ").replace("↑", "").replace("↓", "").replace("·", " ")
     t = t.replace("≈", " taxminan ").replace("%", " foiz ")
     t = re.sub(r"[*_`#\[\]{}<>|^~]", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    t = speech_prep.read_formulas(t)       # H2O, Fe2(SO4)3 -> so'z bilan
+    t = speech_prep.numbers_to_words(t)    # 10 g, 0,2 mol -> so'z bilan
     t = re.sub(r"\s+", " ", t).strip()
     return apply_pronunciation(t)
 
@@ -296,19 +301,26 @@ def synth_muxlisa(text, speaker=None, timeout=90):
 
 
 _CACHE = {}
+RATE = lambda: os.getenv("TTS_RATE", "-8%")      # sekinroq o'qish aniqroq talaffuz beradi
+PITCH = lambda: os.getenv("TTS_PITCH", "+0Hz")
+PAUSE_MS = lambda: int(os.getenv("TTS_PAUSE_MS", "280"))
 
 
-def synth_sync(text, voice="madina", rate="-5%"):
+def synth_sync(text, voice="madina", rate=None, script=None):
     """Kesh bilan: bir xil gap (masalan, yakuniy rahmat) qayta pulga yaratilmaydi."""
-    key = (voice, text.strip())
+    key = (voice, text.strip(), script, rate)
     if key not in _CACHE:
         if len(_CACHE) > 200:
             _CACHE.clear()
-        _CACHE[key] = _synth_sync(text, voice, rate)
+        _CACHE[key] = _synth_sync(text, voice, rate, script)
     return _CACHE[key]
 
 
-def _synth_sync(text, voice="madina", rate="-5%"):
+async def _edge_sentences(sentences, voice, rate, script):
+    return [await synth(s, voice, rate, PITCH(), script) for s in sentences]
+
+
+def _synth_sync(text, voice="madina", rate=None, script=None):
     """Oddiy (async bo'lmagan) oqimdan chaqirish uchun (video render oqimi)."""
     if voice == "aisha":
         return synth_aisha(speak_clean(text))
@@ -316,4 +328,7 @@ def _synth_sync(text, voice="madina", rate="-5%"):
         return synth_eleven(speak_clean(text))
     if voice == "muxlisa":
         return synth_muxlisa(speak_clean(text))
-    return asyncio.run(synth(speak_clean(text), voice, rate))
+    clean = speak_clean(text)
+    sentences = speech_prep.split_sentences(clean) if os.getenv("TTS_SPLIT", "1") == "1" else [clean]
+    chunks = asyncio.run(_edge_sentences(sentences, voice, rate or RATE(), script))
+    return chunks[0] if len(chunks) == 1 else speech_prep.join_audio(chunks, PAUSE_MS())
