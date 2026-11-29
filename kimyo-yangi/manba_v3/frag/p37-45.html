@@ -1,0 +1,246 @@
+<style>
+.z37-iso{isolation:isolate}
+.z37-gw{position:absolute;left:36mm;top:0;right:0;bottom:0;overflow:hidden;z-index:-1}
+.z37-gh{position:absolute;font:800 230pt/.78 var(--disp);color:var(--t1);letter-spacing:-.06em;white-space:nowrap;pointer-events:none}
+.z37-gh sub{font-size:60%}
+/* A: fotolar */
+.z37-slab{display:flex;align-items:baseline;justify-content:space-between;margin:0 -14mm 4mm 0;padding:3mm 14mm 3mm 5mm;background:var(--k);color:#fff;font:800 22pt/1 var(--disp);letter-spacing:-.02em}
+.z37-slab i{font-style:normal;color:var(--c2);font-size:17pt}
+.z37-slab.b{background:var(--c1);margin-top:7mm}
+.z37-slab.b i{color:var(--c2)}
+.z37-ph3{display:grid;grid-template-columns:repeat(3,1fr);column-gap:5mm;margin-bottom:2mm}
+.z37-ph3 figure{text-align:left}
+.z37-ph3 .im{height:30mm;display:flex;align-items:flex-end}
+.z37-ph3 img{max-width:100%;max-height:30mm;object-fit:contain;display:block}
+.z37-ph3 .f{font:800 19pt/1.05 var(--disp);color:var(--k);letter-spacing:-.02em;margin-top:2mm}
+.z37-ph3 .nm{font:500 8.6pt/1.25 var(--sans);color:var(--ink2)}
+.z37-cmp{margin-top:1mm}
+.z37-cmp thead th{font:800 12pt/1.15 var(--disp);letter-spacing:-.01em;text-transform:none;color:#fff;background:var(--k);border:0;padding:3mm 3mm}
+.z37-cmp thead th:first-child{background:#fff;color:var(--c1);font:700 6.8pt/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;border-top:1.2mm solid var(--k);border-bottom:.3mm solid var(--k);vertical-align:bottom}
+.z37-cmp thead th:last-child{background:var(--c1)}
+.z37-cmp td{font-size:9.2pt;padding:2.4mm 3mm;line-height:1.3}
+.z37-cmp td:first-child{font:800 10pt/1.2 var(--disp);color:var(--k);width:27%}
+.z37-cmp td:nth-child(2){background:var(--t1)}
+/* B */
+.z37-dd{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;margin:0 0 4mm}
+.z37-dd .def{margin:0;font-size:13.4pt}
+.z37-dd .def .big2{display:block;font:800 40pt/1 var(--disp);color:var(--c1);letter-spacing:-.04em;margin:1mm 0 2mm}
+.z37-dd .def .big2 sub{font-size:55%}
+.z37-wat{margin:0 -14mm 0 0;padding:3mm 0 0}
+.z37-wat svg{display:block;width:148mm;height:auto}
+/* C */
+.z37-calcs{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;margin-bottom:2mm}
+.z37-calc{border-top:1.2mm solid var(--k);padding-top:3mm}
+.z37-calc .fm{display:block;font:800 40pt/1 var(--disp);color:var(--c1);letter-spacing:-.04em}
+.z37-calc .fm sub{font-size:60%}
+.z37-calc .q{font:800 12pt/1.2 var(--disp);color:var(--k);margin:1mm 0 4mm}
+.z37-calc .t{font-size:10pt;color:var(--ink2);margin-bottom:1.4mm}
+.z37-calc .s{font:800 15pt/1.2 var(--disp);color:var(--k);padding:2mm 0;border-bottom:.15mm solid var(--rule)}
+.z37-calc .a{display:flex;align-items:baseline;gap:2mm;margin:2mm 0 2mm;padding:2mm 3mm;background:var(--k);color:#fff;font:700 9pt/1 var(--sans)}
+.z37-calc .a b{font:800 44pt/.9 var(--disp);color:var(--c2)}
+.z37-calc .a em{font-style:normal;color:#fff;font:700 10pt/1 var(--sans)}
+.z37-calc img{display:block;height:14mm;width:auto}
+.z37-calc .cap{font:700 6.8pt/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--c1);margin-top:1.4mm}
+.z37-fx{margin:2mm 0 4mm;padding:5mm 0 3mm;background:var(--t1);text-align:center;font:800 74pt/1 var(--disp);color:var(--k);letter-spacing:-.04em;margin-right:-14mm;padding-right:14mm;padding-bottom:3mm}
+.z37-fx sub{font-size:52%;color:var(--c1);vertical-align:baseline;position:relative;top:.22em}
+.z37-fx span.in{color:var(--c1)}
+/* D */
+.z37-types{display:grid;grid-template-columns:repeat(3,1fr);column-gap:6mm;row-gap:4mm;margin-bottom:3mm}
+.z37-t{border-top:1.2mm solid var(--k);padding-top:2mm;position:relative}
+.z37-t .no{position:absolute;right:0;top:1mm;font:800 30pt/1 var(--disp);color:var(--c3)}
+.z37-t .tt{font:700 8.4pt/1.2 var(--sans);color:var(--ink2);margin-right:9mm;min-height:10mm}
+.z37-t .ff{font:800 24pt/1 var(--disp);color:var(--c1);letter-spacing:-.03em;margin:1.5mm 0 1.5mm;white-space:nowrap}
+.z37-t .ff sub{font-size:58%}
+.z37-t .dd{font:500 8.4pt/1.3 var(--sans);color:var(--ink2)}
+.z37-t.w{grid-column:span 3 / span 3;display:grid;grid-template-columns:44mm 1fr;column-gap:6mm;align-items:center}
+.z37-t.w.h{grid-template-columns:1fr}
+.z37-t svg{display:block;width:100%;height:auto}
+.z37-two{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;margin-bottom:3mm}
+.z37-two .z37-t{display:block}
+.z37-two .z37-t .ff{margin:0}
+.z37-two svg{width:62mm;margin:1mm auto 1mm}
+/* E */
+.z37-ex6{display:grid;grid-template-columns:repeat(3,1fr);column-gap:5mm;row-gap:7mm;margin-bottom:4mm}
+.z37-ex6>div{border-top:1.2mm solid var(--k);padding-top:2mm}
+.z37-ex6 .nm{font:700 7.6pt/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--c1)}
+.z37-ex6 .rs{font:800 64pt/.95 var(--disp);color:var(--k);letter-spacing:-.05em;margin:1.4mm 0 1mm}
+.z37-ex6 .lt{font:500 11pt/1.2 var(--sans);color:var(--ink2)}
+.z37-ex6 .lt u{text-decoration:none;font-weight:700;color:var(--k);background:var(--c2);padding:0 .6mm}
+.z37-year{display:block;font:800 40pt/.9 var(--disp);color:var(--c1);letter-spacing:-.05em;margin:1mm 0 2mm}
+/* F */
+.z37-lat{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;align-items:start;margin-bottom:2mm}
+.z37-lat table{margin:0;font-size:9.2pt}
+.z37-lat td{padding:2.1mm 2mm}
+.z37-lat .lt{color:var(--ink2);font-style:italic}
+.z37-lat td.z{font:800 8.4pt/1 var(--disp);color:var(--mute);text-align:center}
+.z37-lat td.sym{font-size:11pt}
+.z37-ttl{display:flex;align-items:center;gap:3mm;margin:0 -14mm 4mm 0;padding:2.6mm 14mm 2.6mm 5mm;background:var(--c2);color:var(--k);font:800 15pt/1.1 var(--disp)}
+.z37-ttl b{font:800 22pt/1 var(--disp);color:var(--c1)}
+.z37-pt{display:grid;grid-template-columns:1fr 58mm;column-gap:6mm;align-items:start;margin-bottom:3mm;border-top:1.2mm solid var(--k);padding-top:3mm}
+.z37-pt.r{grid-template-columns:58mm 1fr}
+.z37-pt h5{font:800 40pt/1 var(--disp);color:var(--c1);letter-spacing:-.04em;margin-bottom:1.5mm}
+.z37-pt h5 sub{font-size:55%}
+.z37-pt p.lead{font:700 11.4pt/1.35 var(--disp);color:var(--k);margin-bottom:2.6mm}
+.z37-pt p.lead sub{font-size:68%}
+.z37-pt table{margin:0}
+.z37-pt td.n{font:800 19pt/1 var(--disp);width:14mm}
+.z37-pt td.d{white-space:nowrap}
+.z37-pt td.d i{display:inline-block;width:3.2mm;height:3.2mm;margin-right:.9mm}
+.z37-pt tr.tot td{font:800 11pt/1.2 var(--disp);color:var(--k);background:var(--c2);border-bottom:1.2mm solid var(--k)}
+.z37-pt figure{margin-top:0}
+.z37-pt figure img{max-height:none;width:58mm;height:auto}
+.z37-pt.r figure img{width:58mm}
+/* G */
+.z37-tree{margin:1mm 0 3mm}
+.z37-tree svg{display:block;width:148mm;height:auto}
+/* H */
+.z37-var{margin:0 0 3mm;table-layout:fixed}
+.z37-var thead th{background:var(--k);color:#fff;font:800 22pt/1 var(--disp);letter-spacing:-.01em;text-transform:none;text-align:center;padding:3mm 1mm;border:0;border-left:.3mm solid #fff}
+.z37-var thead th small{font-size:9pt}
+.z37-var thead th.v{background:var(--c1)}
+.z37-var td{vertical-align:top;text-align:center;font:500 8pt/1.3 var(--sans);padding:2mm 1mm;border-bottom:0;border-left:.3mm solid var(--rule)}
+.z37-var tbody tr:last-child td{border-bottom:1.2mm solid var(--k)}
+.z37-var td.v{background:var(--t1)}
+.z37-var tr.h td{font-weight:700;color:var(--ink2);font-size:7.6pt;padding:3mm .6mm 3mm}
+.z37-var tr.h td b{display:block;color:var(--k);font:800 6.4pt/1.2 var(--sans);text-transform:uppercase;letter-spacing:0;margin-bottom:1mm}
+.z37-var td.col{font:800 20pt/1.9 var(--disp);color:var(--k);padding:5mm 1mm 8mm}
+.z37-var .bl{color:#2B6FD6}.z37-var .rd{color:#E02B2B}
+.z37-var td.col .rd{font-weight:800}
+.z37-var td.col .bl{font-size:10pt;white-space:nowrap}
+.z37-var td.col .rd.s{font-size:9pt}
+.z37-legend{font:500 10pt/1.4 var(--sans);color:var(--ink2);margin-bottom:3mm}
+.z37-legend b.bl{color:#2B6FD6}.z37-legend b.rd{color:#E02B2B}
+.z37-more{display:grid;grid-template-columns:repeat(3,1fr);column-gap:5mm;margin:0;font:500 11pt/1.7 var(--sans)}
+.z37-more b{color:var(--c2);font:800 13pt/1 var(--disp)}
+.z37-more div{margin-bottom:1.6mm}
+/* I */
+.z37-ttl2{margin:0 -14mm 5mm 0;padding:4mm 14mm 4mm 5mm;background:var(--k);color:#fff;font:800 21pt/1.05 var(--disp);letter-spacing:-.025em}
+.z37-ttl2 .n{display:block;font:700 7.6pt/1 var(--sans);letter-spacing:.2em;color:var(--c2);margin-bottom:2mm}
+.z37-ox{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;row-gap:3.4mm}
+.z37-ox>div{border-top:1.2mm solid var(--k);padding-top:1.8mm}
+.z37-ox .tt{display:flex;justify-content:space-between;align-items:baseline;gap:2mm;margin-bottom:1.6mm}
+.z37-ox .tt b{font:800 15pt/1.1 var(--disp);color:var(--k);letter-spacing:-.02em}
+.z37-ox .tt b sub,.z37-ox .tt b sup{font-size:62%}
+.z37-ox .tt span{font:800 9.6pt/1 var(--disp);color:var(--k);background:var(--c2);padding:1.2mm 2mm;white-space:nowrap}
+.z37-ox img{display:block;width:100%;height:auto;max-height:50mm;object-fit:contain;object-position:left}
+.z37-ox .wd{grid-column:span 2}
+/* J */
+.z37-ttl3{margin:0 -14mm 4mm 0;padding:4mm 14mm 4mm 5mm;background:var(--c2);color:var(--k);font:800 21pt/1.05 var(--disp);letter-spacing:-.025em}
+.z37-ttl3 .n{display:block;font:700 7.6pt/1 var(--sans);letter-spacing:.2em;color:var(--c1);margin-bottom:2mm}
+.z37-cr{display:grid;grid-template-columns:repeat(3,1fr);column-gap:5mm;row-gap:0;margin-bottom:3mm}
+.z37-cr>div{display:grid;grid-template-columns:19mm 1fr;align-items:center;border-top:.15mm solid var(--rule);padding:1.8mm 0;column-gap:2mm}
+.z37-cr .l{position:relative}
+.z37-cr .v,.z37-cr .s{display:flex;justify-content:space-between}
+.z37-cr .v span{font:800 7.4pt/1 var(--disp);color:var(--c1)}
+.z37-cr .s span{font:800 11.6pt/1 var(--disp);color:var(--k)}
+.z37-cr svg{display:block;width:100%;height:4.4mm;margin:.4mm 0}
+.z37-cr .z{font:800 15pt/1 var(--disp);color:var(--k);letter-spacing:-.02em;white-space:nowrap}
+.z37-cr .z span{color:var(--c1);margin-right:1.4mm;font-family:'Inter',sans-serif}
+.z37-cr .z sub{font-size:62%}
+.z37-alg{display:grid;grid-template-columns:1fr 54mm;column-gap:7mm;align-items:start}
+.z37-alg ol.list{font-size:9.6pt}
+.z37-ans{background:var(--c1);color:#fff;padding:4mm 4mm 4mm;margin-right:-14mm;padding-right:14mm}
+.z37-ans .lbl{display:block;font:700 7pt/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--c2);margin-bottom:2mm}
+.z37-ans .fo{font:800 30pt/1 var(--disp);color:#fff;letter-spacing:-.04em;margin-bottom:2mm}
+.z37-ans .fo sub{font-size:55%}
+.z37-ans .ln{font:700 11pt/1.4 var(--disp);color:#fff}
+.z37-ans .jv{margin-top:2.4mm;padding-top:2.4mm;border-top:.4mm solid var(--c2);font:700 11pt/1.2 var(--disp);color:var(--c2)}
+.z37-ans .jv b{font:800 18pt/1 var(--disp);color:#fff}
+.z37-ans .jv sub{font-size:58%}
+.z37-ans .jv sup{font-size:56%;color:var(--c2)}
+</style>
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z37-slab"><span>Asoslar</span><i>Me(OH)<sub>n</sub></i></div>
+<div class="z37-ph3"><figure><div class="im"><img src="crops/p37_ph523.png"></div><div class="f">NaOH</div><div class="nm">natriy gidroksid</div></figure><figure><div class="im"><img src="crops/p37_ph524.png"></div><div class="f">Ca(OH)<sub>2</sub></div><div class="nm">kalsiy gidroksid</div></figure><figure><div class="im"><img src="crops/p37_ph525.png"></div><div class="f">Fe(OH)<sub>3</sub></div><div class="nm">temir(III) gidroksid</div></figure></div>
+<div class="z37-slab b"><span>Tuzlar</span><i>NaCl · K<sub>2</sub>SO<sub>4</sub> · CaCO<sub>3</sub></i></div>
+<div class="z37-ph3"><figure><div class="im"><img src="crops/p37_ph526.png"></div><div class="f">NaCl</div><div class="nm">natriy xlorid</div></figure><figure><div class="im"><img src="crops/p37_ph527.png"></div><div class="f">K<sub>2</sub>SO<sub>4</sub></div><div class="nm">kaliy sulfat</div></figure><figure><div class="im"><img src="crops/p37_ph528.png"></div><div class="f">CaCO<sub>3</sub></div><div class="nm">kalsiy karbonat</div></figure></div>
+<h3 class="it" style="margin-top:8mm"><span class="n">04</span>Molekulyar va nomolekulyar moddalar o‘rtasidagi asosiy farqlar</h3>
+<table class="z37-cmp"><thead><tr><th>Xususiyat</th><th>Molekulyar moddalar</th><th>Nomolekulyar moddalar</th></tr></thead><tbody><tr><td>Tarkibiy zarracha</td><td>Molekulalar</td><td>Atomlar, ionlar yoki atomlar panjarasi</td></tr><tr><td>Kimyoviy bog‘lanish turi</td><td>Kovalent (odatda)</td><td>Ion, metallik yoki (kovalent)</td></tr><tr><td>Erish va qaynash temperaturasi</td><td>Nisbatan past</td><td>Yuqori</td></tr><tr><td>Uchuvchanlik</td><td>Ko‘p hollarda uchuvchan (gaz/suyuqlik)</td><td>Uchuvchan emas (odatda qattiq)</td></tr><tr><td>Elektr o‘tkazuvchanlik</td><td>O‘tkazmaydi</td><td>Ko‘pincha o‘tkazadi (metallar; ion birikmalar – eritma yoki suyuqlanmada)</td></tr><tr><td>Misollar</td><td>H<sub>2</sub>, O<sub>2</sub>, N<sub>2</sub>, CO<sub>2</sub>, CH<sub>4</sub>, H<sub>2</sub>O, C<sub>2</sub>H<sub>5</sub>OH, I<sub>2</sub>, C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></td><td>Fe, Cu, Al, FeO, CuO, NaOH, Ca(OH)<sub>2</sub>, NaCl, K<sub>2</sub>SO<sub>4</sub>, CaCO<sub>3</sub></td></tr></tbody></table>
+</section>
+
+<section class="page z37-iso" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z37-gw"><div class="z37-gh" style="right:-22mm;bottom:-18mm;font-size:300pt">2H<sub>2</sub>O</div></div>
+<div class="sect"><div class="num"><small>§</small>1.16</div><h2>Indeks va koeffitsiyent</h2><div class="kick">Kichik son — katta ma‘no!</div></div>
+<h3 class="it" style="margin-top:0"><span class="n">01</span>Asosiy tushunchalar</h3>
+<div class="z37-dd"><div class="def"><span class="lbl">Ta’rif</span><span class="big2">H<sub>2</sub>O</span><b>Indeks</b> — element belgisi pastida yoziladigan son. U shu elementning bitta molekuladagi atomlari sonini bildiradi.</div><div class="def"><span class="lbl">Ta’rif</span><span class="big2">3H<sub>2</sub>O</span><b>Koeffitsiyent</b> — formula oldida yoziladigan son. U molekulalar (zarralar) sonini bildiradi.</div></div>
+<div class="key"><span class="lbl">Xulosa</span><b>Indeks</b> — bitta molekuladagi atomlar soni. <b>Koeffitsiyent</b> — molekulalar soni.</div>
+<div class="note" style="margin-top:0"><span class="lbl">Eslatma</span>Indeks yozilmagan bo‘lsa, u 1 (birlik) ni bildiradi.<br>Masalan, H<sub>2</sub>O da kislorodning indeksi yozilmagan, ya’ni O<sub>1</sub> = O (bitta atom).</div>
+<h3 class="it" style="margin-top:5mm"><span class="n">02</span>Suv formulasi</h3>
+<div class="z37-wat"><svg viewBox="0 0 480 215" font-family="Bricolage,Grotesk,sans-serif"><g font-weight="800" font-size="130" letter-spacing="-4"><text x="70" y="115" fill="var(--c1)">2</text><text x="150" y="115" fill="var(--k)">H</text><text x="238" y="145" font-size="84" fill="var(--c1)">2</text><text x="296" y="115" fill="var(--k)">O</text></g><g stroke="var(--k)" stroke-width="1.6" fill="none"><path d="M94 132 V168 H62 V186"/><path d="M180 132 V160 H182 V186"/><path d="M262 150 V168 H282 V186"/><path d="M335 132 V160 H402 V186"/></g><g font-family="Grotesk,sans-serif" font-size="11.5" font-weight="700" letter-spacing="2" text-anchor="middle"><text x="62" y="204" fill="var(--c1)">KOEFFITSIYENT</text><text x="182" y="204" fill="var(--ink2)">VODOROD ATOMI</text><text x="282" y="204" fill="var(--c1)">INDEKS</text><text x="402" y="204" fill="var(--ink2)">KISLOROD ATOMI</text></g></svg></div>
+</section>
+
+<section class="page z37-iso" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z37-gw"><div class="z37-gh" style="right:-30mm;top:128mm;font-size:260pt">( )<sub>3</sub></div></div>
+<h3 class="it" style="margin-top:0"><span class="n">03</span>Molekula va atomlar sonini hisoblash</h3>
+<div class="z37-calcs"><div class="z37-calc"><span class="fm">3CO<sub>2</sub></span><div class="q">3CO<sub>2</sub> molekulalarida nechta atom bor?</div><div class="t">1 ta CO<sub>2</sub> molekulasida: 1 ta C va 2 ta O.</div><div class="s">C: 3 × 1 = 3 ta</div><div class="s">O: 3 × 2 = 6 ta</div><div class="t" style="margin-top:2mm">Jami: 3 + 6 = 9 ta atom.</div><div class="a"><span>Javob:</span><b>9</b><em>ta atom.</em></div><img src="crops/p37_w1.png"><div class="cap">3 ta molekula</div></div><div class="z37-calc"><span class="fm">4NH<sub>3</sub></span><div class="q">4NH<sub>3</sub> molekulalarida nechta atom bor?</div><div class="t">1 ta NH<sub>3</sub> molekulasida: 1 ta N va 3 ta H.</div><div class="s">N: 4 × 1 = 4 ta</div><div class="s">H: 4 × 3 = 12 ta</div><div class="t" style="margin-top:2mm">Jami: 4 + 12 = 16 ta atom.</div><div class="a"><span>Javob:</span><b>16</b><em>ta atom.</em></div><img src="crops/p37_w2.png"><div class="cap">4 ta molekula</div></div></div>
+<h3 class="it" style="margin-top:6mm"><span class="n">04</span>Qavsli formulalarda</h3>
+<div class="z37-fx">Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></div>
+<div class="main-aside" style="grid-template-columns:1fr 58mm;margin-bottom:0"><div><h4 style="margin-top:0">Tushuntirish</h4><ul class="list" style="font-size:10.4pt"><li>Al = 2 ta atom.</li><li>(SO<sub>4</sub>) guruhida: S = 1, O = 4.</li><li>Qavs tashqarisidagi indeks 3 bu guruhdagi barcha atomlarga ko‘paytiriladi.</li><li>S = 1 × 3 = 3 ta, O = 4 × 3 = 12 ta.</li><li>Jami atomlar: 2 + 3 + 12 = 17 ta.</li></ul><p style="font:800 22pt/1.1 var(--disp);color:var(--c1);margin:3mm 0 0">Javob: 17 ta atom.</p></div><div class="key" style="margin:0 -14mm 0 0;align-self:start;font-size:11pt"><span class="lbl">Muhim</span>Qavs tashqarisidagi indeks qavs ichidagi barcha atomlarga tegishli!</div></div>
+</section>
+
+<section class="page z37-iso" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z37-gw"><div class="z37-gh" style="right:-34mm;bottom:-12mm;font-size:240pt">C<sub>2</sub>H<sub>6</sub></div></div>
+<div class="sect"><div class="num"><small>§</small>1.17</div><h2>Kimyoviy formulalar</h2><div class="kick">1-bob · Formula turlari · Hisoblashlar · Formulani topish</div></div>
+<h3 class="it" style="margin-top:0"><span class="n">01</span>Kimyoviy formula nima?</h3>
+<div class="def"><span class="lbl">Ta’rif</span><b>Kimyoviy formula</b> — modda tarkibini kimyoviy belgilar va indekslar yordamida ifodalash. Formula quyidagilarni bildiradi:<ul class="list" style="margin:2.4mm 0 0;font:500 9.6pt/1.5 var(--sans);color:var(--ink)"><li>moddaning <b>sifat tarkibi</b> — qaysi elementlardan tuzilgan (H<sub>2</sub>SO<sub>4</sub> — H, S, O);</li><li>moddaning <b>miqdoriy tarkibi</b> — har bir element atomlari soni (indeks): 2 ta H, 1 ta S, 4 ta O;</li><li>moddaning <b>1 molekulasi</b> (yoki 1 formula birligi) va <b>1 mol</b> miqdorini;</li><li>nisbiy molekulyar massa <b>M<sub>r</sub></b> va molyar massa <b>M</b> (g/mol) ni hisoblash imkonini.</li></ul></div>
+<h3 class="it" style="margin-top:5mm"><span class="n">02</span>Formula turlari</h3>
+<div class="z37-types"><div class="z37-t"><div class="no">1</div><div class="tt">Eng oddiy (empirik) formula</div><div class="ff">CH<sub>3</sub></div><div class="dd">atomlar eng kichik butun nisbati</div></div><div class="z37-t"><div class="no">2</div><div class="tt">Molekulyar (brutto) formula</div><div class="ff">C<sub>2</sub>H<sub>6</sub></div><div class="dd">atomlarning haqiqiy soni</div></div><div class="z37-t"><div class="no">3</div><div class="tt">Yarim struktur formula</div><div class="ff">CH<sub>3</sub>–CH<sub>3</sub></div><div class="dd">guruhlar ketma-ketligi</div></div></div>
+<div class="z37-two"><div class="z37-t"><div class="no">4</div><div class="tt">Struktur formula</div>
+<svg viewBox="0 0 200 130" font-family="Bricolage,sans-serif" font-weight="800" font-size="22" text-anchor="middle" fill="var(--k)"><g stroke="var(--k)" stroke-width="2.4"><path d="M36 69H58M82 69H118M142 69H164M70 32V54M70 84V106M130 32V54M130 84V106"/></g><text x="20" y="77">H</text><text x="180" y="77">H</text><text x="70" y="26">H</text><text x="130" y="26">H</text><text x="70" y="124">H</text><text x="130" y="124">H</text><text x="70" y="77" fill="var(--c1)" font-size="26">C</text><text x="130" y="77" fill="var(--c1)" font-size="26">C</text></svg>
+<div class="dd">barcha bog‘lar tartibi</div></div>
+<div class="z37-t"><div class="no">5</div><div class="tt">Elektron formula</div>
+<svg viewBox="0 0 200 130" font-family="Bricolage,sans-serif" font-weight="800" font-size="22" text-anchor="middle" fill="var(--k)"><g fill="var(--c1)"><circle cx="40" cy="65" r="2.8"/><circle cx="40" cy="73" r="2.8"/><circle cx="100" cy="65" r="2.8"/><circle cx="100" cy="73" r="2.8"/><circle cx="160" cy="65" r="2.8"/><circle cx="160" cy="73" r="2.8"/><circle cx="66" cy="38" r="2.8"/><circle cx="74" cy="38" r="2.8"/><circle cx="66" cy="100" r="2.8"/><circle cx="74" cy="100" r="2.8"/><circle cx="126" cy="38" r="2.8"/><circle cx="134" cy="38" r="2.8"/><circle cx="126" cy="100" r="2.8"/><circle cx="134" cy="100" r="2.8"/></g><text x="20" y="77">H</text><text x="180" y="77">H</text><text x="70" y="26">H</text><text x="130" y="26">H</text><text x="70" y="124">H</text><text x="130" y="124">H</text><text x="70" y="77" fill="var(--c1)" font-size="26">C</text><text x="130" y="77" fill="var(--c1)" font-size="26">C</text></svg>
+<div class="dd">umumiy elektron juftlar</div></div></div>
+<p class="mute" style="font-style:italic;margin:0 0 4mm">Barcha turlar bitta modda — etan misolida berilgan.</p>
+<div class="warn"><span class="lbl">Diqqat</span>Ionli moddalarda (NaCl, CaCO<sub>3</sub>, K<sub>2</sub>SO<sub>4</sub>) molekula yo‘q — formula <b>formula birligi</b> nisbatini ko‘rsatadi, shuning uchun u har doim <b>eng oddiy</b> formula bo‘ladi. Atom kristall moddalar (SiO<sub>2</sub>, C, Si) uchun ham shunday.</div>
+</section>
+
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="note" style="margin-top:0;background:var(--c2)"><span class="lbl" style="color:var(--k)">Eslab qoling</span><ul class="list" style="margin:0"><li><b>Indeks</b> — atomlar soni, <b>koeffitsiyent</b> — molekulalar (mol) soni: 3H<sub>2</sub>O da 3 ta molekula, 6 ta H, 3 ta O atomi.</li><li><b>Brutto</b> = molekulyar formula: faqat atomlar soni, bog‘lar tartibisiz.</li><li>Eng oddiy formula butun songa qisqartirib olinadi: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> <span class="ar" style="color:var(--k)">→</span> CH<sub>2</sub>O (÷6).</li></ul></div>
+<h3 class="it" style="margin-top:6mm"><span class="n">03</span>Kimyoviy elementlarning lotincha nomlari</h3>
+<div class="main-aside" style="margin-bottom:4mm"><div><div class="def" style="margin-top:0"><span class="lbl">Kimyoviy belgi</span>element lotincha nomining bosh harfi (ba’zi hollarda ikki harfi) bilan ifodalanadi.</div><h4 style="margin-top:0">Qoidalar</h4><ol class="list" style="margin:0;font-size:10.2pt"><li>Element nomi lotincha yoziladi.</li><li>Kimyoviy belgi – nomning bosh harfi, kerak bo‘lganda keyingi harfi bilan ifodalanadi.</li><li>Bir xil bosh harfli elementlar uchun ikkinchi harf ham ishlatiladi (masalan, Ca, Cu).</li><li>Kimyoviy belgilar har doim lotincha nomdan kelib chiqadi.</li></ol></div><div class="aside"><span class="lbl">Ma’lumot</span>Kimyoviy elementlarning lotincha nomlarini <span class="z37-year">1813</span><b>1813-yilda Y. Berselius</b> fanga kiritgan.</div></div>
+<h4 style="margin-top:2mm">Misollar</h4>
+<div class="z37-ex6"><div><div class="nm">Vodorod</div><div class="rs">H</div><div class="lt"><u>H</u>ydrogenium</div></div><div><div class="nm">Kislorod</div><div class="rs">O</div><div class="lt"><u>O</u>xygenium</div></div><div><div class="nm">Karbon</div><div class="rs">C</div><div class="lt"><u>C</u>arboneum</div></div><div><div class="nm">Kalsiy</div><div class="rs">Ca</div><div class="lt"><u>C</u><u>a</u>lcium</div></div><div><div class="nm">Mis</div><div class="rs">Cu</div><div class="lt"><u>C</u><u>u</u>prum</div></div><div><div class="nm">Xlor</div><div class="rs">Cl</div><div class="lt"><u>C</u><u>h</u>lorum</div></div></div>
+<div class="z37-ttl"><b>★</b>Kimyoviy elementlarning lotincha nomlari jadvali</div>
+</section>
+
+<section class="page z37-iso" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z37-lat"><table><thead><tr><th class="c">Z</th><th>O‘zbekcha</th><th>Lotincha</th><th class="c">Belgi</th></tr></thead><tbody><tr><td class="z">1</td><td>Vodorod</td><td class="lt">Hydrogenium</td><td class="sym c">H</td></tr><tr><td class="z">2</td><td>Geliy</td><td class="lt">Helium</td><td class="sym c">He</td></tr><tr><td class="z">3</td><td>Litiy</td><td class="lt">Lithium</td><td class="sym c">Li</td></tr><tr><td class="z">4</td><td>Berilliy</td><td class="lt">Beryllium</td><td class="sym c">Be</td></tr><tr><td class="z">5</td><td>Bor</td><td class="lt">Borum</td><td class="sym c">B</td></tr><tr><td class="z">6</td><td>Uglerod</td><td class="lt">Carboneum</td><td class="sym c">C</td></tr><tr><td class="z">7</td><td>Azot</td><td class="lt">Nitrogenium</td><td class="sym c">N</td></tr><tr><td class="z">8</td><td>Kislorod</td><td class="lt">Oxygenium</td><td class="sym c">O</td></tr><tr><td class="z">9</td><td>Ftor</td><td class="lt">Fluorum</td><td class="sym c">F</td></tr><tr><td class="z">10</td><td>Neon</td><td class="lt">Neon</td><td class="sym c">Ne</td></tr><tr><td class="z">11</td><td>Natriy</td><td class="lt">Natrium</td><td class="sym c">Na</td></tr><tr><td class="z">12</td><td>Magniy</td><td class="lt">Magnesium</td><td class="sym c">Mg</td></tr><tr><td class="z">13</td><td>Alyuminiy</td><td class="lt">Aluminium</td><td class="sym c">Al</td></tr><tr><td class="z">14</td><td>Kremniy</td><td class="lt">Silicium</td><td class="sym c">Si</td></tr></tbody></table><table><thead><tr><th class="c">Z</th><th>O‘zbekcha</th><th>Lotincha</th><th class="c">Belgi</th></tr></thead><tbody><tr><td class="z">15</td><td>Fosfor</td><td class="lt">Phosphorus</td><td class="sym c">P</td></tr><tr><td class="z">16</td><td>Oltingugurt</td><td class="lt">Sulfur</td><td class="sym c">S</td></tr><tr><td class="z">17</td><td>Xlor</td><td class="lt">Chlorum</td><td class="sym c">Cl</td></tr><tr><td class="z">18</td><td>Argon</td><td class="lt">Argon</td><td class="sym c">Ar</td></tr><tr><td class="z">19</td><td>Kaliy</td><td class="lt">Kalium</td><td class="sym c">K</td></tr><tr><td class="z">20</td><td>Kalsiy</td><td class="lt">Calcium</td><td class="sym c">Ca</td></tr><tr><td class="z">26</td><td>Temir</td><td class="lt">Ferrum</td><td class="sym c">Fe</td></tr><tr><td class="z">29</td><td>Mis</td><td class="lt">Cuprum</td><td class="sym c">Cu</td></tr><tr><td class="z">30</td><td>Rux</td><td class="lt">Zincum</td><td class="sym c">Zn</td></tr><tr><td class="z">47</td><td>Kumush</td><td class="lt">Argentum</td><td class="sym c">Ag</td></tr><tr><td class="z">53</td><td>Yod</td><td class="lt">Iodum</td><td class="sym c">I</td></tr><tr><td class="z">79</td><td>Oltin</td><td class="lt">Aurum</td><td class="sym c">Au</td></tr><tr><td class="z">80</td><td>Simob</td><td class="lt">Hydrargyrum</td><td class="sym c">Hg</td></tr></tbody></table></div>
+<h3 class="it" style="margin-top:8mm"><span class="n">04</span>Formuladagi atom turlari va atomlar soni</h3>
+<div class="z37-pt"><div><h5>(NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub></h5><p class="lead">Ammoniy fosfat (NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub> da <b>4 xil atom</b> yoki <b>20 ta atom</b> bor.</p><table><thead><tr><th>Element</th><th>Atomlar soni</th><th>Belgilanishi</th></tr></thead><tbody><tr><td class="n" style="color:#3050F8">N</td><td>3 ta atom</td><td class="d"><i class="circ" style="background:#3050F8"></i><i class="circ" style="background:#3050F8"></i><i class="circ" style="background:#3050F8"></i></td></tr><tr><td class="n" style="color:#9AA0A8">H</td><td>12 ta atom</td><td class="d"><i class="circ" style="background:#9AA0A8"></i><i class="circ" style="background:#9AA0A8"></i><i class="circ" style="background:#9AA0A8"></i><i class="circ" style="background:#9AA0A8"></i><i class="circ" style="background:#9AA0A8"></i><i class="circ" style="background:#9AA0A8"></i><i class="circ" style="background:#9AA0A8"></i><i class="circ" style="background:#9AA0A8"></i><i class="circ" style="background:#9AA0A8"></i><i class="circ" style="background:#9AA0A8"></i><i class="circ" style="background:#9AA0A8"></i><i class="circ" style="background:#9AA0A8"></i></td></tr><tr><td class="n" style="color:#E08A1A">P</td><td>1 ta atom</td><td class="d"><i class="circ" style="background:#E08A1A"></i></td></tr><tr><td class="n" style="color:#E24B4B">O</td><td>4 ta atom</td><td class="d"><i class="circ" style="background:#E24B4B"></i><i class="circ" style="background:#E24B4B"></i><i class="circ" style="background:#E24B4B"></i><i class="circ" style="background:#E24B4B"></i></td></tr><tr class="tot"><td>Jami</td><td colspan="2">20 ta atom</td></tr></tbody></table></div>
+<figure class="fig"><img src="crops/p37_m41.png"><figcaption>Tuzilishi (model ko‘rinish)</figcaption></figure></div>
+</section>
+
+<section class="page z37-iso" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z37-gw"><div class="z37-gh" style="right:-30mm;bottom:-14mm;font-size:250pt">SO<sub>4</sub></div></div>
+<div class="z37-pt r"><figure class="fig"><img src="crops/p37_m42.png"><figcaption>Molekula modeli</figcaption></figure><div><h5>Na<sub>2</sub>SO<sub>4</sub></h5><p class="lead">Na<sub>2</sub>SO<sub>4</sub> da <b>3 xil atom</b> yoki <b>7 ta atom</b> bor.</p><table><thead><tr><th>Element</th><th>Atomlar soni</th><th>Belgilanishi</th></tr></thead><tbody><tr><td class="n" style="color:#8E5BC4">Na</td><td>2 ta atom</td><td class="d"><i class="circ" style="background:#8E5BC4"></i><i class="circ" style="background:#8E5BC4"></i></td></tr><tr><td class="n" style="color:#C9A800">S</td><td>1 ta atom</td><td class="d"><i class="circ" style="background:#C9A800"></i></td></tr><tr><td class="n" style="color:#E24B4B">O</td><td>4 ta atom</td><td class="d"><i class="circ" style="background:#E24B4B"></i><i class="circ" style="background:#E24B4B"></i><i class="circ" style="background:#E24B4B"></i><i class="circ" style="background:#E24B4B"></i></td></tr><tr class="tot"><td>Jami</td><td colspan="2">7 ta atom</td></tr></tbody></table></div></div>
+<div class="sect" style="margin-top:8mm"><div class="num"><small>§</small>1.18</div><h2>Valentlik</h2></div>
+<h3 class="it" style="margin-top:0"><span class="n">01</span>Ta’rifi</h3>
+<div class="def" style="margin-top:2mm;font-size:19pt"><span class="lbl">Ta’rif</span>Bir element atomi boshqa element atomlarining <b>muayyan sondagi</b> atomlarini biriktirib olish xususiyati <b>valentlik</b> deyiladi.</div>
+<h3 class="it" style="margin-top:6mm"><span class="n">02</span>Valentlik turlari</h3>
+<div class="z37-tree"><svg viewBox="0 0 300 118" font-family="Bricolage,sans-serif" font-weight="800" text-anchor="middle"><rect x="85" y="2" width="130" height="38" style="fill:var(--k)"/><text x="150" y="29" font-size="20" style="fill:#fff">valentlik</text><path d="M150 40V62M62 62H238M62 62V80M238 62V80" stroke-width="2.2" fill="none" style="stroke:var(--k)"/><path d="M55 78H69L62 90Z M231 78H245L238 90Z" style="fill:var(--k)"/><rect x="6" y="92" width="112" height="24" fill="none" stroke-width="2" style="stroke:var(--k)"/><text x="62" y="109" font-size="14" style="fill:var(--k)">o‘zgarmas</text><rect x="182" y="92" width="112" height="24" style="fill:var(--c1)"/><text x="238" y="109" font-size="14" style="fill:#fff">o‘zgaruvchan</text></svg></div>
+</section>
+
+<section class="page z37-iso" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z37-gw"><div class="z37-gh" style="right:-20mm;bottom:-16mm;font-size:260pt">VIII</div></div>
+<h3 class="it" style="margin-top:0"><span class="n">03</span>Elementlarning valentligi (A guruhlar bo‘yicha)</h3>
+<table class="z37-var"><thead><tr><th>I <small>A</small></th><th>II <small>A</small></th><th>III <small>A</small></th><th class="v">IV <small>A</small></th><th class="v">V <small>A</small></th><th class="v">VI <small>A</small></th><th class="v">VII <small>A</small></th><th class="v">VIII <small>A</small></th></tr></thead><tbody><tr class="h"><td><b>O‘zgarmas</b>I valentli</td><td><b>O‘zgarmas</b>II valentli</td><td><b>O‘zgarmas</b>III valentli</td><td class="v"><b>O‘zgaruvchan</b>II, IV</td><td class="v"><b>O‘zgaruvchan</b>III, V</td><td class="v"><b>O‘zgaruvchan</b>II, IV, VI</td><td class="v"><b>O‘zgaruvchan</b>I, III, V, VII</td><td class="v">Odatda valentlik hosil qilmaydi</td></tr><tr><td class="col">Li<br>Na<br>K<br>Rb<br>Cs<br>Fr<br><span class="bl">Ag, F</span></td><td class="col">Be<br>Mg<br>Ca<br>Sr<br>Ba<br>Ra<br><span class="bl">Cd, Zn, O</span></td><td class="col">B<br>Al<br>Ga<br>In<br>Tl <span class="rd s">(I, III)</span><br><span class="bl">Sc</span></td><td class="col v">Si<br><span class="rd">C</span><br>Ge<br>Sn<br>Pb</td><td class="col v">P<br>As<br>Sb<br>Bi</td><td class="col v">S<br>Se<br>Te<br>Po</td><td class="col v">Cl<br>Br<br>I<br>(At)</td><td class="col v">He<br>Ne<br>Ar<br>Kr<br>Xe<br>Rn</td></tr></tbody></table>
+<p class="z37-legend"><b class="bl">Ko‘k</b> – boshqa guruhdagi, lekin valentligi o‘zgarmas elementlar; <b class="rd">qizil</b> – e’tibor bering.</p>
+<h3 class="it" style="margin-top:9mm"><span class="n">04</span>Qo‘shimcha ma’lumot</h3>
+<div class="warn" style="margin-top:2mm"><span class="lbl">Qo‘shimcha</span><div class="z37-more"><div><b>Os, Xe, Ru</b> – VIII valentli;<br><b>Fe, Co, Ni</b> – II, III valentli;</div><div><b>Cu, Hg</b> – I, II valentli;<br><b>Mn</b> – II, III, IV, VI, VII valentli;</div><div><b>Cr</b> – II, III, VI valentli;<br><b>Au</b> – I, III valentli;<br><b>N</b> – I, II, III, IV valentli;</div></div></div>
+</section>
+
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z37-ttl2"><span class="n">05</span>Oksidlanish darajasi va valentlik mos kelmaydigan hollar</div>
+<div class="z37-ox"><div><div class="tt"><b>HNO<sub>3</sub> va nitratlar</b><span>N: +5</span></div><img src="crops/p37_n43a.png"></div><div><div class="tt"><b>NH<sub>4</sub><sup>+</sup>, PH<sub>4</sub><sup>+</sup></b><span>N, P: −3</span></div><img src="crops/p37_n43b.png"></div><div><div class="tt"><b>H<sub>2</sub>O<sub>2</sub></b><span>O: −1</span></div><img src="crops/p37_s44a.png"></div><div><div class="tt"><b>CO</b><span>C: +2, O: −2</span></div><img src="crops/p37_s44b.png"></div><div><div class="tt"><b>H<sub>3</sub>PO<sub>3</sub></b><span>P: +3</span></div><img src="crops/p37_s44c.png"></div><div><div class="tt"><b>H<sub>3</sub>PO<sub>2</sub></b><span>P: +1</span></div><img src="crops/p37_s44d.png"></div><div><div class="tt"><b>FeS<sub>2</sub></b><span>S: −1</span></div><img src="crops/p37_s44e.png"></div><div><div class="tt"><b>Li<sub>2</sub>C<sub>2</sub>, Na<sub>2</sub>C<sub>2</sub>, K<sub>2</sub>C<sub>2</sub>, MgC<sub>2</sub>, CaC<sub>2</sub>, BaC<sub>2</sub></b><span>C: −1</span></div><img src="crops/p37_s44f.png"></div></div>
+</section>
+
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z37-ttl3"><span class="n">06</span>Valentlik asosida formula tuzish</div>
+<h4 style="margin-top:0">Formula tuzish qoidalari</h4>
+<ol class="list" style="margin-bottom:4mm;font-size:10pt"><li>Dastlab modda tarkibiga kiruvchi elementlar belgilari yoziladi.</li><li>Elementlarning belgilari ustiga valentliklari yozib qo‘yiladi.</li><li>Keyin valentliklar qiymatini hisobga olib, <b>eng kichik umumiy bo‘linuvchi</b> son tanlanadi.</li><li>Uni har ikki element valentligiga bo‘lib, <b>indekslar</b> topiladi.</li></ol>
+<h4 style="margin-top:3mm">Misollar</h4>
+<div class="z37-cr"><div><div class="l"><div class="v"><span>VII</span><span>II</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>Mn</span><span>O</span></div></div><div class="z"><span>→</span>Mn<sub>2</sub>O<sub>7</sub></div></div><div><div class="l"><div class="v"><span>III</span><span>II</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>Al</span><span>O</span></div></div><div class="z"><span>→</span>Al<sub>2</sub>O<sub>3</sub></div></div><div><div class="l"><div class="v"><span>IV</span><span>II</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>C</span><span>O</span></div></div><div class="z"><span>→</span>CO<sub>2</sub></div></div><div><div class="l"><div class="v"><span>II</span><span>II</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>Ca</span><span>O</span></div></div><div class="z"><span>→</span>CaO</div></div><div><div class="l"><div class="v"><span>V</span><span>II</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>P</span><span>O</span></div></div><div class="z"><span>→</span>P<sub>2</sub>O<sub>5</sub></div></div><div><div class="l"><div class="v"><span>VI</span><span>II</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>S</span><span>O</span></div></div><div class="z"><span>→</span>SO<sub>3</sub></div></div><div><div class="l"><div class="v"><span>II</span><span>IV</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>Mg</span><span>Si</span></div></div><div class="z"><span>→</span>Mg<sub>2</sub>Si</div></div><div><div class="l"><div class="v"><span>IV</span><span>I</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>C</span><span>Cl</span></div></div><div class="z"><span>→</span>CCl<sub>4</sub></div></div><div><div class="l"><div class="v"><span>II</span><span>III</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>Ca</span><span>P</span></div></div><div class="z"><span>→</span>Ca<sub>3</sub>P<sub>2</sub></div></div><div><div class="l"><div class="v"><span>II</span><span>II</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>Sn</span><span>O</span></div></div><div class="z"><span>→</span>SnO</div></div><div><div class="l"><div class="v"><span>III</span><span>I</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>P</span><span>H</span></div></div><div class="z"><span>→</span>PH<sub>3</sub></div></div><div><div class="l"><div class="v"><span>I</span><span>III</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>Na</span><span>N</span></div></div><div class="z"><span>→</span>Na<sub>3</sub>N</div></div><div><div class="l"><div class="v"><span>III</span><span>II</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>Al</span><span>S</span></div></div><div class="z"><span>→</span>Al<sub>2</sub>S<sub>3</sub></div></div><div><div class="l"><div class="v"><span>III</span><span>III</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>Al</span><span>P</span></div></div><div class="z"><span>→</span>AlP</div></div><div><div class="l"><div class="v"><span>III</span><span>IV</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>Al</span><span>C</span></div></div><div class="z"><span>→</span>Al<sub>4</sub>C<sub>3</sub></div></div><div><div class="l"><div class="v"><span>III</span><span>II</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>Fe</span><span>O</span></div></div><div class="z"><span>→</span>Fe<sub>2</sub>O<sub>3</sub></div></div><div><div class="l"><div class="v"><span>V</span><span>II</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>N</span><span>O</span></div></div><div class="z"><span>→</span>N<sub>2</sub>O<sub>5</sub></div></div><div><div class="l"><div class="v"><span>I</span><span>II</span></div><svg viewBox="0 0 40 12"><g stroke="currentColor" stroke-width=".9" fill="none"><line x1="6" y1="1" x2="33" y2="10"/><line x1="34" y1="1" x2="7" y2="10"/></g><path d="M35 10.8 L29.5 9.4 L32.6 6.2Z M5 10.8 L10.4 9.4 L7.4 6.2Z" fill="currentColor"/></svg><div class="s"><span>Na</span><span>S</span></div></div><div class="z"><span>→</span>Na<sub>2</sub>S</div></div></div>
+<div class="z37-ttl3" style="background:var(--k);color:#fff;margin-top:2mm"><span class="n" style="color:var(--c2)">★</span>Formulaga qarab valentlikni aniqlash</div>
+<div class="z37-alg"><ol class="list"><li>Berilgan moddaning molekula formulasi yoziladi.</li><li>Molekula tarkibida uni tashkil qilgan elementlarning nechta atomdan borligi (indeksga qarab) belgilanadi.</li><li>Valentligi ma’lum bo‘lgan elementning umumiy valentligi topiladi: valentlik indeksga ko‘paytiriladi.</li><li>Birikmada elementlarning umumiy valentliklari o‘zaro teng bo‘lishi kerak. Shuning uchun valentligi noma’lum elementning valentligi — ma’lum elementning umumiy valentligini shu (noma’lum) element atomlari soniga (indeksga) bo‘lib topiladi.</li></ol><div class="z37-ans"><span class="lbl">Misol</span><div class="fo">Fe<sub>2</sub>O<sub>3</sub></div><div class="ln">O: II × 3 = 6<br>Fe: 6 : 2 = III</div><div class="jv"><b>Javob:</b> <b>Fe<sub>2</sub><sup>III</sup>O<sub>3</sub><sup>II</sup></b></div></div></div>
+</section>

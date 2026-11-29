@@ -1,0 +1,195 @@
+<style>
+.z19-hd{display:flex;align-items:flex-end;gap:5mm;margin:0 0 5mm}
+.z19-n{font:800 118pt/.74 var(--disp);color:var(--c1);letter-spacing:-.06em;margin-left:-2mm}
+.z19-hd h2{font:800 22pt/1 var(--disp);letter-spacing:-.03em;color:var(--k);padding-bottom:1mm}
+.z19-ol{list-style:none;counter-reset:li;margin:0}
+.z19-ol li{counter-increment:li;position:relative;padding-left:9mm;margin-bottom:1.8mm;font-size:10pt;line-height:1.5}
+.z19-ol li::before{content:counter(li);position:absolute;left:0;top:-.4mm;font:800 15pt/1 var(--disp);color:var(--c1)}
+.z19-dark{background:var(--k);color:#fff;margin:0 -14mm 0 -6mm;padding:6mm 14mm 5mm 10mm}
+.z19-dark .z19-hd{margin-bottom:4mm}.z19-dark .z19-n{color:var(--c2);font-size:96pt}.z19-dark .z19-hd h2{color:#fff}
+.z19-dark .z19-ol li{font-size:9.8pt;margin-bottom:1.5mm}.z19-dark .z19-ol li::before{color:var(--c2)}
+.z19-pair{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:3mm 0 7mm;align-items:start}
+.z19-ph{position:relative}
+.z19-ph img{display:block;width:100%;object-fit:cover}
+.z19-ph .tag{position:absolute;left:-3mm;bottom:5mm;transform:rotate(-2deg);margin:0;background:var(--c2);color:var(--k);font-size:6.8pt;padding:1.8mm 2.8mm;max-width:90%}
+.z19-sig{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;align-items:end;margin:0 0 6mm}
+.z19-sig .b{background:var(--c3);padding:3mm 3mm 3mm;display:flex;align-items:center;justify-content:center;height:62mm;margin-bottom:2mm}
+.z19-sig .b img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.z19-sig figure:nth-child(2) .b{background:var(--t1)}.z19-sig figure:nth-child(2){transform:translateY(-8mm)}
+.z19-sig figure:nth-child(3) .b{background:var(--c2)}
+.z19-sig figcaption{font:800 11pt/1.1 var(--disp);color:var(--k);letter-spacing:-.01em}
+.z19-bins{position:relative;margin:4mm 0 6mm}
+.z19-bins .a{background:var(--t1);padding:4mm;display:flex;align-items:center;justify-content:center;height:56mm}
+.z19-bins img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.z19-two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:5mm 0 6mm}
+.z19-two .b{background:var(--c3);display:flex;align-items:center;justify-content:center;height:62mm;padding:3mm}
+.z19-two figure:nth-child(2) .b{background:var(--t1)}
+.z19-two img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.z19-two figcaption{font:800 11pt/1.1 var(--disp);color:var(--k);margin-top:2mm}
+.z19-ban{margin:0 -14mm 5mm -6mm;padding:6mm 14mm 5mm 10mm;background:var(--c1);color:#fff;display:flex;align-items:flex-end;gap:5mm}
+.z19-ban .nm{font:800 60pt/.8 var(--disp);color:var(--c2);letter-spacing:-.06em}
+.z19-ban h2{font:800 27pt/.95 var(--disp);letter-spacing:-.03em;color:#fff;padding-bottom:.6mm}
+.z19-ban small{display:block;font:700 7.2pt/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--c2);margin-top:2.4mm}
+.z19-ban.y{background:var(--c2);color:var(--k)}.z19-ban.y .nm{color:var(--c1)}.z19-ban.y h2{color:var(--k)}.z19-ban.y small{color:var(--k)}
+.z19-gh{display:flex;align-items:baseline;gap:3mm;border-top:1.2mm solid var(--k);padding-top:2mm;margin:0 0 2.4mm}
+.z19-gh b{font:800 24pt/.9 var(--disp);color:var(--c1);letter-spacing:-.04em}
+.z19-gh h3{font:800 14.5pt/1.05 var(--disp);letter-spacing:-.02em;color:var(--k)}
+.z19-gh.d{background:var(--k);border-top:0;padding:2mm 3mm;margin-left:-6mm;margin-right:-14mm;padding-left:10mm;padding-right:14mm}
+.z19-gh.d b{color:var(--c2)}.z19-gh.d h3{color:#fff}
+.z19-gh.y{background:var(--c2);border-top:0;padding:2mm 3mm;margin-left:-6mm;margin-right:-14mm;padding-left:10mm;padding-right:14mm}
+.z19-gh.y b{color:var(--c1)}
+.z19-cat{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:2mm;margin:0 0 4mm}
+.z19-t{background:var(--bgc,var(--t1));padding:2.6mm 1.6mm 2.4mm;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
+.z19-t .im{height:var(--h);width:100%;display:flex;align-items:center;justify-content:center;margin-bottom:2mm}
+.z19-t img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.z19-t span{font:700 8.4pt/1.15 var(--disp);color:var(--k)}
+.z19-t small{display:block;font:500 6.8pt/1.2 var(--sans);color:var(--ink2);margin-top:.5mm}
+.z19-bgw{position:absolute;right:-8mm;bottom:-14mm;font:800 150pt/.8 var(--disp);color:var(--t1);letter-spacing:-.07em;z-index:0;white-space:nowrap}
+.z19-z{position:relative;z-index:1}
+.z19-defbig{margin:0 -14mm 5mm -6mm;padding:6mm 14mm 6mm 10mm;background:var(--c1);color:#fff;font:800 19pt/1.16 var(--disp);letter-spacing:-.02em}
+.z19-defbig .lbl{display:inline-block;background:var(--c2);color:var(--k);font:700 7pt/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:1.4mm 2.6mm;margin-bottom:3mm}
+.z19-defbig.y{background:var(--c2);color:var(--k)}.z19-defbig.y .lbl{background:var(--k);color:var(--c2)}
+.z19-split{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm;margin:2mm 0 4mm}
+.z19-split>div>h4{margin:0 0 2mm;font:800 15pt/1 var(--disp);letter-spacing:-.02em;text-transform:none;color:var(--k);border-top:1.2mm solid var(--k);padding-top:2mm}
+.z19-split>div:nth-child(2)>h4{border-top-color:var(--c1)}
+.z19-split ul.list{font-size:9.4pt}
+.z19-tb th{font-size:7pt}.z19-tb td{padding:1.7mm 2.2mm;font-size:9pt}
+.z19-tb td:first-child{font:800 10pt/1.1 var(--disp);color:var(--c1)}
+.z19-fr{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:2mm 0 3mm}
+.z19-fr>div{padding:3mm 3mm 4mm;text-align:center;background:#fff;border-top:1.2mm solid var(--k)}
+.z19-chip{display:inline-block;margin:0 0 2mm;font:700 7pt/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.z19-col{text-align:center;font:500 8pt/1.25 var(--sans);color:var(--k)}
+.z19-col img{display:block;margin:0 auto 1.4mm;mix-blend-mode:multiply}
+.z19-row{display:flex;align-items:flex-end;justify-content:space-around;gap:3mm}
+.z19-op{font:800 20pt/1 var(--disp);color:var(--c1);padding-bottom:12mm}
+.z19-temp{display:inline-block;font:800 30pt/1 var(--disp);color:var(--c1);letter-spacing:-.04em;margin:1mm 0 .5mm}
+.z19-leg{font:500 7.6pt/1.2 var(--sans);color:var(--k);display:flex;align-items:center;gap:1.5mm;margin-top:1.5mm}
+.z19-leg img{height:6mm;mix-blend-mode:multiply}
+.z19-ex6{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}
+.z19-ex6>div{background:var(--t1);padding:3mm 2mm 2.6mm;text-align:center}
+.z19-ex6>div.mid{background:var(--c1);display:flex;align-items:center;justify-content:center;font:800 15pt/1.05 var(--disp);color:#fff;letter-spacing:-.02em}
+.z19-red{color:#D62828;font-weight:700}.z19-yel{background:#FFE94A;padding:0 1mm;font-weight:700}.z19-pnk{background:#F3B6CF;padding:0 1mm;font-weight:700}
+.z19-flow{display:flex;align-items:stretch;margin:2mm 0 3mm}
+.z19-flow div{flex:1;background:var(--k);color:#fff;font:800 14pt/1.05 var(--disp);letter-spacing:-.02em;padding:3.4mm 3mm;display:flex;align-items:center}
+.z19-flow div:nth-child(3){background:var(--c1)}.z19-flow div:nth-child(5){background:var(--c2);color:var(--k)}
+.z19-flow i{flex:none;width:7mm;display:flex;align-items:center;justify-content:center;font:800 15pt/1 var(--disp);font-style:normal;color:var(--k);background:#fff}
+.z19-steps{display:flex;align-items:center;justify-content:space-between;gap:2mm;padding:4mm 4mm;background:var(--t1);margin:3mm 0 3mm}
+.z19-steps .s{text-align:center;font:800 10.4pt/1.1 var(--disp);color:var(--k)}
+.z19-steps .s img{height:24mm;display:block;margin:0 auto 2mm;mix-blend-mode:multiply}
+.z19-steps .ar{width:14mm;flex:none;margin-bottom:7mm;mix-blend-mode:multiply}
+.z19-wide{background:#fff;border-top:1.2mm solid var(--k);padding-top:3mm;margin:0 0 4mm}
+.z19-wide img{display:block;width:100%;mix-blend-mode:multiply}
+.z19-q{display:flex;gap:2.6mm;margin-bottom:2.4mm;font-size:9.4pt;line-height:1.4}.z19-q b{flex:none;font:800 24pt/.8 var(--disp);color:var(--c1)}
+.z19-ov{position:relative;width:96%;margin:0 auto}.z19-ov img{display:block;width:100%;mix-blend-mode:multiply}.z19-ov span{position:absolute;font:700 7pt/1.2 var(--sans);color:var(--k)}
+.z19-ink{background:var(--t1);padding:3mm 2mm 2mm}
+</style>
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z19-hd"><span class="z19-n">5</span><h2>Ayrim xavfli holatlarda ehtiyot choralari</h2></div>
+<ol class="z19-ol">
+<li>Natriy metali va shunga o‘xshash faol moddalarni faqat o‘qituvchi nazoratida, belgilangan sharoitda ishlating. Natriy suv bilan keskin reaksiyaga kirishadi; uni suvga tashlamang va qoldiqlarini spirtga solib yo‘qotishga urinmang. Qoldiqlarni faqat malakali mas’ul shaxs bartaraf etadi.</li>
+<li>Simobli termometr sinib, simob to‘kilsa, unga tegmang, supurmang va changyutgich ishlatmang. Boshqalarni uzoqlashtiring, hududni tark eting va darhol o‘qituvchiga xabar bering. Tozalashni faqat tegishli tayyorgarlikka ega mas’ul shaxs belgilangan tartibda bajarishi kerak.</li>
+<li>Elektr jihozlarini nam qo‘l bilan ushlamang. Shikastlangan sim, rozetka yoki nosoz asbobdan foydalanmang.</li></ol>
+<div class="z19-pair"><figure class="z19-ph"><img class="arch" style="height:47mm" src="img/i-019-296.png"><span class="tag">Natriy: suv bilan keskin reaksiya</span></figure><figure class="z19-ph" style="margin-top:9mm"><img class="arch" style="height:47mm" src="img/i-019-297.png"><span class="tag">Simob bug‘i zaharli</span></figure></div>
+<div class="z19-dark"><div class="z19-hd"><span class="z19-n">6</span><h2>Yong‘in va favqulodda vaziyatlar</h2></div>
+<ol class="z19-ol">
+<li>Yong‘in yoki tutun paydo bo‘lsa, darhol o‘qituvchiga xabar bering va uning ko‘rsatmalariga amal qiling. O‘zingizni xavfga qo‘ymang.</li>
+<li>Faqat xavfsiz bo‘lsa, o‘qituvchi yoki mas’ul shaxs energiya manbaini o‘chiradi. Olovga suv sepish har doim ham mumkin emas: yonayotgan moddaning turiga mos o‘t o‘chirish vositasi ishlatiladi.</li>
+<li>Kimyoviy modda teriga yoki ko‘zga tegsa, darhol o‘qituvchiga xabar bering va zararlangan joyni ko‘p miqdordagi oqar suv bilan yuving. Ko‘zni ishqalamang; yuvishni davom ettirib, tibbiy yordam oling.</li>
+<li>Kimyoviy modda to‘kilsa, idish sinsa yoki kimdir jarohatlansa, hodisani yashirmang va o‘zingizcha tozalashga urinmang.</li>
+<li>Zararli gaz yoki bug‘ ta’sirida nafas olish qiyinlashsa, xavfsiz joyga chiqing va zudlik bilan yordam chaqiring.</li></ol></div>
+</section>
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z19-sig" style="margin-top:8mm"><figure><div class="b"><img src="img/i-020-298.png"></div><figcaption>O‘t o‘chirgich</figcaption></figure><figure><div class="b"><img src="img/i-020-299.png"></div><figcaption>Ko‘z yuvgich</figcaption></figure><figure><div class="b"><img src="img/i-020-300.png"></div><figcaption>Evakuatsiya chiqishi</figcaption></figure></div>
+<div class="z19-hd" style="margin-top:6mm"><span class="z19-n">7</span><h2>Tajriba tugagandan so‘ng</h2></div>
+<ol class="z19-ol"><li>Gaz, suv va elektr jihozlarini o‘qituvchi ko‘rsatmasiga muvofiq o‘chiring yoki berkitib qo‘ying.</li><li>Chiqindilarni belgilangan idishlarga ajrating. Noma’lum moddalarni aralashtirmang va o‘qituvchi ruxsatisiz rakovinaga quymang.</li><li>Asboblarni tartibga keltiring, ish joyini tozalang va qo‘llaringizni sovun bilan yaxshilab yuving.</li></ol>
+<div class="z19-two"><figure><div class="b"><img src="img/i-020-301.png"></div><figcaption>Chiqindilarni ajrating</figcaption></figure><figure><div class="b"><img src="img/i-020-302.png"></div><figcaption>Qo‘lni sovun bilan yuving</figcaption></figure></div>
+<div class="warn" style="margin:0 -14mm 0 -6mm;padding:6mm 14mm 6mm 10mm"><span class="lbl">Esda tuting!</span><p style="font:800 17pt/1.2 var(--disp);color:#fff;margin:0;letter-spacing:-.015em">Tajribani ruxsatsiz boshlamang. Har qanday xavfli holat haqida darhol o‘qituvchiga xabar bering.</p></div>
+</section>
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z19-ban"><div class="nm">§1.11</div><div><h2>Laboratoriya jihozlari</h2><small>Idishlar va o‘lchash asboblari</small></div></div>
+<div class="z19-gh "><b>01</b><h3>Idishlar</h3></div><div class="z19-cat" style="--c:4;--h:42mm"><div class="z19-t"><div class="im"><img src="img/i-021-303.png"></div><span>Stakan<small>(beaker)</small></span></div><div class="z19-t"><div class="im"><img src="img/i-021-304.png"></div><span>Konus kolba<small>(Erlenmeyer kolbasi)</small></span></div><div class="z19-t"><div class="im"><img src="img/i-021-305.png"></div><span>Yumaloq kolba</span></div><div class="z19-t"><div class="im"><img src="img/i-021-306.png"></div><span>O‘lchov kolbasi<small>(merali kolba)</small></span></div><div class="z19-t"><div class="im"><img src="img/i-021-307.png"></div><span>Probirka</span></div><div class="z19-t"><div class="im"><img src="img/i-021-308.png"></div><span>Menzurka<small>(o‘lchov silindri)</small></span></div><div class="z19-t"><div class="im"><img src="img/i-021-309.png"></div><span>Reaktiv shishasi</span></div><div class="z19-t"><div class="im"><img src="img/i-021-310.png"></div><span>Eksikator</span></div></div><div class="z19-gh y"><b>02</b><h3>O‘lchash va hajmni aniqlash jihozlari</h3></div><div class="z19-cat" style="--c:4;--h:70mm"><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-021-311.png"></div><span>Byuretka</span></div><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-021-312.png"></div><span>Pipetka</span></div><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-021-313.png"></div><span>Tomizgich</span></div><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-021-314.png"></div><span>Rezina pipetka<small>(hajm o‘lchash uchun emas)</small></span></div></div>
+</section>
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z19-gh "><b>03</b><h3>Aralashtirish va eritmalar tayyorlash jihozlari</h3></div><div class="z19-cat" style="--c:3;--h:43mm"><div class="z19-t"><div class="im"><img src="img/i-022-316.png"></div><span>Shisha tayoqcha<small>(aralashtirgich)</small></span></div><div class="z19-t"><div class="im"><img src="img/i-022-317.png"></div><span>Chinni kosacha</span></div><div class="z19-t"><div class="im"><img src="img/i-022-318.png"></div><span>Chinni havoncha va tayoqcha</span></div><div class="z19-t"><div class="im"><img src="img/i-022-319.png"></div><span>Voronka</span></div><div class="z19-t"><div class="im"><img src="img/i-022-320.png"></div><span>Filtr qog‘ozi</span></div><div class="z19-t"><div class="im"><img src="img/i-022-321.png"></div><span>Promivalka (suv purkagich)</span></div></div><div style="height:2mm"></div><div class="z19-gh d"><b>04</b><h3>Qizdirish va ushlab turish jihozlari</h3></div><div class="z19-cat" style="--c:3;--h:43mm"><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-022-322.png"></div><span>Shtativ va halqa</span></div><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-022-323.png"></div><span>Asbest to‘r</span></div><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-022-324.png"></div><span>Uchburchak (asbest uchburchak)</span></div><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-022-325.png"></div><span>Spirt lampasi</span></div><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-022-326.png"></div><span>Gaz gorelkasi</span></div><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-022-327.png"></div><span>Elektr plita</span></div></div>
+</section>
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z19-gh y"><b>05</b><h3>Qisqichlar va shtativ anjomlari</h3></div><div class="z19-cat" style="--c:3;--h:43mm"><div class="z19-t" style="--bgc:var(--t1)"><div class="im"><img src="img/i-022-328.png"></div><span>Shtativ</span></div><div class="z19-t" style="--bgc:var(--t1)"><div class="im"><img src="img/i-022-329.png"></div><span>Ikki tomonlama qisqich</span></div><div class="z19-t" style="--bgc:var(--t1)"><div class="im"><img src="img/i-022-330.png"></div><span>Halka</span></div><div class="z19-t" style="--bgc:var(--t1)"><div class="im"><img src="img/i-022-331.png"></div><span>Probirka ushlagich</span></div><div class="z19-t" style="--bgc:var(--t1)"><div class="im"><img src="img/i-022-332.png"></div><span>Tigel ushlagich</span></div><div class="z19-t" style="--bgc:var(--t1)"><div class="im"><img src="img/i-022-333.png"></div><span>Qisqich (shalang)</span></div></div><div style="height:2mm"></div><div class="z19-gh "><b>06</b><h3>Maxsus jihozlar</h3></div><div class="z19-cat" style="--c:3;--h:43mm"><div class="z19-t" style="--bgc:var(--c2)"><div class="im"><img src="img/i-022-334.png"></div><span>Probirkalar shtativi</span></div><div class="z19-t" style="--bgc:var(--c2)"><div class="im"><img src="img/i-022-335.png"></div><span>Tigel</span></div><div class="z19-t" style="--bgc:var(--c2)"><div class="im"><img src="img/i-022-336.png"></div><span>Bug‘latish kosachasi</span></div><div class="z19-t" style="--bgc:var(--c2)"><div class="im"><img src="img/i-022-337.png"></div><span>Soat oynasi</span></div><div class="z19-t" style="--bgc:var(--c2)"><div class="im"><img src="img/i-022-338.png"></div><span>Ajratuvchi voronka</span></div><div class="z19-t" style="--bgc:var(--c2)"><div class="im"><img src="img/i-022-339.png"></div><span>Distillyator</span></div></div>
+</section>
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z19-gh "><b>07</b><h3>Taqsimlash va filtrlash jihozlari</h3></div><div class="z19-cat" style="--c:4;--h:31mm"><div class="z19-t"><div class="im"><img src="img/i-023-373.png"></div><span>Ajratuvchi voronka</span></div><div class="z19-t"><div class="im"><img src="img/i-023-374.png"></div><span>Buxner voronkasi</span></div><div class="z19-t"><div class="im"><img src="img/i-023-375.png"></div><span>Filtrlash kolbasi (Buxner kolbasi)</span></div><div class="z19-t"><div class="im"><img src="img/i-023-376.png"></div><span>Filtr qog‘ozi</span></div></div><div class="z19-gh y"><b>08</b><h3>O‘lchash asboblari</h3></div><div class="z19-cat" style="--c:3;--h:29mm"><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-023-377.png"></div><span>Termometr</span></div><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-023-378.png"></div><span>pH-indikator qog‘ozi</span></div><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-023-379.png"></div><span>Tarozi (laboratoriya tarozisi)</span></div></div><div style="display:grid;grid-template-columns:3fr 2fr;column-gap:5mm"><div><div class="z19-gh "><b>09</b><h3>Himoya vositalari</h3></div><div class="z19-cat" style="--c:3;--h:25mm"><div class="z19-t"><div class="im"><img src="img/i-023-380.png"></div><span>Himoya ko‘zoynak</span></div><div class="z19-t"><div class="im"><img src="img/i-023-381.png"></div><span>Qo‘lqop</span></div><div class="z19-t"><div class="im"><img src="img/i-023-382.png"></div><span>Laboratoriya xalati</span></div></div></div><div><div class="z19-gh "><b>10</b><h3>Boshqa jihozlar</h3></div><div class="z19-cat" style="--c:2;--h:25mm"><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-023-383.png"></div><span>Kipp apparati (gaz olish uchun)</span></div><div class="z19-t" style="--bgc:var(--c3)"><div class="im"><img src="img/i-023-384.png"></div><span>Quritish shtativi</span></div></div></div></div><div class="z19-ban y" style="margin-top:0;margin-bottom:2mm;padding-top:4mm;padding-bottom:3.5mm"><div class="nm">§1.12</div><div><h2>Sof modda va aralashma</h2></div></div>
+<h3 class="it" style="margin-top:0;margin-bottom:1.4mm;font-size:16pt"><span class="n">01</span>Ma’nosi</h3><p style="margin-bottom:1mm">Tabiatda moddalar <b>sof modda</b> yoki <b>aralashma</b> ko‘rinishida mavjud bo‘ladi.</p><h3 class="it" style="margin-top:2mm;margin-bottom:1.4mm;font-size:16pt"><span class="n">02</span>Ta’riflar</h3><div class="z19-defbig" style="margin-bottom:0;font-size:15.5pt;padding-top:4mm;padding-bottom:4mm"><span class="lbl">Sof modda</span><br>Tarkibi, xossalari va tuzilishi doimiy bo‘lgan, bir xil zarralardan (atom, molekula yoki ionlardan) tashkil topgan modda.</div>
+</section>
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z19-defbig y" style="margin-top:-2mm"><span class="lbl">Aralashma</span><br>Tarkibi o‘zgaruvchan, ikki yoki undan ortiq sof moddalardan tashkil topgan modda.</div>
+<h3 class="it" style="margin-top:2mm"><span class="n">03</span>Turlari</h3>
+<div class="z19-split"><div><h4>Sof modda turlari</h4><ul class="list">
+<li><b>Oddiy modda</b> — bitta kimyoviy element atomlaridan tashkil topgan sof modda. Misollar: Fe (temir), O<sub>2</sub> (kislorod), S (oltingugurt).</li>
+<li><b>Murakkab modda</b> — ikki yoki undan ortiq kimyoviy element atomlaridan tashkil topgan sof modda. Misollar: H<sub>2</sub>O (suv), CO<sub>2</sub> (karbonat angidrid), NaCl (osh tuzi).</li></ul></div>
+<div><h4>Aralashma turlari</h4><ul class="list">
+<li><b>Gomogen (bir jinsli) aralashma</b> — tarkibi hamma joyida bir xil bo‘lgan aralashma. Misol: tuzli suv (NaCl + H<sub>2</sub>O).</li>
+<li><b>Geterogen (bir jinsli bo‘lmagan) aralashma</b> — tarkibi hamma joyida bir xil bo‘lmagan aralashma. Misol: yog‘ va suv.</li></ul></div></div>
+<h3 class="it" style="margin-top:3mm"><span class="n">04</span>Sof modda va aralashmaning taqqoslanishi</h3>
+<table class="z19-tb"><thead><tr><th>Xususiyat</th><th>Sof modda</th><th>Aralashma</th></tr></thead><tbody>
+<tr><td>Tarkibi</td><td>Doimiy</td><td>O‘zgaruvchan</td></tr>
+<tr><td>Zarralari</td><td>Bir xil</td><td>Turli xil</td></tr>
+<tr><td>Xossalari</td><td>Doimiy</td><td>Tarkibiga bog‘liq</td></tr>
+<tr><td>Ajratish usuli</td><td>Kimyoviy usul bilan</td><td>Fizik usul bilan</td></tr>
+<tr><td>Misollar</td><td>O<sub>2</sub>, Fe, S, H<sub>2</sub>O, NaCl</td><td>Havo, tuzli suv, choy, latun</td></tr></tbody></table>
+<div class="key" style="margin-top:3mm"><span class="lbl">Xulosa</span><br>Aralashmalar ikki xil: <b>gomogen</b> (bir jinsli) va <b>geterogen</b> (bir jinsli bo‘lmagan).</div>
+<h2 class="plain" style="margin-top:7mm;margin-bottom:4mm;font-size:30pt">Gomogen aralashmalar</h2>
+<h3 class="it" style="margin-top:0"><span class="n">01</span>Ta’rif</h3>
+<div class="main-aside"><div><p>Osh tuzi yoki shakarni suvda eritsak, tiniq eritma hosil bo‘ladi. Bu aralashma butun hajmi bo‘yicha bir xil tarkibiy qism va xossaga ega. Lekin sof moddadan farqli ravishda tarkibiy qism miqdori o‘zgarishiga qarab, xossalari ham o‘zgaradi.</p></div>
+<div class="aside"><span class="lbl">Misollar</span>tuzli suv, shakar va suv, havo.</div></div>
+</section>
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h3 class="it" style="margin-top:0"><span class="n">02</span>Xossalarining o‘zgarishi</h3>
+<p>Bir stakan suvda 1 choy qoshiq tuz eritilsa −2 °C da, 1 osh qoshiq tuz eritilsa −4 °C da muzlaydi.</p>
+<div class="z19-fr">
+<div><span class="z19-chip">1 choy qoshiq tuz</span><br><img src="img/i-025-385.png" style="height:28mm;mix-blend-mode:multiply"><br><span class="z19-temp">−2 °C</span><br><b>muzlaydi</b></div>
+<div style="border-top-color:var(--c1)"><span class="z19-chip">1 osh qoshiq tuz</span><br><img src="img/i-025-386.png" style="height:28mm;mix-blend-mode:multiply"><br><span class="z19-temp">−4 °C</span><br><b>muzlaydi</b></div></div>
+<div class="z19-wide"><span class="tag">Aralashma hosil bo‘lishi</span>
+<div class="z19-row"><div class="z19-col"><img src="img/i-025-387.png" style="height:30mm">Suv</div><div class="z19-op">+</div><div class="z19-col"><img src="img/i-025-388.png" style="height:30mm">Etil<br>spirti</div><div class="z19-op">=</div><div class="z19-col"><img src="img/i-025-389.png" style="height:30mm">Suv va etil spirti aralashmasi</div></div>
+<div style="display:flex;gap:8mm;margin-top:1mm;justify-content:center"><div class="z19-leg"><img src="img/i-025-390.png"> — Suv molekulasi</div><div class="z19-leg"><img src="img/i-025-391.png"> — Etil spirti molekulasi</div></div></div>
+<span class="tag" style="margin-top:2mm">Gomogen aralashmalarga misollar</span>
+<div class="z19-ex6">
+<div class="z19-col"><img src="img/i-025-392.png" style="height:20mm">shakar va suv<br><span class="mute">qattiq — suyuq</span></div>
+<div class="z19-col"><img src="img/i-025-393.png" style="height:20mm">gazli suv<br><span class="mute">suyuq — gaz</span></div>
+<div class="z19-col"><img src="img/i-025-394.png" style="height:20mm">havo<br><span class="mute">gaz — gaz</span></div>
+<div class="z19-col"><img src="img/i-025-395.png" style="height:20mm">spirt va suv<br><span class="mute">suyuq — suyuq</span></div>
+<div class="mid">Gomogen aralashma</div>
+<div class="z19-col"><img src="img/i-025-396.png" style="height:20mm">po‘lat, cho‘yan<br><span class="mute">qattiq — qattiq</span></div></div>
+<h2 class="plain" style="margin-top:3mm;margin-bottom:2mm;padding-bottom:2mm;font-size:19pt;line-height:1.02">Gomogen aralashmalarni tozalash usullari</h2>
+<p class="c" style="font-size:10pt">Gomogen aralashmalarni tozalashda quyidagi usullar qo‘llaniladi:</p>
+<div class="z19-flow"><div>bug‘latish</div><i>→</i><div>distillash</div><i>→</i><div>xromatografiya</div></div>
+
+</section>
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h3 class="it" style="margin-top:0"><span class="n">01</span>Bug‘latish</h3>
+<div class="def" style="margin-bottom:3mm"><span class="lbl">Ma’nosi</span>Suvda eruvchan qattiq moddalarni suvdan ajratib olish uchun ishlatiladi.</div>
+<div class="ex" style="margin-top:0"><span class="lbl">Misol</span><div>Osh tuzini uning suvdagi eritmasidan bug‘latish yo‘li bilan ajratib olish. Buning uchun eritma chinni kosachaga quyilib, temir shtativ halqasiga asbest setka orqali o‘rnatiladi va sekin-asta qizdiriladi. Suv bug‘lanib uchib ketadi, osh tuzi chinni kosachada qoladi.</div></div>
+<div class="z19-steps"><div class="s"><img src="img/i-026-402.png">qizdirish</div><img class="ar" src="img/i-026-403.png"><div class="s"><img src="img/i-026-404.png">suv bug‘lanadi</div><img class="ar" src="img/i-026-405.png"><div class="s"><img src="img/i-026-406.png">tuz qoladi</div></div>
+<h3 class="it" style="margin-top:6mm"><span class="n">02</span>Distillash</h3>
+<div class="z19-defbig" style="margin-bottom:3mm;font-size:16pt"><span class="lbl">Ma’nosi</span><br>Suyuqliklardan iborat gomogen aralashmalarni tashkil etuvchi suyuq moddalarning qaynash harorati turlicha ekanligidan foydalaniladi.</div>
+<div class="z19-wide" style="margin-bottom:0"><img src="img/i-026-407.png"></div>
+<div class="key" style="margin-top:3mm"><span class="lbl">Izoh</span><br>Agar ikki suyuqlik aralashmasi distillash bilan qizdirilsa, avval qaynash harorati past bo‘lgan suyuqlik uchib chiqadi. Uchib chiqqan suyuqlik bug‘lari sovitish yo‘li bilan qaytadan suyuqlikka aylantirib olinadi.</div>
+</section>
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h3 class="it" style="margin-top:0"><span class="n">03</span>Xromatografiya</h3>
+<div class="def" style="margin-top:0"><span class="lbl">Ma’nosi</span>Xromatografiya – moddalarning har xil tezlikda harakatlanishiga asoslangan ajratish usuli.</div>
+<p style="font-size:10.4pt">Moddalar adsorbent (qo‘zg‘almas faza) va eritvchi (harakatchan faza) o‘rtasida turlicha taqsimlanadi va har xil tezlikda harakatlanadi, natijada ajraladi.</p>
+<div class="z19-wide"><img src="img/i-026-408.png"></div>
+<div class="ex"><span class="lbl">Misol</span><div>O‘simlik bo‘yoqlari, aminokislotalar va boshqa moddalarni ajratishda qo‘llaniladi.</div></div>
+<h3 class="it" style="margin-top:6mm"><span class="n">04</span>Qog‘oz xromatografiyasi</h3>
+<div class="z19-q"><b>1</b><span>Filtr qog‘ozining markaziy qismiga bir tomchi qora siyoh tomiziladi va biroz qurishi kutiladi.</span></div><div class="z19-ov" style="width:78%;margin-bottom:2mm"><img src="img/i-027-409.png"><span style="left:3%;top:22%">Siyoh tomchisi</span><span style="left:6%;top:86%">Filtr qog‘ozi</span></div>
+
+</section>
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z19-q"><b>2</b><span>Siyoh ustiga bir necha tomchi suv tomiziladi.</span></div><div class="z19-ov" style="width:62%;margin-bottom:4mm"><img src="img/i-027-410.png"><span style="left:6%;top:22%">Siyoh tomchisi</span><span style="left:62%;top:40%;text-align:center">Ranglarning<br>ajralishi</span></div><div class="z19-q"><b>3</b><span>Biroz vaqtdan so‘ng filtr qog‘ozida quyidagi ko‘rinish hosil bo‘ladi.</span></div><div class="z19-ov" style="width:62%;margin:0 0 6mm"><img src="img/i-027-411.png"><span style="left:0;top:2%">Ko‘k rang</span><span style="left:0;top:38%">Qizil rang</span><span style="left:0;top:70%">Sariq rang</span></div>
+<div class="z19-defbig" style="margin-right:-14mm"><span class="lbl">Savollar</span>
+<ol class="list" style="margin:0;font:700 11pt/1.3 var(--disp);color:#fff"><li>Bu, «Tabiat» darsligidan o‘rganganingiz qaysi usuldir?</li><li>Qora siyoh sof modda yoki aralashmami? Nima uchun shunday deb o‘ylaysiz?</li><li>Bu usul bilan qora siyoh uni tashkil etuvchi moddalarga ajraldimi? Bu ajralishni qanday izohlash mumkin?</li></ol></div>
+<div style="display:grid;grid-template-columns:1fr 1.5fr;column-gap:6mm;align-items:end;margin-top:6mm">
+<div class="z19-col" style="background:var(--t1);padding:4mm 2mm 3mm"><div class="z19-row" style="justify-content:center"><img src="img/i-027-412.png" style="height:52mm;margin:0"><img src="img/i-027-413.png" style="height:52mm;margin:0"></div>
+<p style="margin:3mm 0 0;font:500 8.2pt/1.35 var(--sans)"><span class="z19-red">Qizil</span> va <span class="z19-yel">sariq</span> rangli sof moddalar</p></div>
+<div class="z19-col" style="background:var(--t1);padding:4mm 2mm 3mm"><div class="z19-row" style="justify-content:center;gap:2mm"><img src="img/i-027-414.png" style="height:42mm;margin:0"><img src="img/i-027-415.png" style="width:11mm;margin:0 0 15mm"><img src="img/i-027-416.png" style="height:52mm;margin:0"><div style="text-align:left;font:500 7.8pt/1.3 var(--sans);margin-bottom:10mm;width:24mm">Aralashmadan ajralgan <span class="z19-red">qizil</span> va <span class="z19-yel">sariq</span> rangli moddalar</div></div>
+<p style="margin:3mm 0 0;font:500 8.2pt/1.35 var(--sans)"><span class="z19-red">Qizil</span> va <span class="z19-yel">sariq</span> rangli moddalardan iborat <span class="z19-pnk">pushti</span> rangli aralashma</p></div></div>
+</section>

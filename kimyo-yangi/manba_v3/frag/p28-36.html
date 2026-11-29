@@ -1,0 +1,337 @@
+<style>
+.z28-band{margin:0 -14mm 0 0;padding:5mm 14mm 5mm 6mm;position:relative;overflow:hidden}
+.z28-band>*{position:relative}
+.z28-t{font:800 44pt/.86 var(--disp);letter-spacing:-.045em;color:var(--k);margin:0 0 5mm;padding-bottom:4mm;border-bottom:1.2mm solid var(--k)}
+.z28-t i{font-style:normal;color:var(--c1);display:block}
+.z28-ms{display:flex;align-items:center;gap:4mm;margin:0 0 5mm;font:700 11pt/1.25 var(--disp);color:var(--k)}
+.z28-ms .tag{margin:0;background:var(--c1);flex:none}
+.z28-sp>*,.z28-sx>*,.z28-row>*,.z28-pr>*,.z28-cg>*,.z28-ch>*{min-width:0}
+.z28-row{display:grid;align-items:end;column-gap:3mm}
+.z28-op{font:800 30pt/1 var(--disp);color:var(--c1);text-align:center;padding-bottom:16mm}
+.z28-band.k .z28-op,.z28-band.k2 .z28-op{color:var(--k)}
+.z28-row .fig img{max-height:none}
+.z28-row .fig figcaption{min-height:7mm}
+.z28-leg{display:flex;gap:8mm;font:700 7.4pt/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--k);padding-top:2mm}
+.z28-leg i{display:inline-block;width:3mm;height:3mm;border-radius:50%;margin-right:1.6mm;vertical-align:-.6mm}
+/* 29 */
+.z28-st{display:grid;grid-template-columns:repeat(4,1fr);background:var(--k);margin:0 -14mm 4mm 0;padding:0 14mm 0 0}
+.z28-st div{padding:3mm 3mm 3.4mm;border-left:.3mm solid var(--c1);font:800 11.4pt/1.12 var(--disp);color:#fff}
+.z28-st div:first-child{border-left:0;padding-left:4mm}
+.z28-st small{display:block;font:800 25pt/.9 var(--disp);color:var(--c2);letter-spacing:-.05em;margin-bottom:1.4mm}
+.z28-st .ar{color:var(--c2)}
+.z28-sp{display:grid;grid-template-columns:1fr 70mm;column-gap:7mm;align-items:end;margin:0 0 3mm}
+.z28-sp.rev{grid-template-columns:70mm 1fr}
+.z28-sp p{margin:0 0 1mm}
+.z28-pr{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;column-gap:2mm;background:var(--t1);padding:3mm 4mm 2mm}
+.z28-pr .mid{font:700 7pt/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--c1);text-align:center;padding-bottom:12mm}
+.z28-pr .mid .ar{display:block;font-size:14pt}
+.z28-lab{position:relative;padding-left:15mm}
+.z28-lab span{position:absolute;left:0;font:700 7pt/1.2 var(--sans);color:var(--k);white-space:nowrap}
+.z28-lab span .ar{margin-left:.8mm}
+.z28-ann{position:relative;margin:2mm 0 0}
+.z28-ann img{display:block;width:100%}
+.z28-ann{width:88%}
+.z28-ann span{position:absolute;transform:translateY(-50%);font:700 7.6pt/1.22 var(--sans);color:var(--k);max-width:25mm;background:var(--c2);padding:.8mm 1.6mm}
+/* 30 */
+.z28-mag{background:var(--c1);margin:5mm -14mm 4mm 0;padding:6mm 14mm 4mm 6mm;position:relative;overflow:hidden}
+.z28-mag .fe{position:absolute;right:-12mm;top:-14mm;font:800 220pt/1 var(--disp);color:var(--c3);opacity:1;letter-spacing:-.07em;z-index:0}
+.z28-mag .z28-row{grid-template-columns:1fr auto 1.65fr auto 1fr;position:relative;z-index:1}
+.z28-mag .fig figcaption{color:#fff;margin-top:2.4mm}
+.z28-mag .z28-op{color:var(--c2);padding-bottom:16mm}
+.z28-sc{display:grid;grid-template-columns:repeat(5,1fr);column-gap:3mm;align-items:end;margin-top:3mm;border-top:1.2mm solid var(--k);padding-top:3mm}
+.z28-sc .s{position:relative}
+.z28-sc .s b{display:block;font:800 36pt/.8 var(--disp);color:var(--c1);letter-spacing:-.05em;margin-bottom:2mm}
+.z28-sc .s img{display:block;width:100%;max-height:54mm;object-fit:contain;object-position:left bottom}
+.z28-sc .s span{display:block;font:700 7.4pt/1.25 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--k);margin-top:2mm;min-height:11mm}
+.z28-sc .s span.ar{font:700 14pt/1 var(--sans);color:var(--c1)}
+.z28-sc .s:nth-child(2){margin-bottom:-4mm}.z28-sc .s:nth-child(3){margin-bottom:-8mm}.z28-sc .s:nth-child(4){margin-bottom:-12mm}.z28-sc .s:nth-child(5){margin-bottom:-16mm}
+/* 31 */
+.z28-sx{display:grid;grid-template-columns:70mm 1fr;column-gap:7mm;align-items:center;margin:0 -14mm 0 0;padding:6mm 14mm 6mm 5mm}
+.z28-sx.rev{grid-template-columns:1fr 70mm}
+.z28-sx img{display:block;width:100%}
+.z28-sx .nm{font:800 26pt/.95 var(--disp);letter-spacing:-.04em;color:var(--c1);margin-bottom:1mm}
+.z28-sx .fm{font:800 12pt/1.1 var(--disp);color:var(--k);margin-bottom:2.4mm}
+.z28-sx ul.list{margin:0;font-size:9.2pt;line-height:1.38}
+.z28-sx ul.list li{margin-bottom:.8mm}
+.z28-sx.dk{background:var(--k);color:#fff}.z28-sx.dk .nm{color:var(--c2)}.z28-sx.dk .fm{color:#fff}.z28-sx.dk ul.list li::before{background:var(--c2)}
+/* 32 */
+.z28-tri{position:relative;width:94mm;margin:0 auto}
+.z28-tri img{display:block;width:100%}
+.z28-tri span{position:absolute;transform:translate(-50%,-50%);font:700 6.8pt/1 var(--sans);color:var(--k);white-space:nowrap;letter-spacing:.02em}
+.z28-tri span.b{font:800 9pt/1 var(--disp);background:var(--c2);padding:.8mm 1.8mm}
+.z28-dl{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;margin:3mm 0 0}
+.z28-dl div{padding:1.8mm 0;border-top:.2mm solid var(--rule);font-size:9pt;line-height:1.35}
+.z28-dl div:nth-child(-n+2){border-top:1.2mm solid var(--k)}
+.z28-dl b{display:block;font:800 12pt/1.15 var(--disp);color:var(--c1);margin-bottom:.4mm}
+.z28-cg{display:grid;grid-template-columns:repeat(3,1fr);column-gap:5mm;row-gap:3mm;margin:3mm 0 0}
+.z28-cg .fig figcaption{min-height:9mm;margin-top:2.4mm}
+.z28-ci{position:relative;width:40mm;height:40mm;border-radius:50%;margin:0 auto;overflow:visible}
+.z28-ci>img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:120%;max-height:118%;width:auto;height:auto}
+.z28-ci>img.ph{width:100%;height:100%;max-width:none;max-height:none;border-radius:50%;object-fit:cover}
+/* 33 */
+.z28-sm{display:flex;align-items:flex-end;gap:5mm;margin:0 0 4mm}
+.z28-pn{display:grid;grid-template-columns:1fr 1fr;margin:3mm -14mm 0 0}
+.z28-pn>div{padding:5mm 5mm 4mm 5mm}
+.z28-pn>div:last-child{padding-right:19mm;background:var(--k);color:#fff}
+.z28-pn .tt{font:800 24pt/1 var(--disp);letter-spacing:-.03em;color:var(--k);margin-bottom:3mm}
+.z28-pn>div:last-child .tt{color:var(--c2)}
+.z28-pn p{font-size:9.8pt;line-height:1.42}
+.z28-pn>div:last-child h4{color:var(--c2)}
+.z28-pn>div:last-child ol.list li::before{background:var(--c2);color:var(--k)}
+.z28-pn ol.list{font-size:9.6pt;line-height:1.38}
+.z28-vs{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;margin:9mm 0 0;border-top:1.2mm solid var(--k);padding-top:4mm}
+.z28-vs img{display:block;width:100%;margin:3mm 0}
+.z28-vs .cp{font:500 8.8pt/1.4 var(--sans);color:var(--ink2)}
+.z28-vs .cp b{color:var(--k);font:800 11pt/1.3 var(--disp)}
+/* 34 */
+.z28-bd{margin:0 -14mm 0 0;padding:4mm 14mm 4mm 6mm}
+.z28-bd h3.it{margin:0 0 2mm}
+.z28-bd.k{background:var(--k)}.z28-bd.k h3.it{color:#fff}.z28-bd.k h3.it .n{color:var(--c2)}.z28-bd.k .fig figcaption{color:#fff}
+.z28-ex4{display:grid;grid-template-columns:repeat(4,1fr);column-gap:4mm;align-items:end}
+.z28-ex4 .fm{height:31mm;display:flex;align-items:flex-end;justify-content:center}
+.z28-ex4 .fm img{max-width:100%;max-height:31mm;object-fit:contain}
+.z28-ex4 figcaption{min-height:9mm}
+.z28-ch{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;margin:3mm 0 0}
+.z28-ch p{font-size:9.2pt;margin:2mm 0 2.4mm;min-height:11mm}
+.z28-ch img{display:block;width:100%;height:50mm;object-fit:cover;border-radius:50mm 50mm 0 0}
+/* 35 */
+.z28-df{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;margin:0 0 3mm}
+.z28-df>div{border-top:1.2mm solid var(--k);padding-top:2mm;font-size:9.3pt;line-height:1.38}
+.z28-df .tt{font:800 17pt/1 var(--disp);letter-spacing:-.03em;color:var(--c1);margin-bottom:1.6mm}
+.z28-cmp{width:100%;border-collapse:collapse;margin:0 0 3mm}
+.z28-cmp thead th{font:800 12pt/1.1 var(--disp);letter-spacing:-.02em;text-transform:none;color:var(--k);padding:2.4mm 2.4mm 2mm;border-top:1.2mm solid var(--k)}
+.z28-cmp thead th.k{background:var(--k);color:var(--c2);border-top-color:var(--k)}
+.z28-cmp td{font:500 9.4pt/1.32 var(--sans);padding:2.3mm 2.4mm;vertical-align:top}
+.z28-cmp td.n{width:8mm;font:800 15pt/1 var(--disp);color:var(--c1);padding-left:0}
+.z28-cmp td.b{background:var(--t1)}
+.z28-gb{background:var(--t1);margin:0 -14mm 0 0;padding:5mm 14mm 4mm 5mm}
+.z28-gas{display:grid;grid-template-columns:repeat(7,1fr);column-gap:1.4mm}
+.z28-m{text-align:center;font:500 7pt/1.2 var(--sans);color:var(--ink2);display:flex;flex-direction:column;justify-content:flex-end}
+.z28-m .f{display:block;font:800 12pt/1 var(--disp);color:var(--c1);margin:0 0 .6mm}
+.z28-gas .z28-m img{display:block;width:100%;mix-blend-mode:multiply;margin-bottom:1mm}
+.z28-lq{background:var(--c2);margin:0 -14mm 0 0;padding:3mm 14mm 3mm 5mm}
+.z28-lq .z28-m{color:var(--k)}.z28-lq .z28-m .f{color:var(--k);font-size:11.5pt}
+.z28-lq .z28-row{grid-template-columns:repeat(5,1fr);column-gap:3mm}
+.z28-lq .z28-m img{display:block;height:46mm;max-width:100%;object-fit:contain;margin:0 auto 1.6mm}
+/* 36 */
+.z28-sol{background:var(--c2);margin:0 -14mm 0 0;padding:5mm 14mm 4mm 6mm}
+.z28-sol .grid,.z28-ar .grid,.z28-oc .grid{display:grid;column-gap:4mm;align-items:end}
+.z28-sol .grid{grid-template-columns:repeat(4,1fr)}
+.z28-sol img{display:block;margin:0 auto 2mm;max-width:100%;height:42mm;object-fit:contain}
+.z28-sol .z28-m{color:var(--k);font-size:7.6pt}.z28-sol .z28-m .f{color:var(--k);font-size:14pt}
+.z28-ar .grid,.z28-oc .grid{grid-template-columns:repeat(3,1fr);column-gap:6mm}
+.z28-ar .z28-m .sh{position:relative;height:72mm;background:var(--c3);border-radius:50mm 50mm 0 0;margin-bottom:2mm}
+.z28-ar .z28-m .sh img{position:absolute;left:50%;bottom:4mm;transform:translateX(-50%);width:128%;max-height:50mm;object-fit:contain}
+.z28-oc .z28-m .sh{position:relative;height:46mm;width:46mm;margin:0 auto 2mm;background:var(--t1);border-radius:50%}
+.z28-oc .z28-m .sh img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:122%;max-height:36mm;object-fit:contain}
+.z28-ar .z28-m .f,.z28-oc .z28-m .f{font-size:15pt}
+.z28-ar .z28-m,.z28-oc .z28-m{color:var(--k);font-size:7.8pt}
+</style>
+
+<!-- 28 -->
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h2 class="z28-t"><i>Geterogen</i>aralashmalar</h2>
+<div class="def" style="margin:0 0 4mm"><span class="lbl">Ta’rif</span>Agar tuproqni suvda eritib ko‘rsak-chi? Tuproq suvda erimaydi, loyqa hosil qiladi. Bunday bir xil bo‘lmagan aralashma <b>geterogen (har xil)</b> deb ataladi va ularni o‘zaro gomogen tarkibiy qismlarga ajratish mumkin.</div>
+<div class="z28-ms"><span class="tag">Misollar</span><span>loyqa suv, suv va yog‘, temir va qum.</span></div>
+<h3 class="it" style="margin:0 0 2mm"><span class="n">01</span>Misol</h3>
+<div class="z28-band bg2">
+<div class="z28-row" style="grid-template-columns:1.1fr auto .8fr auto 1fr;margin-top:0">
+<figure class="fig"><img src="st/n28_418.png" style="width:100%"><figcaption>suvda erimaydigan modda</figcaption></figure>
+<div class="z28-op">+</div>
+<figure class="fig"><img src="st/n28_419.png" style="height:47mm"><figcaption>suv</figcaption></figure>
+<div class="z28-op">=</div>
+<figure class="fig"><img src="st/n28_420.png" style="height:47mm"><figcaption>geterogen aralashma</figcaption></figure>
+</div></div>
+<h3 class="it" style="margin:6mm 0 2mm"><span class="n">02</span>Aralashma hosil bo‘lishi</h3>
+<div class="z28-band bg1">
+<div class="z28-row" style="grid-template-columns:1fr auto 1fr auto 1.7fr">
+<figure class="fig"><img src="st/n28_421.png" style="height:60mm"><figcaption>Suv</figcaption></figure>
+<div class="z28-op" style="padding-bottom:18mm">+</div>
+<figure class="fig"><img src="st/n28_422.png" style="height:60mm"><figcaption>Suyuq yog‘</figcaption></figure>
+<div class="z28-op" style="padding-bottom:18mm">=</div>
+<figure class="fig"><img src="st/n28_423.png" style="height:60mm"><figcaption>Suv va suyuq yog‘ aralashmasi</figcaption></figure>
+</div>
+<div class="z28-leg"><span><i style="background:#2B8BDD"></i>Suv (zarralar)</span><span><i style="background:#EBC41C"></i>Suyuq yog‘ (zarralar)</span></div></div>
+</section>
+
+<!-- 29 -->
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h2 class="plain" style="font-size:27pt;margin-bottom:3mm;padding-bottom:3mm">Geterogen aralashmalarni tozalash usullari</h2>
+<p style="color:var(--ink2);margin-bottom:3mm">Geterogen aralashmalarni tozalashda quyidagi usullar qo‘llaniladi:</p>
+<div class="z28-st"><div><small>01</small>tindirish <span class="ar">→</span></div><div><small>02</small>dekantatsiya <span class="ar">→</span></div><div><small>03</small>filtrlash <span class="ar">→</span></div><div><small>04</small>magnit yordamida tozalash</div></div>
+<h3 class="it" style="margin:0 0 2mm"><span class="n">01</span>Tindirish</h3>
+<div class="z28-sp"><p><b>Ma’nosi:</b> Geterogen aralashmalar barqaror sistema emas, bunday eritmalar vaqt o‘tishi bilan tarkibidagi moddalarning zichligiga ko‘ra cho‘kib qoladi (yoki suyuqlik sirtiga qalqib chiqadi).</p>
+<div class="z28-pr"><figure class="fig"><img src="st/n28_424.png" style="height:36mm"><figcaption>loyqa suv</figcaption></figure><div class="mid">Vaqt o‘tishi bilan<span class="ar">→</span></div><figure class="fig"><img src="st/n28_425.png" style="height:36mm"><figcaption>tiniq suv<br>loy</figcaption></figure></div></div>
+<h3 class="it" style="margin:4mm 0 1mm"><span class="n">02</span>Dekantatsiya</h3>
+<div class="z28-sp rev"><div class="z28-pr" style="grid-template-columns:1fr 1fr;padding:3mm 3mm 2mm;column-gap:3mm;background:var(--c2)"><figure class="fig"><div class="z28-lab" style="padding-left:14mm"><span style="top:30%">Suyuqlik <b class="ar">→</b></span><span style="top:78%">Cho‘kma <b class="ar">→</b></span><img src="st/n28_427.png" style="height:36mm;margin:0 0 0 auto"></div><figcaption><b>1</b> Cho‘kma hosil bo‘lishi</figcaption></figure><figure class="fig"><img src="img/i-029-426.png" style="height:36mm;width:100%;object-fit:cover"><figcaption><b>2</b> Dekantatsiya</figcaption></figure></div>
+<p><b>Ma’nosi:</b> Loyqa suv tinib, unda tuproq va qum zarrachalarining cho‘kib qolishini, sutning sirtiga qaymoqning qalqib chiqishini ko‘rgansiz. Bunda cho‘kib qolgan qattiq moddadan suyuq moddani <b>dekantatsiya</b> usuli bilan ajratib olish mumkin.</p></div>
+<h3 class="it" style="margin:4mm 0 1mm"><span class="n">03</span>Filtrlash</h3>
+<p><b>Ma’nosi:</b> Tinish imkoniga ega bo‘lmagan yoki uzoq vaqt talab etadigan geterogen aralashmalarni <b>filtrlash</b> yo‘li bilan tarkibiy qismlarga ajratish mumkin.</p>
+<div class="z28-ann"><img src="img/i-030-431.png">
+<span style="left:0;top:34%">Qum va suv aralashmasi</span>
+<span style="left:39%;top:41.8%">Filtr qog‘oz</span>
+<span style="left:39%;top:76.7%">Filtrat (suv)</span>
+<span style="left:80%;top:39.5%">Qum zarrachalari filtrdan o‘tmaydi va qog‘ozda yig‘iladi</span>
+<span style="left:80%;top:75%">Suv filtr qog‘ozdan o‘tadi</span></div>
+</section>
+
+<!-- 30 -->
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h3 class="it" style="margin-top:0"><span class="n">04</span>Magnit yordamida tozalash</h3>
+<p><b>Ma’nosi:</b> Temirning o‘ziga xos xossalaridan biri magnitga tortilishidir. Tarkibida temir bo‘lgan aralashmalardan temirni <b>magnit</b> yordamida ajratib olish mumkin.</p>
+<div class="z28-mag"><div class="fe">Fe</div>
+<div class="z28-row">
+<figure class="fig"><img src="st/n28_428.png" style="width:100%"><figcaption>Temir va qum aralashmasi</figcaption></figure>
+<div class="z28-op">→</div>
+<figure class="fig"><img src="st/n28_429.png" style="height:104mm"><figcaption>&nbsp;</figcaption></figure>
+<div class="z28-op">→</div>
+<figure class="fig"><img src="st/n28_430.png" style="width:100%"><figcaption>Toza qum</figcaption></figure>
+</div></div>
+<div class="note" style="margin-top:0"><span class="lbl">Eslatma</span>Temir, kobalt va nikel magnitga tortiladi (tabiiy magnit — magnetit Fe<sub>3</sub>O<sub>4</sub>).</div>
+<h3 class="it" style="margin:6mm 0 0;font-size:17pt">Ifloslangan osh tuzini tozalash (filtrlash orqali)</h3>
+<div class="z28-sc">
+<div class="s"><b>1</b><img src="st/n28_432.png"><span>Ifloslangan osh tuzi</span></div>
+<div class="s"><b>2</b><img src="st/n28_433.png"><span>Ifloslangan osh tuzini eritish</span></div>
+<div class="s"><b>3</b><img src="st/n28_442.png"><span>Eritmani filtrlash</span></div>
+<div class="s"><b>4</b><img src="st/n28_435.png"><span>Filtratni bug‘latish</span></div>
+<div class="s"><b>5</b><img src="st/n28_436.png"><span>Toza osh tuzi</span></div>
+</div>
+</section>
+
+<!-- 31 -->
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="sect" style="margin-bottom:4mm"><div class="num" style="font-size:54pt"><small>§</small>1.13</div><h2 style="font-size:26pt">Moddaning agregat holatlari</h2></div>
+<div class="def" style="margin:0 0 4mm"><span class="lbl">Ta’rif</span>Moddaning <b>agregat holati</b> — moddaning tashqi sharoit (harorat va bosim) ga bog‘liq holda <b>qattiq</b>, <b>suyuq</b> yoki <b>gaz</b> holatda bo‘lishidir.</div>
+<div class="z28-sx bg1"><img src="st/n28_437.png"><div><div class="nm">Qattiq holat</div><div class="fm">Muz (H<sub>2</sub>O)</div><ul class="list"><li>Zarralar juda yaqin joylashgan.</li><li>O‘zaro ta’siri kuchli.</li><li>Shakli va hajmi saqlanadi.</li><li>Siqilishga deyarli uchramaydi.</li></ul></div></div>
+<div class="z28-sx rev"><div><div class="nm">Suyuq holat</div><div class="fm">Suv (H<sub>2</sub>O)</div><ul class="list"><li>Zarralar bir-biriga yaqin, lekin erkinroq harakatlanadi.</li><li>O‘zaro ta’siri o‘rtacha.</li><li>Hajmi saqlanadi, shakli idish shakliga moslashadi.</li><li>Siqilishga qiyin uchraydi.</li></ul></div><img src="st/n28_438.png"></div>
+<div class="z28-sx dk"><img src="st/n28_439.png"><div><div class="nm">Gaz holat</div><div class="fm">Suv bug‘i (H<sub>2</sub>O)</div><ul class="list"><li>Zarralar bir-biridan uzoq joylashgan.</li><li>O‘zaro ta’siri juda kuchsiz.</li><li>Shakli ham, hajmi ham idish hajmiga moslashadi.</li><li>Oson siqiladi.</li></ul></div></div>
+</section>
+
+<!-- 32 -->
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h3 class="it" style="margin:0 0 1mm;font-size:21pt"><span class="n">01</span>Agregat holatlar orasidagi o‘zgarishlar</h3>
+<div class="z28-tri"><img src="img/i-032-447.png">
+<span class="b" style="left:50.9%;top:4%">Bug‘ (gaz)</span><span class="b" style="left:18.6%;top:95.6%">Qattiq</span><span class="b" style="left:83.9%;top:95.6%">Suyuq</span>
+<span style="left:27%;top:44.9%;transform:translate(-50%,-50%) rotate(-55deg);color:var(--c1)">Sublimatsiya</span>
+<span style="left:38.7%;top:51.2%;transform:translate(-50%,-50%) rotate(-55deg)">Desublimatsiya</span>
+<span style="left:74.8%;top:44.9%;transform:translate(-50%,-50%) rotate(57deg)">Kondensatsiya</span>
+<span style="left:62.6%;top:53.4%;transform:translate(-50%,-50%) rotate(57deg)">Bug‘lanish</span>
+<span style="left:50.9%;top:71.8%">Erish</span><span style="left:50.9%;top:81.2%">Qotish</span></div>
+<div class="z28-dl">
+<div><b>Erish</b>qattiq moddaning suyuqlikka o‘tishi.</div>
+<div><b>Qotish</b>suyuq moddaning qattiq holatga o‘tishi.</div>
+<div><b>Bug‘lanish</b>suyuq moddaning gazga o‘tishi.</div>
+<div><b>Kondensatsiyalanish</b>gazning suyuqlikka o‘tishi.</div>
+<div><b>Sublimatsiya</b>qattiq moddaning gazga to‘g‘ridan-to‘g‘ri o‘tishi.</div>
+<div><b>Desublimatsiya</b>gazning qattiq holatga to‘g‘ridan-to‘g‘ri o‘tishi.</div>
+</div>
+<h3 class="it" style="margin:6mm 0 0"><span class="n">02</span>Misollar</h3>
+<div class="z28-cg">
+<figure class="fig"><div class="z28-ci bg3"><img src="st/n28_448.png"></div><figcaption>Muzning erishi</figcaption></figure>
+<figure class="fig"><div class="z28-ci bg2"><img src="st/n28_449.png"></div><figcaption>Suvning qotishi</figcaption></figure>
+<figure class="fig"><div class="z28-ci bg1"><img src="st/n28_450.png"></div><figcaption>Suvning bug‘lanishi</figcaption></figure>
+<figure class="fig"><div class="z28-ci"><img class="ph" src="img/i-033-451.png"></div><figcaption>Suv bug‘ining kondensatsiyalanishi</figcaption></figure>
+<figure class="fig"><div class="z28-ci"><img class="ph" src="img/i-033-452.png"></div><figcaption>Quruq muzning sublimatsiyasi (CO<sub>2</sub>)</figcaption></figure>
+<figure class="fig"><div class="z28-ci"><img class="ph" src="img/i-033-453.png"></div><figcaption>Suv bug‘ining qirovga aylanishi (desublimatsiya)</figcaption></figure>
+</div>
+</section>
+
+<!-- 33 -->
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="sect" style="margin-bottom:4mm"><div class="num" style="font-size:54pt"><small>§</small>1.14</div><h2>Hodisa</h2></div>
+<div class="def" style="margin:0 0 3mm"><span class="lbl">Ta’rif</span><b>Hodisa</b> — moddaning holati, tarkibi yoki tuzilishining o‘zgarishi bilan bog‘liq jarayon.</div>
+<h3 class="it" style="margin:5mm 0 0"><span class="n">01</span>Hodisa turlari</h3>
+<div class="z28-pn">
+<div class="bg1"><div class="tt">Fizik hodisalar</div><p>Moddalar boshqa moddalarga aylanmaydigan, faqat ularning agregat holati, shakli va o‘lchami o‘zgaradigan hodisalar.</p><p><b>Masalan:</b> parafinning erishi, suvning qaynashi va bug‘lanishi, qorning erishi.</p><h4>Belgilari:</h4><ol class="list"><li>Molekulyar tarkibga ta’sir qilmaydi.</li><li>Natijada yangi moddalar hosil bo‘lmaydi.</li><li>O‘zgarishi mumkin: o‘lchami, shakli, fazodagi o‘rni, agregat holati.</li></ol></div>
+<div><div class="tt">Kimyoviy hodisalar</div><p>Bir moddalardan boshqa moddalar hosil bo‘ladigan hodisalar.</p><p><b style="color:var(--c2)">Masalan:</b> yog‘ochning yonishi, temirning zanglashi, sutning achishi, barglarning chirishi.</p><h4>Belgilari:</h4><ol class="list"><li>Dastlabki moddalarning buzilishi.</li><li>O‘ziga xos xossalarga ega yangi moddalar hosil bo‘lishi.</li><li>Belgilari: issiqlik ajralishi, gaz ajralishi, cho‘kma hosil bo‘lishi, rang, hid, ta’m o‘zgarishi.</li></ol></div>
+</div>
+<div class="z28-vs">
+<div><span class="tag">bug‘lanish</span><img src="crops/n28_evap.png"><div class="cp">kimyoviy tarkib o‘zgarmaydi<br><b>H<sub>2</sub>O <span class="ar">→</span> H<sub>2</sub>O</b><br>(1 mol <span class="ar">→</span> 1 mol)</div></div>
+<div><span class="tag" style="background:var(--c1)">reaksiya</span><img src="crops/n28_react.png"><div class="cp">kimyoviy tarkib o‘zgaradi<br>kislorod + vodorod <span class="ar">→</span> suv<br><b>2H<sub>2</sub> + O<sub>2</sub> <span class="ar">→</span> 2H<sub>2</sub>O</b></div></div>
+</div>
+</section>
+
+<!-- 34 -->
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z28-bd bg2">
+<h3 class="it"><span class="n">02</span>Fizik hodisalar misollari</h3>
+<div class="z28-ex4">
+<figure class="fig"><div class="fm"><img src="st/n28_454.png"></div><figcaption>Muzning erishi</figcaption></figure>
+<figure class="fig"><div class="fm"><img src="st/n28_455.png"></div><figcaption>Suvning qaynashi</figcaption></figure>
+<figure class="fig"><div class="fm"><img src="st/n28_456.png"></div><figcaption>Shishaning sinishi</figcaption></figure>
+<figure class="fig"><div class="fm"><img src="st/n28_457.png"></div><figcaption>Shakarning suvda erishi</figcaption></figure>
+</div></div>
+<div class="z28-bd k">
+<h3 class="it"><span class="n">03</span>Kimyoviy hodisalar misollari</h3>
+<div class="z28-ex4">
+<figure class="fig"><div class="fm"><img src="st/n28_458.png"></div><figcaption>Yog‘ochning yonishi</figcaption></figure>
+<figure class="fig"><div class="fm"><img src="st/n28_459.png"></div><figcaption>Temirning zanglashi</figcaption></figure>
+<figure class="fig"><div class="fm"><img src="st/n28_460.png"></div><figcaption>Sirka va ichimlik sodasining o‘zaro ta’siri</figcaption></figure>
+<figure class="fig"><div class="fm"><img src="st/n28_461.png"></div><figcaption>Mevaning chirishi</figcaption></figure>
+</div></div>
+<div class="sect" style="margin:6mm 0 3mm"><div class="num" style="font-size:44pt"><small>§</small>1.15</div><h2 style="font-size:23pt">Molekulyar va nomolekulyar moddalar</h2></div>
+<div class="def" style="margin:0"><span class="lbl">Ta’rif</span>Moddalar tarkibini tashkil etuvchi eng kichik zarracha molekula bo‘lishi yoki bo‘lmasligiga qarab <b>molekulyar</b> va <b>nomolekulyar</b> moddalarga bo‘linadi.</div>
+<div class="z28-ch">
+<div><span class="tag">Molekulyar modda</span><p>1. Suyuqlanish harorati past. Qattiqdan suyuqlikka, suyuqdan gazga oson o‘tadi.</p><img src="img/i-035-468.png"></div>
+<div><span class="tag" style="background:var(--c1)">Nomolekulyar modda</span><p>2. Suyuqlanish harorati yuqori.</p><img src="img/i-035-469.png"></div>
+</div>
+</section>
+
+<!-- 35 -->
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z28-df">
+<div><div class="tt">Molekulyar moddalar</div>Tarkibiy zarralari molekulalardan iborat bo‘lgan moddalar <b>molekulyar moddalar</b> deyiladi.</div>
+<div><div class="tt" style="color:var(--k)">Nomolekulyar moddalar</div>Tarkibiy zarralari molekulalardan iborat bo‘lmagan moddalar <b>nomolekulyar moddalar</b> deyiladi.</div>
+</div>
+<table class="z28-cmp"><thead><tr><th style="padding-left:0;width:8mm;font:700 6.8pt/1.2 var(--sans);letter-spacing:.16em;color:var(--c1);text-transform:uppercase;vertical-align:bottom">Xossalari:</th><th>Molekulyar</th><th class="k">Nomolekulyar</th></tr></thead><tbody>
+<tr><td class="n">1</td><td>Molekulalardan tashkil topgan.</td><td class="b">Molekulalardan iborat emas (atomlar, ionlar yoki atomlar panjarasi).</td></tr>
+<tr><td class="n">2</td><td>Odatda kovalent bog‘lanishli.</td><td class="b">Odatda ion, metallik yoki atom (kovalent) bog‘lanishli.</td></tr>
+<tr><td class="n">3</td><td>Erish va qaynash temperaturasi nisbatan past.</td><td class="b">Erish va qaynash temperaturasi yuqori.</td></tr>
+<tr><td class="n">4</td><td>Uchuvchan (gaz yoki suyuqlik) bo‘ladi.</td><td class="b">Uchuvchan emas, asosan qattiq holatda bo‘ladi.</td></tr>
+<tr><td class="n">5</td><td>Elektr tokini o‘tkazmaydi.</td><td class="b">Ko‘pincha elektr o‘tkazadi (metallar; ion birikmalar – eritmada yoki suyuqlanmada).</td></tr>
+<tr><td class="n">6</td><td>Ko‘pincha organik moddalar molekulyar moddalardir.</td><td class="b">Asoslar, tuzlar va metall oksidlar nomolekulyar moddalardir.</td></tr>
+</tbody></table>
+<h3 class="it" style="margin:3mm 0 2mm"><span class="n">01</span>Molekulyar moddalar misollari</h3>
+<span class="tag" style="margin:0">Molekulyar gazlar (normal sharoitda gaz holatda)</span>
+<div class="z28-gb"><div class="z28-gas">
+<div class="z28-m"><img src="crops/n28_g0.png"><span class="f">H<sub>2</sub></span>(vodorod)</div>
+<div class="z28-m"><img src="crops/n28_g1.png"><span class="f">O<sub>2</sub></span>(kislorod)</div>
+<div class="z28-m"><img src="crops/n28_g2.png"><span class="f">N<sub>2</sub></span>(azot)</div>
+<div class="z28-m"><img src="crops/n28_g3.png"><span class="f">CO<sub>2</sub></span>(karbonat angidrid)</div>
+<div class="z28-m"><img src="crops/n28_g4.png"><span class="f">CH<sub>4</sub></span>(metan)</div>
+<div class="z28-m"><img src="crops/n28_g5.png"><span class="f">NH<sub>3</sub></span>(ammiak)</div>
+<div class="z28-m"><img src="crops/n28_g6.png"><span class="f">H<sub>2</sub>S</span>(vodorod sulfid)</div>
+</div></div>
+<span class="tag" style="margin:3mm 0 0">Molekulyar suyuqliklar</span>
+<div class="z28-lq"><div class="z28-row">
+<div class="z28-m"><img src="st/n28_498.png"><span class="f">H<sub>2</sub>O</span>(suv)</div>
+<div class="z28-m"><img src="st/n28_499.png"><span class="f">C<sub>2</sub>H<sub>5</sub>OH</span>(etil spirt)</div>
+<div class="z28-m"><img src="st/n28_500.png"><span class="f">CH<sub>3</sub>COOH</span>(sirka kislotasi)</div>
+<div class="z28-m"><img src="st/n28_501.png"><span class="f">C<sub>6</sub>H<sub>6</sub></span>(benzol)</div>
+<div class="z28-m"><img src="st/n28_502.png"><span class="f">C<sub>3</sub>H<sub>8</sub>O<sub>3</sub></span>(glitserin)</div>
+</div></div>
+</section>
+
+<!-- 36 -->
+<section class="page" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<span class="tag" style="margin:0">Molekulyar qattiq moddalar</span>
+<div class="z28-sol"><div class="grid">
+<div class="z28-m"><img src="st/n28_503.png"><span class="f">H<sub>2</sub>O</span>(muz)</div>
+<div class="z28-m"><img src="st/n28_504.png"><span class="f">CO<sub>2</sub></span>(quruq muz)</div>
+<div class="z28-m"><img src="st/n28_505.png"><span class="f">I<sub>2</sub></span>(yod)</div>
+<div class="z28-m"><img src="st/n28_506.png"><span class="f">C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></span>(shakar)</div>
+</div></div>
+<h3 class="it" style="margin:7mm 0 2mm;font-size:24pt"><span class="n">02</span>Nomolekulyar moddalar misollari</h3>
+<span class="tag" style="margin:0 0 3mm;background:var(--c1)">Metallar (Me)</span>
+<div class="z28-ar"><div class="grid">
+<div class="z28-m"><div class="sh"><img src="st/n28_507.png"></div><span class="f">Fe</span>(temir)</div>
+<div class="z28-m"><div class="sh"><img src="st/n28_508.png"></div><span class="f">Cu</span>(mis)</div>
+<div class="z28-m"><div class="sh"><img src="st/n28_509.png"></div><span class="f">Al</span>(alyuminiy)</div>
+</div></div>
+<span class="tag" style="margin:5mm 0 3mm;background:var(--c1)">Metall oksidlar (MeO)</span>
+<div class="z28-oc"><div class="grid">
+<div class="z28-m"><div class="sh"><img src="st/n28_510.png"></div><span class="f">FeO</span>(temir(II) oksid)</div>
+<div class="z28-m"><div class="sh"><img src="st/n28_511.png"></div><span class="f">CuO</span>(mis(II) oksid)</div>
+<div class="z28-m"><div class="sh"><img src="st/n28_512.png"></div><span class="f">Al<sub>2</sub>O<sub>3</sub></span>(alyuminiy oksid)</div>
+</div></div>
+</section>

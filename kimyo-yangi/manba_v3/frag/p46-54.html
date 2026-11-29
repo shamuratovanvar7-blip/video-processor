@@ -1,0 +1,400 @@
+<style>
+.z46-gw{position:absolute;left:0;top:0;width:210mm;height:297mm;overflow:hidden;pointer-events:none}
+.z46-p>:not(.z46-gw):not(.rn):not(.rv):not(.rp){position:relative}
+.z46-ghost{position:absolute;font:800 300pt/.8 var(--disp);color:var(--t1);letter-spacing:-.06em;white-space:nowrap;pointer-events:none}
+.z46-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 .8mm;font-family:var(--disp)}
+.z46-fr i{font-style:inherit;padding:0 1.4mm}
+.z46-fr i:first-child{border-bottom:.45mm solid currentColor;padding-bottom:.5mm}
+.z46-fr i:last-child{padding-top:.5mm}
+.z46-sub{font:700 7pt/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin:-1mm 0 4mm}
+.z46-band{margin:0 -14mm 5mm 0;padding:5mm 14mm 5mm 6mm;background:var(--k);color:#fff;display:grid;grid-template-columns:auto 1fr;column-gap:7mm;align-items:center}
+.z46-band .b{font:800 46pt/1 var(--disp);letter-spacing:-.04em;color:var(--c2);white-space:nowrap}
+.z46-band div+div{font:700 12pt/1.35 var(--disp)}
+.z46-band b{color:var(--c2)}
+.z46-wide{margin:5mm -14mm 5mm 0;padding:4mm 14mm 4mm 5mm;background:var(--c1);color:#fff;font:800 19pt/1.3 var(--disp);text-align:center}
+.z46-wide .z46-fr i:first-child{border-color:#fff}
+.z46-cap{font:500 8.4pt/1.45 var(--sans);color:var(--ink2);margin:2.4mm 0 0}
+.z46-tb td{padding:2.3mm 2.2mm}
+.z46-roomy td{padding:1.3mm 2.6mm !important;font-size:9.6pt}
+.z46-zero{font:800 15.4pt/1.1 var(--disp);color:var(--c3);letter-spacing:-.01em;margin:1mm 0 2mm;white-space:nowrap}
+.z46-zero b{color:var(--c1);font-size:22pt}
+.z46-zero i{font-style:normal;color:var(--k);font-size:12pt;margin-left:1mm}
+.z46-steps{display:grid;grid-template-columns:repeat(3,1fr);column-gap:5mm;margin:3mm 0 0;align-items:start}
+.z46-steps>div{border-top:1.2mm solid var(--k);padding-top:2mm}
+.z46-steps>div:nth-child(2){margin-top:2mm}.z46-steps>div:nth-child(3){margin-top:4mm}
+.z46-steps .big{font-size:42pt;display:block;line-height:.9}
+.z46-steps h4{margin:1mm 0 1.4mm;color:var(--k);font-size:8pt}
+.z46-steps p{font-size:9.6pt;margin:0}
+.z46-pie{display:grid;grid-template-columns:68mm 1fr;column-gap:8mm;align-items:center}
+.z46-pie svg{display:block;width:68mm;height:68mm}
+.z46-pie path{fill:var(--t1);stroke:var(--k);stroke-width:.5}.z46-pie path.h{fill:var(--c2)}
+.z46-at svg{display:block;width:62mm;margin:0 auto}
+.z46-at circle{fill:var(--t1);stroke:var(--k);stroke-width:.5}.z46-at circle.big1{fill:var(--c1)}.z46-at circle.h{fill:var(--pink)}
+.z46-sc{display:grid;grid-template-columns:repeat(3,1fr);column-gap:4mm;margin:5mm 0 9mm;align-items:start}
+.z46-sc figure{margin:0;border-top:1.2mm solid var(--k);padding-top:2mm}
+.z46-sc img{display:block;width:100%}
+.z46-sc figcaption{font:700 6.8pt/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:1.6mm 0 1mm}
+.z46-sc .v{font:800 26pt/1 var(--disp);color:var(--c1);letter-spacing:-.03em}
+.z46-sc .v small{font-size:13pt;color:var(--k)}
+.z46-sc figure:nth-child(2){margin-top:8mm}.z46-sc figure:nth-child(3){margin-top:16mm}
+.z46-el7{display:grid;grid-template-columns:repeat(7,1fr);gap:1.4mm;margin:0 0 6mm}
+.z46-el7>div{background:var(--t1);padding:3.4mm 1mm 3.4mm;text-align:center;border-top:1mm solid var(--k)}
+.z46-el7>div.hl{background:var(--c2)}
+.z46-el7 .z{font:800 17pt/1 var(--disp);color:var(--c1);letter-spacing:-.02em}
+.z46-el7 .n{font:500 6.8pt/1.2 var(--sans);color:var(--ink2);margin:1mm 0 1.2mm}
+.z46-el7 .v{font:800 14pt/1 var(--disp);color:var(--k)}
+.z46-sm{font:500 8.4pt/1.45 var(--sans);color:var(--ink2)}
+.z46-mol4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm;margin:2mm 0 3mm}
+.z46-mol4>div{background:var(--t1);padding:2.2mm 3mm 2.2mm;border-top:1.2mm solid var(--k)}
+.z46-mol4>div.a{background:var(--c3)}
+.z46-mol4 .z{font:800 28pt/.9 var(--disp);color:var(--c1);letter-spacing:-.03em}
+.z46-mol4 .t{font:700 6.6pt/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-top:1.6mm}
+.z46-mol4 .m{font:800 22pt/1.1 var(--disp);color:var(--k);margin:1mm 0 .6mm;letter-spacing:-.02em}
+.z46-mol4 .s{font:500 7.6pt/1.3 var(--sans);color:var(--ink2)}
+.z46-six{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm;margin:0 0 4mm}
+.z46-six>div{padding:5mm 2mm;text-align:center;font:800 17pt/1.3 var(--disp);background:var(--t1);color:var(--k);letter-spacing:-.01em}
+.z46-six>div:nth-child(odd){background:var(--c1);color:#fff}
+.z46-six.alt>div{background:var(--c2);color:var(--k)}.z46-six.alt>div:nth-child(2){background:var(--k);color:#fff}
+.z46-six.alt>div:nth-child(odd){background:var(--c2);color:var(--k)}
+.z46-six.alt>div:nth-child(2n){background:var(--k);color:#fff}
+.z46-six>div.w{background:var(--t1);color:var(--k)}
+.z46-leg{display:grid;grid-template-columns:repeat(2,1fr);column-gap:6mm;row-gap:3mm;margin:0 0 6mm;font:500 8.4pt/1.35 var(--sans);color:var(--ink2)}
+.z46-leg b{font:800 13pt/1 var(--disp);color:var(--c1);margin-right:1mm}
+.z46-pr{border-top:1.2mm solid var(--k);padding-top:2mm;font-size:9.4pt}
+.z46-pr p{margin:0 0 1.6mm}
+.z46-pr .res{font:700 10pt/1.5 var(--disp);color:var(--k)}
+.z46-th{font:700 7pt/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--c1);margin:4mm 0 2mm}
+.z46-three3{display:grid;grid-template-columns:repeat(3,1fr);column-gap:5mm;margin:0 0 4mm}
+.z46-three3>div{background:var(--t1);padding:3mm 3mm 1mm;text-align:center}
+.z46-three3 .formula{padding:3mm 0;margin:0;font-size:17pt;background:none}
+.z46-cmp td{padding:1.5mm 2.2mm}
+.z46-cmp td:first-child{font:700 7pt/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--c1);width:28mm}
+.z46-sigma{display:grid;grid-template-columns:28mm 1fr;column-gap:6mm;align-items:center;margin:0 0 2mm}
+.z46-sigma .s{font:800 70pt/.8 var(--disp);color:var(--c1)}
+.z46-sigma .f{font:800 24pt/1.2 var(--disp);color:var(--k)}
+.z46-big-mol{margin:3mm -14mm 0 0;padding:4mm 14mm 4mm 5mm;background:var(--c2);color:var(--k)}
+.z46-big-mol .l{display:inline-block;background:var(--k);color:var(--c2);font:700 7pt/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:1.2mm 2.6mm}
+.z46-big-mol .t{font:800 16pt/1.15 var(--disp);margin-top:3mm;letter-spacing:-.02em}
+.z46-big-mol .t u{text-decoration:none;background:var(--k);color:var(--c2);padding:0 2mm}
+</style>
+
+<!-- ============ 46 ============ -->
+<section class="page z46-p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z46-gw"><div class="z46-ghost" style="right:-22mm;top:118mm;font-size:330pt">Å</div></div>
+<div class="sect"><div class="num"><small>§</small>1.19</div><h2>Atom o‘lchami</h2><div class="kick">Atomlar naqadar kichik?</div></div>
+<div class="z46-band"><div class="b">10<sup>−10</sup> m</div><div>Atomning diametri taxminan <b>1 Å (0,1 nm)</b> atrofida bo‘ladi.</div></div>
+<div style="display:grid;grid-template-columns:1fr 60mm;column-gap:7mm;margin-bottom:4mm">
+<div>
+<h3 class="it" style="margin-top:0"><span class="n">01</span>Asosiy tushuncha</h3>
+<div class="def" style="margin-top:2mm;font-size:13.6pt"><span class="lbl">Ta’rif</span><b>Atom</b> — juda kichik zarracha. Uning o‘lchami (diametri) taxminan 10<sup>−10</sup> m = 1 Å (0,1 nm) atrofida bo‘ladi.</div>
+<ul class="list">
+<li>Atom o‘lchami angstrem (Å) yoki nanometr (nm) bilan ifodalanadi.</li>
+<li>Atomning massasi asosan yadroda to‘plangan.</li>
+<li>Yadro atomdan taxminan 100 000 marta kichik (10<sup>−15</sup> m).</li>
+<li>Soch tolasining ko‘ndalangiga taxminan 300 000 ta atom sig‘adi.</li></ul>
+</div>
+<div>
+<h3 class="it" style="margin-top:0"><span class="n">02</span>Atom va yadro</h3>
+<figure class="fig"><img src="crops/p46_atom.png" alt="Atom modeli" style="max-height:none;width:60mm"><figcaption>d ≈ 1 Å</figcaption></figure>
+<p class="z46-cap" style="text-align:left">Atom stadion (100 m) bo‘lsa, yadro uning markazidagi qum donasi kabi bo‘ladi.</p>
+</div>
+</div>
+<div class="g2" style="column-gap:8mm;margin-top:3mm">
+<div>
+<h3 class="it" style="margin-top:0"><span class="n">03</span>Uzunlik birliklari</h3>
+<table class="z46-tb"><thead><tr><th>Birlik</th><th>Belgisi</th><th>Metrga nisbati</th></tr></thead><tbody>
+<tr><td>Nanometr</td><td class="sym">nm</td><td>10<sup>−9</sup> m</td></tr>
+<tr><td>Angstrem</td><td class="sym">Å</td><td>10<sup>−10</sup> m = 0,1 nm</td></tr>
+<tr><td>Pikometr</td><td class="sym">pm</td><td>10<sup>−12</sup> m</td></tr>
+<tr><td>Femtometr</td><td class="sym">fm</td><td>10<sup>−15</sup> m</td></tr></tbody></table>
+<div class="formula" style="font-size:11.5pt;margin:0 0 3mm">1 m = 10<sup>9</sup> nm = 10<sup>10</sup> Å = 10<sup>12</sup> pm</div>
+<div class="note" style="margin:0"><span class="lbl">Ma’lumot</span>Hozirgi vaqtda Å o‘lchov birligi nanometr bilan almashib bormoqda.</div>
+</div>
+<div>
+<h3 class="it" style="margin-top:0"><span class="n">04</span>O‘lchamlar taqqoslash</h3>
+<table class="z46-tb"><thead><tr><th>Ob’ekt</th><th>Taxminiy o‘lchami</th></tr></thead><tbody>
+<tr><td>Soch tolasining qalinligi</td><td>10<sup>−4</sup> m</td></tr>
+<tr><td>Bakteriya</td><td>10<sup>−6</sup> m</td></tr>
+<tr><td>Virus</td><td>10<sup>−7</sup> m</td></tr>
+<tr><td>Molekula (masalan, DNK eni)</td><td>10<sup>−9</sup> m</td></tr>
+<tr><td>Atom</td><td>10<sup>−10</sup> m</td></tr>
+<tr><td>Atom yadrosi</td><td>10<sup>−15</sup> m</td></tr></tbody></table>
+</div>
+</div>
+</section>
+
+<!-- ============ 47 ============ -->
+<section class="page z46-p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="sect"><div class="num"><small>§</small>1.20</div><h2>Atomning haqiqiy massasi</h2><div class="kick">Absolyut atom massa</div></div>
+<h3 class="it" style="margin-top:0"><span class="n">01</span>Absolyut atom massa (m)</h3>
+<div class="def" style="font-size:14pt"><span class="lbl">Ta’rif</span>Element atomining gramm yoki kilogrammlarda ifodalangan massasi uning <span class="term">haqiqiy (absolyut) massasi</span> deyiladi. Bu — elementning 1 ta atomining massasi, u juda ham kichik qiymatga ega.</div>
+<div class="ex"><span class="lbl">Misollar</span><div>
+<p style="margin-bottom:1.6mm">Vodorod atomining absolyut massasi:</p>
+<div class="z46-zero">0,00000000000000000000000<b>167</b><i>kg</i></div>
+<p style="margin-bottom:3mm">(yoki 1,67 · 10<sup>−27</sup> kg).</p>
+<p style="margin:0">Uglerod atomining absolyut massasi: <b style="font:800 12pt var(--disp)">19,93 · 10<sup>−27</sup> kg</b>.</p></div></div>
+<h3 class="it" style="margin-top:5mm"><span class="n">02</span>Ba’zi atomlarning haqiqiy massalari</h3>
+<table class="z46-roomy"><thead><tr><th>Atom</th><th>Haqiqiy massasi (g)</th><th>Haqiqiy massasi (kg)</th></tr></thead><tbody>
+<tr><td class="sym">H</td><td>1,674 · 10<sup>−24</sup></td><td>1,674 · 10<sup>−27</sup></td></tr>
+<tr><td class="sym">C</td><td>1,993 · 10<sup>−23</sup></td><td>1,993 · 10<sup>−26</sup></td></tr>
+<tr><td class="sym">O</td><td>2,657 · 10<sup>−23</sup></td><td>2,657 · 10<sup>−26</sup></td></tr>
+<tr><td class="sym">Na</td><td>3,82 · 10<sup>−23</sup></td><td>3,82 · 10<sup>−26</sup></td></tr>
+<tr><td class="sym">Fe</td><td>9,27 · 10<sup>−23</sup></td><td>9,27 · 10<sup>−26</sup></td></tr></tbody></table>
+<div class="warn" style="margin:0 -14mm 0 0;padding:3mm 19mm 3mm 5mm;font:800 13pt/1.3 var(--disp)"><span class="lbl">Noqulaylik</span>Massalar juda kichik, bu sonlar bilan hisoblash qiyin.</div>
+<h3 class="it" style="margin-top:4mm"><span class="n">03</span><span>Nima uchun A<sub>r</sub> ishlatiladi?</span></h3>
+<div class="z46-steps">
+<div><span class="big">1</span><h4>Yozish qiyin</h4><p>Atomlar massasi juda kichik (1,67 · 10<sup>−27</sup> kg).</p></div>
+<div><span class="big">2</span><h4>Qiyoslash qiyin</h4><p>Massalari juda kichik, ularni solishtirish noqulay.</p></div>
+<div><span class="big">3</span><h4>Hisoblash qulay</h4><p>Shuning uchun kimyoda nisbiy kattalik — A<sub>r</sub> ishlatiladi.</p></div>
+</div>
+</section>
+
+<!-- ============ 48 ============ -->
+<section class="page z46-p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h3 class="it" style="margin-top:0;font-size:24pt"><span class="n">04</span>Massa atom birligi (m.a.b.)</h3>
+<div class="z46-sub">Atom massasini o‘lchash birligi</div>
+<div class="z46-pie">
+<svg viewBox="0 0 100 100"><path class="h" d="M50.00 2.00A48 48 0 0 1 74.00 8.43L57.50 37.01A15 15 0 0 0 50.00 35.00Z"/><path class="" d="M74.00 8.43A48 48 0 0 1 91.57 26.00L62.99 42.50A15 15 0 0 0 57.50 37.01Z"/><path class="" d="M91.57 26.00A48 48 0 0 1 98.00 50.00L65.00 50.00A15 15 0 0 0 62.99 42.50Z"/><path class="" d="M98.00 50.00A48 48 0 0 1 91.57 74.00L62.99 57.50A15 15 0 0 0 65.00 50.00Z"/><path class="" d="M91.57 74.00A48 48 0 0 1 74.00 91.57L57.50 62.99A15 15 0 0 0 62.99 57.50Z"/><path class="" d="M74.00 91.57A48 48 0 0 1 50.00 98.00L50.00 65.00A15 15 0 0 0 57.50 62.99Z"/><path class="" d="M50.00 98.00A48 48 0 0 1 26.00 91.57L42.50 62.99A15 15 0 0 0 50.00 65.00Z"/><path class="" d="M26.00 91.57A48 48 0 0 1 8.43 74.00L37.01 57.50A15 15 0 0 0 42.50 62.99Z"/><path class="" d="M8.43 74.00A48 48 0 0 1 2.00 50.00L35.00 50.00A15 15 0 0 0 37.01 57.50Z"/><path class="" d="M2.00 50.00A48 48 0 0 1 8.43 26.00L37.01 42.50A15 15 0 0 0 35.00 50.00Z"/><path class="" d="M8.43 26.00A48 48 0 0 1 26.00 8.43L42.50 37.01A15 15 0 0 0 37.01 42.50Z"/><path class="" d="M26.00 8.43A48 48 0 0 1 50.00 2.00L50.00 35.00A15 15 0 0 0 42.50 37.01Z"/><circle cx="50" cy="50" r="15" style="fill:var(--c1);stroke:var(--k)"/><text x="50" y="54.4" text-anchor="middle" style="font:800 11px var(--disp);fill:#fff"><tspan font-size="6.4" dy="-3">12</tspan><tspan dy="3">C</tspan></text></svg>
+<div>
+<h4 style="margin-top:0">Massa atom birligi</h4>
+<div class="formula" style="margin:2mm 0 3mm;font-size:16pt;background:var(--c2)">1 m.a.b. = <span class="z46-fr"><i>1</i><i>12</i></span> m(<sup>12</sup>C)</div>
+<p style="margin:0;font:800 11.4pt/1.45 var(--disp)">1 m.a.b = 1,66 · 10<sup>−24</sup> g<br>= 1,66 · 10<sup>−27</sup> kg<br><span style="font:500 9.4pt var(--sans)">(xalqaro belgisi — u, dalton)</span></p>
+</div>
+</div>
+<div class="g2" style="column-gap:8mm;margin-top:7mm;align-items:center">
+<div class="z46-at">
+<h4 style="margin-top:0">Misol: uglerod atomi</h4>
+<svg viewBox="0 0 80 92">
+<circle class="big1" cx="40" cy="18" r="17"/>
+<text text-anchor="middle" style="font:800 6.4px var(--disp);fill:#fff"><tspan x="40" y="17">1 ta</tspan><tspan x="40" y="24">C atomi</tspan></text>
+<text x="40" y="44" text-anchor="middle" style="font:800 12px var(--disp);fill:var(--k)">=</text>
+<g><circle cx="17" cy="50" r="5.8"/><circle cx="31" cy="50" r="5.8"/><circle cx="45" cy="50" r="5.8"/><circle class="h" cx="59" cy="50" r="5.8"/>
+<circle cx="17" cy="64" r="5.8"/><circle cx="31" cy="64" r="5.8"/><circle cx="45" cy="64" r="5.8"/><circle cx="59" cy="64" r="5.8"/>
+<circle cx="17" cy="78" r="5.8"/><circle cx="31" cy="78" r="5.8"/><circle cx="45" cy="78" r="5.8"/><circle cx="59" cy="78" r="5.8"/></g>
+<text x="38" y="91" text-anchor="middle" style="font:700 4.6px var(--sans);fill:var(--ink2)">12 ta bir xil zarracha (12 m.a.b.)</text></svg>
+</div>
+<div>
+<p style="font-size:9.8pt;margin:0 0 3mm">Pushti zarracha — <sup>12</sup>C atomining 1/12 qismi = 1 m.a.b.</p>
+<p style="font:800 10.4pt/1.35 var(--disp);margin:0;word-break:break-all">1 m.a.b. = 0,0000000000 0000000000000166 g <span style="color:var(--c1)">(1,66 · 10<sup>−24</sup> g)</span></p>
+</div>
+</div>
+<div class="g2" style="column-gap:8mm;margin-top:6mm">
+<div>
+<h4 style="margin-top:0;margin-bottom:2.4mm">Massa m.a.b. hisobida</h4>
+<table class="z46-tb"><thead><tr><th>Atom</th><th>Haqiqiy massa</th><th>m.a.b hisobida</th></tr></thead><tbody>
+<tr><td class="sym">H</td><td>1,674 · 10<sup>−24</sup> g</td><td><b>1 m.a.b</b></td></tr>
+<tr><td class="sym">C</td><td>1,993 · 10<sup>−23</sup> g</td><td><b>12 m.a.b</b></td></tr>
+<tr><td class="sym">O</td><td>2,657 · 10<sup>−23</sup> g</td><td><b>16 m.a.b</b></td></tr>
+<tr><td class="sym">Na</td><td>3,82 · 10<sup>−23</sup> g</td><td><b>23 m.a.b</b></td></tr>
+<tr><td class="sym">Fe</td><td>9,27 · 10<sup>−23</sup> g</td><td><b>56 m.a.b</b></td></tr></tbody></table>
+<div class="formula" style="font-size:10.6pt;margin:0">m(atom, m.a.b) = <span class="z46-fr"><i>m(atom), g</i><i>1,66 · 10<sup>−24</sup> g</i></span></div>
+</div>
+<div>
+<h4 style="margin-top:0">Hisoblash misoli</h4>
+<div class="ex" style="margin-top:0"><span class="lbl">Masala</span><div>Ca atomining massasi 40 m.a.b. Uning haqiqiy massasi necha gramm?</div></div>
+<p style="font:700 11pt/1.5 var(--disp);margin:3mm 0">m(Ca) = 40 × 1,66 · 10<sup>−24</sup> g<br>= 6,64 · 10<sup>−23</sup> g</p>
+<div class="key" style="margin-top:0"><span class="lbl">Javob</span>6,64 · 10<sup>−23</sup> g</div>
+<div class="note" style="margin:0"><span class="lbl">Hisoblashga qulay</span>1,66 ≈ <span class="z46-fr"><i>10</i><i>6</i></span>, ya’ni 1 m.a.b. ≈ <span class="z46-fr"><i>10</i><i>6</i></span> · 10<sup>−27</sup> kg.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 49 ============ -->
+<section class="page z46-p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z46-gw"><div class="z46-ghost" style="right:-16mm;top:128mm;font-size:340pt">A<span style="font-size:.5em">r</span></div></div>
+<div class="sect"><div class="num"><small>§</small>1.21</div><h2>Atomning nisbiy massasi</h2><div class="kick">A<sub>r</sub> – nisbiy atom massa</div></div>
+<h3 class="it" style="margin-top:0"><span class="n">01</span>Ta’rifi</h3>
+<div class="def" style="font-size:15.4pt;line-height:1.2;margin-bottom:2mm"><span class="lbl">Ta’rif</span>Element atomi haqiqiy massasining uglerod-12 atomi massasining 1/12 qismidan (1 m.a.b dan) necha marta og‘irligini ko‘rsatuvchi son <span class="term">nisbiy atom massa</span> deyiladi.</div>
+<div class="z46-wide">A<sub>r</sub>(E) = <span class="z46-fr"><i>m(atom E)</i><i>1 m.a.b</i></span> = <span class="z46-fr"><i>m(atom E)</i><i>1/12 · m(<sup>12</sup>C)</i></span></div>
+<div class="g2" style="column-gap:8mm;margin-top:3mm">
+<div>
+<h3 class="it" style="margin-top:0"><span class="n">02</span>Xususiyatlari</h3>
+<ul class="list">
+<li>A<sub>r</sub> — o‘lchamsiz kattalik (birligi yo‘q).</li>
+<li>A<sub>r</sub>(<sup>12</sup>C) = 12 aniq.</li>
+<li>Qiymatlari davriy jadvalda beriladi; hisoblashda odatda butun songacha yaxlitlanadi (Cl — 35,5; Cu — 64).</li>
+<li>Element atomi vodorod atomidan necha marta og‘irligini ham ko‘rsatadi.</li></ul>
+</div>
+<div>
+<h3 class="it" style="margin-top:0"><span class="n">03</span><span>A<sub>r</sub> ni topish formulalari</span></h3>
+<div class="formula" style="margin-top:2mm;background:var(--c2);font-size:15pt">A<sub>r</sub> = <span class="z46-fr"><i>A</i><i>1,66 · 10<sup>−24</sup></i></span></div>
+<p class="c mute" style="margin:2mm 0">yoki</p>
+<div class="formula" style="margin-top:0;background:var(--c2);font-size:15pt">A<sub>r</sub> = A · 6,02 · 10<sup>23</sup></div>
+<p class="z46-sm" style="margin:0">A — atomning haqiqiy massasi (g)</p>
+</div>
+</div>
+<h3 class="it" style="margin-top:3mm"><span class="n">04</span>Misol</h3>
+<div class="ex"><span class="lbl">Masala</span><div>Kislorod atomining absolyut massasi 26,57 · 10<sup>−24</sup> g ga teng bo‘lsa, uning nisbiy atom massasi topilsin.</div></div>
+<div class="ex"><span class="lbl">Yechish</span><div style="font:700 12pt/1.4 var(--disp)">A<sub>r</sub>(O) = 26,57 · 10<sup>−24</sup> g · 6,02 · 10<sup>23</sup> ≈ 16</div></div>
+<div class="key" style="margin-bottom:0"><span class="lbl">Javob</span>A<sub>r</sub>(O) = 16. Demak, kislorod atomi uglerod atomi massasining 1/12 qismidan <b>16 marta og‘ir</b>.</div>
+</section>
+
+<!-- ============ 50 ============ -->
+<section class="page z46-p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h3 class="it" style="margin-top:0;font-size:22pt"><span class="n">05</span><span>Elementlarning A<sub>r</sub> ini solishtirish</span></h3>
+<p>Atomning nisbiy atom massasini aniqlash uchun uning massasini atom massa birligi bilan solishtirish kerak.</p>
+<div class="z46-sc">
+<figure><img src="crops/p46_scaleO.png" alt=""><figcaption>Kislorodning nisbiy atom massasi = 16</figcaption><div class="v"><small>A<sub>r</sub>(O) =</small> 16</div></figure>
+<figure><img src="crops/p46_scaleNa.png" alt=""><figcaption>Natriyning nisbiy atom massasi = 23</figcaption><div class="v"><small>A<sub>r</sub>(Na) =</small> 23</div></figure>
+<figure><img src="crops/p46_scaleN.png" alt=""><figcaption>Azotning nisbiy atom massasi = 14</figcaption><div class="v"><small>A<sub>r</sub>(N) =</small> 14</div></figure>
+</div>
+<h3 class="it" style="margin-top:20mm"><span class="n">06</span>Nisbiy atom massalar va hisoblash</h3>
+<div class="z46-sub">A<sub>r</sub> qiymatlari, M<sub>r</sub> va izotoplar</div>
+<h4 style="margin-top:0">Ba’zi elementlarning nisbiy atom massalari</h4>
+<div class="z46-el7">
+<div><div class="z">H</div><div class="n">vodorod</div><div class="v">1</div></div>
+<div><div class="z">C</div><div class="n">uglerod</div><div class="v">12</div></div>
+<div><div class="z">N</div><div class="n">azot</div><div class="v">14</div></div>
+<div><div class="z">O</div><div class="n">kislorod</div><div class="v">16</div></div>
+<div><div class="z">Na</div><div class="n">natriy</div><div class="v">23</div></div>
+<div><div class="z">Mg</div><div class="n">magniy</div><div class="v">24</div></div>
+<div><div class="z">Al</div><div class="n">alyuminiy</div><div class="v">27</div></div>
+<div><div class="z">S</div><div class="n">oltingugurt</div><div class="v">32</div></div>
+<div class="hl"><div class="z">Cl</div><div class="n">xlor</div><div class="v">35,5</div></div>
+<div><div class="z">K</div><div class="n">kaliy</div><div class="v">39</div></div>
+<div><div class="z">Ca</div><div class="n">kaltsiy</div><div class="v">40</div></div>
+<div><div class="z">Fe</div><div class="n">temir</div><div class="v">56</div></div>
+<div><div class="z">Cu</div><div class="n">mis</div><div class="v">64</div></div>
+<div><div class="z">Zn</div><div class="n">rux</div><div class="v">65</div></div>
+</div>
+<div class="g2" style="column-gap:8mm">
+<div>
+<h4 style="margin-top:0">Haqiqiy massani topish</h4>
+<div class="formula" style="font-size:11.5pt">m(atom) = A<sub>r</sub> × 1,66 · 10<sup>−24</sup> g</div>
+<div class="ex"><span class="lbl">Masala</span><div>Cu atomining haqiqiy massasi.</div></div>
+<p class="c" style="margin:0;font:700 11pt/1.5 var(--disp)">m(Cu) = 64 × 1,66 · 10<sup>−24</sup> g<br>≈ 1,06 · 10<sup>−22</sup> g</p>
+</div>
+<div>
+<h4 style="margin-top:0">Izotoplar bo‘lsa</h4>
+<div class="formula" style="font-size:11.5pt;margin-top:0">A<sub>r</sub> = <span class="z46-fr"><i>(a · A<sub>1</sub>) + (b · A<sub>2</sub>) + ...</i><i>100</i></span></div>
+<p class="z46-sm" style="margin:0 0 1mm">a, b — izotoplarning ulushi (%)<br>A<sub>1</sub>, A<sub>2</sub> — izotoplarning massa sonlari</p>
+<p class="z46-sm" style="margin:0 0 2mm">Cl: <sup>35</sup>Cl — <b style="color:var(--c1)">75%</b>, <sup>37</sup>Cl — <b style="color:var(--c1)">25%</b></p>
+<p class="c" style="margin:0 0 2mm;font:700 11pt/1.3 var(--disp)">A<sub>r</sub> = <span class="z46-fr"><i>75 · 35 + 25 · 37</i><i>100</i></span> = <span class="z46-fr"><i>3550</i><i>100</i></span></p>
+<div class="key" style="margin:0 -14mm 0 0;text-align:center;padding:3mm 14mm 3mm 3mm"><span class="lbl">Natija</span><br>A<sub>r</sub>(Cl) = 35,5</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 51 ============ -->
+<section class="page z46-p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h3 class="it" style="margin-top:0;font-size:24pt"><span class="n">07</span>Atomning moli</h3>
+<div class="z46-sub">Modda miqdori</div>
+<h4 style="margin-top:0">Mol nima?</h4>
+<div class="def" style="margin-top:2mm;font-size:17pt"><span class="lbl">Ta’rif</span><span class="term">Mol</span> — modda miqdorining birligi. 1 mol moddada 6,02 · 10<sup>23</sup> ta zarra (atom, molekula, ion) bo‘ladi.</div>
+<ul class="list">
+<li>Bu son Avogadro doimiysi deyiladi: N<sub>A</sub> = 6,02 · 10<sup>23</sup> mol<sup>−1</sup>.</li>
+<li>1 mol — 0,012 kg (12 g) uglerod-12 dagi atomlar soniga teng zarralar tutuvchi modda miqdori.</li>
+<li>Modda miqdori n harfi bilan belgilanadi, birligi — mol.</li></ul>
+<div class="z46-band" style="margin-top:4mm"><div class="b" style="font-size:36pt">6,02 · 10<sup>23</sup></div><div>ta zarra = <b>1 mol</b></div></div>
+<h4 style="margin-top:4mm">1 mol atomning massasi</h4>
+<div class="z46-mol4">
+<div><div class="z">H</div><div class="t">1 mol H</div><div class="m">1 g</div><div class="s">6,02 · 10<sup>23</sup> ta atom</div></div>
+<div class="a"><div class="z">C</div><div class="t">1 mol C</div><div class="m">12 g</div><div class="s">6,02 · 10<sup>23</sup> ta atom</div></div>
+<div><div class="z">N</div><div class="t">1 mol N</div><div class="m">14 g</div><div class="s">6,02 · 10<sup>23</sup> ta atom</div></div>
+<div class="a"><div class="z">O</div><div class="t">1 mol O</div><div class="m">16 g</div><div class="s">6,02 · 10<sup>23</sup> ta atom</div></div>
+<div class="a"><div class="z">Na</div><div class="t">1 mol Na</div><div class="m">23 g</div><div class="s">6,02 · 10<sup>23</sup> ta atom</div></div>
+<div><div class="z">Al</div><div class="t">1 mol Al</div><div class="m">27 g</div><div class="s">6,02 · 10<sup>23</sup> ta atom</div></div>
+<div class="a"><div class="z">Ca</div><div class="t">1 mol Ca</div><div class="m">40 g</div><div class="s">6,02 · 10<sup>23</sup> ta atom</div></div>
+<div><div class="z">Fe</div><div class="t">1 mol Fe</div><div class="m">56 g</div><div class="s">6,02 · 10<sup>23</sup> ta atom</div></div>
+</div>
+<div class="key"><span class="lbl">Qoida</span>Har qanday atomning 6,02 · 10<sup>23</sup> dona atomi A<sub>r</sub> ga teng massaga (gramm hisobida) ega.</div>
+<h3 class="it" style="margin-top:3mm"><span class="n">08</span>Mol formulalari va masalalar</h3>
+<div class="z46-sub">n, m, M, N va N<sub>A</sub> orasidagi bog‘lanish</div>
+<div class="z46-th" style="margin-top:0">Asosiy formulalar</div>
+<div class="z46-six" style="margin:0">
+<div>n = <span class="z46-fr"><i>m</i><i>M</i></span></div>
+<div>n = <span class="z46-fr"><i>N</i><i>N<sub>A</sub></i></span></div>
+<div>N = n · N<sub>A</sub></div>
+</div>
+</section>
+
+<!-- ============ 52 ============ -->
+<section class="page z46-p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z46-six alt" style="margin-top:0">
+<div>m = n · M</div>
+<div>m = <span class="z46-fr"><i>N</i><i>N<sub>A</sub></i></span> · M</div>
+<div>N = <span class="z46-fr"><i>m</i><i>M</i></span> · N<sub>A</sub></div>
+</div>
+<p style="font:800 13pt/1.3 var(--disp);color:var(--k);margin:4mm 0 5mm;border-left:1.4mm solid var(--c1);padding-left:4mm">Atom uchun molyar massa M (g/mol) son jihatdan A<sub>r</sub> ga teng.</p>
+<div class="z46-th" style="margin-top:2mm">Belgilar</div>
+<div class="z46-leg">
+<div><b>n</b> — modda miqdori (mol)</div>
+<div><b>m</b> — modda massasi (g)</div>
+<div><b>M</b> — molyar massa (g/mol)</div>
+<div><b>A<sub>r</sub></b> — nisbiy atom massa</div>
+<div><b>N</b> — zarralar (atomlar) soni</div>
+<div><b>N<sub>A</sub></b> — Avogadro doimiysi (6,02 · 10<sup>23</sup>)</div>
+</div>
+<div class="g3" style="margin-bottom:10mm">
+<div class="z46-pr"><span class="tag">1-masala</span><p>2 mol Na atomining massasini toping.</p><p class="res">m = n · M = 2 · 23 = 46 g</p></div>
+<div class="z46-pr"><span class="tag">2-masala</span><p>28 g Fe necha mol va necha atom?</p><p class="res">n = 28 : 56 = 0,5 mol<br>N = 0,5 · 6,02 · 10<sup>23</sup> = 3,01 · 10<sup>23</sup></p></div>
+<div class="z46-pr"><span class="tag">3-masala</span><p>3,01 · 10<sup>23</sup> ta C atomining massasi?</p><p class="res">n = 3,01 · 10<sup>23</sup> : 6,02 · 10<sup>23</sup> = 0,5 mol<br>m = 0,5 · 12 = 6 g</p></div>
+</div>
+<div class="sect"><div class="num"><small>§</small>1.22</div><h2>Nisbiy molekulyar massa</h2><div class="kick">Mol, Avogadro soni va haqiqiy massa</div></div>
+<div class="def" style="margin-top:0"><span class="lbl">Ta’rif</span><span class="term">Nisbiy molekulyar massa</span> — modda molekulasi massasining <sup>12</sup>C atomi massasining 1/12 qismiga nisbatan necha marta kattaligi.</div>
+<h3 class="it" style="margin-top:6mm"><span class="n">02</span>Mol va Avogadro soni</h3>
+<p>1 mol — 0,012 kg uglerodagi atomlar soniga teng zarralar tutuvchi modda miqdori; n harfi bilan belgilanadi.</p>
+<div class="z46-three3">
+<div><span class="tag">Massa orqali</span><div class="formula">n = <span class="z46-fr"><i>m</i><i>M</i></span></div></div>
+<div><span class="tag">Gaz hajmi orqali</span><div class="formula">n = <span class="z46-fr"><i>V</i><i>V<sub>m</sub></i></span></div></div>
+<div><span class="tag">Zarralar soni orqali</span><div class="formula">n = <span class="z46-fr"><i>N</i><i>N<sub>A</sub></i></span></div></div>
+</div>
+</section>
+
+<!-- ============ 53 ============ -->
+<section class="page z46-p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h3 class="it" style="margin-top:0"><span class="n">03</span>Avogadro soni</h3>
+<div class="z46-band" style="grid-template-columns:1fr;text-align:center;padding:7mm 14mm 7mm 6mm"><div style="font:800 21pt/1.3 var(--disp);color:#fff">N<sub>A</sub> = <span class="z46-fr" style="color:var(--c2)"><i>12</i><i>19,93·10<sup>−24</sup></i></span> = <span style="color:var(--c2)">6,02·10<sup>23</sup></span></div></div>
+<p>12 g uglerodda 6,02·10<sup>23</sup> ta atom bor; bitta uglerod atomining massasi 19,93·10<sup>−24</sup> g.</p>
+<div class="g2" style="column-gap:7mm;margin-top:5mm">
+<div>
+<h3 class="it" style="margin-top:0;font-size:16pt"><span class="n">04</span>Haqiqiy massa (A)</h3>
+<div class="formula" style="margin-top:2mm;font-size:12pt;background:var(--c2)">A = <span class="z46-fr"><i>M<sub>r</sub></i><i>6,02·10<sup>23</sup></i></span><br>yoki<br>A = M<sub>r</sub>·m.a.b (1,66·10<sup>−24</sup>)</div>
+<p>A — bitta molekulaning haqiqiy massasi (g).</p>
+</div>
+<div>
+<h3 class="it" style="margin-top:0;font-size:16pt"><span class="n">05</span><span>Nisbiy molekulyar massa (M<sub>r</sub>)</span></h3>
+<div class="formula" style="margin-top:2mm;font-size:12pt;background:var(--c2)">M<sub>r</sub> = <span class="z46-fr"><i>A</i><i>1,66·10<sup>−24</sup></i></span><br>yoki<br>M<sub>r</sub> = A·6,02·10<sup>23</sup></div>
+</div>
+</div>
+<h3 class="it" style="margin-top:7mm"><span class="n">06</span>Molekulyar massa va nisbiy molekulyar massa</h3>
+<div class="z46-sub">Farqi, formulalari va misol</div>
+<div class="z46-th" style="margin-top:0">Farqi</div>
+<ul class="list">
+<li>m — bitta molekulaning haqiqiy massasi (kg yoki u).</li>
+<li>M<sub>r</sub> — molekula massasining <sup>12</sup>C atomi massasining 1/12 qismiga nisbati; birliksiz.</li></ul>
+<div class="z46-th">Formulalar</div>
+<div class="formula" style="margin-top:0;font-size:14pt;text-align:left;padding:4mm 6mm">m = M<sub>r</sub>·1,66·10<sup>−27</sup> kg &nbsp;(1 u = 1,66·10<sup>−27</sup> kg)<br>M<sub>r</sub> = <span class="z46-fr"><i>m</i><i>1 u</i></span></div>
+<div class="z46-th">Taqqoslash</div>
+<table class="z46-cmp"><thead><tr><th></th><th>Molekulyar massa (m)</th><th>Nisbiy molekulyar massa (M<sub>r</sub>)</th></tr></thead><tbody>
+<tr><td>Ma’nosi</td><td>bitta molekulaning haqiqiy massasi</td><td>molekula massasining <sup>12</sup>C atomining 1/12 qismiga nisbati</td></tr>
+<tr><td>O‘lchov birligi</td><td>kg yoki u</td><td>birliksiz</td></tr>
+<tr><td>Kattaligi</td><td>juda kichik (2,99·10<sup>−26</sup> kg)</td><td>butun yoki kasr son (18)</td></tr>
+<tr><td>Belgilanishi</td><td>m</td><td>M<sub>r</sub></td></tr>
+<tr><td>Son qiymati</td><td>M<sub>r</sub>·1,66·10<sup>−27</sup> kg</td><td>elementlarning nisbiy atom massalari yig‘indisi</td></tr></tbody></table>
+</section>
+
+<!-- ============ 54 ============ -->
+<section class="page z46-p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h3 class="it" style="margin-top:0"><span class="n">07</span>Nisbiy molekulyar massani hisoblash</h3>
+<div class="z46-sigma"><div class="s">Σ</div><div class="f">M<sub>r</sub> = Σ A<sub>r</sub></div></div>
+<div class="z46-th" style="margin-top:0">Qoida</div>
+<div class="formula" style="margin-top:0;background:var(--c2)">M<sub>r</sub> = Σ ( A<sub>r</sub> · n )<br><span style="font:500 8.6pt var(--sans);color:var(--ink2)">n — shu element atomlarining soni; A<sub>r</sub> — nisbiy atom massa</span></div>
+<ol class="list">
+<li>Formuladagi har bir elementning atomlar sonini aniqlang.</li>
+<li>Davriy jadvaldan A<sub>r</sub> larni yozing (Cl uchun 35,5, qolganlari butun songacha).</li>
+<li>A<sub>r</sub> ni atomlar soniga ko‘paytirib, hammasini qo‘shing.</li></ol>
+<div class="z46-th">Misollar</div>
+<table class="z46-roomy" style="margin-bottom:2mm"><thead><tr><th>Formula</th><th>Hisoblash</th><th>M<sub>r</sub></th></tr></thead><tbody>
+<tr><td class="sym">H<sub>2</sub>O</td><td>2 · 1 + 16</td><td><b>18</b></td></tr>
+<tr><td class="sym">CO<sub>2</sub></td><td>12 + 2 · 16</td><td><b>44</b></td></tr>
+<tr><td class="sym">H<sub>2</sub>SO<sub>4</sub></td><td>2 · 1 + 32 + 4 · 16</td><td><b>98</b></td></tr>
+<tr><td class="sym">Ca(OH)<sub>2</sub></td><td>40 + 2 · (16 + 1)</td><td><b>74</b></td></tr>
+<tr><td class="sym">NaCl</td><td>23 + 35,5</td><td><b>58,5</b></td></tr>
+<tr><td class="sym">Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></td><td>2 · 27 + 3 · (32 + 4 · 16)</td><td><b>342</b></td></tr>
+<tr><td class="sym">CuSO<sub>4</sub> · 5H<sub>2</sub>O</td><td>64 + 32 + 4 · 16 + 5 · (2 · 1 + 16)</td><td><b>250</b></td></tr></tbody></table>
+<div class="note"><span class="lbl">Eslatma</span>Qavs tashqarisidagi indeks qavs ichidagi barcha atomlarga ko‘paytiriladi.</div>
+<div class="sect" style="margin-top:4mm"><div class="num"><small>§</small>1.23</div><h2>Molyar massa</h2><div class="kick">Modda miqdori va massa orasidagi bog‘lanish</div></div>
+<h3 class="it" style="margin-top:0"><span class="n">01</span>Molyar massa (M)</h3>
+<div class="z46-big-mol"><span class="l">Ta’rif</span><div class="t"><span class="term" style="background:var(--k);color:var(--c2)">Molyar massa</span> — 1 mol moddaning massasi. Birligi: <u>g/mol</u></div></div>
+</section>

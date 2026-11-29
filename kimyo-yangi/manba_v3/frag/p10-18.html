@@ -1,0 +1,337 @@
+<style>
+.z10-ghost{position:absolute;font:800 300pt/.8 var(--disp);letter-spacing:-.07em;color:var(--t1);z-index:0;pointer-events:none;white-space:nowrap}
+.z10-gw{position:absolute;left:0;top:0;width:210mm;height:297mm;overflow:hidden;z-index:0}
+.page.z10p>*:not(.z10-gw):not(.rn):not(.rv):not(.rp){position:relative;z-index:1}
+.z10-sym{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.2mm solid var(--k);margin:0 0 3mm}
+.z10-sym div{padding:2mm 0 0;font:700 8pt/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.z10-sym b{display:block;font:800 46pt/.95 var(--disp);letter-spacing:-.04em;color:var(--c1);text-transform:none}
+.z10-sym div:nth-child(2) b{color:var(--k)}.z10-sym div:nth-child(4) b{color:var(--k)}
+.z10-band{margin:0 -14mm 0 0;padding:5mm 14mm 4mm 0;background:var(--c2);display:grid;grid-template-columns:repeat(5,1fr);column-gap:3mm;align-items:end}
+.z10-band figure{text-align:center}
+.z10-band img{display:block;margin:0 auto;width:100%;max-height:25mm;object-fit:contain}
+.z10-band figure:nth-child(odd) img{transform:rotate(-2.5deg)}.z10-band figure:nth-child(even) img{transform:rotate(2deg)}
+.z10-band figcaption,.z10-dk figcaption{font:700 7.4pt/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--k);margin-top:2.4mm}
+.z10-mod{display:grid;grid-template-columns:repeat(3,1fr);column-gap:6mm;align-items:end;padding:5mm 0 0;margin-bottom:0}
+.z10-mod figure{text-align:center}.z10-mod img{display:block;margin:0 auto;height:36mm;max-width:100%;object-fit:contain}
+.z10-mod figcaption{font:800 10pt/1.2 var(--disp);color:var(--c1);margin-top:1.6mm}
+.z10-dk{margin:0 -14mm 0 0;padding:5mm 14mm 5mm 5mm;background:var(--k);color:#fff;display:grid;grid-template-columns:1fr 1.15fr 1.15fr;column-gap:5mm;align-items:end}
+.z10-dk figure{text-align:center}.z10-dk img{display:block;margin:0 auto;width:100%;max-height:64mm;object-fit:contain}
+.z10-dk figcaption{color:var(--c2)}
+.z10-h3b{display:flex;align-items:baseline;gap:3mm;margin:6mm 0 3mm}
+.z10-h3b h3{margin:0}
+.z10-h1{font:800 34pt/.94 var(--disp);letter-spacing:-.04em;color:var(--k);margin:0 0 6mm}
+.z10-h1 u{text-decoration:none;background:var(--c2);padding:0 2mm;margin-left:-2mm}
+.z10-ph{display:grid;grid-template-columns:repeat(3,1fr);column-gap:4mm;margin-bottom:0}
+.z10-ph .cap{display:inline-block;font:800 15pt/1 var(--disp);color:#fff;background:var(--k);padding:1.6mm 4mm;margin-bottom:3mm;letter-spacing:-.01em}
+.z10-ph .ph{height:62mm;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2mm}
+.z10-ph .ph img{max-width:92%;max-height:58mm;object-fit:contain}
+.z10-ph .dg{height:30mm;display:flex;align-items:center;justify-content:center;margin-top:3mm;border-top:.3mm solid var(--k)}
+.z10-ph .dg img{max-height:28mm;max-width:100%;object-fit:contain}
+.z10-ph figcaption{font:700 6.8pt/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-align:center;margin-top:1.4mm}
+.z10-gr{margin:0 -14mm 0 0;padding:6mm 14mm 6mm 5mm;background:var(--k);color:#fff}
+.z10-gr .t{font:800 26pt/1 var(--disp);letter-spacing:-.03em;color:var(--c2);margin-bottom:4mm}
+.z10-gr .imgs{display:grid;grid-template-columns:repeat(4,1fr);column-gap:3mm;align-items:end;margin-bottom:3mm}
+.z10-gr .imgs figure{text-align:center}
+.z10-gr .imgs img{display:block;margin:0 auto 1.6mm;height:38mm;max-width:100%;object-fit:contain}
+.z10-gr .imgs .wh{background:#fff;padding:1.6mm}
+.z10-gr .imgs .wh img{height:35mm;margin:0 auto}
+.z10-gr figcaption{font:700 6.8pt/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.z10-gr .tx{font-size:10.6pt;line-height:1.5}
+.z10-gr .tx b{color:var(--c2)}
+.z10-ab{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;margin:0 0 3mm}
+.z10-ab .it{display:grid;grid-template-columns:9mm 1fr;border-top:.3mm solid var(--k);padding:2.6mm 0 3mm}
+.z10-ab .it .nn{font:800 20pt/1 var(--disp);color:var(--c1);letter-spacing:-.04em}
+.z10-ab .it b{display:block;font:800 11.4pt/1.2 var(--disp);color:var(--k);margin-bottom:.8mm}
+.z10-ab .it span{font-size:9.8pt;line-height:1.4}
+.z10-bl{margin:7mm -14mm 0 0;padding:6mm 14mm 5mm 5mm;background:var(--k);color:#fff}
+.z10-bl .lt{font:800 56pt/.8 var(--disp);color:var(--c2);letter-spacing:-.05em}
+.z10-bl .lh{font:800 28pt/1 var(--disp);letter-spacing:-.03em;margin:0 0 3mm}
+.z10-bl .def{border-top:0;color:#fff;padding:0;font-size:15pt;margin:0 0 4mm}
+.z10-bl .def b{color:var(--k);background:var(--c2)}
+.z10-bl .def .lbl{color:var(--c2)}
+.z10-bl .ab .it{border-top:.3mm solid rgba(255,255,255,.5)}
+.z10-bl .ab .it .nn{color:var(--c2)}.z10-bl .ab .it b{color:#fff}
+.z10-hd{display:block;background:var(--k);color:#fff;font:800 13pt/1 var(--disp);padding:2.6mm 3.4mm;letter-spacing:-.01em}
+.z10-hd.b{background:var(--c1)}
+.z10-ex{display:grid;grid-template-rows:repeat(var(--n),1fr);height:var(--hh)}
+.z10-ex2{display:grid;grid-template-columns:7mm 1fr 30mm;column-gap:2.4mm;align-items:center;border-bottom:.15mm solid var(--rule);font:500 9pt/1.35 var(--sans)}
+.z10-ex2 .k{font:800 15pt/1 var(--disp);color:var(--c1)}
+.z10-ex2 img{display:block;margin:0 auto;max-width:100%;max-height:var(--ih,15mm)}
+.z10-eh{margin:6mm -14mm 0 0;padding:5mm 14mm 5mm 5mm;background:var(--c2);color:var(--k)}
+.z10-eh .sect{margin:0 0 3mm}.z10-eh .sect::after{background:var(--k)}
+.z10-eh .sect .num{color:var(--k)}
+.z10-eh .def{border-top:0;padding:0;margin:0;font-size:15pt;line-height:1.2}
+.z10-eh .def b{background:var(--k);color:var(--c2)}
+.z10-eh .def .lbl{color:var(--k)}
+.z10-wat{display:grid;grid-template-columns:1fr 50mm;column-gap:6mm;align-items:center;margin-bottom:4mm}
+.z10-wat .def{font-size:17pt;line-height:1.12;margin:0;padding-top:4mm}
+.z10-wat .bub{position:relative;height:50mm}
+.z10-wat .bub .circ{position:absolute;inset:0}
+.z10-wat .bub img{position:absolute;left:4mm;top:8mm;width:42mm}
+.z10-labs{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;margin:-1mm 0 5mm}
+.z10-labs div{font:500 8.6pt/1.3 var(--sans);border-top:.5mm solid var(--k);padding-top:1.6mm}
+.z10-labs b{color:var(--c1);font-weight:800}
+.z10-tree .top{display:block;width:70mm;margin:0 auto;background:var(--k);color:#fff;text-align:center;font:800 14pt/1 var(--disp);padding:3mm 0;letter-spacing:-.01em}
+.z10-tree .ln{width:.5mm;height:5mm;background:var(--k);margin:0 auto}
+.z10-tree .nds{display:grid;grid-template-columns:repeat(4,1fr);column-gap:2mm;border-top:.5mm solid var(--k);margin:0 12.5%}
+.z10-tree .nd{position:relative;padding:4mm 1mm 3mm;text-align:center;font:800 12pt/1.1 var(--disp);color:var(--k);background:var(--t1);margin-top:0}
+.z10-tree .nd:nth-child(1){background:var(--c2)}
+.z10-tree .nd::before{content:"";position:absolute;left:50%;top:-.3mm;width:.5mm;height:3mm;background:var(--k);margin-top:-.0mm}
+.z10-tree .nd small{display:block;margin-top:1.4mm;font:500 8.2pt/1.2 var(--sans);color:var(--ink2)}
+.z10-bin{display:grid;grid-template-columns:58mm 1fr;column-gap:8mm;align-items:start}
+.z10-bin table{margin:0}.z10-bin td{padding:1.1mm 2.2mm}
+.z10-plus{font:800 64pt/.85 var(--disp);color:var(--c1);letter-spacing:-.05em;margin:0 0 3mm}
+.z10-plus i{font-style:normal;color:var(--k)}
+.z10-bin .ex{display:block;margin:0;font:500 9.6pt/1.62 var(--sans)}
+.z10-bin .ex .lbl{display:block;margin-bottom:1.6mm}
+.z10-g8{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;margin:0 0 2mm}
+.z10-bb{padding:4mm 0 4.6mm;border-top:.3mm solid var(--k)}
+.z10-bb .h{font:800 17pt/1 var(--disp);letter-spacing:-.03em;color:var(--c1);margin-bottom:1.4mm}
+.z10-bb .t{font:500 8.8pt/1.38 var(--sans);color:var(--ink2)}
+.z10-bb .t i{display:block;font-style:normal;color:var(--k);margin-top:1.2mm;background:var(--t1);padding:1.2mm 2mm}
+.z10-bb .t i em{font-style:normal;font-weight:800;color:var(--c1);letter-spacing:.14em;text-transform:uppercase;font-size:6.6pt;margin-right:1.6mm}
+.z10-bb.hot .h{color:var(--k)}.z10-bb.hot .t i{background:var(--c2)}
+.z10-sub{font:700 7.4pt/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin:-2mm 0 4mm}
+.z10-saf{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;row-gap:5mm;margin:0 0 5mm}
+.z10-saf .s{border-top:1.2mm solid var(--k);padding-top:2.4mm;font-size:10.6pt;line-height:1.5}
+.z10-saf .s .nn{display:block;font:800 40pt/.85 var(--disp);color:var(--c1);letter-spacing:-.05em;margin-bottom:2mm}
+.z10-sh{display:grid;grid-template-columns:repeat(3,1fr);column-gap:6mm;align-items:end}
+.z10-sh figure{text-align:center}
+.z10-sh .sh{height:62mm;display:flex;align-items:flex-end;justify-content:center;padding:0 0 4mm}
+.z10-sh .sh img{max-width:84%;max-height:50mm;object-fit:contain}
+.z10-sh figcaption{font:700 7.2pt/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-top:2mm;color:var(--k)}
+.z10-side{display:grid;grid-template-columns:1fr 50mm;column-gap:7mm;margin-bottom:3mm;align-items:start}
+.z10-side img{display:block;width:50mm}
+.z10-side figcaption{font:700 6.8pt/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-top:2mm}
+.z10-tape{margin:4mm -14mm 6mm -4mm;background:var(--c2);transform:rotate(-2deg);padding:5mm 18mm 4mm 4mm;display:grid;grid-template-columns:repeat(3,1fr);column-gap:6mm;align-items:end;position:relative}
+.z10-tape figure{text-align:center}.z10-tape img{display:block;margin:0 auto;height:30mm;max-width:100%;object-fit:contain}
+.z10-tape figcaption{font:800 9pt/1.2 var(--disp);color:var(--k);margin-top:1.6mm}
+.z10-dkl{margin:0 -14mm 0 0;padding:6mm 14mm 5mm 5mm;background:var(--k);color:#fff}
+.z10-dkl ol.list li::before{background:var(--c2);color:var(--k)}
+.z10-dkl h3.it{color:#fff;margin-top:0}.z10-dkl h3.it .n{color:var(--c2)}
+.z10-acid{display:grid;grid-template-columns:1fr 1fr .8fr;column-gap:5mm;align-items:end;margin:0 0 5mm}
+.z10-acid figure{text-align:center}.z10-acid img{display:block;margin:0 auto;max-width:100%;max-height:86mm;object-fit:contain}
+.z10-acid figcaption{font:700 7.2pt/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-top:2.2mm;color:var(--k)}
+.z10-acid .ok figcaption{background:var(--c2);padding:1.4mm 1mm}
+.z10-acid .no figcaption{background:var(--k);color:#fff;padding:1.4mm 1mm}
+.z10-fin{margin:10mm -14mm 0 0;background:var(--c2);padding:8mm 14mm 8mm 5mm;display:grid;grid-template-columns:1fr 1.15fr;column-gap:6mm;align-items:end}
+.z10-fin figure{text-align:center}.z10-fin img{display:block;margin:0 auto;width:100%;max-height:100mm;object-fit:contain}
+.z10-fin figcaption{font:800 9pt/1.2 var(--disp);color:var(--k);margin-top:2mm}
+.z10-nb{margin-top:0}
+</style>
+
+<!-- 10 -->
+<section class="page z10p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z10-gw"><div class="z10-ghost" style="right:-34mm;top:96mm;font-size:420pt">S</div></div>
+<h3 class="it" style="margin-top:0"><span class="n">02</span>Davriy sistemaning IV, V va VI guruh elementlari</h3>
+<div class="def" style="margin-top:0"><span class="lbl">Allotropiya</span>Allotropiya asosan IV, V va VI guruh <b>elementlarida</b> uchraydi:</div>
+<div class="z10-sym"><div><b>C</b>uglerod</div><div><b>O</b>kislorod</div><div><b>S</b>oltingugurt</div><div><b>P</b>fosfor</div></div>
+
+<h3 class="it" style="margin-top:3mm"><span class="n">03</span>Uglerod modifikatsiyalari</h3>
+<div class="z10-band">
+<figure><img src="st/n10_10_karbin.png"><figcaption>karbin</figcaption></figure>
+<figure><img src="st/n10_10_amorf.png"><figcaption>amorf ko‘mir</figcaption></figure>
+<figure><img src="st/n10_10_olmos.png"><figcaption>olmos</figcaption></figure>
+<figure><img src="st/n10_10_grafit.png"><figcaption>grafit</figcaption></figure>
+<figure><img src="crops/p10_10_fulleren.png" style="mix-blend-mode:multiply"><figcaption>fulleren</figcaption></figure></div>
+<div class="z10-mod">
+<figure><img src="crops/p10_10_grafitS.png"><figcaption>Grafit</figcaption></figure>
+<figure><img src="crops/p10_10_olmosS.png"><figcaption>Olmos</figcaption></figure>
+<figure><img src="crops/p10_10_fullerenS.png"><figcaption>Fulleren (C<sub>60</sub>)</figcaption></figure></div>
+
+<h3 class="it" style="margin-top:6mm"><span class="n">04</span>Oltingugurt modifikatsiyalari</h3>
+<div class="z10-dk">
+<figure><img src="st/n10_10_rombik.png"><figcaption>rombik S<sub>8</sub></figcaption></figure>
+<figure><img src="st/n10_10_monoklinik.png"><figcaption>monoklinik (tojsimon) S<sub>8</sub></figcaption></figure>
+<figure><img src="st/n10_10_plastik.png"><figcaption>plastik S<sub>n</sub></figcaption></figure></div>
+</section>
+
+<!-- 11 -->
+<section class="page z10p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z10-gw"><div class="z10-ghost" style="right:-30mm;top:-6mm;font-size:420pt;color:var(--c3);opacity:.45">P</div></div>
+<h2 class="z10-h1">Uglerod va fosforning <u>allotrop</u> modifikatsiyalari</h2>
+<h3 class="it" style="margin-top:0"><span class="n">01</span>Fosforning allotrop modifikatsiyalari</h3>
+<div class="z10-ph">
+<div><span class="cap">oq</span><div class="ph"><img src="st/n10_11_oq.png"></div><figcaption>oq fosfor</figcaption><div class="dg"><img src="crops/p10_11_mFosfor.png"></div><figcaption>molekulyar tuzilish</figcaption></div>
+<div><span class="cap">qora</span><div class="ph"><img src="st/n10_11_qora.png"></div><figcaption>qora fosfor</figcaption><div class="dg"><img src="crops/p10_11_qFosforM.png"></div><figcaption>atomar tuzilish</figcaption></div>
+<div><span class="cap">qizil</span><div class="ph"><img src="st/n10_11_qizil.png"></div><figcaption>qizil fosfor</figcaption><div class="dg"><img src="crops/p10_11_qizM.png"></div><figcaption>(qora va qizil)</figcaption></div></div>
+
+<div class="z10-gr" style="margin-top:8mm">
+<div class="t">Hayotda kimyo: grafit</div>
+<h3 class="it" style="margin:0 0 3mm;color:#fff"><span class="n" style="color:var(--c2)">01</span>Grafit — qalam o'zagi</h3>
+<div class="imgs">
+<figure><div class="wh"><img src="crops/p10_11_qalam.png"></div><figcaption>grafitli qalam</figcaption></figure>
+<figure><img src="st/n10_11_grafit.png"><figcaption>grafit</figcaption></figure>
+<figure><div class="wh"><img src="crops/p10_11_panjara.png"></div><figcaption>kristall panjara</figcaption></figure>
+<figure><img src="st/n10_11_tabiiy.png"><figcaption>tabiiy grafit</figcaption></figure></div>
+<div class="tx"><b>Eslatma.</b> Qalamning «o'zagi» grafit — uglerodning allotropik shakllaridan biri. Grafitda uglerod atomlari qatlamlar hosil qiladi; qatlamlar bir-biriga nisbatan oson sirpanadi, shu sababli qalam qog'ozda iz qoldiradi.</div></div>
+</section>
+
+<!-- 12 -->
+<section class="page z10p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z10-gw"><div class="z10-ghost" style="right:-26mm;top:132mm;font-size:520pt;color:var(--t1)">Z</div></div>
+<h2 class="plain">Oddiy modda va kimyoviy elementga xos xususiyatlar</h2>
+<div class="kick" style="margin-bottom:2mm">A · Oddiy modda</div>
+<div class="def" style="font-size:20pt;line-height:1.12;margin-top:0"><span class="lbl">Ta’rif</span>Bir xil turdagi atomlardan tashkil topgan modda <b>oddiy modda</b> deyiladi.</div>
+<h4 style="margin-top:2mm">Xos xususiyatlari</h4>
+<div class="z10-ab">
+<div class="it"><span class="nn">1</span><div><b>Zichlik</b><span>1 sm<sup>3</sup> hajmdagi moddaning massasi.</span></div></div>
+<div class="it"><span class="nn">2</span><div><b>Rang</b><span>moddaning ko'rinadigan rangi (oq, sariq, kulrang va h.k.).</span></div></div>
+<div class="it"><span class="nn">3</span><div><b>Suyuqlanish va qaynash temperaturasi</b><span>suyuqlikka aylanish va qaynash harorati (°C).</span></div></div>
+<div class="it"><span class="nn">4</span><div><b>Agregat holati</b><span>qattiq, suyuq yoki gaz.</span></div></div>
+<div class="it"><span class="nn">5</span><div><b>Eruvchanligi</b><span>suvda va boshqa erituvchilarda erish xususiyati.</span></div></div>
+<div class="it"><span class="nn">6</span><div><b>Allotropik shakli</b><span>bir elementning turli tuzilishli oddiy moddalari (masalan, C – olmos, grafit).</span></div></div></div>
+
+<div class="z10-bl">
+<div class="kick" style="color:var(--c2);margin-bottom:2mm">B · Kimyoviy element</div>
+<div class="def"><span class="lbl">Ta’rif</span>Bir xil yadro zaryadiga (Z) ega atomlarning muayyan turi <b>kimyoviy element</b> deyiladi.</div>
+<h4 style="color:var(--c2);margin-top:0">Xos xususiyatlari</h4>
+<div class="z10-ab ab" style="margin:0">
+<div class="it"><span class="nn">1</span><div><b>Davriy sistemadagi o'rni, tartib raqami (Z)</b><span>elementning davriy sistemadagi joyi va tartib raqami.</span></div></div>
+<div class="it"><span class="nn">2</span><div><b>Yadro zaryadi</b><span>atom yadrosining zaryadi, +Z ga teng.</span></div></div>
+<div class="it"><span class="nn">3</span><div><b>Atom massasi</b><span>element atomining nisbiy atom massasi (A<sub>r</sub>).</span></div></div>
+<div class="it"><span class="nn">4</span><div><b>Izotopi</b><span>bir elementning turli massali atomlari.</span></div></div>
+<div class="it"><span class="nn">5</span><div><b>Elektron qavati</b><span>atomdagi elektronlar taqsimoti (elektron konfiguratsiyasi).</span></div></div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="page z10p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="g2" style="column-gap:7mm;margin-bottom:0">
+<div><span class="z10-hd">Oddiy moddalarga misollar</span>
+<div class="z10-ex" style="--n:9;--hh:164mm">
+<div class="z10-ex2"><span class="k">1</span><span>Baliq suvdagi O<sub>2</sub> bilan nafas oladi.</span><img src="crops/p10_13_l1.png"></div>
+<div class="z10-ex2"><span class="k">2</span><span>Ko‘pchilik tirik organizmlar O<sub>2</sub> bilan nafas oladi.</span><img src="crops/p10_13_l2.png"></div>
+<div class="z10-ex2"><span class="k">3</span><span>Havoda O<sub>2</sub> mavjud.</span><img src="crops/p10_13_l3.png"></div>
+<div class="z10-ex2"><span class="k">4</span><span>Gazometrda O<sub>2</sub> to‘planib olinadi.</span><img src="crops/p10_13_l4.png"></div>
+<div class="z10-ex2"><span class="k">5</span><span>KMnO<sub>4</sub> ni parchalab O<sub>2</sub> olamiz.</span><img src="crops/p10_13_l5.png"></div>
+<div class="z10-ex2"><span class="k">6</span><span>Fe suvda yomon eriydi.</span><img src="crops/p10_13_l6.png"></div>
+<div class="z10-ex2"><span class="k">7</span><span>O<sub>2</sub> suvda yomon eriydi.</span><img src="crops/p10_13_l7.png"></div>
+<div class="z10-ex2"><span class="k">8</span><span>P<sub>4</sub>, 4 ta atomdan tashkil topgan tetraedr shaklini hosil qiladi.</span><img src="crops/p10_13_l8.png"></div>
+<div class="z10-ex2"><span class="k">9</span><span>P<sub>4</sub> bug‘ining havoga nisbatan zichligi 4,28 ga teng.</span><span></span></div>
+</div></div>
+<div><span class="z10-hd b">Elementga misollar</span>
+<div class="z10-ex" style="--n:6;--hh:164mm;--ih:21mm">
+<div class="z10-ex2"><span class="k">1</span><span>B yadro zaryadi +5 ga teng.</span><img src="crops/p10_13_r1.png"></div>
+<div class="z10-ex2"><span class="k">2</span><span>C davriy sistemada 2-davrning 4-guruhida joylashgan.<br>2-davr<br>4-guruh</span><img src="crops/p10_13_r2.png"></div>
+<div class="z10-ex2"><span class="k">3</span><span>O atomida 8 ta elektron bor.</span><img src="crops/p10_13_r3.png"></div>
+<div class="z10-ex2"><span class="k">4</span><span>Xlorofilda Mg bor.</span><img src="crops/p10_13_r4.png"></div>
+<div class="z10-ex2"><span class="k">5</span><span>Simob(II) oksidida (HgO) kislorod elementi bor.</span><div class="c"><img src="crops/p10_13_r5.png" style="max-height:15mm"><div style="font:italic 800 9pt/1.2 var(--disp);color:var(--c1)">HgO</div></div></div>
+<div class="z10-ex2"><span class="k">6</span><span>Tirik organizmlarda Ca va C bor.</span><img src="crops/p10_13_r6.png"></div>
+</div></div></div>
+
+<div class="z10-eh">
+<div class="sect"><div class="num"><small>§</small>1.8</div><h2>Murakkab moddalar</h2></div>
+<div class="def"><span class="lbl">Ta’rif</span>Har xil kimyoviy element atomlaridan tashkil topgan moddalar <b>murakkab moddalar</b> deyiladi. Masalan: CO, CO<sub>2</sub>, NH<sub>3</sub>, HNO<sub>3</sub> ...</div></div>
+</section>
+
+<!-- 14 -->
+<section class="page z10p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z10-gw"><div class="z10-ghost" style="right:-14mm;top:108mm;font-size:300pt;color:var(--t1)">AB</div></div>
+<div class="z10-wat">
+<div class="def"><b>Suv</b> – murakkab modda. U har xil atomlardan tashkil topgan.</div>
+<div class="bub"><div class="circ bg2"></div><img src="st/n10_14_suv.png"></div></div>
+<div class="z10-labs"><div><b>kislorod</b> atomi</div><div><b>vodorod</b> atomi (2 ta)</div></div>
+
+<div class="z10-tree"><span class="top">Murakkab moddalar</span><div class="ln"></div>
+<div class="nds">
+<div class="nd">Oksidlar<small>Na<sub>2</sub>O, CO<sub>2</sub></small></div>
+<div class="nd">Asoslar<small>NaOH, Ca(OH)<sub>2</sub></small></div>
+<div class="nd">Kislotalar<small>HCl, H<sub>2</sub>SO<sub>4</sub></small></div>
+<div class="nd">Tuzlar<small>NaCl, CaCO<sub>3</sub></small></div></div></div>
+
+<div class="sect" style="margin-top:5mm"><div class="num"><small>§</small>1.9</div><h2>Binar birikmalar</h2></div>
+<div class="def" style="margin-top:0"><span class="lbl">Ta’rif</span>– ikki kimyoviy elementdan tashkil topgan kimyoviy moddalar.</div>
+<h3 class="it" style="margin-top:4mm"><span class="n">01</span>Binar birikmalarning nomlanishi</h3>
+<div class="z10-bin">
+<table><thead><tr><th>element</th><th>o'zak</th></tr></thead><tbody>
+<tr><td class="sym">H</td><td>–gidr–</td></tr><tr><td class="sym">C</td><td>–karb–</td></tr><tr><td class="sym">N</td><td>–nitr–</td></tr><tr><td class="sym">O</td><td>–oks–</td></tr><tr><td class="sym">F</td><td>–ftor–</td></tr><tr><td class="sym">Si</td><td>–silits–</td></tr><tr><td class="sym">P</td><td>–fosf–</td></tr><tr><td class="sym">S</td><td>–sulf–</td></tr><tr><td class="sym">Cl</td><td>–xlor–</td></tr><tr><td class="sym">Br</td><td>–brom–</td></tr><tr><td class="sym">I</td><td>–yod–</td></tr></tbody></table>
+<div>
+<div class="z10-plus"><i>+</i> ID</div>
+<div class="ex"><span class="lbl">Masalan,</span>
+KCl – kaliy xlorid<br>CaS – kalsiy sulfid<br>Mg<sub>3</sub>N<sub>2</sub> – magniy nitrid<br>Al<sub>4</sub>C<sub>3</sub> – alyuminiy karbid<br>FeO – temir (II) oksid<br>Mg<sub>3</sub>P<sub>2</sub> – magniy fosfid<br>NaF – natriy ftorid<br>BaI<sub>2</sub> – bariy yodid<br>Cl<sub>2</sub>O<sub>7</sub> – xlor (VII) oksid<br>LiBr – litiy bromid</div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="page z10p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z10-gw"><div class="z10-ghost" style="right:-20mm;top:150mm;font-size:420pt;color:var(--t1)">E</div></div>
+<h3 class="it" style="margin-top:0"><span class="n">02</span>Ba'zi binar birikmalar</h3>
+<div class="z10-g8">
+<div class="z10-bb"><div class="h">Gidridlar</div><div class="t">Biri H bo'lgan 2 xil element atomidan tashkil topgan birikmalarga aytiladi.<i><em>Masalan</em>NaH, CaH<sub>2</sub>, AlH<sub>3</sub>, KH, LiH — vodorod −1 oksidlanish darajasida</i></div></div>
+<div class="z10-bb"><div class="h">Ftoridlar</div><div class="t">Biri F bo'lgan 2 xil element atomidan tashkil topgan birikmalarga aytiladi.<i><em>Masalan</em>NaF, KF, CaF<sub>2</sub>, MgF<sub>2</sub>, AlF<sub>3</sub> — plavik kislota tuzlari</i></div></div>
+<div class="z10-bb"><div class="h">Sulfidlar</div><div class="t">Biri S bo'lgan 2 xil element atomidan tashkil topgan birikmalarga aytiladi.<i><em>Masalan</em>Na<sub>2</sub>S, K<sub>2</sub>S, CaS, FeS, Al<sub>2</sub>S<sub>3</sub> — vodorod sulfid kislota tuzlari</i></div></div>
+<div class="z10-bb"><div class="h">Xloridlar</div><div class="t">Biri Cl bo'lgan 2 xil element atomidan tashkil topgan birikmalarga aytiladi.<i><em>Masalan</em>NaCl, KCl, CaCl<sub>2</sub>, AlCl<sub>3</sub>, LiCl — xlorid kislota tuzlari</i></div></div>
+<div class="z10-bb hot"><div class="h">Oksidlar</div><div class="t">Biri O bo'lgan 2 xil element atomidan tashkil topgan birikmalarga aytiladi.<i><em>Masalan</em>Na<sub>2</sub>O, CaO, Al<sub>2</sub>O<sub>3</sub>, K<sub>2</sub>O, CO<sub>2</sub></i></div></div>
+<div class="z10-bb"><div class="h">Nitridlar</div><div class="t">Biri N bo'lgan 2 xil element atomidan tashkil topgan birikmalarga aytiladi.<i><em>Masalan</em>Na<sub>3</sub>N, Ca<sub>3</sub>N<sub>2</sub>, Mg<sub>3</sub>N<sub>2</sub>, AlN, Li<sub>3</sub>N</i></div></div>
+<div class="z10-bb"><div class="h">Fosfidlar</div><div class="t">Biri P bo'lgan 2 xil element atomidan tashkil topgan birikmalarga aytiladi.<i><em>Masalan</em>Na<sub>3</sub>P, Ca<sub>3</sub>P<sub>2</sub>, Mg<sub>3</sub>P<sub>2</sub>, AlP, Zn<sub>3</sub>P<sub>2</sub></i></div></div>
+<div class="z10-bb"><div class="h">Karbidlar</div><div class="t">Biri C bo'lgan 2 xil element atomidan tashkil topgan birikmalarga aytiladi.<i><em>Masalan</em>CaC<sub>2</sub>, Al<sub>4</sub>C<sub>3</sub>, SiC, Fe<sub>3</sub>C, Be<sub>2</sub>C</i></div></div></div>
+
+<h2 class="z10-h1" style="margin-top:11mm;margin-bottom:3mm;font-size:32pt">Yuqori oksid va <u>vodorodli</u> birikma</h2>
+<div class="z10-sub">E — IV–VII A guruh metallmas elementi</div>
+<h3 class="it" style="margin-top:0"><span class="n">01</span>Guruh bo'yicha formulalar</h3>
+<table style="font-size:10pt"><thead><tr><th>Guruh</th><th>Yuqori oksid</th><th>Vodorodli birikma</th><th>Misol</th></tr></thead><tbody>
+<tr><td class="sym">IV A</td><td>EO<sub>2</sub></td><td>EH<sub>4</sub></td><td>CO<sub>2</sub>, CH<sub>4</sub></td></tr>
+<tr><td class="sym">V A</td><td>E<sub>2</sub>O<sub>5</sub></td><td>EH<sub>3</sub></td><td>P<sub>2</sub>O<sub>5</sub>, PH<sub>3</sub></td></tr>
+<tr><td class="sym">VI A</td><td>EO<sub>3</sub></td><td>H<sub>2</sub>E</td><td>SO<sub>3</sub>, H<sub>2</sub>S</td></tr>
+<tr><td class="sym">VII A</td><td>E<sub>2</sub>O<sub>7</sub></td><td>HE</td><td>Cl<sub>2</sub>O<sub>7</sub>, HCl</td></tr></tbody></table>
+<div class="rule" style="margin-bottom:0"><span class="lbl">Qoida</span>Yuqori oksidda valentlik = guruh raqami; vodorodli birikmada valentlik = 8 − guruh raqami.</div>
+</section>
+
+<!-- 16 -->
+<section class="page z10p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="sect"><div class="num"><small>§</small>1.10</div><h2>Kimyo laboratoriyasida xavfsizlik qoidalari</h2></div>
+<div class="warn" style="margin:0 -14mm 6mm 0;padding:5mm 14mm 5mm 5mm;font-size:10.6pt;line-height:1.5"><span class="lbl">Eslatma</span>Kimyo laboratoriyasida tajriba o‘tkazishda xavfsizlik qoidalariga qat’iy rioya qilish zarur. Har qanday tajriba o‘qituvchining ruxsati va nazorati ostida, ish tartibi to‘liq tushunilgandan hamda asboblar to‘g‘ri yig‘ilganligi tekshirilgandan keyingina boshlanadi.</div>
+<h3 class="it" style="margin-top:0"><span class="n">01</span>Umumiy qoidalar</h3>
+<div class="z10-saf">
+<div class="s"><span class="nn">1</span>Laboratoriyada xalat kiying; zarur hollarda himoya ko‘zoynagi va mos qo‘lqopdan foydalaning. Uzun sochni yig‘ib qo‘ying.</div>
+<div class="s"><span class="nn">2</span>Yugurmang, hazillashmang, ovqat yemang va ichimlik ichmang. Moddalar bilan hazillashish yoki ularni o‘zboshimchalik bilan aralashtirish mumkin emas.</div>
+<div class="s"><span class="nn">3</span>Ish joyini toza va ozoda saqlang. Chiqish yo‘llari hamda xavfsizlik vositalarini to‘sib qo‘ymang.</div>
+<div class="s"><span class="nn">4</span>Tajriba yo‘riqnomasini oldindan o‘qing. Tushunarsiz holat bo‘lsa, ishni boshlashdan avval o‘qituvchidan so‘rang.</div></div>
+<div class="z10-sh">
+<figure><div class="sh arch bg2"><img src="st/n10_16_xalat.png"></div><figcaption>Xalat, ko‘zoynak, qo‘lqop</figcaption></figure>
+<figure><div class="sh arch bg3"><img src="st/n10_16_ovqat.png"></div><figcaption>Ovqat va ichimlik man</figcaption></figure>
+<figure><div class="sh arch bg1"><img src="st/n10_16_chiqish.png"></div><figcaption>Chiqish yo‘lini to‘smang</figcaption></figure></div>
+</section>
+
+<!-- 17 -->
+<section class="page z10p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<h3 class="it" style="margin-top:0"><span class="n">02</span>Kimyoviy moddalar bilan ishlash</h3>
+<div class="z10-side"><ol class="list" style="margin:0;font-size:9.4pt;line-height:1.45">
+<li>Kimyoviy moddalarni bevosita hidlash, qo‘l bilan ushlash yoki ta’mini tatib ko‘rish qat’iyan man etiladi.</li>
+<li>Modda hidini aniqlash zarur bo‘lsa, faqat o‘qituvchi ko‘rsatmasiga binoan bug‘ni qo‘l bilan yengil o‘zingiz tomonga yo‘naltiring; idishga yuzingizni yaqinlashtirmang.</li>
+<li>Idish yorlig‘ini tekshirmasdan modda ishlatmang. Reaktivlarni faqat ko‘rsatilgan miqdorda oling; ortib qolgan moddani asl idishga qaytarmang.</li>
+<li>Zararli, uchuvchan yoki o‘tkir hidli moddalar bilan tajribalarni imkon qadar mo‘rili shkafda bajaring.</li>
+<li>Yonuvchan va uchuvchan moddalarni stol ustida ortiqcha miqdorda saqlamang. Ularni ochiq alanga, uchqun va qizigan elektr jihozlaridan uzoqda tuting.</li>
+<li>Portlovchi yoki xavfli aralashma hosil qilishi mumkin bo‘lgan moddalar bilan faqat o‘qituvchi maxsus yo‘riq berganida ishlang.</li></ol>
+<figure><img src="st/n10_17_hid.png"><figcaption>Hidni to‘g‘ri aniqlash</figcaption></figure></div>
+<div class="z10-tape">
+<figure><img src="st/n10_17_yon.png"><figcaption>Yonuvchan</figcaption></figure>
+<figure><img src="st/n10_17_zah.png"><figcaption>Zaharli</figcaption></figure>
+<figure><img src="st/n10_17_por.png"><figcaption>Portlovchi</figcaption></figure></div>
+<div class="z10-dkl">
+<h3 class="it"><span class="n">03</span>Kislota va ishqorlar bilan ishlash</h3>
+<ol class="list" style="font-size:10pt;line-height:1.5">
+<li>Kislota va ishqor eritmalari bilan ishlaganda himoya ko‘zoynagi, xalat va zarur himoya qo‘lqoplarini taqing.</li>
+<li>Kislotani suyultirishda kislotani suvga oz-ozdan, idish devori bo‘ylab qo‘shing. Suvni konsentrlangan kislotaga quymang.</li>
+<li>Konsentrlangan kislota va ishqorlarni og‘iz bilan tortiladigan pipetkada o‘lchamang. Mos pipetka to‘ldirgichi yoki maxsus dozator va o‘qituvchi ko‘rsatmasidan foydalaning.</li>
+<li>Kislota yoki ishqor solingan idishlarni ehtiyotkorlik bilan ushlang; sachrash va to‘kilishga yo‘l qo‘ymang.</li>
+<li>Reaksiya borayotgan yoki qizdirilayotgan idishga engashib qaramang.</li></ol></div>
+</section>
+
+<!-- 18 -->
+<section class="page z10p" data-chapter="I bob · Kimyoning asosiy tushunchalari">
+<div class="z10-gw"><div class="z10-ghost" style="right:-16mm;top:140mm;font-size:330pt;color:var(--t1)">H₂O</div></div>
+<div class="z10-acid">
+<figure class="ok"><img src="st/n10_18_ok.png"><figcaption>Kislota suvga quyiladi (to‘g‘ri)</figcaption></figure>
+<figure class="no"><img src="st/n10_18_no.png"><figcaption>Suvni kislotaga quymang (noto‘g‘ri)</figcaption></figure>
+<figure><img src="st/n10_18_kor.png"><figcaption>Korroziy (kuydiruvchi)</figcaption></figure></div>
+<h3 class="it" style="margin-top:0"><span class="n">04</span>Shisha idishlar va qizdirish</h3>
+<ol class="list" style="line-height:1.6;font-size:11pt">
+<li>Darz ketgan yoki shikastlangan shisha idishlardan foydalanmang. Singan shishani qo‘l bilan yig‘mang; o‘qituvchiga xabar bering.</li>
+<li>Probirka va boshqa shisha idishlarni ehtiyotkorlik bilan qizdiring. Probirkaning og‘zini o‘zingizga yoki boshqa odamlarga qaratmang.</li>
+<li>Yopiq idishni qizdirmang. Qizdirish vaqtida idishni asta-sekin harakatlantirib turing va yuzingizni undan uzoq tuting.</li>
+<li>Imkon bo‘lsa, tegishli yopiq isitkichlardan foydalaning. Qizigan idishlarni qo‘l bilan ushlamang; qisqich va issiqqa chidamli taglikdan foydalaning.</li>
+<li>Spirt lampasi, gaz gorelkasi yoki elektr isitkichni faqat o‘qituvchi ruxsati bilan ishlating. Yonuvchan moddalarni isitish manbasidan uzoqda saqlang.</li></ol>
+<div class="z10-fin">
+<figure><img src="st/n10_18_tube.png"><figcaption>Probirkani qizdirish: og‘zi chetga</figcaption></figure>
+<figure><img src="st/n10_18_flame.png"><figcaption>Ochiq alanga</figcaption></figure></div>
+</section>
