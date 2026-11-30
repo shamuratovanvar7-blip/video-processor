@@ -94,6 +94,8 @@ def main():
     for key, bp in TEMPLATES.items():
         tdoc.insert_pdf(base, from_page=bp - 1, to_page=bp - 1)
         clear_body(tdoc[-1])
+        FR = pymupdf.Rect(0, 776, 595, 842)
+        tdoc[-1].show_pdf_page(FR, base, bp - 1, clip=FR)          # clear_body also removed the page-number circle: put the footer back
         tix[key] = len(tdoc) - 1
     out = pymupdf.open()
     log = []
