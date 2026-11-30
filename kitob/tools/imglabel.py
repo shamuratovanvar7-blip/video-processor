@@ -94,7 +94,7 @@ def text_mask(gray, box, margin=6, thr=60):
     return full, rawf, (X0, Y0, X1, Y1)
 
 
-def relabel(doc, page_no, xref, items, thr=55, inpaint_radius=5):
+def relabel(doc, page_no, xref, items, thr=55, inpaint_radius=5, clear_text=False):
     pages_ = page_no if isinstance(page_no, (list, tuple)) else [page_no]
     page = doc[pages_[0] - 1]
     rgb, alpha = load_rgba(doc, xref)
@@ -142,6 +142,9 @@ def relabel(doc, page_no, xref, items, thr=55, inpaint_radius=5):
         if rect is None:
             continue
         sx_, sy_ = rect.width / W, rect.height / H
+        if clear_text:                              # live text that lay over this picture (an older overlay) is removed first
+            pg.add_redact_annot(rect)
+            pg.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE, text=pymupdf.PDF_REDACT_TEXT_REMOVE)
         cv = rs.Canvas(pg)
         for it, inf in zip(items, info):
             if inf is None or not it.get("text"):
