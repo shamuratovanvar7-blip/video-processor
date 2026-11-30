@@ -358,7 +358,7 @@
     ],
     "text": "Bosim (atm)",
     "bold": true,
-    "thr": 25,
+    "thr": 12,
     "color": [
      0.0,
      0.0,
@@ -374,7 +374,7 @@
     ],
     "text": "Harorat (K)",
     "bold": true,
-    "thr": 25,
+    "thr": 12,
     "color": [
      0.0,
      0.0,
@@ -390,7 +390,7 @@
     ],
     "text": "P4",
     "bold": true,
-    "thr": 25,
+    "thr": 12,
     "color": [
      0.0,
      0.0,
@@ -406,7 +406,7 @@
     ],
     "text": "P3",
     "bold": true,
-    "thr": 25,
+    "thr": 12,
     "color": [
      0.0,
      0.0,
@@ -422,7 +422,7 @@
     ],
     "text": "P2",
     "bold": true,
-    "thr": 25,
+    "thr": 12,
     "color": [
      0.0,
      0.0,
@@ -438,7 +438,7 @@
     ],
     "text": "P1",
     "bold": true,
-    "thr": 25,
+    "thr": 12,
     "color": [
      0.0,
      0.0,
@@ -454,7 +454,7 @@
     ],
     "text": "T1",
     "bold": true,
-    "thr": 25,
+    "thr": 12,
     "color": [
      0.0,
      0.0,
@@ -470,7 +470,7 @@
     ],
     "text": "T2",
     "bold": true,
-    "thr": 25,
+    "thr": 12,
     "color": [
      0.0,
      0.0,
@@ -486,7 +486,7 @@
     ],
     "text": "T3",
     "bold": true,
-    "thr": 25,
+    "thr": 12,
     "color": [
      0.0,
      0.0,
@@ -502,7 +502,7 @@
     ],
     "text": "T4",
     "bold": true,
-    "thr": 25,
+    "thr": 12,
     "color": [
      0.0,
      0.0,
