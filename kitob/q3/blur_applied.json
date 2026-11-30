@@ -1,0 +1,110 @@
+[
+ {
+  "xref": 1386,
+  "page": 104,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 304.0,
+  "size": [
+   1288,
+   736
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 702,
+  "page": 28,
+  "tier": "xira",
+  "scaled2x": true,
+  "p98": 406.5,
+  "size": [
+   500,
+   475
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 1385,
+  "page": 104,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 409.1,
+  "size": [
+   928,
+   960
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 848,
+  "page": 49,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 444.5,
+  "size": [
+   1552,
+   424
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 1469,
+  "page": 5,
+  "tier": "yengil",
+  "scaled2x": true,
+  "p98": 452.6,
+  "size": [
+   376,
+   382
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 1387,
+  "page": 104,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 460.2,
+  "size": [
+   832,
+   976
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 878,
+  "page": 51,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 482.3,
+  "size": [
+   1472,
+   456
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 1284,
+  "page": 92,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 506.7,
+  "size": [
+   1680,
+   1184
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 1241,
+  "page": 86,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 519.3,
+  "size": [
+   1760,
+   800
+  ],
+  "alpha": false
+ }
+]
