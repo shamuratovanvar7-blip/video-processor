@@ -84,7 +84,8 @@ def text_mask(gray, box, margin=6, thr=60):
 
 
 def relabel(doc, page_no, xref, items, thr=55, inpaint_radius=5):
-    page = doc[page_no - 1]
+    pages_ = page_no if isinstance(page_no, (list, tuple)) else [page_no]
+    page = doc[pages_[0] - 1]
     rgb, alpha = load_rgba(doc, xref)
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
     H, W = gray.shape
@@ -111,39 +112,69 @@ def relabel(doc, page_no, xref, items, thr=55, inpaint_radius=5):
     else:
         b = io.BytesIO(); Image.fromarray(np.dstack([clean, alpha]), "RGBA").save(b, "PNG", optimize=True)
         page.replace_image(xref, pixmap=pymupdf.Pixmap(b.getvalue()))
-    rect = visible_rect(page, xref, rgb)
-    if rect is None:
-        return []
-    sx_, sy_ = rect.width / W, rect.height / H
-    cv = rs.Canvas(page)
     out = []
-    for it, inf in zip(items, info):
-        if inf is None or not it.get("text"):
+    for pg_no in pages_:
+        pg = doc[pg_no - 1]
+        rect = visible_rect(pg, xref, rgb)
+        if rect is None:
             continue
-        tx0, ty0, tx1, ty1 = inf["tight"]
-        txt = it["text"]
-        size = it.get("size")
-        has_desc = any(c in txt for c in "gjpqy,;")
-        capH = (ty1 - ty0) * sy_ * (0.80 if has_desc else 1.0)
-        if size is None:
-            size = max(5.0, capH / 0.68)
-        col = it.get("color", inf["color"])
-        runs = rs.runs_of(txt)
-        wd = cv.width(runs, size, it.get("bold", False))
-        tight_w = (tx1 - tx0) * sx_
-        squeeze = it.get("sx", 1.0)
-        if wd > tight_w * 1.12 and "size" not in it:
-            size *= max(0.6, tight_w * 1.12 / wd); wd = cv.width(runs, size, it.get("bold", False))
-        al = it.get("align", "center")
-        cx0 = rect.x0 + tx0 * sx_
-        if al == "center":
-            x = rect.x0 + (tx0 + tx1) / 2 * sx_ - wd / 2
-        elif al == "right":
-            x = rect.x0 + tx1 * sx_ - wd
-        else:
-            x = cx0
-        base = rect.y0 + ty1 * sy_ - (0.21 * size if has_desc else 0.0) + it.get("baseline_pad", 0.0)
-        cv.text(x, base, runs, size, col, it.get("bold", False))
-        out.append(dict(text=txt, size=round(size, 2), x=round(x, 1), y=round(base, 1)))
-    cv.flush()
+        sx_, sy_ = rect.width / W, rect.height / H
+        cv = rs.Canvas(pg)
+        for it, inf in zip(items, info):
+            if inf is None or not it.get("text"):
+                continue
+            tx0, ty0, tx1, ty1 = inf["tight"]
+            txt = it["text"]
+            size = it.get("size")
+            plain = txt.replace("^{", "").replace("}", "")
+            has_desc = any(c in plain for c in "gjpqy,;")
+            capH = (ty1 - ty0) * sy_ * (0.80 if has_desc else 1.0)
+            if size is None:
+                size = max(5.0, capH / 0.68)
+            col = it.get("color", inf["color"])
+            runs = _runs(txt)
+            wd = _width(cv, runs, size, it.get("bold", False))
+            tight_w = (tx1 - tx0) * sx_
+            if wd > tight_w * 1.12 and "size" not in it:
+                size *= max(0.6, tight_w * 1.12 / wd); wd = _width(cv, runs, size, it.get("bold", False))
+            al = it.get("align", "center")
+            if al == "center":
+                x = rect.x0 + (tx0 + tx1) / 2 * sx_ - wd / 2
+            elif al == "right":
+                x = rect.x0 + tx1 * sx_ - wd
+            else:
+                x = rect.x0 + tx0 * sx_
+            base = rect.y0 + ty1 * sy_ - (0.21 * size if has_desc else 0.0) + it.get("baseline_pad", 0.0)
+            _draw(cv, x, base, runs, size, col, it.get("bold", False))
+            out.append(dict(page=pg_no, text=txt, size=round(float(size), 2), x=round(float(x), 1), y=round(float(base), 1)))
+        cv.flush()
     return out
+
+
+def _runs(txt):
+    """'H2O' -> subscript digits (digit after a letter / ')'); '^{2+}' -> superscript"""
+    import re
+    parts, pos = [], 0
+    for m in re.finditer(r"\^\{([^}]*)\}", txt):
+        if m.start() > pos:
+            parts += [(t, k) for t, k in rs.runs_of(txt[pos:m.start()])]
+        parts.append((m.group(1), "sup"))
+        pos = m.end()
+    if pos < len(txt):
+        parts += rs.runs_of(txt[pos:])
+    return parts
+
+
+def _width(cv, runs, size, bold):
+    w = 0.0
+    for t, k in runs:
+        w += cv.width([(t, "n" if k == "sup" else k)], size * (0.7 if k == "sup" else 1.0), bold)
+    return w
+
+
+def _draw(cv, x, base, runs, size, col, bold):
+    for t, k in runs:
+        if k == "sup":
+            x = cv.text(x, base - 0.36 * size, [(t, "n")], size * 0.7, col, bold)
+        else:
+            x = cv.text(x, base, [(t, k)], size, col, bold)
