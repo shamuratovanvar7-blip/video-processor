@@ -9,6 +9,8 @@ for n in ("i1", "i2", "i3", "i4", "i5"):
 for k in (1, 2, 3):
     d = pymupdf.open(FILES[k]); done = 0; bad = []
     for el in [e for e in edits if e["file"] == k]:
+        if el.get("clear_vector_text_rects") and not il.is_visible(d, el["pages"], el["xref"]):
+            bad.append((el["xref"], el["pages"], "covered: old vector text kept")); continue
         for pg in el["pages"]:
             for r in el.get("clear_vector_text_rects", []):
                 page = d[pg - 1]

@@ -199,3 +199,17 @@ def _draw(cv, x, base, runs, size, col, bold):
             x = cv.text(x, base - 0.36 * size, [(t, "n")], size * 0.7, col, bold)
         else:
             x = cv.text(x, base, [(t, k)], size, col, bold)
+
+
+def is_visible(doc, pages, xref):
+    """True if the picture is really visible on at least one of `pages` (the picture is restored afterwards)"""
+    pages = pages if isinstance(pages, (list, tuple)) else [pages]
+    rgb, alpha = load_rgba(doc, xref)
+    H, W = rgb.shape[:2]
+    rects = visible_rects(doc, pages, xref, alpha, W, H)
+    first = doc[pages[0] - 1]
+    if alpha.min() >= 250:
+        b = io.BytesIO(); Image.fromarray(rgb).save(b, "PNG"); first.replace_image(xref, stream=b.getvalue())
+    else:
+        b = io.BytesIO(); Image.fromarray(np.dstack([rgb, alpha]), "RGBA").save(b, "PNG"); first.replace_image(xref, pixmap=pymupdf.Pixmap(b.getvalue()))
+    return any(v is not None for v in rects.values())
