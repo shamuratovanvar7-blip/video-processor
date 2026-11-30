@@ -118,7 +118,7 @@ def bands_of(page):
             ix0, ix1 = min(W - 1, x0 + 12), max(x0 + 13, x1 - 12)
             fl2 = row_flags(img, ix0, ix1)
             for s_, e_ in runs(fl2, a, b, True):
-                if e_ - s_ >= 4 and s_ > a + 46 and e_ < b - 40:
+                if e_ - s_ >= 3 and s_ > a + 46 and e_ < b - 40:
                     cands.append((s_, e_))
         bands.append(dict(y0=a, y1=b, segs=segs, h=sum(e - s for s, e in segs), big=big, dx0=x0, dx1=x1, frame=frame, cands=cands))
     return bands
@@ -181,13 +181,14 @@ def main():
             return None
         best = None
         for s_, e_ in bd["cands"]:
-            h1 = offset(bd, s_ + 3) + 0.0
+            h1 = offset(bd, s_ + min(3, (e_ - s_) // 2)) + 0.0
             if 50 <= h1 <= avail and bd["h"] - h1 >= 40 and (best is None or h1 > best[0]):
                 best = (h1, s_, e_)
         if best is None:
             return None
         h1, s_, e_ = best
-        cut1, start2 = s_ + 3, e_ - 3
+        pad = min(3, (e_ - s_) // 2)
+        cut1, start2 = s_ + pad, e_ - pad
         segs1 = [(s, min(e, cut1)) for s, e in bd["segs"] if s < cut1]
         segs2 = [(max(s, start2), e) for s, e in bd["segs"] if e > start2]
         p1 = dict(bd, segs=segs1, h=sum(e - s for s, e in segs1), cands=[c for c in bd["cands"] if c[1] <= s_ - 10], y1=cut1, cap_bot=bd.get("cap_bot", False) or (bd["frame"] is not None), split=True)
