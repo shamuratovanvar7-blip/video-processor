@@ -42,34 +42,36 @@ def load_rgba(doc, xref):
     return rgb, a
 
 
-def visible_rect(page, xref, rgb, alpha=None, min_match=0.6):
-    """placement of the picture that is really visible on the page (None if the picture is not visible here):
-    the rendered page must look like the picture inside that rectangle"""
-    rects = [r for r in page.get_image_rects(xref) if r.width > 4 and r.height > 4]
-    if not rects:
-        return None
-    best = None
-    pm = page.get_pixmap(dpi=72, alpha=False)
-    pg = np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width, 3).astype(float)
-    for r in rects:
-        x0, y0, x1, y1 = [int(round(v)) for v in (r.x0, r.y0, r.x1, r.y1)]
-        x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(pg.shape[1], x1), min(pg.shape[0], y1)
-        if x1 - x0 < 4 or y1 - y0 < 4:
-            continue
-        crop = pg[y0:y1, x0:x1]
-        small = cv2.resize(rgb, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(float)
-        ink = small.min(axis=2) < 235                       # only the picture's own drawing counts (white background matches everything)
-        if alpha is not None:
-            a2 = cv2.resize(alpha, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
-            ink &= a2 > 200
-        if ink.sum() < 150:
-            continue
-        frac = float((np.abs(crop - small).max(axis=2)[ink] < 45).mean())
-        if best is None or frac > best[0]:
-            best = (frac, r)
-    if best is None or best[0] < min_match:
-        return None
-    return best[1]
+def visible_rects(doc, pages, xref, alpha, W, H):
+    """{page_no: Rect or None}: the picture is painted magenta for a moment; the placement where magenta shows up on the rendered page is the
+    visible one (hidden / covered duplicates show nothing)"""
+    mag = np.zeros((H, W, 3), np.uint8); mag[:] = (255, 0, 255)
+    first = doc[pages[0] - 1]
+    if alpha.min() >= 250:
+        b = io.BytesIO(); Image.fromarray(mag).save(b, "PNG"); first.replace_image(xref, stream=b.getvalue())
+    else:
+        b = io.BytesIO(); Image.fromarray(np.dstack([mag, alpha]), "RGBA").save(b, "PNG"); first.replace_image(xref, pixmap=pymupdf.Pixmap(b.getvalue()))
+    out = {}
+    frac_vis = float((alpha > 200).mean())
+    for pg_no in pages:
+        page = doc[pg_no - 1]
+        rects = [r for r in page.get_image_rects(xref) if r.width > 4 and r.height > 4]
+        if not rects:
+            out[pg_no] = None; continue
+        pm = page.get_pixmap(dpi=72, alpha=False)
+        P = np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width, 3).astype(int)
+        isM = (P[:, :, 0] > 200) & (P[:, :, 2] > 200) & (P[:, :, 1] < 90)
+        best = None
+        for r in rects:
+            x0, y0, x1, y1 = [int(round(v)) for v in (r.x0, r.y0, r.x1, r.y1)]
+            x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(P.shape[1], x1), min(P.shape[0], y1)
+            if x1 - x0 < 4 or y1 - y0 < 4:
+                continue
+            cnt = int(isM[y0:y1, x0:x1].sum()); exp = frac_vis * (x1 - x0) * (y1 - y0)
+            if best is None or cnt > best[0]:
+                best = (cnt, exp, r)
+        out[pg_no] = best[2] if best and best[0] >= max(25, 0.12 * best[1]) else None
+    return out
 
 
 def _bg_pol(reg):
@@ -98,10 +100,15 @@ def relabel(doc, page_no, xref, items, thr=55, inpaint_radius=5):
     rgb, alpha = load_rgba(doc, xref)
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
     H, W = gray.shape
-    rects_ = {pg_no: visible_rect(doc[pg_no - 1], xref, rgb, alpha) for pg_no in pages_}
+    rects_ = visible_rects(doc, pages_, xref, alpha, W, H)
     if all(v is None for v in rects_.values()):
+        # not visible anywhere: restore the picture and leave it alone
+        if alpha.min() >= 250:
+            b = io.BytesIO(); Image.fromarray(rgb).save(b, 'PNG'); doc[pages_[0] - 1].replace_image(xref, stream=b.getvalue())
+        else:
+            b = io.BytesIO(); Image.fromarray(np.dstack([rgb, alpha]), 'RGBA').save(b, 'PNG'); doc[pages_[0] - 1].replace_image(xref, pixmap=pymupdf.Pixmap(b.getvalue()))
         relabel.last_skipped = True
-        return []                                   # not visible anywhere: do not touch the picture
+        return []
     relabel.last_skipped = False
     info = []
     mask_all = np.zeros(gray.shape, np.uint8)
