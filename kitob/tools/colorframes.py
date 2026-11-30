@@ -116,8 +116,11 @@ def process(objs_stream, res, scale, is_page=False, page=None):
                     rect = (nre == 1 and nl == 4 and nc_ == 0) or (nl >= 2 and nc_ >= 4 and nc_ % 4 == 0 and nc_ <= 64 and axis_ok)
                     if rect and w >= 10 and h >= 10:
                         set_s = True
+                if (not set_s) and o in PAINT_S and stroke is not None and is_teal(stroke) and nc_ == 0 and nl >= 1 and axis_ok \
+                        and max(w, h) >= 8 and min(w, h) < 1.0:
+                    set_s = True; stats["straight lines"] += 1
                 if o in PAINT_F and near(fill, TEAL):
-                    if (min(w, h) < 4 and max(w, h) >= 0.3 and nseg < 100) or (nseg >= 100 and w >= 30 and h >= 30):
+                    if (min(w, h) < 4 and max(w, h) >= 0.3) or (nseg >= 100 and w >= 30 and h >= 30):
                         set_f = True
                 if set_s:
                     out.append(([nc[0], nc[1], nc[2]], Operator("RG"))); stats["stroked frames"] += 1
