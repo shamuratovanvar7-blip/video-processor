@@ -239,8 +239,8 @@ A(rawn(18, (56.0, 73.2, 553.8, 322), '3', 74.78, 95.25))                      # 
 A([heading_dup(4, "Kislotali yomg'irlar"),
    B("1. Qanday hosil bo'ladi?"),
    RA(18, (66.5, 409, 543.0, 738)),                      # picture (acid rain scheme)
-   B("2. Reaksiyalar"),
-   ncards([("1.", "2SO2 + O2 ⇄ 2SO3"), ("2.", "SO3 + H2O → H2SO4"), ("3.", "4NO2 + O2 + 2H2O → 4HNO3")]),
+   group([B("2. Reaksiyalar"),
+          ncards([("1.", "2SO2 + O2 ⇄ 2SO3"), ("2.", "SO3 + H2O → H2SO4"), ("3.", "4NO2 + O2 + 2H2O → 4HNO3")])]),
    B("3. Kislotali yomg'irning zarari"),
    NT(["o'rmonlar va o'simliklar nobud bo'ladi;"]), NT(["daryo va ko'llar suvining kislotaliligi ortadi, baliqlar halok bo'ladi;"]),
    NT(["marmar, ohaktosh binolar va metall konstruksiyalar yemiriladi;"]), NT(["tuproq unumdorligi kamayadi."])])
