@@ -15,7 +15,9 @@ for k in (1, 2, 3):
                 page.add_redact_annot(pymupdf.Rect(*r))
                 page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE, text=pymupdf.PDF_REDACT_TEXT_REMOVE)
         try:
-            il.relabel(d, el["pages"], el["xref"], el["items"]); done += 1
+            il.relabel(d, el["pages"], el["xref"], el["items"])
+            if il.relabel.last_skipped: bad.append((el["xref"], el["pages"], "NOT VISIBLE -> skipped"))
+            else: done += 1
         except Exception as ex:
             bad.append((el["xref"], el["pages"], str(ex)[:80]))
     d.save(OUT[k], garbage=4, deflate=True, clean=True)

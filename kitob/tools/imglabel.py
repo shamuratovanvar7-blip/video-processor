@@ -98,6 +98,11 @@ def relabel(doc, page_no, xref, items, thr=55, inpaint_radius=5):
     rgb, alpha = load_rgba(doc, xref)
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
     H, W = gray.shape
+    rects_ = {pg_no: visible_rect(doc[pg_no - 1], xref, rgb, alpha) for pg_no in pages_}
+    if all(v is None for v in rects_.values()):
+        relabel.last_skipped = True
+        return []                                   # not visible anywhere: do not touch the picture
+    relabel.last_skipped = False
     info = []
     mask_all = np.zeros(gray.shape, np.uint8)
     for it in items:
@@ -124,7 +129,7 @@ def relabel(doc, page_no, xref, items, thr=55, inpaint_radius=5):
     out = []
     for pg_no in pages_:
         pg = doc[pg_no - 1]
-        rect = visible_rect(pg, xref, rgb, alpha)
+        rect = rects_.get(pg_no)
         if rect is None:
             continue
         sx_, sy_ = rect.width / W, rect.height / H
