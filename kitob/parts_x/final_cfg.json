@@ -1,0 +1,50 @@
+{
+ "base": "/home/user/video-processor/kitob/Kimyo_1-qism_yakuniy_v17.pdf",
+ "segments": [
+  {
+   "type": "orig",
+   "from": 1,
+   "to": 68
+  },
+  {
+   "type": "flow",
+   "pdf": "/home/user/video-processor/kitob/parts_x/x1.pdf",
+   "chapter": 2
+  },
+  {
+   "type": "flow",
+   "pdf": "/home/user/video-processor/kitob/parts_x/x2.pdf",
+   "chapter": 2
+  },
+  {
+   "type": "orig",
+   "from": 76,
+   "to": 76
+  },
+  {
+   "type": "flow",
+   "pdf": "/home/user/video-processor/kitob/parts_x/x3.pdf",
+   "chapter": 2
+  },
+  {
+   "type": "orig",
+   "from": 78,
+   "to": 83
+  },
+  {
+   "type": "flow",
+   "pdf": "/home/user/video-processor/kitob/parts_x/x4.pdf",
+   "chapter": 3
+  },
+  {
+   "type": "flow",
+   "pdf": "/home/user/video-processor/kitob/parts_x/x5.pdf",
+   "chapter": 3
+  },
+  {
+   "type": "orig",
+   "from": 89,
+   "to": 90
+  }
+ ]
+}
