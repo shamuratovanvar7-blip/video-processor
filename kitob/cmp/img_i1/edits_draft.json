@@ -1,0 +1,469 @@
+[
+ {
+  "file": 1,
+  "pages": [
+   7
+  ],
+  "xref": 1129,
+  "items": [
+   {
+    "box": [
+     74,
+     134,
+     132,
+     161
+    ],
+    "text": "HCl",
+    "bold": true
+   }
+  ]
+ },
+ {
+  "file": 1,
+  "pages": [
+   7
+  ],
+  "xref": 1130,
+  "items": [
+   {
+    "box": [
+     86,
+     164,
+     168,
+     185
+    ],
+    "text": "NaOH",
+    "bold": false
+   }
+  ]
+ },
+ {
+  "file": 1,
+  "pages": [
+   13
+  ],
+  "xref": 1278,
+  "items": [
+   {
+    "box": [
+     99,
+     73,
+     153,
+     118
+    ],
+    "text": "O2",
+    "bold": true
+   }
+  ]
+ },
+ {
+  "file": 1,
+  "pages": [
+   13
+  ],
+  "xref": 1279,
+  "items": [
+   {
+    "box": [
+     100,
+     105,
+     211,
+     138
+    ],
+    "text": "KMnO4",
+    "bold": false
+   },
+   {
+    "box": [
+     445,
+     38,
+     503,
+     80
+    ],
+    "text": "O2",
+    "bold": true
+   }
+  ]
+ },
+ {
+  "file": 1,
+  "pages": [
+   13
+  ],
+  "xref": 1282,
+  "items": [
+   {
+    "box": [
+     100,
+     105,
+     211,
+     138
+    ],
+    "text": "KMnO4",
+    "bold": false
+   },
+   {
+    "box": [
+     445,
+     38,
+     503,
+     80
+    ],
+    "text": "O2",
+    "bold": true
+   }
+  ]
+ },
+ {
+  "file": 1,
+  "pages": [
+   13
+  ],
+  "xref": 2868,
+  "items": [
+   {
+    "box": [
+     30,
+     30,
+     64,
+     76
+    ],
+    "text": "5",
+    "bold": true
+   },
+   {
+    "box": [
+     62,
+     88,
+     134,
+     167
+    ],
+    "text": "B",
+    "bold": false
+   },
+   {
+    "box": [
+     36,
+     185,
+     163,
+     224
+    ],
+    "text": "Boron",
+    "bold": false
+   },
+   {
+    "box": [
+     197,
+     98,
+     265,
+     151
+    ],
+    "text": "+5",
+    "bold": true
+   }
+  ]
+ },
+ {
+  "file": 1,
+  "pages": [
+   13
+  ],
+  "xref": 2862,
+  "items": [
+   {
+    "box": [
+     27,
+     41,
+     55,
+     79
+    ],
+    "text": "6",
+    "bold": true
+   },
+   {
+    "box": [
+     64,
+     88,
+     141,
+     175
+    ],
+    "text": "C",
+    "bold": false
+   },
+   {
+    "box": [
+     37,
+     193,
+     170,
+     224
+    ],
+    "text": "Carbon",
+    "bold": false
+   }
+  ]
+ },
+ {
+  "file": 1,
+  "pages": [
+   13
+  ],
+  "xref": 2866,
+  "items": [
+   {
+    "box": [
+     27,
+     41,
+     55,
+     79
+    ],
+    "text": "6",
+    "bold": true
+   },
+   {
+    "box": [
+     64,
+     88,
+     141,
+     175
+    ],
+    "text": "C",
+    "bold": false
+   },
+   {
+    "box": [
+     37,
+     193,
+     170,
+     224
+    ],
+    "text": "Carbon",
+    "bold": false
+   }
+  ]
+ },
+ {
+  "file": 1,
+  "pages": [
+   13
+  ],
+  "xref": 2863,
+  "items": [
+   {
+    "box": [
+     34,
+     36,
+     63,
+     74
+    ],
+    "text": "8",
+    "bold": true
+   },
+   {
+    "box": [
+     61,
+     86,
+     134,
+     161
+    ],
+    "text": "O",
+    "bold": false
+   },
+   {
+    "box": [
+     35,
+     181,
+     156,
+     210
+    ],
+    "text": "Oxygen",
+    "bold": false
+   }
+  ]
+ },
+ {
+  "file": 1,
+  "pages": [
+   13
+  ],
+  "xref": 2864,
+  "items": [
+   {
+    "box": [
+     289,
+     85,
+     322,
+     115
+    ],
+    "text": "12",
+    "bold": true
+   },
+   {
+    "box": [
+     288,
+     125,
+     395,
+     186
+    ],
+    "text": "Mg",
+    "bold": false
+   },
+   {
+    "box": [
+     279,
+     190,
+     405,
+     215
+    ],
+    "text": "Magnesium",
+    "bold": false
+   },
+   {
+    "box": [
+     131,
+     145,
+     172,
+     176
+    ],
+    "text": "Mg",
+    "bold": true
+   }
+  ]
+ },
+ {
+  "file": 1,
+  "pages": [
+   13
+  ],
+  "xref": 2867,
+  "items": [
+   {
+    "box": [
+     289,
+     85,
+     322,
+     115
+    ],
+    "text": "12",
+    "bold": true
+   },
+   {
+    "box": [
+     288,
+     125,
+     395,
+     186
+    ],
+    "text": "Mg",
+    "bold": false
+   },
+   {
+    "box": [
+     279,
+     190,
+     405,
+     215
+    ],
+    "text": "Magnesium",
+    "bold": false
+   },
+   {
+    "box": [
+     131,
+     145,
+     172,
+     176
+    ],
+    "text": "Mg",
+    "bold": true
+   }
+  ]
+ },
+ {
+  "file": 1,
+  "pages": [
+   13
+  ],
+  "xref": 2865,
+  "items": [
+   {
+    "box": [
+     26,
+     32,
+     74,
+     71
+    ],
+    "text": "20",
+    "bold": true
+   },
+   {
+    "box": [
+     34,
+     86,
+     152,
+     147
+    ],
+    "text": "Ca",
+    "bold": false
+   },
+   {
+    "box": [
+     28,
+     163,
+     152,
+     192
+    ],
+    "text": "Calcium",
+    "bold": false
+   },
+   {
+    "box": [
+     320,
+     37,
+     347,
+     70
+    ],
+    "text": "6",
+    "bold": true
+   },
+   {
+    "box": [
+     344,
+     80,
+     407,
+     147
+    ],
+    "text": "C",
+    "bold": false
+   },
+   {
+    "box": [
+     317,
+     160,
+     431,
+     190
+    ],
+    "text": "Carbon",
+    "bold": false
+   }
+  ]
+ },
+ {
+  "file": 1,
+  "pages": [
+   18
+  ],
+  "xref": 1322,
+  "items": [
+   {
+    "box": [
+     176,
+     518,
+     294,
+     597
+    ],
+    "text": "H2O",
+    "bold": true
+   }
+  ]
+ }
+]
