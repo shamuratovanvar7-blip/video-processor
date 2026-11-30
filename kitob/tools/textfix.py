@@ -57,7 +57,8 @@ class Edits:
     def replace(self, pn, old, new, align="left", which=0, count_all=False, y=None, fit=False):
         """re-draws the whole text line that contains `old` (keeps the original letter spacing and the gaps between runs)"""
         spans = page_spans(self.doc[pn - 1])
-        hits = [s for s in spans if old in s["text"] and (y is None or abs(s["origin"][1] - y) < 2.5)]
+        first = old[0] if isinstance(old, list) else old
+        hits = [s for s in spans if first in s["text"] and (y is None or abs(s["origin"][1] - y) < 2.5)]
         if not hits:
             self.report.append((pn, old, new, "NOT FOUND"))
             return False
@@ -147,7 +148,15 @@ class Edits:
                     old_w = ln[-1]["bbox"].x1 - ln[0]["bbox"].x0
                     placed = []
                     for i, g in enumerate(ln):
-                        text = g["text"].replace(it["old"], it["new"], 1) if g is hit else g["text"]
+                        text = g["text"]
+                        pairs = it["old"] if isinstance(it["old"], list) else [it["old"]]
+                        news = it["new"] if isinstance(it["new"], list) else [it["new"]]
+                        if len(pairs) == 1:
+                            if g is hit:
+                                text = text.replace(pairs[0], news[0], 1)
+                        else:                      # several simultaneous replacements (no re-scanning of new text)
+                            mp = dict(zip(pairs, news))
+                            text = re.sub("|".join(re.escape(k) for k in pairs), lambda m: mp[m.group(0)], text)
                         nat_old = FONT.text_length(g["text"], fontsize=g["size"])
                         n_old = max(1, len(g["text"]) - 1)
                         t = max(-0.4, min(3.0, (g["bbox"].width - nat_old) / n_old)) if len(g["text"]) > 1 else 0.0
@@ -173,7 +182,7 @@ class Edits:
                             tw(col).append((x, g["origin"][1]), ch, font=FONT, fontsize=g["size"])
                             x += FONT.text_length(ch, fontsize=g["size"]) + t
                         x += gap - t if text else gap
-                    self.report.append((pn, it["key"][0], it["key"][1], "ok  (line width %+.1f pt)" % (new_w - old_w)))
+                    self.report.append((pn, str(it["key"][0]), str(it["key"][1]), "ok  (line width %+.1f pt)" % (new_w - old_w)))
                 else:
                     main = it["main"]; grp = it["group"]
                     col = tuple((main["color"] >> sh & 255) / 255 for sh in (16, 8, 0))
