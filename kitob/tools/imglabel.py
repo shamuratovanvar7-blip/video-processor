@@ -115,8 +115,10 @@ def relabel(doc, page_no, xref, items, thr=55, inpaint_radius=5):
     for it in items:
         m, rawf, area = text_mask(gray, it["box"], thr=it.get("thr", thr))
         yy, xx = np.where(rawf > 0)
-        if len(xx) == 0:
-            info.append(None); continue
+        if len(xx) == 0:                              # nothing baked into the picture here: draw on the given box
+            bx0, by0, bx1, by1 = it["box"]
+            info.append(dict(tight=(bx0, by0, bx1, by1), color=tuple(it.get("color", (0.1, 0.1, 0.25)))))
+            continue
         # remove specks: keep the pixels that lie inside the central part of the box
         bx0, by0, bx1, by1 = it["box"]
         keep = (xx >= bx0 - 2) & (xx <= bx1 + 2) & (yy >= by0 - 2) & (yy <= by1 + 2)
