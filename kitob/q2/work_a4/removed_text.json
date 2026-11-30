@@ -1,0 +1,15 @@
+{
+ "90:(41, 585, 589, 757)": "Aralashmadagi gazlarning\nulushlari\nMol ulushi: xA = nA/num; xA + xB = 1\nHajmiy ulush: φA = VA/Vum; φA + φB\n= 1\n(bir xil T va P da φA = xA)\nMassa ulushi: ωA = mA/mum; ωA + ωB\n= 1\nAralashmadagi massa\nA va B gazlar uchun:\nmaralashma = mA + mB + ... = nAMA +\nnBMB + ...\nMo'rt = maralashma\nnaralashma\n5\n6\n5\n6\n",
+ "92:(55, 72, 555, 401)": "Misollar\n1) Mol miqdori berilganda.\n2 mol N2 va 3 mol O2 aralashmasining\no'rtacha molyar massasini toping.\nYechish:\nMo'rt = 2·28 + 3·32\n2 + 3\n = 56 + 96\n5\n = 30,4\ng/mol\nJavob: 30,4 g/mol\n2) Hajm berilganda (n.sh.).\n10 L CO2 va 20 L CH4 aralashmasining\no'rtacha molyar massasini toping.\nYechish:\nMo'rt = 10·44 + 20·16\n10 + 20\n = 440 + 320\n30\n =\n25,3 g/mol\nJavob: 25,3 g/mol\n3) Massa berilganda.\n44 g CO2 va 32 g O2 aralashmasining\no'rtacha molyar massasini toping.\nYechish:\nMo'rt = \n44 + 32\n44/44 + 32/32 = \n76\n1 + 1 = 38\ng/mol\nJavob: 38 g/mol\n4) Massa ulush berilganda.\nAralashmada ωN2 = 0,70 va ωO2 = 0,30.\nO'rtacha molyar massasini toping.\nYechish:\nMo'rt = \n1\n0,70/28 + 0,30/32 =\n1\n0,025 + 0,0094\n = 29,1 g/mol\nJavob: 29,1 g/mol\n14\n14\n",
+ "93:(24, 641, 583, 779)": "Misol\nN2 (M = 28) va CO2 (M = 44) aralashmasining o‘rtacha molyar massasi 32 g/mol. Hajmiy\nnisbatni toping.\nYechish: n(N2) : n(CO2) = (44 − 32) : (32 − 28) = 12 : 4 = 3 : 1;  φ(N2) = 3/4 = 75%, φ(CO2)\n= 25%.\n4\n",
+ "96:(48, 233, 561, 385)": "Aralashma tarkibi\nAralashmaning o'rtacha molar massasi (φ — hajm ulushi):\nM(o'rt) = 32 · φ(O2) + 48 · φ(O3)\nNisbiy zichlikdan:\nM = 2 · D(H2)\nM = 29 · D(havo)\n2\n",
+ "96:(64, 534.8, 546, 567)": "Diagonal usul (tekshirish). O2 ulushi ∝ 48 − 36 = 12, O3 ulushi ∝ 36 − 32 = 4, nisbat 12 : 4 =\n3 : 1 ✓.\n",
+ "96:(148, 583, 475, 639)": "Kislorod–ozon aralashmasi\nKisloroddan ozon olish\n",
+ "97:(146, 417, 430, 476)": "Kislorod–ozon aralashmasi\nOzondan kislorod olish\n",
+ "98:(152, 232, 487, 286)": "Kislorod–ozon aralashmasi\nEslab qolish jadvali\n",
+ "98:(35, 305, 570, 477)": "Eslab qolish jadvali\nJarayon\nTenglama\nHajm o'zgarishi\nQisqa formula\nO2 → O3\n3O2 → 2O3\nkamayadi\nV(O3) = 2ΔV; V(O2 sarf.) = 3ΔV\nO3 → O2\n2O3 → 3O2\nortadi\nV(O3 parch.) = 2ΔV; V(O2 hosil) = 3ΔV\nAralashma\n—\n—\nM = 32φ(O2) + 48φ(O3)\nMassa\n—\no'zgarmaydi\nm(O2) + m(O3) = const\n1\n",
+ "100:(314, 226, 547, 255)": "1 Pa = 1 N/m2\n",
+ "100:(61, 273, 295, 333)": "P = F\nS\nP — bosim (Pa)\nF — kuch (N)\nS — sirt yuzasi (m2)\n",
+ "102:(50, 57, 567, 209)": "Misollar\na) 380 mm simob ustuni necha kPa?\nP = 380 · 0,133 = 50,54 kPa\nJavob: 50,54 kPa\nb) 120 kPa necha mm simob ustuni?\nh = 120\n0,133 = 902 mm\nJavob: 902 mm\n8\n",
+ "103:(29, 507, 557, 609)": "Misollar\n0 °C = 273 K\nT = 0 + 273 = 273\n25 °C = 298 K\nT = 25 + 273 = 298\n100 °C = 373 K\nT = 100 + 273 = 373\n1\n"
+}
