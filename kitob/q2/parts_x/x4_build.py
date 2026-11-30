@@ -38,7 +38,7 @@ rs.Canvas.text = _text; rs.Canvas.width = _width
 # source page 26 copy with the experiment equations removed (they are redrawn as cards)
 tmp = pymupdf.open(SRC)
 pg = tmp[25]
-pg.add_redact_annot(pymupdf.Rect(262, 506, 545, 654), fill=(1, 1, 1))
+pg.add_redact_annot(pymupdf.Rect(262, 506, 545, 651), fill=(1, 1, 1))
 pg.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE)
 RED_T = rs.RED_TEXT
 _draw = rf.draw_block
@@ -56,17 +56,22 @@ def draw_block(page, cv, b, y, p, srcdoc=None):
             for w_, col in ln:
                 x = cv.text(x, y + 6.5 + 13.4 * i + 7.2, runs_of(w_), fs, rs.TERM)
         return y + h
+    if k == "combo":     # keep several blocks together (bar + raw table)
+        for j, sb in enumerate(b["parts"]):
+            if j: y += p["GAP"]
+            y = draw_block(page, cv, sb, y, p, srcdoc)
+        return y
     if k == "side":      # image of source p26 on the left, equation cards on the right
         h = 191.0
-        dx = rf.X0 - 43.1
+        dx = 6.0
         page.show_pdf_page(pymupdf.Rect(8 + dx, y, 310 + dx, y + h), tmp, 25, clip=pymupdf.Rect(8, 511, 310, 702))
-        cx = 268.0; cw = rf.X1 - cx
+        cx = 309.0; cw = rf.X1 - cx
         for i, (eq, red) in enumerate(b["items"]):
             yy = y + (i // 2) * 50 + (i % 2) * 21.5
             rs.card(page, cx, yy, cw, p["CH"])
-            x = cv.text(cx + 13, yy + p["CH"] / 2 + 3.6, runs_of(eq), p["FS"], rs.BLACK)
+            x = cv.text(cx + 13, yy + p["CH"] / 2 + 3.6, runs_of(eq), p["FS"] - 0.8, rs.BLACK)
             if red:
-                cv.text(x + 4, yy + p["CH"] / 2 + 3.6, [(red, "n")], p["FS"] - 0.6, RED_T)
+                cv.text(x + 4, yy + p["CH"] / 2 + 3.6, [(red, "n")], p["FS"] - 1.4, RED_T)
         return y + h
     return _draw(page, cv, b, y, p, srcdoc)
 rf.draw_block = draw_block
@@ -107,11 +112,11 @@ A([H(12, "Izoh"),
       "Fe — qaytaruvchi (2e^{−} beradi), Cu^{2+} — oksidlovchi (2e^{−} oladi).",
       "Teskari reaksiya (Cu + FeSO4) bormaydi, chunki mis temirga nisbatan kam faol."])])
 A([H(13, "Galogenlarning faolligi"), B("Galogenlarning faolligi quyidagi qatorda kamayadi:"),
-   raw(27, (62, 516, 548, 684)),
+   raw(27, (62, 516, 548, 681)),
    G([("Faollik tartibi: F2 > Cl2 > Br2 > I2", None)]),
    PA([("Ya'ni: ftor eng faol galogen, yod eng sust faol galogen hisoblanadi.", None)])])
 # ---------------- p28
-A([B("Galogenlar siljitish tartibi"), raw(28, (49, 109, 532, 224))])
+A(dict(kind="combo", parts=[B("Galogenlar siljitish tartibi"), raw(28, (49, 109, 532, 224))]))
 A([H(14, "Kislota ta'sir ettirib, tuz olish"),
    CO([("Reaksiya borishi uchun olingan kislota ", None), ("kuchliroq", T), (" yoki ", None), ("kamroq uchuvchan", T), (" bo'lishi kerak.", None)]),
    C(["Ca3(PO4)2 + 6HCl = 3CaCl2 + 2H3PO4", "CaCO3 + 2HCl = CaCl2 + H2O + CO2"]),
@@ -130,13 +135,13 @@ A(PA([("Bu reaksiya asosan asoslar olishda va nordon tuzlarni o'rta tuzlarga ayl
 A(C(["CuCl2 + 2NaOH = Cu(OH)2 + 2NaCl", "Ca(HCO3)2 + Ca(OH)2 = 2CaCO3 + 2H2O"]))
 A([H(16, "Tuz + tuz reaksiyasi"),
    CO([("Reaksiya oxirigacha borishi uchun mahsulotlardan biri ", None), ("cho'kmaga", T), (" tushishi kerak.", None)]),
-   G([("Ba(NO3)2 + K2SO4 → BaSO4↓ + 2KNO3", "cho'kma"), ("AgNO3 + KCl → AgCl↓ + KNO3", "cho'kma")])])
+   G([("Ba(NO3)2 + K2SO4 → BaSO4↓ + 2KNO3", " (cho'kma)"), ("AgNO3 + KCl → AgCl↓ + KNO3", " (cho'kma)")])])
 A([H(17, "Tuzga kislotali oksidlar ta'sir ettirib, boshqa tuz olish"),
-   G([("CaCO3 + SiO2 → CaSiO3 + CO2↑", "gaz ajraladi")])])
+   G([("CaCO3 + SiO2 → CaSiO3 + CO2↑", " (gaz ajraladi)")])])
 A([H(18, "Metallmasning tuz bilan reaksiyasidan boshqa tuz olish"),
    C(["S + Na2SO3 → Na2S2O3", "2KClO3 + I2 → 2KIO3 + Cl2↑"])])
 A([H(19, "Ba'zi tuzlarni termik parchalab boshqa tuz olish"),
-   G([("2KNO3 → 2KNO2 + O2↑", "qizdirish"), ("2KClO3 → 2KCl + 3O2↑", "qizdirish")])])
+   G([("2KNO3 → 2KNO2 + O2↑", " (qizdirish)"), ("2KClO3 → 2KCl + 3O2↑", " (qizdirish)")])])
 A([H(20, "Ishqor + amfoter oksid"),
    C(["ZnO + 2NaOH + H2O → Na2[Zn(OH)4]", "2NaOH + ZnO → Na2ZnO2 + H2O",
       "Al2O3 + 2NaOH → 2NaAlO2 + H2O", "Al2O3 + 2NaOH + 3H2O → 2Na[Al(OH)4]"])])
@@ -150,7 +155,7 @@ A([H(1, "Nordon tuzlar ta'rifi"),
        (" o'rnini olgan, metall atomi hamda vodorod va kislota qoldig'idan iborat murakkab moddalar «", None), ("nordon tuzlar", T),
        ("» deyiladi. Kislota tarkibidagi vodorodlar metallga chala almashgan holda hosil bo'ladi (misollar: natriy gidrokarbonat – NaHCO3, kaliy gidrosulfid – KHS, litiy gidrosulfat – LiHSO4).", None)])])
 A(H(2, "Bir negizli kislotalar nordon tuz hosil qila olmaydi."))
-A([H(3, "Hosil bo'lishi (misol)"), raw(30, (48, 408, 515, 468))])
+A([H(3, "Hosil bo'lishi (misol)"), raw(30, (48, 408, 532, 468))])
 A([H(4, "Nomlanishi"), P([("Metall nomi", "n"), ("«gidro» so'zi", "n"), ("kislota qoldig'i nomi", "n")], ["+", "+"])])
 # ---------------- p31
 A([H(5, "Asosiy nordon tuzlar"), raw(31, (62, 106, 547, 482))])

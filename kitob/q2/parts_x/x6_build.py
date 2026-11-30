@@ -8,6 +8,7 @@ SRC = "/home/user/video-processor/kitob/q2/src_flow.pdf"
 OUT = "/home/user/video-processor/kitob/q2/parts_x/x6.pdf"
 
 _orig = rf.draw_block
+def keep(blocks): return dict(kind="keep", blocks=blocks)
 def ceq(items, ncols=2): return dict(kind="ceq", items=items, ncols=ncols)   # item = eq | (eq, [(tail, colour)]); eq may hold "→{label}"
 
 def _draw_eq(cv, x, yb, eq, fs, tail):
@@ -42,8 +43,14 @@ def draw(page, cv, b, y, p, src=None):
                     _draw_eq(cv, x + 13, y + off, eq, p["FS"], tail)
             y += STEP
         return y - (STEP - CH)
+    if k == "keep":     # blocks that must stay together on one page
+        first = True
+        for sb in b["blocks"]:
+            y += 0 if first else rf._predgap(sb, p, False)
+            y = draw(page, cv, sb, y, p, src); first = False
+        return y
     r = _orig(page, cv, b, y, p, src)
-    if k == "heading":   # source keeps a duplicated (hidden) text layer for the number
+    if k == "heading" and b["num"] != 7:   # source keeps a duplicated (hidden) text layer for the number
         num = str(b["num"]); cy = y + 11
         cv.text(X0 + 11 - cv.width([(num, "n")], 12) / 2, cy + 4.2, [(num, "n")], 12, (1, 1, 1))
     return r
@@ -65,19 +72,19 @@ blk += [ceq(["AlCl3 + NaOH = AlOHCl2 + NaCl", "AlOHCl2 + NaOH = Al(OH)2Cl + NaCl
 # ---- p39: interaction table (not a reaction) -> raw
 blk += [R(39, (56, 74, 553, 531))]
 # ---- p40: 5.5 colours of salts with photos -> raw
-blk += [RA(40, (42, 73, 539, 178)), RA(40, (42, 191, 539, 580)), RA(40, (42, 602, 539, 781))]
+blk += [RA(40, (42, 73, 539, 580)), RA(40, (42, 602, 539, 781))]
 # ---- p41
-blk += [H(3, "Ammoniy dixromatning termik parchalanishi"),
+blk += [keep([H(3, "Ammoniy dixromatning termik parchalanishi"),
         ceq(["(NH4)2Cr2O7 →{t} Cr2O3 + N2 + 4H2O"], 1),
         blue("«Kimyoviy vulqon»"),
-        R(41, (414, 112, 501, 192)),
-        R(41, (56, 224, 553, 290)), R(41, (56, 309, 553, 442)), R(41, (56, 463, 553, 568)), R(41, (56, 589, 553, 781))]
+        R(41, (414, 112, 501, 192))]),
+        R(41, (56, 224, 553, 442)), R(41, (56, 463, 553, 568)), R(41, (56, 589, 553, 781))]
 # ---- p42 (aligned raw)
-blk += [RA(42, (42, 73, 539, 152)),
+blk += [keep([RA(42, (42, 73, 539, 152)),
         H(1, "Gidroksidlar"),
         blue("1)"),
         P([("Suvda erimaydigan kislotalar, erimaydigan asoslar (LiOH dan tashqari) va amfoter gidroksidlar qizdirilganda "
-            "oksidlanish darajalari o'zgarmasdan tegishli oksid va suvga parchalanadi:", None)]),
+            "oksidlanish darajalari o'zgarmasdan tegishli oksid va suvga parchalanadi:", None)])]),
         ceq(["Erimaydigan gidroksid →{t} Oksid + H2O"], 1),
         ceq(["H2SiO3 →{t} SiO2 + H2O", "Mg(OH)2 →{t} MgO + H2O",
              ("2LiOH →{t} Li2O + H2O", red(" (istisno)")), "2Al(OH)3 →{t} Al2O3 + 3H2O"]),
@@ -100,9 +107,9 @@ blk += [ceq(["2MeHCO3 →{t} Me2CO3 + CO2 + H2O"], 1),
         P([("* Juda qattiq qizdirilganda ishqoriy-yer metallarning gidrokarbonatlari oksid, karbonat angidrid va suvgacha "
             "parchalanishi mumkin:", None)]),
         ceq(["Ca(HCO3)2 →{1200°C} CaO + 2CO2 + H2O"], 1),
-        H(3, "Metallarning nitratlari"),
+        keep([H(3, "Metallarning nitratlari"),
         P([("Qizdirilganda turlicha parchalanadi: kislorod ajraladi va elementlarning oksidlanish darajalari o'zgaradi (bu OQR).", None)]),
-        R(43, (66, 311, 544, 426)),
+        R(43, (66, 311, 544, 426))]),
         ceq(["2NaNO3 →{t} 2NaNO2 + O2", "Ca(NO3)2 →{t} Ca(NO2)2 + O2", "2Ca(NO3)2 →{t} 2CaO + 4NO2 + O2",
              "2Cu(NO3)2 →{t} 2CuO + 4NO2 + O2", "2AgNO3 →{t} 2Ag + 2NO2 + O2"]),
         P([("5) Muhim istisnolar:", RED_TEXT)]),
@@ -128,9 +135,9 @@ blk += [RA(44, (42, 74, 539, 279)),
         blue("3)"),
         P([("Perxloratlar qizdirilganda xlorid va kislorodga parchalanadi:", None)])]
 # ---- p45
-blk += [H(8, "Kristallogidratlarning parchalanishi"),
+blk += [keep([H(8, "Kristallogidratlarning parchalanishi"),
         P([("Kristallogidratlar qizdirilganda kristallanish suvini yo'qotadi va suvsiz tuz hosil qiladi (rangi ko'pincha o'zgaradi):", None)]),
-        ceq(["MeA·nH2O →{t} MeA + nH2O"], 1),
+        ceq(["MeA·nH2O →{t} MeA + nH2O"], 1)]),
         ceq(["CuSO4·5H2O →{t} CuSO4 + 5H2O", "Na2CO3·10H2O →{t} Na2CO3 + 10H2O",
              "Na2SO4·10H2O →{t} Na2SO4 + 10H2O", "MgSO4·7H2O →{t} MgSO4 + 7H2O"]),
         rf.callout([("Mis kuporosi: CuSO4·5H2O (", None), ("ko'k", RED_TEXT), (") → CuSO4 (oq). Qizdirilganda ko'k rang yo'qoladi.", None)]),
@@ -141,7 +148,7 @@ blk += [H(8, "Kristallogidratlarning parchalanishi"),
         P([("Xona haroratida ham parchalanadi, biroq jarayonni turli birikmalar katalizlashi mumkin.", None)]),
         ceq(["2H2O2 →{MnO2} 2H2O + O2"], 1)]
 # ---- p46, p47: trivial-name tables -> raw
-blk += [RA(46, (42, 73, 539, 152)), RA(46, (42, 179, 539, 489)), RA(46, (42, 516, 539, 673)),
+blk += [RA(46, (42, 73, 539, 489)), RA(46, (42, 516, 539, 673)),
         R(47, (56, 74, 553, 253)), R(47, (56, 260, 553, 634))]
 
 fl.add(blk)

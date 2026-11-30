@@ -47,6 +47,9 @@ def tri(cols): return dict(kind="tri", cols=cols)            # col = dict(label,
 def ecard(eq, note, imgs): return dict(kind="ecard", eq=eq, note=note, imgs=imgs)
 def mtab(head, rows): return dict(kind="mtab", head=head, rows=rows)   # row = (label, cell, cell); cell = None | [str]
 def ncards(items): return dict(kind="ncards", items=items)
+def rawn(page_no, rect, num, ox, oy):
+    """raw_aligned + the white duplicate of the section number (source has black + white copies; show_pdf_page keeps one)"""
+    d = rf.raw_aligned(page_no, rect); d["num"] = (num, ox, oy); return d
 def heading_dup(num, title): return dict(kind="heading", num=num, title=title, dup=True)
 
 _orig = rf.draw_block
@@ -146,11 +149,20 @@ def draw(page, cv, b, y, p, src=None):
             y += h + gap
         return y - gap
     r = _orig(page, cv, b, y, p, src)
+    if k == "raw" and b.get("num"):
+        num, ox, oy = b["num"]
+        bx = rf.body_x(src[b["page"] - 1]); dx = (X0 - bx) if bx is not None else 0.0
+        cv.text(ox + dx, y + (oy - b["rect"][1]), [(num, "n")], 10.995, (1, 1, 1))
     if k == "heading" and b.get("dup"):          # source keeps a duplicate (hidden) text layer of the section number
         num = str(b["num"]); cy = y + 11
         cv.text(X0 + 11 - cv.width([(num, "n")], 12) / 2, cy + 4.2, [(num, "n")], 12, (1, 1, 1))
     return r
 rf.draw_block = draw
+_pg = rf._predgap
+def _predgap2(b, p, first):
+    if not first and b["kind"] == "group": return p["SEC_GAP"] + 6
+    return _pg(b, p, first)
+rf._predgap = _predgap2
 
 src = pymupdf.open(SRC)
 fl = rf.Flow(src)
@@ -200,10 +212,10 @@ A([heading_dup(2, "Kislotalarning metallmaslar bilan ta'siri"),
 # ================= source page 16 (107)
 Q = "gaz o'tkir hidli ( «yonib o'chgan gugurt» hidi)"
 A([H(3, "Kislota-oksidlovchilar bilan reaksiyalar"),
-   B("1. Zn + H2SO4 (kons.) – qaytarilish mahsulotlari"),
+   group([B("1. Zn + H2SO4 (kons.) – qaytarilish mahsulotlari"),
    ecard("Zn + 2H2SO4 (kons.) → ZnSO4 + SO2↑ + 2H2O", Q, [(460, 140, 494, 175), (500, 140, 534, 175)]),
    ecard("3Zn + 4H2SO4 (kons.) → 3ZnSO4 + S↓ + 4H2O", "sariq (oq) cho'kma / oddiy modda", [(460, 190, 494, 225), (500, 190, 534, 225)]),
-   ecard("4Zn + 5H2SO4 (kons.) → 4ZnSO4 + H2S↑ + 4H2O", "gaz yoqimsiz hidli ( «chirigan tuxum» hidi)", [(460, 240, 494, 274), (500, 240, 534, 274)]),
+   ecard("4Zn + 5H2SO4 (kons.) → 4ZnSO4 + H2S↑ + 4H2O", "gaz yoqimsiz hidli ( «chirigan tuxum» hidi)", [(460, 240, 494, 274), (500, 240, 534, 274)])]),
    B("2. Metallmas + kislota-oksidlovchi"),
    mtab(["H2SO4(kons.)", "HNO3(kons.)"], [
        ("F2, Cl2, Br2", None, None),
@@ -218,12 +230,12 @@ A([H(3, "Kislota-oksidlovchilar bilan reaksiyalar"),
        ("B", None, "B + 3HNO3 (kons.) → H3BO3 + 3NO2↑")])])
 
 # ================= source page 17 (108): chapter title + two non-reaction usage sections (copied as they are)
-A(RA(17, (41.8, 73, 539.5, 172)))                        # 4.8-§ title + subtitle (HCl, HNO3 va H2SO4)
-A(RA(17, (41.8, 195.5, 539.5, 400)))                     # 1 Xlorid kislota (ishlatilishi)
-A(RA(17, (41.8, 426.5, 539.5, 638.5)))                   # 2 Nitrat kislota
+A(group([RA(17, (41.8, 73, 539.5, 172)),                 # 4.8-§ title + subtitle (HCl, HNO3 va H2SO4)
+         rawn(17, (41.8, 195.5, 539.5, 400), '1', 60.57, 217.5)]))            # 1 Xlorid kislota (ishlatilishi)
+A(rawn(17, (41.8, 426.5, 539.5, 638.5), '2', 60.57, 448.5))                   # 2 Nitrat kislota
 
 # ================= source page 18 (109)
-A(RA(18, (56.0, 73.2, 553.8, 322)))                      # 3 Sulfat kislota
+A(rawn(18, (56.0, 73.2, 553.8, 322), '3', 74.78, 95.25))                      # 3 Sulfat kislota
 A([heading_dup(4, "Kislotali yomg'irlar"),
    B("1. Qanday hosil bo'ladi?"),
    RA(18, (66.5, 409, 543.0, 738)),                      # picture (acid rain scheme)
