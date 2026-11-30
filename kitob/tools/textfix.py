@@ -68,6 +68,21 @@ class Edits:
             self.todo.setdefault(pn, []).append(dict(kind="line", line=line, hit=h, old=old, new=new, align=align, fit=fit, key=(old, new)))
         return True
 
+    def map_lines(self, pn, func, align="left"):
+        """func(text) -> new text for every span; every line with at least one changed span is redrawn once"""
+        spans = page_spans(self.doc[pn - 1]); n = 0
+        by = {}
+        for s_ in spans:
+            by.setdefault(s_["lid"], []).append(s_)
+        for lid, grp in by.items():
+            grp.sort(key=lambda g: g["bbox"].x0)
+            hit = next((g for g in grp if func(g["text"]) != g["text"]), None)
+            if hit is None:
+                continue
+            self.todo.setdefault(pn, []).append(dict(kind="line", line=grp, hit=hit, old=None, new=None, mapfn=func, align=align, fit=False, key=("map", "map")))
+            n += 1
+        return n
+
     def equation(self, pn, old_plain, new_plain):
         """card equation drawn as subscript runs: find the baseline group whose plain text equals old_plain"""
         norm = lambda t: re.sub(r"\s+", "", t)
@@ -149,14 +164,17 @@ class Edits:
                     placed = []
                     for i, g in enumerate(ln):
                         text = g["text"]
-                        pairs = it["old"] if isinstance(it["old"], list) else [it["old"]]
-                        news = it["new"] if isinstance(it["new"], list) else [it["new"]]
-                        if len(pairs) == 1:
-                            if g is hit:
-                                text = text.replace(pairs[0], news[0], 1)
-                        else:                      # several simultaneous replacements (no re-scanning of new text)
-                            mp = dict(zip(pairs, news))
-                            text = re.sub("|".join(re.escape(k) for k in pairs), lambda m: mp[m.group(0)], text)
+                        if it.get("mapfn"):
+                            text = it["mapfn"](text)
+                        else:
+                            pairs = it["old"] if isinstance(it["old"], list) else [it["old"]]
+                            news = it["new"] if isinstance(it["new"], list) else [it["new"]]
+                            if len(pairs) == 1:
+                                if g is hit:
+                                    text = text.replace(pairs[0], news[0], 1)
+                            else:                  # several simultaneous replacements (no re-scanning of new text)
+                                mp = dict(zip(pairs, news))
+                                text = re.sub("|".join(re.escape(k) for k in pairs), lambda m: mp[m.group(0)], text)
                         nat_old = FONT.text_length(g["text"], fontsize=g["size"])
                         n_old = max(1, len(g["text"]) - 1)
                         t = max(-0.4, min(3.0, (g["bbox"].width - nat_old) / n_old)) if len(g["text"]) > 1 else 0.0
