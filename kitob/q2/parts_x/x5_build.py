@@ -20,7 +20,7 @@ DXE = 14.4                                    # even source pages (32,34,36) hav
 def runs_of(s):                                # also a subscript digit after "]"
     out, prev = [], ""
     for ch in s:
-        sub = ch.isdigit() and (prev.isalpha() or prev in ")]" or (out and out[-1][1] == "sub" and prev.isdigit()))
+        sub = ch.isdigit() and (prev.isalpha() or (prev and prev in ")]") or (out and out[-1][1] == "sub" and prev.isdigit()))
         st = "sub" if sub else "n"
         if out and out[-1][1] == st: out[-1] = (out[-1][0] + ch, st)
         else: out.append((ch, st))
@@ -37,6 +37,12 @@ def draw(page, cv, b, y, p, src=None):
     k = b["kind"]
     if k == "rawx":
         return _rawx(page, b, y, src)
+    if k == "stack":
+        first = True
+        for sb in b["blocks"]:
+            y += 0.0 if first else gap(sb, p, False)
+            y = draw(page, cv, sb, y, p, src); first = False
+        return y
     if k == "parac":
         fs = b.get("size") or p["FS"] - 0.6
         r_ = runs_of(b["text"]); wd = cv.width(r_, fs)
@@ -67,6 +73,7 @@ def gap(b, p, first):
     return _orig_gap(b, p, first)
 rf.draw_block, rf._predgap = draw, gap
 
+def S(*bl): return dict(kind='stack', blocks=list(bl))
 def RX(pg, rect, even=None):
     if even is None: even = pg % 2 == 0
     return dict(kind="rawx", page=pg, rect=tuple(rect), dx=DXE if even else 0.0)
@@ -100,8 +107,8 @@ A(C(["KOH + H2S (mo'l) = KHS + H2O", "NaOH + H2SO4 (mo'l) = NaHSO4 + H2O", "Ca(O
      "Ca(H2PO4)2 + Ca(OH)2 = 2CaHPO4 + 2H2O", "KOH + H4P2O7 (mo'l) = KH3P2O7 + H2O", "KH3P2O7 + KOH = K2H2P2O7 + H2O",
      "K2H2P2O7 + KOH = K3HP2O7 + H2O"]))
 # ================= 33  (kitob 124)
-A([H(7, "Ko'p negizli kislotalar neytrallanishi"), B("Fosfat kislota va natriy gidroksid"), RX(33, (67, 133, 543, 221))])
-A([B("Mahsulotni miqdoriy nisbat belgilaydi"), RX(33, (67, 248, 543, 318)),
+A([H(7, "Ko'p negizli kislotalar neytrallanishi"), S(B("Fosfat kislota va natriy gidroksid"), RX(33, (67, 133, 543, 221)))])
+A([S(B("Mahsulotni miqdoriy nisbat belgilaydi"), RX(33, (67, 248, 543, 318))),
    PAR("Ishqor yetishmasa — nordon tuz, yetarli bo'lsa — o'rta tuz hosil bo'ladi: kislotadagi vodorod atomlari ishqor metali bilan bosqichma-bosqich almashadi.")])
 A([CO("Ko'p negizli kislotalarning o'rta tuzlariga kislotalarning o'zini qo'shish orqali ham nordon tuzlar olish mumkin. Masalan:"),
    C(["K3PO4 + HCl = K2HPO4 + KCl", "K2HPO4 + HCl = KH2PO4 + KCl", "KH2PO4 + HCl = H3PO4 + KCl", "Ca3(PO4)2 + H2SO4 = 2CaHPO4 + CaSO4",
@@ -119,20 +126,20 @@ A([H(9, "Nordon tuzga tegishli kislota qo'shib, o'rta tuz olish."),
 A([H(10, "Nordon tuzlarga doir boshqa reaksiyalar"),
    C(["Na2HPO4 + H3PO4 → 2NaH2PO4", "4NaOH + P2O5 → 2Na2HPO4 + H2O", "2NaOH + P2O5 + H2O → 2NaH2PO4"])])
 A([H(11, "Nordon tuzlarning parchalanishi"), C(["Ca(HCO3)2 → CaCO3 + CO2 + H2O", "2KHCO3 → K2CO3 + H2O + CO2"])])
-A([H(12, "Nordon tuzlar sxemalari"), B("Kislotadagi H atomlarining almashinishi"), RX(34, (53, 511, 550, 742))])
+A([H(12, "Nordon tuzlar sxemalari"), S(B("Kislotadagi H atomlarining almashinishi"), RX(34, (53, 511, 550, 742)))])
 # ================= 35  (kitob 126)
-A([B("Nordon tuz + ishqor"), B("● Nordon tuz ortiqcha"),
+A([B("Nordon tuz + ishqor"), S(B("● Nordon tuz ortiqcha"),
    dict(kind="cards_side", cw=372, page=35, rect=(438, 92, 539, 166), dx=0.0,
-        items=["3KH2PO4 (ortiqcha) + 3Ba(OH)2 → Ba3(PO4)2 + K3PO4 + 6H2O", "2KHCO3 + Ca(OH)2 (kam) → CaCO3↓ + K2CO3 + 2H2O"])])
-A([B("● Ishqor ortiqcha"),
+        items=["3KH2PO4 (ortiqcha) + 3Ba(OH)2 → Ba3(PO4)2 + K3PO4 + 6H2O", "2KHCO3 + Ca(OH)2 (kam) → CaCO3↓ + K2CO3 + 2H2O"]))])
+A(S(B("● Ishqor ortiqcha"),
    dict(kind="cards_side", cw=372, page=35, rect=(438, 175, 539, 249), dx=0.0,
-        items=["2KH2PO4 + 3Ba(OH)2 (ortiqcha) → Ba3(PO4)2 + 2KOH + 4H2O", "KHCO3 + Ca(OH)2 (ortiqcha) → CaCO3↓ + KOH + H2O"])])
-A([B("Fosfat kislota va uning natriyli tuzlari"), RX(35, (70, 291, 539, 434))])
+        items=["2KH2PO4 + 3Ba(OH)2 (ortiqcha) → Ba3(PO4)2 + 2KOH + 4H2O", "KHCO3 + Ca(OH)2 (ortiqcha) → CaCO3↓ + KOH + H2O"])))
+A(S(B("Fosfat kislota va uning natriyli tuzlari"), RX(35, (74, 294, 536, 432))))
 A([H(13, "NH3 va NH4OH ning kislotalar bilan reaksiyalari"), PC("Ammoniy tuzlarining hosil bo'lishi"),
-   B("Ammiak (NH3) ning kislotalar bilan reaksiyasi"), RX(35, (66, 551, 543, 768))])
+   S(B("Ammiak (NH3) ning kislotalar bilan reaksiyasi"), RX(35, (66, 551, 543, 768)))])
 # ================= 36  (kitob 127)
 A(RX(36, (52, 85, 529, 267)))                                              # table continuation (HNO3 etc.)
-A([B("Ammoniy gidroksid (NH4OH) ning kislotalar bilan reaksiyasi"), RX(36, (52, 297, 529, 500))])
+A(S(B("Ammoniy gidroksid (NH4OH) ning kislotalar bilan reaksiyasi"), RX(36, (52, 297, 529, 500))))
 A(RX(36, (100, 527, 495, 600)))                                             # 5.4-§ chapter title + subtitle
 A([H(1, "Asosli tuzlarning tarkibi", True), PAR("Bunday tuzlar tarkibida metall atomi, gidroksil guruhi va kislota qoldig'i bo'ladi."),
    N(["Asosli tuzlar bir valentli metall (yoki ammoniy) gidroksidlaridan hosil bo'lmaydi."]), RX(36, (110, 697, 470, 773))])

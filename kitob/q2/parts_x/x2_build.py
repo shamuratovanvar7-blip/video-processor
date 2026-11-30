@@ -152,7 +152,7 @@ def draw(page, cv, b, y, p, src=None):
     if k == "raw" and b.get("num"):
         num, ox, oy = b["num"]
         bx = rf.body_x(src[b["page"] - 1]); dx = (X0 - bx) if bx is not None else 0.0
-        cv.text(ox + dx, y + (oy - b["rect"][1]), [(num, "n")], 10.995, (1, 1, 1))
+        page.insert_text((ox + dx + 14, y + (oy - b["rect"][1])), num, fontsize=11, render_mode=3)   # invisible duplicate layer
     if k == "heading" and b.get("dup"):          # source keeps a duplicate (hidden) text layer of the section number
         num = str(b["num"]); cy = y + 11
         cv.text(X0 + 11 - cv.width([(num, "n")], 12) / 2, cy + 4.2, [(num, "n")], 12, (1, 1, 1))
