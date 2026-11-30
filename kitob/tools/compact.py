@@ -23,7 +23,7 @@ FONT = "/home/user/video-processor/kitob/fonts/stix/STIXTwoText-latin.ttf"
 TOP, BOT = 64.0, 779.0          # body rows (pt)
 GAP = 17.0                      # empty rows >= GAP separate two bands
 SQ_MIN, SQ_KEEP = 38.0, 16.0    # inside a band: uniform runs > SQ_MIN pt -> SQ_KEEP pt
-LIMIT = 772.0                   # lowest y a band may reach
+LIMIT = 780.0                   # lowest y a band may reach
 DEF_GAP = (12.0, 30.0)          # clamp for the gap that precedes a moved band
 TOL = 9                         # colour tolerance of a "uniform" row
 
@@ -134,7 +134,7 @@ def main():
         tdoc.insert_pdf(doc, from_page=pn, to_page=pn)
         t = tdoc[-1]
         t.add_redact_annot(pymupdf.Rect(0, 62, 595, 778))
-        t.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_TOUCHED, text=pymupdf.PDF_REDACT_TEXT_REMOVE)
+        t.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_REMOVE, graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_TOUCHED, text=pymupdf.PDF_REDACT_TEXT_REMOVE)
         t.show_pdf_page(FR, doc, pn, clip=FR)
         tix[key] = len(tdoc) - 1
     # first-band top per chapter (typical)
