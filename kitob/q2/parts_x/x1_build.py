@@ -16,13 +16,14 @@ A(RA(9, (41, 203, 540, 326)))                      # 9: Xlorning kislorodli kisl
 A(RA(9, (41, 350, 540, 417)))                      # 4.4-§ bob sarlavhasi + kichik sarlavha
 A([H(1, "Kislotali oksidlar + suv → kislota"),
    CO([("Kremniy (IV) oksiddan boshqa deyarli barcha kislotali oksidlar suv ta’sirida mos kislotalarga aylanadi.", None)]),
-   RA(9, (41, 512, 540, 599)),                     # molekulalar sxemasi H2O + SO3 -> H2SO4
+   RA(9, (60, 514.6, 520, 595)),                     # molekulalar sxemasi H2O + SO3 -> H2SO4
    C(["CO2 + H2O = H2CO3", "SO2 + H2O = H2SO3", "SO3 + H2O = H2SO4", "P2O5 + 3H2O = 2H3PO4",
       "N2O5 + H2O = 2HNO3", "Cl2O7 + H2O = 2HClO4", "CrO3 + H2O = H2CrO4", "SiO2 + H2O = X"]),
    CO([("SiO2 suvda erimaydi, shuning uchun silikat kislotani olish uchun avval ishqorda eritiladi, so‘ngra kuchli kislota qo‘shiladi:", None)]),
    C(["SiO2 + 2NaOH = Na2SiO3 + H2O", "Na2SiO3 + 2HCl = 2NaCl + H2SiO3↓"])])
 
 # ---------------- manba bet 10 (kitob 101)
+fl.new_page()   # 2-bo'lim sarlavhasi/kapsulasi izohdan ajralib qolmasin
 A([H(2, "Kislorodsiz kislotalar"),
    P([("H2", "y"), ("metallmas", "n"), ("kislorodsiz kislota", "n")], ["+", "="]),
    CO([("Kislorodsiz kislotalar vodorod va metallmaslar ta’siridan hosil bo‘lishi mumkin. Hosil bo‘ladigan moddalar gazlar, ular suvda eriganda kislotalar hosil bo‘ladi:", None)]),
@@ -36,6 +37,7 @@ A([H(3, "Tuzlardan olinishi"),
    N(["Uchuvchan HCl kons. H2SO4 ta’sirida NaCl dan ajraladi."])])
 A([H(4, "H2SO4 sanoatda"), P([("FeS2", "n"), ("SO2", "n"), ("SO3", "y"), ("H2SO4", "n")], ["→", "→", "→"]),
    C(["4FeS2 + 11O2 → 2Fe2O3 + 8SO2", "2SO2 + O2 → 2SO3", "SO3 + H2O → H2SO4"], 1)])
+fl.new_page()
 A([H(5, "HNO3 sanoatda"), P([("NH3", "n"), ("NO", "n"), ("NO2", "y"), ("HNO3", "n")], ["→", "→", "→"]),
    C(["4NH3 + 5O2 → 4NO + 6H2O", "2NO + O2 → 2NO2", "4NO2 + O2 + 2H2O → 4HNO3"], 1)])
 
@@ -57,7 +59,7 @@ A([H(2, "Kislotalar + metallar"), P([("Metall", "n"), ("kislota", "n"), ("tuz", 
 A(C(["2Na + 2HCl → 2NaCl + H2↑", "2K + 2HCl → 2KCl + H2↑", "2Na + H2SO4 → Na2SO4 + H2↑", "Ca + H2SO4 → CaSO4 + H2↑",
      "6K + 2H3PO4 = 2K3PO4 + 3H2↑", "2CH3COOH + 2Na = 2CH3COONa + H2↑", "Mg + 2HCl = MgCl2 + H2↑", "Fe + 2HCl = FeCl2 + H2↑"]))
 A([H(3, "Metallarning aktivlik qatori"),
-   RA(12, (66, 244, 544, 300)),                    # aktivlik qatori (rangli kapsulalar + o'q)
+   RA(12, (66, 245, 544, 300)),                    # aktivlik qatori (rangli kapsulalar + o'q)
    N(["Taqqoslash maqsadida qatorga metallardan tashqari vodorod ham kiritiladi."]),
    N(["Vodoroddan chapda turgan metallar uni kislotalardan siqib chiqaradi; o‘ngda turganlari esa",
       "siqib chiqarmaydi va boshqa mahsulotlar hosil bo‘ladi."]),
