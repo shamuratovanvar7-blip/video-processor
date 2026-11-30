@@ -19,7 +19,12 @@ else:                                           # darker variant of NEW with the
 _cache = {}
 
 
+SKIP = {(0x00, 0xCC, 0xFF), (0xFF, 0x33, 0x00)}          # frame colours chosen separately
+
+
 def conv(c):
+    if c in SKIP:
+        return None
     if c in _cache:
         return _cache[c]
     r, g, b = (v / 255 for v in c)
