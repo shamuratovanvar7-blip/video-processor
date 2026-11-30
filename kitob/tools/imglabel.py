@@ -42,7 +42,7 @@ def load_rgba(doc, xref):
     return rgb, a
 
 
-def visible_rect(page, xref, rgb, min_match=0.45):
+def visible_rect(page, xref, rgb, alpha=None, min_match=0.6):
     """placement of the picture that is really visible on the page (None if the picture is not visible here):
     the rendered page must look like the picture inside that rectangle"""
     rects = [r for r in page.get_image_rects(xref) if r.width > 4 and r.height > 4]
@@ -58,7 +58,13 @@ def visible_rect(page, xref, rgb, min_match=0.45):
             continue
         crop = pg[y0:y1, x0:x1]
         small = cv2.resize(rgb, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(float)
-        frac = float((np.abs(crop - small).max(axis=2) < 45).mean())
+        ink = small.min(axis=2) < 235                       # only the picture's own drawing counts (white background matches everything)
+        if alpha is not None:
+            a2 = cv2.resize(alpha, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+            ink &= a2 > 200
+        if ink.sum() < 150:
+            continue
+        frac = float((np.abs(crop - small).max(axis=2)[ink] < 45).mean())
         if best is None or frac > best[0]:
             best = (frac, r)
     if best is None or best[0] < min_match:
@@ -118,7 +124,7 @@ def relabel(doc, page_no, xref, items, thr=55, inpaint_radius=5):
     out = []
     for pg_no in pages_:
         pg = doc[pg_no - 1]
-        rect = visible_rect(pg, xref, rgb)
+        rect = visible_rect(pg, xref, rgb, alpha)
         if rect is None:
             continue
         sx_, sy_ = rect.width / W, rect.height / H
