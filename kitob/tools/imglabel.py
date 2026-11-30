@@ -42,11 +42,12 @@ def load_rgba(doc, xref):
     return rgb, a
 
 
-def visible_rect(page, xref, rgb):
-    """placement of the picture that is really visible: best match of the rendered page with the picture"""
+def visible_rect(page, xref, rgb, min_match=0.45):
+    """placement of the picture that is really visible on the page (None if the picture is not visible here):
+    the rendered page must look like the picture inside that rectangle"""
     rects = [r for r in page.get_image_rects(xref) if r.width > 4 and r.height > 4]
-    if len(rects) <= 1:
-        return rects[0] if rects else None
+    if not rects:
+        return None
     best = None
     pm = page.get_pixmap(dpi=72, alpha=False)
     pg = np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width, 3).astype(float)
@@ -57,10 +58,12 @@ def visible_rect(page, xref, rgb):
             continue
         crop = pg[y0:y1, x0:x1]
         small = cv2.resize(rgb, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(float)
-        err = np.abs(crop - small).mean()
-        if best is None or err < best[0]:
-            best = (err, r)
-    return best[1] if best else rects[0]
+        frac = float((np.abs(crop - small).max(axis=2) < 45).mean())
+        if best is None or frac > best[0]:
+            best = (frac, r)
+    if best is None or best[0] < min_match:
+        return None
+    return best[1]
 
 
 def _bg_pol(reg):
