@@ -78,6 +78,15 @@ def bands_of(page):
             merged[-1] = (merged[-1][0], b)
         else:
             merged.append((a, b))
+    frames = []
+    for dr in page.get_drawings():
+        r = dr["rect"]
+        if dr.get("type") in ("s", "fs") and dr.get("color") and r.width >= 380 and r.height >= 40 and (dr.get("width") or 0) > 0:
+            rad = 10.0
+            cw = [abs(it[4].x - it[1].x) for it in dr["items"] if it[0] == "c"]
+            if cw:
+                rad = max(4.0, min(cw))
+            frames.append(dict(rect=pymupdf.Rect(r), color=dr["color"], width=dr["width"], radius=rad))
     spans = [(pymupdf.Rect(s["bbox"]), s["size"]) for b in page.get_text("dict")["blocks"] for l in b.get("lines", []) for s in l["spans"] if s["text"].strip()]
     for a, b in merged:
         a = max(lo, a - 1); b = min(hi, b + 1)
@@ -97,7 +106,21 @@ def bands_of(page):
                     cur = e - (int(SQ_KEEP) - keep_top)
                 segs.append((cur, b))
         big = max((sz for r, sz in spans if r.y0 >= a - 2 and r.y1 <= b + 2), default=0)
-        bands.append(dict(y0=a, y1=b, segs=segs, h=sum(e - s for s, e in segs), big=big, dx0=x0, dx1=x1))
+        # frame of the card (stroked rounded rectangle that spans the band)
+        frame = None
+        for fr in frames:
+            r = fr["rect"]
+            if abs(r.y0 - a) <= 5 and abs(r.y1 - b) <= 5:
+                frame = fr; break
+        # split candidates: uniform interior runs (>= 4 pt) away from top / bottom
+        cands = []
+        if b - a > 110 and x1 - x0 > 60:
+            ix0, ix1 = min(W - 1, x0 + 12), max(x0 + 13, x1 - 12)
+            fl2 = row_flags(img, ix0, ix1)
+            for s_, e_ in runs(fl2, a, b, True):
+                if e_ - s_ >= 4 and s_ > a + 46 and e_ < b - 40:
+                    cands.append((s_, e_))
+        bands.append(dict(y0=a, y1=b, segs=segs, h=sum(e - s for s, e in segs), big=big, dx0=x0, dx1=x1, frame=frame, cands=cands))
     return bands
 
 
@@ -149,30 +172,59 @@ def main():
             items.append(dict(src=it["pn"], ch=it["ch"], band=b, gap=gap, first=(k == 0), bx=it["bx"]))
             prev_y1 = b["y1"]
     # pack
-    pages = []                                              # each: dict(ch, placements=[(item, y)])
+    def offset(bd, ysrc):
+        return sum(max(0.0, min(e, ysrc) - s_) for s_, e in bd["segs"])
+
+    def split_band(bd, avail):
+        """largest first piece that fits into `avail`; returns (piece1, piece2) or None"""
+        if not bd["cands"] or (bd["big"] >= 16 and bd["h"] <= 95):
+            return None
+        best = None
+        for s_, e_ in bd["cands"]:
+            h1 = offset(bd, s_ + 3) + 0.0
+            if 50 <= h1 <= avail and bd["h"] - h1 >= 40 and (best is None or h1 > best[0]):
+                best = (h1, s_, e_)
+        if best is None:
+            return None
+        h1, s_, e_ = best
+        cut1, start2 = s_ + 3, e_ - 3
+        segs1 = [(s, min(e, cut1)) for s, e in bd["segs"] if s < cut1]
+        segs2 = [(max(s, start2), e) for s, e in bd["segs"] if e > start2]
+        p1 = dict(bd, segs=segs1, h=sum(e - s for s, e in segs1), cands=[c for c in bd["cands"] if c[1] <= s_ - 10], y1=cut1, cap_bot=bd.get("cap_bot", False) or (bd["frame"] is not None), split=True)
+        p2 = dict(bd, segs=segs2, h=sum(e - s for s, e in segs2), cands=[c for c in bd["cands"] if c[0] >= e_ + 10], y0=start2, cap_top=(bd["frame"] is not None), split=True)
+        if bd["frame"] is None:
+            p1["cap_bot"] = False
+        return p1, p2
+
+    import collections as _c
+    queue = _c.deque(items)
+    pages = []
     cur = None
-    for idx, itm in enumerate(items):
+    while queue:
+        itm = queue.popleft()
         b = itm["band"]
         h = b["h"]
-        # keep banner (big text, short band) with the next band
         need = h
-        if b["big"] >= 16 and h <= 95 and idx + 1 < len(items) and items[idx + 1]["ch"] == itm["ch"]:
-            nb = items[idx + 1]
+        if b["big"] >= 16 and h <= 95 and queue and queue[0]["ch"] == itm["ch"]:
+            nb = queue[0]
             need = h + (nb["gap"] if nb["gap"] is not None else 22) + min(nb["band"]["h"], 120)
         if cur is None or cur["ch"] != itm["ch"]:
             cur = dict(ch=itm["ch"], pl=[], y=None); pages.append(cur)
         if cur["y"] is None:
-            y = b["y0"] if itm["first"] else TOP0
-            y = max(TOP0 - 6, min(y, 110)) if not itm["first"] else b["y0"]
+            y = TOP0 if itm.get("src_split") else (b["y0"] if itm["first"] else TOP0)
         else:
             g = itm["gap"] if itm["gap"] is not None else 22
-            y = cur["y"] + min(max(g, DEF_GAP[0]), DEF_GAP[1]) if not itm["first"] or True else cur["y"] + 22
-            if itm["first"]:
-                g0 = 22.0
-                y = cur["y"] + g0
+            y = cur["y"] + (22.0 if itm["first"] else min(max(g, DEF_GAP[0]), DEF_GAP[1]))
         if cur["pl"] and y + need > LIMIT:
+            sp = split_band(b, LIMIT - y) if (LIMIT - y) >= 70 else None
+            if sp is not None and need == h:
+                p1, p2 = sp
+                cur["pl"].append((dict(itm, band=p1), y)); cur["y"] = y + p1["h"]
+                cur = dict(ch=itm["ch"], pl=[], y=None); pages.append(cur)
+                queue.appendleft(dict(itm, band=p2, gap=None, first=True, src_split=True))
+                continue
             cur = dict(ch=itm["ch"], pl=[], y=None); pages.append(cur)
-            y = b["y0"] if itm["first"] else TOP0
+            y = TOP0 if itm.get("src_split") else (b["y0"] if itm["first"] else TOP0)
         cur["pl"].append((itm, y))
         cur["y"] = y + h
     # build
@@ -202,6 +254,20 @@ def main():
             for s, e in itm["band"]["segs"]:
                 page.show_pdf_page(pymupdf.Rect(0 + dx, yy, 595 + dx, yy + (e - s)), doc, itm["src"], clip=pymupdf.Rect(0, s, 595, e))
                 yy += e - s
+            bd = itm["band"]
+            if bd.get("frame") is not None and (bd.get("cap_top") or bd.get("cap_bot")):
+                fr = bd["frame"]; r = fr["radius"]; X0, X1 = fr["rect"].x0 + dx, fr["rect"].x1 + dx
+                sh = page.new_shape(); k = 0.5523 * r
+                if bd.get("cap_top"):
+                    yt = y + 1.0
+                    sh.draw_line((X0, yt + r + 2), (X0, yt + r)); sh.draw_bezier((X0, yt + r), (X0, yt + r - k), (X0 + r - k, yt), (X0 + r, yt))
+                    sh.draw_line((X0 + r, yt), (X1 - r, yt)); sh.draw_bezier((X1 - r, yt), (X1 - r + k, yt), (X1, yt + r - k), (X1, yt + r))
+                if bd.get("cap_bot"):
+                    yb = y + bd["h"] - 1.0
+                    sh.draw_bezier((X0, yb - r), (X0, yb - r + k), (X0 + r - k, yb), (X0 + r, yb))
+                    sh.draw_line((X0 + r, yb), (X1 - r, yb)); sh.draw_bezier((X1 - r, yb), (X1 - r + k, yb), (X1, yb - r + k), (X1, yb - r))
+                sh.finish(color=fr["color"], width=fr["width"], closePath=False, fill=None)
+                sh.commit()
         fn_renumber(page, book, FR)
     out.save(dst, garbage=4, deflate=True, clean=True)
     print("pages", n, "->", len(out))
