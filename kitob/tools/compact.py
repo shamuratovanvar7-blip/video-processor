@@ -86,7 +86,7 @@ def bands_of(page):
             cw = [abs(it[4].x - it[1].x) for it in dr["items"] if it[0] == "c"]
             if cw:
                 rad = max(4.0, min(cw))
-            frames.append(dict(rect=pymupdf.Rect(r), color=dr["color"], width=dr["width"], radius=rad))
+            frames.append(dict(rect=pymupdf.Rect(r), color=dr["color"], width=dr["width"], radius=rad, dashes=dr.get("dashes")))
     spans = [(pymupdf.Rect(s["bbox"]), s["size"]) for b in page.get_text("dict")["blocks"] for l in b.get("lines", []) for s in l["spans"] if s["text"].strip()]
     for a, b in merged:
         a = max(lo, a - 1); b = min(hi, b + 1)
@@ -267,7 +267,7 @@ def main():
                     yb = y + bd["h"] - 1.0
                     sh.draw_bezier((X0, yb - r), (X0, yb - r + k), (X0 + r - k, yb), (X0 + r, yb))
                     sh.draw_line((X0 + r, yb), (X1 - r, yb)); sh.draw_bezier((X1 - r, yb), (X1 - r + k, yb), (X1, yb - r + k), (X1, yb - r))
-                sh.finish(color=fr["color"], width=fr["width"], closePath=False, fill=None)
+                sh.finish(color=fr["color"], width=fr["width"], closePath=False, fill=None, dashes=(fr.get("dashes") or None))
                 sh.commit()
         fn_renumber(page, book, FR)
     out.save(dst, garbage=4, deflate=True, clean=True)
