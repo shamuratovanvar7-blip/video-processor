@@ -174,6 +174,8 @@ def main():
             items.append(dict(src=it["pn"], ch=it["ch"], band=b, gap=gap, first=(k == 0), bx=it["bx"]))
             prev_y1 = b["y1"]
     # pack
+    import os as _os
+    NOPACK = bool(_os.environ.get("NOPACK"))
     def offset(bd, ysrc):
         return sum(max(0.0, min(e, ysrc) - s_) for s_, e in bd["segs"])
 
@@ -204,6 +206,13 @@ def main():
     queue = _c.deque(items)
     pages = []
     cur = None
+    if NOPACK:                                              # every source page stays a page; bands keep their order and place
+        last_src = None
+        for itm in items:
+            if itm["src"] != last_src:
+                cur = dict(ch=itm["ch"], pl=[], y=None); pages.append(cur); last_src = itm["src"]
+            cur["pl"].append((itm, itm["band"]["y0"]))
+        queue = _c.deque()
     while queue:
         itm = queue.popleft()
         b = itm["band"]
@@ -231,6 +240,24 @@ def main():
             y = TOP0 if itm.get("src_split") else (b["y0"] if itm["first"] else TOP0)
         cur["pl"].append((itm, y))
         cur["y"] = y + h
+    if _os.environ.get("JUSTIFY"):
+        MAXGAP = float(_os.environ.get("MAXGAP", "40"))
+        nj = 0
+        for pg in pages:
+            if len(pg["pl"]) < 2:
+                continue
+            last = pg["pl"][-1]
+            bottom = last[1] + last[0]["band"]["h"]
+            free = 772.0 - bottom
+            big_first = pg["pl"][0][0]["band"]["big"] >= 16 and pg["pl"][0][0]["band"]["h"] <= 95
+            if free < 40:
+                continue
+            nb = len(pg["pl"])
+            extra = min(free - 12.0, MAXGAP * (nb - 1))
+            per = extra / (nb - 1)
+            pg["pl"] = [(itm, y + per * k) for k, (itm, y) in enumerate(pg["pl"])]
+            nj += 1
+        print("justified pages:", nj)
     # build
     out = pymupdf.open()
     stats = dict(before=n, after=len(pages))
