@@ -3,7 +3,7 @@ sys.path.insert(0, "/home/user/video-processor/kitob/tools")
 import pymupdf, imglabel as il
 for n in (int(a) for a in sys.argv[1:]):
     d=pymupdf.open(f"q{n}/s5.pdf"); done=0; bad=[]
-    for f in sorted(glob.glob(f"q{n}/imgedits/j*_edits.json")):
+    for f in sorted(glob.glob(f"q{n}/imgedits/[jk]*_edits.json")):
         for el in json.load(open(f)):
             try:
                 il.relabel(d, el["pages"], el["xref"], el["items"], clear_text=bool(el.get("clear_vector_text_rects")))

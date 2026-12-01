@@ -1,0 +1,11 @@
+[
+ {"file":4,"pages":[12],"xref":493,"items":[
+  {"box":[1964,338,2037,420],"text":"+","size":12,"bold":true,"baseline_pad":1.2},
+  {"box":[3635,333,3709,414],"text":"+","size":12,"bold":true,"baseline_pad":1.2}]},
+ {"file":4,"pages":[43],"xref":656,"items":[
+  {"box":[456,1436,1175,1526],"text":"Katalizator reaksiyaning","size":10,"align":"left"},
+  {"box":[1180,1436,1990,1526],"text":"aktivlanish energiyasini (E","size":9.3,"bold":true,"align":"left"},
+  {"box":[1992,1486,2016,1526],"text":"a","size":6.8,"bold":true,"align":"left"},
+  {"box":[2017,1436,2045,1526],"text":")","size":9.3,"bold":true,"align":"left","baseline_pad":-1.6},
+  {"box":[2055,1436,2960,1526],"text":"kamaytirib, tezroq yo‘l ochadi.","size":10,"align":"left"}]}
+]
