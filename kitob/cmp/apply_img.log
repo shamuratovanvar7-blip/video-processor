@@ -1,0 +1,3 @@
+file 1 images relabelled: 19 errors: [(1279, [13], 'NOT VISIBLE -> skipped'), (2862, [13], 'NOT VISIBLE -> skipped'), (2864, [13], 'NOT VISIBLE -> skipped'), (1350, [21], 'NOT VISIBLE -> skipped')]
+file 2 images relabelled: 6 errors: []
+file 3 images relabelled: 25 errors: []
