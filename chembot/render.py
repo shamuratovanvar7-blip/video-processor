@@ -550,9 +550,13 @@ def reading_time(text, base=0.55, per_char=0.018):
 
 
 def build_slides(data):
-    if os.getenv("THEME", "light").lower() == "dark" or data.get("theme") == "dark":
+    theme = str(data.get("theme") or os.getenv("THEME", "light")).lower()
+    if theme == "dark":
         import render_dark
         return render_dark.build_slides(data)
+    if theme == "cognito":
+        import render_cognito
+        return render_cognito.build_slides(data)
     steps = data.get("steps", [])
     n = len(steps)
     slides = []
