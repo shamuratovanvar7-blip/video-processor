@@ -30,7 +30,9 @@ Tenglama tuzib, noma'lumlar kiritib uzoq hisoblashdan qoch. Avval eng QISQA yo'l
    m(1)/E(1) = m(2)/E(2). E = molyar massa / valentlik (zaryad). Noma'lum metall uchun E ni topib, so'ng
    A = E * valentlik bilan metallni aniqla (masalan E=12 -> Mg, chunki 24/2).
 4. PROPORSIYA va NISBAT, mol nisbati, massa balansi, o'rtacha molyar massa, "xoch" (diagonal) usuli.
-5. Tenglama tuzish faqat qisqa yo'l bo'lmasa. Qadamlar soni imkon qadar KAM (3-5), har qadam bitta fikr.
+5. Hisob ketma-ketligi aniq zanjir bo'lsa (g -> mol -> mol -> g, massa -> ekvivalent -> metall, ...), uni "flow"
+   maydonida ber (3-4 quti, o'q ustida amal): bu qadamni tushunarli qiladi.
+5b. Tenglama tuzish faqat qisqa yo'l bo'lmasa. Qadamlar soni imkon qadar KAM (3-5), har qadam bitta fikr.
 6. Oxirida javobni tez tekshir.
 Misol (qisqa yo'l): "Metall nitrati tuzi o'z massasiga teng suvda eritilganda NO3- massa ulushi 31/74. Tuz?"
 -> eritma 74 g => NO3- 31 g; tuz va suv 37 g dan; metall 37-31=6 g; NO3- 31 g = 0,5 ekv, metall ham 0,5 ekv
@@ -73,6 +75,9 @@ SCHEMA = """JSON sxemasi:
    "lines": [             // 2-5 qator, har biri qisqa (<= 45-50 belgi)
      {"text": "...", "style": "equation | note | result | badge | box"}
    ],
+   "flow": [              // IXTIYORIY: hisob zanjiri chizmasi (qorong'i tema), 3-4 quti
+     {"text": "31 g NO₃⁻", "op": "÷ 62 g/ekv"}, {"text": "0,5 ekv", "op": "× valentlik"}, {"text": "A = 24"}
+   ],                     // op = shu qutidan keyingi o'q ustidagi amal (oxirgi qutida op bo'lmaydi)
    "narration": "shu qadamni ustoz ovozi bilan tushuntiruvchi og'zaki matn"
   }
  ],
