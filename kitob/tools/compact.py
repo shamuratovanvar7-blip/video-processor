@@ -177,7 +177,8 @@ def main():
 
     def split_band(bd, avail):
         """largest first piece that fits into `avail`; returns (piece1, piece2) or None"""
-        if not bd["cands"] or (bd["big"] >= 16 and bd["h"] <= 95):
+        import os
+        if os.environ.get("NOSPLIT") or not bd["cands"] or (bd["big"] >= 16 and bd["h"] <= 95):
             return None
         best = None
         for s_, e_ in bd["cands"]:
