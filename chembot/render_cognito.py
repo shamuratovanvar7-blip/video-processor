@@ -29,10 +29,11 @@ FS = 1.16  # CMU belgilari kichikroq, shuning uchun biroz kattalashtiramiz
 COL = {
     "orange": {"edge": (247, 167, 62), "fill": (253, 236, 196), "text": (238, 148, 36)},
     "blue": {"edge": (46, 111, 191), "fill": (176, 226, 255), "text": (38, 98, 178)},
-    "pink": {"edge": (176, 52, 110), "fill": (250, 222, 232), "text": (170, 48, 104)},
+    "callout": {"edge": (34, 64, 120), "fill": (225, 232, 245), "text": (34, 64, 120)},  # tushuntirish qutisi: to'q ko'k
     "green": {"edge": (92, 176, 84), "fill": (212, 240, 204), "text": (66, 148, 60)},
     "gray": {"edge": (150, 150, 150), "fill": (238, 238, 238), "text": (128, 128, 128)},
 }
+COL["pink"] = COL["blue"]  # pushti ishlatilmaydi: "pink" so'ralsa, ko'k chiqadi
 GLASS = (160, 160, 160)
 ARROW = (168, 168, 168)
 DARK = (70, 70, 74)
@@ -389,7 +390,7 @@ def diagram_layers(nodes, yc=310, kscale=1.0):
 
 def callout_layer(lines, y_top, maxw=1000):
     """Pushti ramkali tushuntirish qutisi."""
-    pink = COL["pink"]
+    pink = COL["callout"]
     rows = []
     for ln in lines:
         style = ln.get("style", "note")
