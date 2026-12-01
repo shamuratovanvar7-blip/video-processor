@@ -120,6 +120,8 @@ def bands_of(page):
             for s_, e_ in runs(fl2, a, b, True):
                 if e_ - s_ >= 3 and s_ > a + 46 and e_ < b - 40:
                     cands.append((s_, e_))
+        if frame is None:                                    # stacked cards: cut only between them (pure page-white rows across the whole width)
+            cands = [(s_, e_) for s_, e_ in cands if e_ - s_ >= 8 and bool(white[s_:e_].all())]
         bands.append(dict(y0=a, y1=b, segs=segs, h=sum(e - s for s, e in segs), big=big, dx0=x0, dx1=x1, frame=frame, cands=cands))
     return bands
 
