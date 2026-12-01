@@ -55,8 +55,8 @@ _FONT_FILES = {
     "sans": [os.path.join(_CMU, "cmunrm.ttf"), "/usr/share/fonts/truetype/cmu/cmunrm.ttf", _FD + "DejaVuSerif.ttf"],
     "sans_b": [os.path.join(_CMU, "cmunbx.ttf"), "/usr/share/fonts/truetype/cmu/cmunbx.ttf", _FD + "DejaVuSerif-Bold.ttf"],
     "serif_b": [os.path.join(_CMU, "cmunbx.ttf"), "/usr/share/fonts/truetype/cmu/cmunbx.ttf", _FD + "DejaVuSerif-Bold.ttf"],
-    "fb": [_FD + "DejaVuSerif.ttf", _FD + "DejaVuSans.ttf"],
-    "fb_b": [_FD + "DejaVuSerif-Bold.ttf", _FD + "DejaVuSans-Bold.ttf"],
+    "fb": [_FD + "DejaVuSans.ttf", _FD + "DejaVuSerif.ttf"],
+    "fb_b": [_FD + "DejaVuSans-Bold.ttf", _FD + "DejaVuSerif-Bold.ttf"],
 }
 FS = 1.16  # CMU belgilari DejaVu'ga qaraganda kichikroq, shuning uchun biroz kattalashtiramiz
 _font_cache = {}
@@ -91,7 +91,7 @@ def fix_text(s):
 
 _SUBM = dict(zip("₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜ", "0123456789+-=()aeoxhklmnpst"))
 _SUPM = dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾", "0123456789+-=()"))
-_FALLBACK = set("≈≠≤≥′⇄⇌↔⚗")
+_FALLBACK = set("≈≠≤≥′⇄⇌↔⚗✓✔✗")
 
 
 def to_runs(text):
