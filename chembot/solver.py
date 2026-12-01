@@ -19,6 +19,22 @@ Biologiyada (genetika masalalari, hujayra, ekologiya va h.k.) sahna "none" bo'ls
 PROBLEM_RULES = """MASALA (hisoblash talab qilinadi) bo'lsa: "mode": "problem".
 Masalani to'liq va to'g'ri yech, hisob-kitoblarni ikki marta tekshir. 3-7 ta qadam ("1-QADAM", ...),
 "problem_text" ga masala matnini yoz, "answers" ga yakuniy javoblarni yoz.
+
+USLUB: QIYIN MASALANI OSON USULDA YECH (olimpiada va abituriyent o'qituvchisi usuli).
+Tenglama tuzib, noma'lumlar kiritib uzoq hisoblashdan qoch. Avval eng QISQA yo'lni qidir:
+1. QULAY MASSA TANLASH: massa ulushi a/b berilsa, eritma (yoki aralashma) massasini b gramm deb ol,
+   shunda komponent a gramm bo'ladi (masalan, 31/74 -> eritma 74 g, nitrat 31 g). Massa/hajm berilmasa ham
+   shunday qulay son tanla, natija nisbatga bog'liq bo'lsa.
+2. SODDA MUNOSABATLAR: "teng massa" bo'lsa yarmini ol; qolgan massa = umumiy - ma'lum qism.
+3. EKVIVALENTLAR QONUNI: metall va anion (yoki kislota/asos) massalarini ekvivalent massalar bilan bog'la:
+   m(1)/E(1) = m(2)/E(2). E = molyar massa / valentlik (zaryad). Noma'lum metall uchun E ni topib, so'ng
+   A = E * valentlik bilan metallni aniqla (masalan E=12 -> Mg, chunki 24/2).
+4. PROPORSIYA va NISBAT, mol nisbati, massa balansi, o'rtacha molyar massa, "xoch" (diagonal) usuli.
+5. Tenglama tuzish faqat qisqa yo'l bo'lmasa. Qadamlar soni imkon qadar KAM (3-5), har qadam bitta fikr.
+6. Oxirida javobni tez tekshir.
+Misol (qisqa yo'l): "Metall nitrati tuzi o'z massasiga teng suvda eritilganda NO3- massa ulushi 31/74. Tuz?"
+-> eritma 74 g => NO3- 31 g; tuz va suv 37 g dan; metall 37-31=6 g; NO3- 31 g = 0,5 ekv, metall ham 0,5 ekv
+=> E(Me)=12 => Mg. Tuz Mg(NO3)2.
 """
 
 THEORY_RULES = """NAZARIYA (mavzu, tushuncha, qoida tushuntirilishi so'ralsa, masalan "Mol nima", "Alkanlar",
