@@ -32,7 +32,8 @@ Tenglama tuzib, noma'lumlar kiritib uzoq hisoblashdan qoch. Avval eng QISQA yo'l
 4. PROPORSIYA va NISBAT, mol nisbati, massa balansi, o'rtacha molyar massa, "xoch" (diagonal) usuli.
 5. Hisob ketma-ketligi aniq zanjir bo'lsa (g -> mol -> mol -> g, massa -> ekvivalent -> metall, ...), uni "flow"
    maydonida ber (3-4 quti, o'q ustida amal): bu qadamni tushunarli qiladi.
-5b. Tenglama tuzish faqat qisqa yo'l bo'lmasa. Qadamlar soni imkon qadar KAM (3-5), har qadam bitta fikr.
+Qadamlar soni juda KAM: odatda 3 ta (ko'pi bilan 4), har qadam bitta fikr va 1-2 qisqa qator. Yakuniy javobni
+   oxirgi qadamning o'zida ber (alohida "answers" va "rules" ni bo'sh qoldir). Takror va ortiqcha izoh yozma.
 6. Oxirida javobni tez tekshir.
 Misol (qisqa yo'l): "Metall nitrati tuzi o'z massasiga teng suvda eritilganda NO3- massa ulushi 31/74. Tuz?"
 -> eritma 74 g => NO3- 31 g; tuz va suv 37 g dan; metall 37-31=6 g; NO3- 31 g = 0,5 ekv, metall ham 0,5 ekv
