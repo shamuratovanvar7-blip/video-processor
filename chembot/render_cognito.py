@@ -327,11 +327,11 @@ def base_frame(title, teachers, atoms=None):
     return im
 
 
-def diagram_layers(nodes, yc=310):
+def diagram_layers(nodes, yc=310, kscale=1.0):
     """Har bir element (o'q/belgi + ikonka + yozuv) alohida qatlam. Qatlamlar to'liq kadr o'lchamida."""
     global K
     n = len(nodes)
-    K = 1.45 if n <= 3 else (1.15 if n == 4 else 0.95)
+    K = (1.45 if n <= 3 else (1.15 if n == 4 else 0.95)) * kscale
     while True:  # ikonkalar va ular orasidagi o'qlar kenglikka sig'ishi kerak
         icons = [make_icon(nd) for nd in nodes]
         need = sum(ic.width for ic in icons if ic is not None) + 150 * (n - 1)
@@ -437,11 +437,13 @@ def build_slides(data):
         items, reveals = [], []
         lines = st.get("lines", [])
         if nodes:
-            for lay in diagram_layers(nodes):
+            tall = len(lines) >= 3
+            for lay in diagram_layers(nodes, 270 if tall else 310, 0.82 if tall else 1.0):
                 items.append((lay, 0))
                 reveals.append(1.2)
             if lines:
-                lay, _bh = callout_layer(lines, 505)
+                _dry, bh0 = callout_layer(lines, 0)
+                lay, _bh = callout_layer(lines, min(505, 680 - bh0))
                 items.append((lay, 0))
                 reveals.append(max(1.4, sum(_reveal(l.get("text")) for l in lines) * 0.6))
         elif lines:
