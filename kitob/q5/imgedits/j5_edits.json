@@ -1,0 +1,1376 @@
+[
+ {
+  "file": 5,
+  "pages": [
+   3
+  ],
+  "xref": 527,
+  "items": [
+   {
+    "box": [
+     545,
+     572,
+     880,
+     655
+    ],
+    "text": "kationlar",
+    "bold": true
+   },
+   {
+    "box": [
+     1400,
+     570,
+     1715,
+     655
+    ],
+    "text": "anionlar",
+    "bold": true
+   },
+   {
+    "box": [
+     70,
+     1100,
+     460,
+     1235
+    ],
+    "text": "Katod (−)",
+    "bold": true
+   },
+   {
+    "box": [
+     1770,
+     1110,
+     2150,
+     1235
+    ],
+    "text": "Anod (+)",
+    "bold": true
+   }
+  ]
+ },
+ {
+  "file": 5,
+  "pages": [
+   4
+  ],
+  "xref": 530,
+  "items": [
+   {
+    "box": [
+     556,
+     64,
+     930,
+     172
+    ],
+    "text": "kuchsiz",
+    "bold": true
+   },
+   {
+    "box": [
+     1521,
+     60,
+     2085,
+     168
+    ],
+    "text": "o‘rta kuchli",
+    "bold": true
+   },
+   {
+    "box": [
+     2706,
+     60,
+     3017,
+     168
+    ],
+    "text": "kuchli",
+    "bold": true
+   },
+   {
+    "box": [
+     102,
+     968,
+     278,
+     1072
+    ],
+    "text": "0 %"
+   },
+   {
+    "box": [
+     1165,
+     967,
+     1341,
+     1071
+    ],
+    "text": "3 %"
+   },
+   {
+    "box": [
+     2191,
+     968,
+     2408,
+     1070
+    ],
+    "text": "30 %"
+   },
+   {
+    "box": [
+     3234,
+     971,
+     3493,
+     1067
+    ],
+    "text": "100 %"
+   }
+  ]
+ },
+ {
+  "file": 5,
+  "pages": [
+   104
+  ],
+  "xref": 827,
+  "items": [
+   {
+    "box": [
+     562,
+     3,
+     643,
+     49
+    ],
+    "text": "DC",
+    "bold": true,
+    "size": 13.3
+   },
+   {
+    "box": [
+     120,
+     96,
+     271,
+     141
+    ],
+    "text": "Anod (+)",
+    "bold": true,
+    "size": 9,
+    "baseline_pad": -1.8
+   },
+   {
+    "box": [
+     943,
+     99,
+     1110,
+     143
+    ],
+    "text": "Katod (−)",
+    "bold": true,
+    "size": 9,
+    "baseline_pad": -1.8
+   },
+   {
+    "box": [
+     105,
+     137,
+     300,
+     178
+    ],
+    "text": "(oksidlanish)",
+    "bold": true,
+    "size": 8,
+    "baseline_pad": -1.6
+   },
+   {
+    "box": [
+     931,
+     140,
+     1116,
+     182
+    ],
+    "text": "(qaytarilish)",
+    "bold": true,
+    "size": 8,
+    "baseline_pad": -1.6
+   },
+   {
+    "box": [
+     41,
+     197,
+     339,
+     226
+    ],
+    "text": "Xlorid ionlari oksidlanadi:",
+    "bold": true,
+    "size": 6.17
+   },
+   {
+    "box": [
+     867,
+     193,
+     1059,
+     229
+    ],
+    "text": "Suv qaytariladi:",
+    "bold": true,
+    "size": 6.63
+   },
+   {
+    "box": [
+     52,
+     237,
+     310,
+     278
+    ],
+    "text": "2Cl^{−} → Cl2↑ + 2e^{−}",
+    "bold": true,
+    "size": 7.7,
+    "baseline_pad": -1.4
+   },
+   {
+    "box": [
+     868,
+     237,
+     1186,
+     272
+    ],
+    "text": "2H2O + 2e^{−} → H2↑ + 2OH^{−}",
+    "bold": true,
+    "size": 6.37,
+    "baseline_pad": -1.3
+   },
+   {
+    "box": [
+     161,
+     388,
+     225,
+     434
+    ],
+    "text": "Cl2",
+    "bold": true,
+    "size": 9,
+    "color": [
+     0.15,
+     0.15,
+     0.15
+    ],
+    "baseline_pad": -1.5
+   },
+   {
+    "box": [
+     993,
+     389,
+     1052,
+     436
+    ],
+    "text": "H2",
+    "bold": true,
+    "size": 9,
+    "color": [
+     0.15,
+     0.15,
+     0.15
+    ],
+    "baseline_pad": -1.5
+   },
+   {
+    "box": [
+     149,
+     436,
+     227,
+     478
+    ],
+    "text": "(gaz)",
+    "bold": true,
+    "size": 8
+   },
+   {
+    "box": [
+     973,
+     436,
+     1058,
+     481
+    ],
+    "text": "(gaz)",
+    "bold": true,
+    "size": 8
+   },
+   {
+    "box": [
+     559,
+     446,
+     655,
+     489
+    ],
+    "text": "NaCl",
+    "bold": true,
+    "size": 8,
+    "baseline_pad": -1.4
+   },
+   {
+    "box": [
+     546,
+     486,
+     672,
+     523
+    ],
+    "text": "eritmasi",
+    "bold": true,
+    "size": 7.8
+   },
+   {
+    "box": [
+     483,
+     672,
+     709,
+     712
+    ],
+    "text": "Umumiy reaksiya:",
+    "bold": true,
+    "size": 6.63
+   },
+   {
+    "box": [
+     339,
+     715,
+     865,
+     756
+    ],
+    "text": "2NaCl + 2H2O → Cl2↑ + H2↑ + 2NaOH",
+    "bold": true,
+    "size": 7.71,
+    "baseline_pad": -1.4
+   }
+  ]
+ },
+ {
+  "file": 5,
+  "pages": [
+   107
+  ],
+  "xref": 832,
+  "items": [
+   {
+    "box": [
+     568,
+     5,
+     644,
+     51
+    ],
+    "text": "DC",
+    "bold": true,
+    "size": 13.3
+   },
+   {
+    "box": [
+     114,
+     67,
+     291,
+     117
+    ],
+    "text": "Katod (−)",
+    "bold": true,
+    "size": 9,
+    "baseline_pad": -1.8
+   },
+   {
+    "box": [
+     951,
+     76,
+     1109,
+     123
+    ],
+    "text": "Anod (+)",
+    "bold": true,
+    "size": 9,
+    "baseline_pad": -1.8
+   },
+   {
+    "box": [
+     104,
+     115,
+     305,
+     157
+    ],
+    "text": "(qaytarilish)",
+    "bold": true,
+    "size": 8,
+    "baseline_pad": -1.6
+   },
+   {
+    "box": [
+     933,
+     120,
+     1121,
+     158
+    ],
+    "text": "(oksidlanish)",
+    "bold": true,
+    "size": 8,
+    "baseline_pad": -1.6
+   },
+   {
+    "box": [
+     62,
+     168,
+     337,
+     214
+    ],
+    "text": "Cu^{2+} + 2e^{−} → Cu",
+    "bold": true,
+    "size": 8.55,
+    "baseline_pad": -1.4
+   },
+   {
+    "box": [
+     857,
+     170,
+     1181,
+     216
+    ],
+    "text": "2H2O → O2↑ + 4H^{+} + 4e^{−}",
+    "bold": true,
+    "size": 6.95,
+    "baseline_pad": -1.3
+   },
+   {
+    "box": [
+     1007,
+     330,
+     1072,
+     380
+    ],
+    "text": "O2",
+    "bold": true,
+    "size": 9,
+    "baseline_pad": -1.5
+   },
+   {
+    "box": [
+     121,
+     377,
+     177,
+     416
+    ],
+    "text": "Cu",
+    "bold": true,
+    "size": 9,
+    "baseline_pad": -1.2
+   },
+   {
+    "box": [
+     996,
+     373,
+     1079,
+     419
+    ],
+    "text": "(gaz)",
+    "bold": true,
+    "size": 8
+   },
+   {
+    "box": [
+     98,
+     410,
+     204,
+     449
+    ],
+    "text": "(metall,",
+    "bold": true,
+    "size": 6.6
+   },
+   {
+    "box": [
+     40,
+     448,
+     261,
+     484
+    ],
+    "text": "qizg‘ish-jigarrang)",
+    "bold": true,
+    "size": 6.5
+   },
+   {
+    "box": [
+     531,
+     403,
+     674,
+     448
+    ],
+    "text": "Cu(NO3)2",
+    "bold": true,
+    "size": 8,
+    "baseline_pad": -1.4
+   },
+   {
+    "box": [
+     542,
+     445,
+     663,
+     481
+    ],
+    "text": "eritmasi",
+    "bold": true,
+    "size": 7.4
+   },
+   {
+    "box": [
+     524,
+     476,
+     675,
+     518
+    ],
+    "text": "(ko‘k rang)",
+    "bold": true,
+    "size": 6.5
+   },
+   {
+    "box": [
+     482,
+     671,
+     723,
+     712
+    ],
+    "text": "Umumiy reaksiya:",
+    "bold": true,
+    "size": 7.08
+   },
+   {
+    "box": [
+     287,
+     717,
+     915,
+     761
+    ],
+    "text": "2Cu(NO3)2 + 2H2O → 2Cu + O2↑ + 4HNO3",
+    "bold": true,
+    "size": 8.26,
+    "baseline_pad": -1.4
+   }
+  ]
+ },
+ {
+  "file": 5,
+  "pages": [
+   109
+  ],
+  "xref": 837,
+  "items": [
+   {
+    "box": [
+     562,
+     5,
+     642,
+     51
+    ],
+    "text": "DC",
+    "bold": true,
+    "size": 13.3
+   },
+   {
+    "box": [
+     120,
+     71,
+     289,
+     121
+    ],
+    "text": "Anod (+)",
+    "bold": true,
+    "size": 9,
+    "baseline_pad": -1.8
+   },
+   {
+    "box": [
+     934,
+     73,
+     1108,
+     121
+    ],
+    "text": "Katod (−)",
+    "bold": true,
+    "size": 9,
+    "baseline_pad": -1.8
+   },
+   {
+    "box": [
+     99,
+     118,
+     303,
+     156
+    ],
+    "text": "(oksidlanish)",
+    "bold": true,
+    "size": 8,
+    "baseline_pad": -1.6
+   },
+   {
+    "box": [
+     918,
+     117,
+     1122,
+     162
+    ],
+    "text": "(qaytarilish)",
+    "bold": true,
+    "size": 8,
+    "baseline_pad": -1.6
+   },
+   {
+    "box": [
+     49,
+     172,
+     344,
+     220
+    ],
+    "text": "2Cl^{−} → Cl2↑ + 2e^{−}",
+    "bold": true,
+    "size": 8.83,
+    "baseline_pad": -1.4
+   },
+   {
+    "box": [
+     874,
+     173,
+     1168,
+     221
+    ],
+    "text": "Au^{3+} + 3e^{−} → Au",
+    "bold": true,
+    "size": 9.01,
+    "baseline_pad": -1.4
+   },
+   {
+    "box": [
+     92,
+     325,
+     149,
+     379
+    ],
+    "text": "Cl2",
+    "bold": true,
+    "size": 8.5,
+    "baseline_pad": -1.5
+   },
+   {
+    "box": [
+     1055,
+     342,
+     1112,
+     383
+    ],
+    "text": "Au",
+    "bold": true,
+    "size": 9,
+    "baseline_pad": -1.2
+   },
+   {
+    "box": [
+     81,
+     371,
+     161,
+     414
+    ],
+    "text": "(gaz)",
+    "bold": true,
+    "size": 8
+   },
+   {
+    "box": [
+     1032,
+     380,
+     1137,
+     415
+    ],
+    "text": "(metall,",
+    "bold": true,
+    "size": 6.6
+   },
+   {
+    "box": [
+     32,
+     409,
+     217,
+     445
+    ],
+    "text": "(sariq-yashil)",
+    "bold": true,
+    "size": 7.2
+   },
+   {
+    "box": [
+     556,
+     400,
+     662,
+     455
+    ],
+    "text": "AuCl3",
+    "bold": true,
+    "size": 8,
+    "baseline_pad": -2.6
+   },
+   {
+    "box": [
+     1013,
+     413,
+     1152,
+     453
+    ],
+    "text": "oltin rang)",
+    "bold": true,
+    "size": 6.5
+   },
+   {
+    "box": [
+     554,
+     447,
+     671,
+     480
+    ],
+    "text": "eritmasi",
+    "bold": true,
+    "size": 7.4
+   },
+   {
+    "box": [
+     534,
+     480,
+     687,
+     517
+    ],
+    "text": "(sariq rang)",
+    "bold": true,
+    "size": 6.5
+   },
+   {
+    "box": [
+     480,
+     676,
+     718,
+     717
+    ],
+    "text": "Umumiy reaksiya:",
+    "bold": true,
+    "size": 7.4
+   },
+   {
+    "box": [
+     447,
+     720,
+     777,
+     765
+    ],
+    "text": "2AuCl3 → 2Au + 3Cl2↑",
+    "bold": true,
+    "size": 8.23,
+    "baseline_pad": -1.4
+   }
+  ]
+ },
+ {
+  "file": 5,
+  "pages": [
+   114
+  ],
+  "xref": 842,
+  "items": [
+   {
+    "box": [
+     242,
+     20,
+     667,
+     56
+    ],
+    "text": "1. Inert anod (grafit yoki Pt)",
+    "bold": true,
+    "size": 10.13
+   },
+   {
+    "box": [
+     1028,
+     13,
+     1382,
+     54
+    ],
+    "text": "2. Eruvchan anod (Cu)",
+    "bold": true,
+    "size": 10.51,
+    "baseline_pad": -3
+   },
+   {
+    "box": [
+     339,
+     55,
+     533,
+     85
+    ],
+    "text": "CuSO4 eritmasi",
+    "bold": false,
+    "size": 8.98
+   },
+   {
+    "box": [
+     1096,
+     56,
+     1290,
+     83
+    ],
+    "text": "CuSO4 eritmasi",
+    "bold": false,
+    "size": 8.98
+   },
+   {
+    "box": [
+     471,
+     112,
+     508,
+     139
+    ],
+    "text": "DC",
+    "bold": true,
+    "size": 6
+   },
+   {
+    "box": [
+     1248,
+     114,
+     1282,
+     137
+    ],
+    "text": "DC",
+    "bold": true,
+    "size": 6
+   },
+   {
+    "box": [
+     119,
+     139,
+     252,
+     180
+    ],
+    "text": "Anod (+)",
+    "bold": true,
+    "size": 8.8,
+    "baseline_pad": -1.75
+   },
+   {
+    "box": [
+     898,
+     140,
+     1034,
+     181
+    ],
+    "text": "Anod (+)",
+    "bold": true,
+    "size": 8.8,
+    "baseline_pad": -1.75
+   },
+   {
+    "box": [
+     592,
+     139,
+     732,
+     180
+    ],
+    "text": "Katod (−)",
+    "bold": true,
+    "size": 8.8,
+    "baseline_pad": -1.75
+   },
+   {
+    "box": [
+     1374,
+     140,
+     1513,
+     179
+    ],
+    "text": "Katod (−)",
+    "bold": true,
+    "size": 8.8,
+    "baseline_pad": -1.75
+   },
+   {
+    "box": [
+     87,
+     180,
+     287,
+     213
+    ],
+    "text": "2H2O − 4e^{−} →",
+    "bold": false,
+    "size": 9.09
+   },
+   {
+    "box": [
+     107,
+     210,
+     267,
+     248
+    ],
+    "text": "→ O2 + 4H^{+}",
+    "bold": false,
+    "size": 8.51,
+    "baseline_pad": -0.5
+   },
+   {
+    "box": [
+     556,
+     181,
+     770,
+     217
+    ],
+    "text": "Cu^{2+} + 2e^{−} → Cu",
+    "bold": false,
+    "size": 8.46
+   },
+   {
+    "box": [
+     848,
+     181,
+     1081,
+     224
+    ],
+    "text": "Cu − 2e^{−} → Cu^{2+}",
+    "bold": false,
+    "size": 9.22
+   },
+   {
+    "box": [
+     1334,
+     183,
+     1552,
+     219
+    ],
+    "text": "Cu^{2+} + 2e^{−} → Cu",
+    "bold": false,
+    "size": 8.62
+   },
+   {
+    "box": [
+     1141,
+     495,
+     1220,
+     532
+    ],
+    "text": "Cu^{2+}",
+    "bold": true,
+    "size": 11
+   },
+   {
+    "box": [
+     831,
+     546,
+     955,
+     573
+    ],
+    "text": "anod eriydi",
+    "bold": true,
+    "size": 7.4
+   },
+   {
+    "box": [
+     866,
+     573,
+     922,
+     604
+    ],
+    "text": "m ↓",
+    "bold": true,
+    "size": 6.5
+   },
+   {
+    "box": [
+     1476,
+     537,
+     1519,
+     567
+    ],
+    "text": "Cu",
+    "bold": true,
+    "size": 7.2
+   },
+   {
+    "box": [
+     1441,
+     565,
+     1552,
+     596
+    ],
+    "text": "cho‘kma",
+    "bold": true,
+    "size": 7.2
+   },
+   {
+    "box": [
+     1466,
+     593,
+     1525,
+     628
+    ],
+    "text": "m ↑",
+    "bold": true,
+    "size": 7.2
+   },
+   {
+    "box": [
+     58,
+     548,
+     159,
+     585
+    ],
+    "text": "O2 (gaz)",
+    "bold": true,
+    "size": 7.97
+   },
+   {
+    "box": [
+     698,
+     552,
+     738,
+     579
+    ],
+    "text": "Cu",
+    "bold": true,
+    "size": 7.2
+   },
+   {
+    "box": [
+     664,
+     580,
+     771,
+     611
+    ],
+    "text": "cho‘kma",
+    "bold": true,
+    "size": 7.2
+   },
+   {
+    "box": [
+     334,
+     819,
+     502,
+     853
+    ],
+    "text": "CuSO4 (ko‘k)",
+    "bold": false,
+    "size": 9.0
+   },
+   {
+    "box": [
+     1115,
+     819,
+     1279,
+     853
+    ],
+    "text": "CuSO4 (ko‘k)",
+    "bold": false,
+    "size": 8.79
+   },
+   {
+    "box": [
+     134,
+     901,
+     708,
+     941
+    ],
+    "text": "2CuSO4 + 2H2O → 2Cu + O2 + 2H2SO4",
+    "bold": true,
+    "size": 10.12
+   },
+   {
+    "box": [
+     1018,
+     902,
+     1372,
+     941
+    ],
+    "text": "Cu (anod) → Cu (katod)",
+    "bold": true,
+    "size": 10.07
+   }
+  ]
+ },
+ {
+  "file": 5,
+  "pages": [
+   117
+  ],
+  "xref": 846,
+  "items": [
+   {
+    "box": [
+     69,
+     11,
+     739,
+     58
+    ],
+    "text": "4) AgNO3 eritmasi + Cu elektrodlar",
+    "bold": true,
+    "size": 12.63
+   },
+   {
+    "box": [
+     191,
+     87,
+     617,
+     126
+    ],
+    "text": "1. AgNO3 + Cu elektrodlar",
+    "bold": true,
+    "size": 10.78
+   },
+   {
+    "box": [
+     1026,
+     90,
+     1382,
+     120
+    ],
+    "text": "2. Elektroliz davomida",
+    "bold": true,
+    "size": 10.58
+   },
+   {
+    "box": [
+     291,
+     124,
+     516,
+     157
+    ],
+    "text": "(elektroliz boshida)",
+    "bold": false,
+    "size": 8.47
+   },
+   {
+    "box": [
+     1017,
+     126,
+     1400,
+     156
+    ],
+    "text": "(Cu eriydi, katodda Ag cho‘kadi)",
+    "bold": false,
+    "size": 8.66
+   },
+   {
+    "box": [
+     442,
+     184,
+     477,
+     207
+    ],
+    "text": "DC",
+    "bold": true,
+    "size": 6
+   },
+   {
+    "box": [
+     1232,
+     183,
+     1269,
+     209
+    ],
+    "text": "DC",
+    "bold": true,
+    "size": 6
+   },
+   {
+    "box": [
+     101,
+     205,
+     238,
+     250
+    ],
+    "text": "Anod (+)",
+    "bold": true,
+    "size": 8.8,
+    "baseline_pad": -1.75
+   },
+   {
+    "box": [
+     896,
+     208,
+     1031,
+     249
+    ],
+    "text": "Anod (+)",
+    "bold": true,
+    "size": 8.8,
+    "baseline_pad": -1.75
+   },
+   {
+    "box": [
+     581,
+     206,
+     726,
+     250
+    ],
+    "text": "Katod (−)",
+    "bold": true,
+    "size": 8.8,
+    "baseline_pad": -1.75
+   },
+   {
+    "box": [
+     1372,
+     207,
+     1517,
+     249
+    ],
+    "text": "Katod (−)",
+    "bold": true,
+    "size": 8.8,
+    "baseline_pad": -1.75
+   },
+   {
+    "box": [
+     61,
+     256,
+     286,
+     299
+    ],
+    "text": "Cu − 2e^{−} → Cu^{2+}",
+    "bold": false,
+    "size": 8.9
+   },
+   {
+    "box": [
+     853,
+     256,
+     1078,
+     299
+    ],
+    "text": "Cu − 2e^{−} → Cu^{2+}",
+    "bold": false,
+    "size": 8.9
+   },
+   {
+    "box": [
+     532,
+     260,
+     770,
+     300
+    ],
+    "text": "2Ag^{+} + 2e^{−} → 2Ag",
+    "bold": false,
+    "size": 8.94
+   },
+   {
+    "box": [
+     1323,
+     260,
+     1560,
+     300
+    ],
+    "text": "2Ag^{+} + 2e^{−} → 2Ag",
+    "bold": false,
+    "size": 8.9
+   },
+   {
+    "box": [
+     372,
+     566,
+     438,
+     603
+    ],
+    "text": "Ag^{+}",
+    "bold": true,
+    "size": 11
+   },
+   {
+    "box": [
+     1160,
+     566,
+     1224,
+     603
+    ],
+    "text": "Ag^{+}",
+    "bold": true,
+    "size": 11
+   },
+   {
+    "box": [
+     828,
+     606,
+     958,
+     639
+    ],
+    "text": "anod eriydi",
+    "bold": true,
+    "size": 7.4
+   },
+   {
+    "box": [
+     866,
+     638,
+     920,
+     670
+    ],
+    "text": "m ↓",
+    "bold": true,
+    "size": 6.5
+   },
+   {
+    "box": [
+     1448,
+     610,
+     1585,
+     644
+    ],
+    "text": "Ag cho‘kma",
+    "bold": true,
+    "size": 7.2
+   },
+   {
+    "box": [
+     1486,
+     643,
+     1543,
+     676
+    ],
+    "text": "m ↑",
+    "bold": true,
+    "size": 7.2
+   },
+   {
+    "box": [
+     316,
+     809,
+     501,
+     845
+    ],
+    "text": "AgNO3 (rangsiz)",
+    "bold": false,
+    "size": 7.97
+   },
+   {
+    "box": [
+     1103,
+     812,
+     1290,
+     843
+    ],
+    "text": "AgNO3 (rangsiz)",
+    "bold": false,
+    "size": 8.06
+   },
+   {
+    "box": [
+     161,
+     898,
+     645,
+     941
+    ],
+    "text": "Cu + 2AgNO3 → Cu(NO3)2 + 2Ag",
+    "bold": true,
+    "size": 9.91
+   },
+   {
+    "box": [
+     957,
+     900,
+     1446,
+     939
+    ],
+    "text": "Cu + 2AgNO3 → Cu(NO3)2 + 2Ag",
+    "bold": true,
+    "size": 10.01
+   }
+  ]
+ }
+]

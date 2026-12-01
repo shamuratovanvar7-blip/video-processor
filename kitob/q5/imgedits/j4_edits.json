@@ -1,0 +1,1538 @@
+[
+ {
+  "file": 5,
+  "pages": [
+   2
+  ],
+  "xref": 523,
+  "items": [
+   {
+    "box": [
+     715,
+     150,
+     1305,
+     245
+    ],
+    "text": "Dissotsiyatsiya",
+    "bold": true
+   },
+   {
+    "box": [
+     238,
+     520,
+     395,
+     635
+    ],
+    "text": "Na^{+}",
+    "bold": true,
+    "size": 11.3,
+    "color": [
+     0.05,
+     0.07,
+     0.1
+    ]
+   },
+   {
+    "box": [
+     465,
+     520,
+     615,
+     635
+    ],
+    "text": "Cl^{−}",
+    "bold": true,
+    "size": 11.3,
+    "color": [
+     0.05,
+     0.07,
+     0.1
+    ]
+   },
+   {
+    "box": [
+     1160,
+     515,
+     1320,
+     625
+    ],
+    "text": "Na^{+}",
+    "bold": true,
+    "size": 10.2,
+    "color": [
+     0.05,
+     0.07,
+     0.1
+    ]
+   },
+   {
+    "box": [
+     1675,
+     515,
+     1810,
+     620
+    ],
+    "text": "Cl^{−}",
+    "bold": true,
+    "size": 10.2,
+    "color": [
+     0.05,
+     0.07,
+     0.1
+    ]
+   },
+   {
+    "box": [
+     265,
+     790,
+     600,
+     875
+    ],
+    "text": "elektrolit",
+    "bold": true
+   },
+   {
+    "box": [
+     1115,
+     795,
+     1355,
+     880
+    ],
+    "text": "kation",
+    "bold": true
+   },
+   {
+    "box": [
+     1610,
+     810,
+     1820,
+     885
+    ],
+    "text": "anion",
+    "bold": true
+   },
+   {
+    "box": [
+     780,
+     970,
+     1290,
+     1075
+    ],
+    "text": "Assotsiyatsiya",
+    "bold": true
+   }
+  ]
+ },
+ {
+  "file": 5,
+  "pages": [
+   104
+  ],
+  "xref": 826,
+  "items": [
+   {
+    "box": [
+     120,
+     96,
+     272,
+     141
+    ],
+    "text": "Anod (+)",
+    "bold": true,
+    "size": 9.3,
+    "baseline_pad": -1.86
+   },
+   {
+    "box": [
+     104,
+     141,
+     300,
+     179
+    ],
+    "text": "(oksidlanish)",
+    "bold": true,
+    "size": 8.4,
+    "baseline_pad": -1.68
+   },
+   {
+    "box": [
+     940,
+     98,
+     1112,
+     144
+    ],
+    "text": "Katod (−)",
+    "bold": true,
+    "size": 9.3,
+    "baseline_pad": -1.86
+   },
+   {
+    "box": [
+     930,
+     141,
+     1118,
+     181
+    ],
+    "text": "(qaytarilish)",
+    "bold": true,
+    "size": 8.4,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     36,
+     196,
+     242,
+     229
+    ],
+    "text": "Suv oksidlanadi:",
+    "bold": true,
+    "size": 7.2,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     865,
+     193,
+     1060,
+     230
+    ],
+    "text": "Suv qaytariladi:",
+    "bold": true,
+    "size": 7.2,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     40,
+     240,
+     350,
+     276
+    ],
+    "text": "2H2O → O2↑ + 4H^{+} + 4e^{−}",
+    "bold": false,
+    "size": 7.4,
+    "baseline_pad": -1.48
+   },
+   {
+    "box": [
+     865,
+     235,
+     1188,
+     273
+    ],
+    "text": "2H2O + 2e^{−} → H2↑ + 2OH^{−}",
+    "bold": false,
+    "size": 7.4,
+    "baseline_pad": -1.48
+   },
+   {
+    "box": [
+     148,
+     396,
+     224,
+     438
+    ],
+    "text": "O2",
+    "bold": true,
+    "size": 8.6,
+    "baseline_pad": -1.29
+   },
+   {
+    "box": [
+     148,
+     440,
+     226,
+     478
+    ],
+    "text": "(gaz)",
+    "bold": true,
+    "size": 8.4,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     996,
+     396,
+     1052,
+     438
+    ],
+    "text": "H2",
+    "bold": true,
+    "size": 8.6,
+    "baseline_pad": -1.29
+   },
+   {
+    "box": [
+     974,
+     440,
+     1058,
+     478
+    ],
+    "text": "(gaz)",
+    "bold": true,
+    "size": 8.4,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     545,
+     452,
+     664,
+     494
+    ],
+    "text": "K2CO3",
+    "bold": true,
+    "size": 8.6,
+    "baseline_pad": -1.29
+   },
+   {
+    "box": [
+     538,
+     497,
+     668,
+     530
+    ],
+    "text": "eritmasi",
+    "bold": true,
+    "size": 8.4,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     488,
+     676,
+     720,
+     709
+    ],
+    "text": "Umumiy reaksiya:",
+    "bold": true,
+    "size": 7.4,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     444,
+     714,
+     764,
+     757
+    ],
+    "text": "2H2O → 2H2↑ + O2↑",
+    "bold": false,
+    "size": 9.0,
+    "baseline_pad": -1.8
+   },
+   {
+    "box": [
+     562,
+     3,
+     645,
+     50
+    ],
+    "text": "DC",
+    "bold": true,
+    "size": 11,
+    "color": [
+     0.1,
+     0.1,
+     0.12
+    ],
+    "baseline_pad": 0
+   }
+  ]
+ },
+ {
+  "file": 5,
+  "pages": [
+   106
+  ],
+  "xref": 831,
+  "items": [
+   {
+    "box": [
+     112,
+     76,
+     280,
+     122
+    ],
+    "text": "Katod (−)",
+    "bold": true,
+    "size": 9.3,
+    "baseline_pad": -1.86
+   },
+   {
+    "box": [
+     942,
+     80,
+     1104,
+     130
+    ],
+    "text": "Anod (+)",
+    "bold": true,
+    "size": 9.3,
+    "baseline_pad": -1.86
+   },
+   {
+    "box": [
+     66,
+     128,
+     322,
+     172
+    ],
+    "text": "Mn^{2+} + 2e^{−} → Mn",
+    "bold": false,
+    "size": 7.8,
+    "baseline_pad": -0.0
+   },
+   {
+    "box": [
+     28,
+     176,
+     360,
+     217
+    ],
+    "text": "2H2O + 2e^{−} → H2↑ + 2OH^{−}",
+    "bold": false,
+    "size": 7.4,
+    "baseline_pad": -1.64
+   },
+   {
+    "box": [
+     880,
+     143,
+     1168,
+     196
+    ],
+    "text": "2Cl^{−} → Cl2↑ + 2e^{−}",
+    "bold": false,
+    "size": 8.2,
+    "baseline_pad": -1.76
+   },
+   {
+    "box": [
+     128,
+     296,
+     182,
+     331
+    ],
+    "text": "H2",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": -1.29,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     114,
+     333,
+     190,
+     370
+    ],
+    "text": "(gaz)",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     158,
+     429,
+     218,
+     465
+    ],
+    "text": "Mn",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     134,
+     466,
+     238,
+     495
+    ],
+    "text": "(metall,",
+    "bold": true,
+    "size": 7.6,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     128,
+     492,
+     244,
+     527
+    ],
+    "text": "kulrang)",
+    "bold": true,
+    "size": 7.6,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     1036,
+     308,
+     1100,
+     348
+    ],
+    "text": "Cl2",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": -1.29,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     1030,
+     352,
+     1108,
+     392
+    ],
+    "text": "(gaz)",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     988,
+     390,
+     1156,
+     424
+    ],
+    "text": "(sariq-yashil)",
+    "bold": true,
+    "size": 7.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     549,
+     409,
+     661,
+     455
+    ],
+    "text": "MnCl2",
+    "bold": true,
+    "size": 8.2,
+    "baseline_pad": -1.29,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     543,
+     457,
+     667,
+     486
+    ],
+    "text": "eritmasi",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     480,
+     675,
+     723,
+     713
+    ],
+    "text": "Umumiy reaksiya:",
+    "bold": true,
+    "size": 7.4,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     247,
+     717,
+     949,
+     762
+    ],
+    "text": "2MnCl2 + 2H2O → Mn + H2↑ + 2Cl2↑ + Mn(OH)2",
+    "bold": false,
+    "size": 8.6,
+    "baseline_pad": -1.72
+   },
+   {
+    "box": [
+     562,
+     3,
+     642,
+     48
+    ],
+    "text": "DC",
+    "bold": true,
+    "size": 11,
+    "color": [
+     0.1,
+     0.1,
+     0.12
+    ],
+    "baseline_pad": 0
+   }
+  ]
+ },
+ {
+  "file": 5,
+  "pages": [
+   108
+  ],
+  "xref": 836,
+  "items": [
+   {
+    "box": [
+     118,
+     70,
+     291,
+     120
+    ],
+    "text": "Anod (+)",
+    "bold": true,
+    "size": 9.3,
+    "baseline_pad": -1.86
+   },
+   {
+    "box": [
+     100,
+     121,
+     306,
+     157
+    ],
+    "text": "(oksidlanish)",
+    "bold": true,
+    "size": 8.4,
+    "baseline_pad": -1.68
+   },
+   {
+    "box": [
+     928,
+     70,
+     1108,
+     120
+    ],
+    "text": "Katod (−)",
+    "bold": true,
+    "size": 9.3,
+    "baseline_pad": -1.86
+   },
+   {
+    "box": [
+     914,
+     121,
+     1122,
+     161
+    ],
+    "text": "(qaytarilish)",
+    "bold": true,
+    "size": 8.4,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     50,
+     171,
+     350,
+     219
+    ],
+    "text": "2Cl^{−} → Cl2↑ + 2e^{−}",
+    "bold": false,
+    "size": 8.6,
+    "baseline_pad": -1.72
+   },
+   {
+    "box": [
+     872,
+     171,
+     1160,
+     223
+    ],
+    "text": "Hg^{2+} + 2e^{−} → Hg",
+    "bold": false,
+    "size": 8.6,
+    "baseline_pad": -0.86
+   },
+   {
+    "box": [
+     100,
+     312,
+     172,
+     362
+    ],
+    "text": "Cl2",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": -1.17,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     92,
+     364,
+     176,
+     402
+    ],
+    "text": "(gaz)",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     42,
+     402,
+     233,
+     441
+    ],
+    "text": "(sariq-yashil)",
+    "bold": true,
+    "size": 7.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     1043,
+     356,
+     1112,
+     394
+    ],
+    "text": "Hg",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": -1.2,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     1028,
+     395,
+     1130,
+     422
+    ],
+    "text": "(metall,",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     994,
+     423,
+     1168,
+     456
+    ],
+    "text": "kumushrang,",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     1024,
+     458,
+     1130,
+     487
+    ],
+    "text": "suyuq)",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     555,
+     401,
+     657,
+     448
+    ],
+    "text": "HgCl2",
+    "bold": true,
+    "size": 8.2,
+    "baseline_pad": -1.23,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     550,
+     450,
+     670,
+     480
+    ],
+    "text": "eritmasi",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     547,
+     482,
+     670,
+     516
+    ],
+    "text": "(rangsiz)",
+    "bold": true,
+    "size": 7.8,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     480,
+     677,
+     719,
+     716
+    ],
+    "text": "Umumiy reaksiya:",
+    "bold": true,
+    "size": 7.4,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     437,
+     720,
+     771,
+     767
+    ],
+    "text": "HgCl2 → Hg + Cl2↑",
+    "bold": false,
+    "size": 9.0,
+    "baseline_pad": -1.8
+   },
+   {
+    "box": [
+     564,
+     5,
+     642,
+     50
+    ],
+    "text": "DC",
+    "bold": true,
+    "size": 11,
+    "color": [
+     0.1,
+     0.1,
+     0.12
+    ],
+    "baseline_pad": 0
+   }
+  ]
+ },
+ {
+  "file": 5,
+  "pages": [
+   111
+  ],
+  "xref": 841,
+  "items": [
+   {
+    "box": [
+     222,
+     10,
+     722,
+     56
+    ],
+    "text": "1. AgNO3 eritmasi elektrolizi",
+    "bold": true,
+    "size": 10,
+    "baseline_pad": -2.3
+   },
+   {
+    "box": [
+     350,
+     56,
+     590,
+     92
+    ],
+    "text": "(AgNO3 mavjud)",
+    "bold": true,
+    "size": 7.4,
+    "baseline_pad": -1.68
+   },
+   {
+    "box": [
+     1120,
+     10,
+     1605,
+     56
+    ],
+    "text": "2. AgNO3 tugagandan keyin",
+    "bold": true,
+    "size": 10,
+    "baseline_pad": -2.3
+   },
+   {
+    "box": [
+     990,
+     56,
+     1738,
+     90
+    ],
+    "text": "(faqat HNO3 eritmasi qolgan va elektroliz davom ettirilgan)",
+    "bold": true,
+    "size": 6.6,
+    "baseline_pad": -1.52
+   },
+   {
+    "box": [
+     86,
+     178,
+     220,
+     212
+    ],
+    "text": "Anod (+)",
+    "bold": true,
+    "size": 7.4,
+    "baseline_pad": -1.64
+   },
+   {
+    "box": [
+     72,
+     214,
+     234,
+     244
+    ],
+    "text": "(oksidlanish)",
+    "bold": true,
+    "size": 6.6,
+    "baseline_pad": -1.48
+   },
+   {
+    "box": [
+     20,
+     258,
+     282,
+     292
+    ],
+    "text": "2H2O → O2↑ + 4H^{+} + 4e^{−}",
+    "bold": false,
+    "size": 5.8,
+    "baseline_pad": -1.32
+   },
+   {
+    "box": [
+     684,
+     178,
+     822,
+     212
+    ],
+    "text": "Katod (−)",
+    "bold": true,
+    "size": 7.4,
+    "baseline_pad": -1.64
+   },
+   {
+    "box": [
+     672,
+     214,
+     832,
+     244
+    ],
+    "text": "(qaytarilish)",
+    "bold": true,
+    "size": 6.6,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     652,
+     258,
+     850,
+     298
+    ],
+    "text": "Ag^{+} + e^{−} → Ag↓",
+    "bold": false,
+    "size": 6.2,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     80,
+     396,
+     120,
+     440
+    ],
+    "text": "O2",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": -1.11,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     64,
+     438,
+     136,
+     470
+    ],
+    "text": "(gaz)",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     42,
+     470,
+     158,
+     500
+    ],
+    "text": "(rangsiz)",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     745,
+     405,
+     790,
+     448
+    ],
+    "text": "Ag",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     710,
+     446,
+     826,
+     476
+    ],
+    "text": "(kumush)",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     707,
+     478,
+     829,
+     508
+    ],
+    "text": "(cho‘kma)",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     398,
+     474,
+     496,
+     513
+    ],
+    "text": "AgNO3",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": -1.11,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     395,
+     515,
+     500,
+     542
+    ],
+    "text": "eritmasi",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     391,
+     544,
+     503,
+     576
+    ],
+    "text": "(rangsiz)",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     780,
+     566,
+     982,
+     604
+    ],
+    "text": "AgNO3 tugaydi,",
+    "bold": true,
+    "size": 7.0,
+    "baseline_pad": -1.2,
+    "color": [
+     0.1,
+     0.15,
+     0.3
+    ]
+   },
+   {
+    "box": [
+     764,
+     605,
+     1003,
+     638
+    ],
+    "text": "faqat HNO3 qoladi",
+    "bold": true,
+    "size": 7.0,
+    "baseline_pad": -1.2,
+    "color": [
+     0.1,
+     0.15,
+     0.3
+    ]
+   },
+   {
+    "box": [
+     316,
+     750,
+     560,
+     790
+    ],
+    "text": "Umumiy reaksiya:",
+    "bold": true,
+    "size": 7.0,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     98,
+     796,
+     778,
+     840
+    ],
+    "text": "4AgNO3 + 2H2O → 4Ag↓ + O2↑ + 4HNO3",
+    "bold": false,
+    "size": 8.6,
+    "baseline_pad": -2.0
+   },
+   {
+    "box": [
+     982,
+     176,
+     1114,
+     214
+    ],
+    "text": "Anod (+)",
+    "bold": true,
+    "size": 7.4,
+    "baseline_pad": -1.64
+   },
+   {
+    "box": [
+     966,
+     214,
+     1134,
+     244
+    ],
+    "text": "(oksidlanish)",
+    "bold": true,
+    "size": 6.6,
+    "baseline_pad": -1.48
+   },
+   {
+    "box": [
+     918,
+     260,
+     1178,
+     294
+    ],
+    "text": "2H2O → O2↑ + 4H^{+} + 4e^{−}",
+    "bold": false,
+    "size": 5.8,
+    "baseline_pad": -1.32
+   },
+   {
+    "box": [
+     1566,
+     178,
+     1704,
+     212
+    ],
+    "text": "Katod (−)",
+    "bold": true,
+    "size": 7.4,
+    "baseline_pad": -1.64
+   },
+   {
+    "box": [
+     1556,
+     214,
+     1718,
+     244
+    ],
+    "text": "(qaytarilish)",
+    "bold": true,
+    "size": 6.6,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     1528,
+     258,
+     1748,
+     298
+    ],
+    "text": "2H^{+} + 2e^{−} → H2↑",
+    "bold": false,
+    "size": 6.2,
+    "baseline_pad": -1.36
+   },
+   {
+    "box": [
+     980,
+     398,
+     1024,
+     438
+    ],
+    "text": "O2",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": -1.11,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     964,
+     438,
+     1036,
+     470
+    ],
+    "text": "(gaz)",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     942,
+     470,
+     1058,
+     500
+    ],
+    "text": "(rangsiz)",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     1658,
+     402,
+     1696,
+     442
+    ],
+    "text": "H2",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": -1.11,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     1640,
+     444,
+     1709,
+     477
+    ],
+    "text": "(gaz)",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     1614,
+     478,
+     1735,
+     508
+    ],
+    "text": "(rangsiz)",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     1296,
+     474,
+     1384,
+     514
+    ],
+    "text": "HNO3",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": -1.11,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     1286,
+     516,
+     1392,
+     545
+    ],
+    "text": "eritmasi",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     1283,
+     547,
+     1395,
+     579
+    ],
+    "text": "(rangsiz)",
+    "bold": true,
+    "size": 6.4,
+    "baseline_pad": 0.0,
+    "color": [
+     0.08,
+     0.08,
+     0.12
+    ]
+   },
+   {
+    "box": [
+     1215,
+     752,
+     1467,
+     791
+    ],
+    "text": "Umumiy reaksiya:",
+    "bold": true,
+    "size": 7.0,
+    "baseline_pad": 0.0
+   },
+   {
+    "box": [
+     1153,
+     796,
+     1533,
+     846
+    ],
+    "text": "2H2O → 2H2↑ + O2↑",
+    "bold": false,
+    "size": 8.6,
+    "baseline_pad": -2.0
+   },
+   {
+    "box": [
+     418,
+     128,
+     482,
+     170
+    ],
+    "text": "DC",
+    "bold": true,
+    "size": 9,
+    "color": [
+     0.1,
+     0.1,
+     0.12
+    ],
+    "baseline_pad": 0
+   },
+   {
+    "box": [
+     1300,
+     130,
+     1372,
+     168
+    ],
+    "text": "DC",
+    "bold": true,
+    "size": 9,
+    "color": [
+     0.1,
+     0.1,
+     0.12
+    ],
+    "baseline_pad": 0
+   }
+  ]
+ }
+]
