@@ -579,7 +579,7 @@ def build_slides(data):
         slides.append(Slide(base, items, scene, st.get("scene_params"), hold=1.0, reveal=reveal, say=st.get("narration")))
 
     # 3. Qoidalar (2 ustun)
-    rules = data.get("rules") or []
+    rules = (data.get("rules") or []) if os.getenv("SHOW_RULES", "0") == "1" else []
     if rules:
         base = static_base("QOIDALAR" if mode == "problem" else "XULOSA", "Esda saqlang!", n, max(n - 1, 0), mode=mode, teachers=teachers)
         rules = rules[:6]

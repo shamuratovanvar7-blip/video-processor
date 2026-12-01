@@ -152,7 +152,7 @@ def build_slides(data):
         items, reveals = _layout(st.get("lines", []), st.get("flow"))
         slides.append(Slide(base, items, None, None, hold=1.0, reveal=reveals, say=st.get("narration")))
 
-    rules = data.get("rules") or []
+    rules = (data.get("rules") or []) if os.getenv("SHOW_RULES", "0") == "1" else []
     if rules:
         base = base_frame(header, "Esda saqlang", teachers)
         items, reveals, y = [], [], 200
