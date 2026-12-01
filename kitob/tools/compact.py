@@ -21,7 +21,8 @@ from rflow import body_x
 
 FONT = "/home/user/video-processor/kitob/fonts/stix/STIXTwoText-latin.ttf"
 TOP, BOT = 64.0, 779.0          # body rows (pt)
-GAP = 17.0                      # empty rows >= GAP separate two bands
+import os as _o0
+GAP = float(_o0.environ.get("GAPT", "17"))
 SQ_MIN, SQ_KEEP = 38.0, 16.0    # inside a band: uniform runs > SQ_MIN pt -> SQ_KEEP pt
 LIMIT = 780.0                   # lowest y a band may reach
 DEF_GAP = (12.0, 30.0)          # clamp for the gap that precedes a moved band
