@@ -1,0 +1,290 @@
+[
+ {
+  "xref": 608,
+  "page": 26,
+  "tier": "juda xira",
+  "scaled2x": false,
+  "p98": 284.2,
+  "size": [
+   1400,
+   864
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 518,
+  "page": 12,
+  "tier": "juda xira",
+  "scaled2x": false,
+  "p98": 287.1,
+  "size": [
+   4000,
+   1648
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 606,
+  "page": 26,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 337.5,
+  "size": [
+   1568,
+   864
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 459,
+  "page": 4,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 359.8,
+  "size": [
+   3760,
+   1456
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 727,
+  "page": 36,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 363.0,
+  "size": [
+   512,
+   808
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 515,
+  "page": 11,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 369.5,
+  "size": [
+   4000,
+   1520
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 724,
+  "page": 36,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 374.1,
+  "size": [
+   512,
+   808
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 718,
+  "page": 36,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 380.0,
+  "size": [
+   512,
+   808
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 638,
+  "page": 28,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 387.3,
+  "size": [
+   1040,
+   840
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 721,
+  "page": 36,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 396.1,
+  "size": [
+   512,
+   808
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 441,
+  "page": 2,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 412.0,
+  "size": [
+   3480,
+   1632
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 513,
+  "page": 11,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 417.0,
+  "size": [
+   3640,
+   1808
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 514,
+  "page": 11,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 429.7,
+  "size": [
+   3640,
+   1536
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 471,
+  "page": 7,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 442.2,
+  "size": [
+   3428,
+   1560
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 519,
+  "page": 12,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 445.6,
+  "size": [
+   3920,
+   1600
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 595,
+  "page": 24,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 485.0,
+  "size": [
+   720,
+   824
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 482,
+  "page": 8,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 503.3,
+  "size": [
+   3920,
+   1600
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 543,
+  "page": 16,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 504.0,
+  "size": [
+   1552,
+   1312
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 465,
+  "page": 5,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 504.3,
+  "size": [
+   1744,
+   848
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 597,
+  "page": 24,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 504.5,
+  "size": [
+   736,
+   824
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 598,
+  "page": 24,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 506.4,
+  "size": [
+   744,
+   824
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 861,
+  "page": 43,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 509.4,
+  "size": [
+   3400,
+   1720
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 468,
+  "page": 6,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 510.7,
+  "size": [
+   3568,
+   1736
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 654,
+  "page": 31,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 516.9,
+  "size": [
+   1520,
+   568
+  ],
+  "alpha": false
+ }
+]

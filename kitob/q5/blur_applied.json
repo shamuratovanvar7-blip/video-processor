@@ -1,0 +1,62 @@
+[
+ {
+  "xref": 1024,
+  "page": 96,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 332.0,
+  "size": [
+   1512,
+   2408
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 636,
+  "page": 18,
+  "tier": "xira",
+  "scaled2x": false,
+  "p98": 371.9,
+  "size": [
+   3840,
+   1280
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 547,
+  "page": 4,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 454.2,
+  "size": [
+   3568,
+   1192
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 535,
+  "page": 3,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 484.5,
+  "size": [
+   2240,
+   1280
+  ],
+  "alpha": false
+ },
+ {
+  "xref": 605,
+  "page": 16,
+  "tier": "yengil",
+  "scaled2x": false,
+  "p98": 496.0,
+  "size": [
+   3872,
+   1504
+  ],
+  "alpha": false
+ }
+]

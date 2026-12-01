@@ -1,0 +1,29 @@
+$ python3 /home/user/video-processor/kitob/tools/reskin_stix.py q5/orig.pdf
+fonts swapped: 108 glyphs: 3542 glyphs kept (not in STIX): 220
+kept chars: {'?glyph00238': 41, '?glyph00409': 16, '?glyph00520': 22, '→': 23, '√': 5, '?glyph02123': 42, '?glyph02242': 17, '?glyph00097': 6, '≈': 10, '?glyph00017': 3, '↑': 11, '↓': 12, '?glyph00109': 1, '?glyph00125': 1, '?glyph00688': 2, '?glyph00113': 3, '?glyph00571': 3, '?glyph01495': 1, '●': 1}
+failed: [] 0
+Type3 letter pages: []
+$ python3 /home/user/video-processor/kitob/tools/whiten.py q5/s1.pdf
+spans whitened: 0 | pages: 0
+{}
+$ python3 /home/user/video-processor/kitob/tools/colorframes.py q5/s2.pdf
+{'stroked frames': 800, 'made dashed': 800, 'filled dash/line shapes': 5247, 'straight lines': 1} | forms processed: 177
+$ python3 /home/user/video-processor/kitob/tools/retarget_teal.py q5/s3a.pdf
+   #227F82->#13BBAF 140
+   #11898C->#13BBAF 106
+   #D6EBF8->#D6F3F1 75
+$ python3 q5/blur_inventory.py q5/s3.pdf
+measured 68
+$ python3 q5/cutoff_survey.py q5/s3.pdf
+candidates: 19 pages: [1, 3, 18, 33, 46, 73, 95, 96, 100, 117]
+$ python3 q5/gap_survey.py q5/s3.pdf
+70 leading 2.0 trailing 68.0 big-bands [44.0] side-holes 0
+83 leading 8.0 trailing 2.0 big-bands [44.0, 44.0, 46.0, 46.0] side-holes 0
+124 leading 0.0 trailing 412.0 big-bands [] side-holes 0
+$ python3 q5/enhance_blurry.py q5/s3.pdf
+enhanced 5
+$ python3 /home/user/video-processor/kitob/tools/compress.py q5/s4raw.pdf
+images seen 2, JPEG 0, opaque masks dropped 0; image bytes 0.0 -> 0.0 MB
+$ python3 /home/user/video-processor/kitob/tools/dedupe_forms.py q5/s4c.pdf
+form groups deduped 0, wrappers 0, ~0.0 MB of raw form bytes replaced
+DONE 17.410424 MB
