@@ -293,6 +293,8 @@ def draw_sign(img, cx, y, sign):
     if sign == "+":
         d.line((cx - 16, y, cx + 16, y), fill=ARROW, width=5)
         d.line((cx, y - 16, cx, y + 16), fill=ARROW, width=5)
+    elif sign in ("−", "-"):
+        d.line((cx - 16, y, cx + 16, y), fill=ARROW, width=5)
     else:  # "="
         d.line((cx - 16, y - 8, cx + 16, y - 8), fill=ARROW, width=5)
         d.line((cx - 16, y + 8, cx + 16, y + 8), fill=ARROW, width=5)
@@ -366,7 +368,7 @@ def diagram_layers(nodes, yc=310, kscale=1.0):
             right = cx - (ic.width // 2 if ic is not None else 0)
             if op in ("→", "->", "=>"):
                 op = ""
-            if op in ("+", "="):
+            if op in ("+", "=", "−", "-"):
                 draw_sign(lay, (left + right) // 2, yc, op)
             else:
                 x1, x2 = left + 16, right - 20
