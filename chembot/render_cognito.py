@@ -17,8 +17,14 @@ from render import H, W, Slide, fix_text
 S = 3  # supersampling
 _FONTS = {}
 K = 1.0  # ikonka masshtabi (diagrammadagi elementlar soniga qarab)
-_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_FD = "/usr/share/fonts/truetype/dejavu/"
+# CMU Serif Roman / Bold (loyiha ichida), yo'q belgilar (✓ ≈ ≠ ...) uchun DejaVu zaxira
+_BOLD = os.path.join(_HERE, "assets", "fonts", "cmunbx.ttf")
+_REG = os.path.join(_HERE, "assets", "fonts", "cmunrm.ttf")
+_FB_BOLD = _FD + "DejaVuSans-Bold.ttf"
+_FB_REG = _FD + "DejaVuSans.ttf"
+FS = 1.16  # CMU belgilari kichikroq, shuning uchun biroz kattalashtiramiz
 
 COL = {
     "orange": {"edge": (247, 167, 62), "fill": (253, 236, 196), "text": (238, 148, 36)},
@@ -32,10 +38,13 @@ ARROW = (168, 168, 168)
 DARK = (70, 70, 74)
 
 
-def F(size, bold=True):
-    key = (int(size), bold)
+def F(size, bold=True, fb=False):
+    key = (int(size), bold, fb)
     if key not in _FONTS:
-        _FONTS[key] = ImageFont.truetype(_BOLD if bold else _REG, int(size))
+        if fb:
+            _FONTS[key] = ImageFont.truetype(_FB_BOLD if bold else _FB_REG, int(size))
+        else:
+            _FONTS[key] = ImageFont.truetype(_BOLD if bold else _REG, int(round(size * FS)))
     return _FONTS[key]
 
 
@@ -69,19 +78,19 @@ def caps(text):
 
 def rt_width(text, size, bold=True, tracking=0):
     w = 0
-    for chunk, mode, _fb in R.to_runs(text):
+    for chunk, mode, fb in R.to_runs(text):
         sz = size if mode == "n" else max(int(size * 0.66), 8)
-        w += F(sz, bold).getlength(chunk) + tracking * len(chunk)
+        w += F(sz, bold, fb).getlength(chunk) + tracking * len(chunk)
     return w
 
 
 def rt_draw(d, x, top, text, size, fill, bold=True, tracking=0):
     asc = F(size, bold).getmetrics()[0]
     base = top + asc
-    for chunk, mode, _fb in R.to_runs(text):
+    for chunk, mode, fb in R.to_runs(text):
         sz = size if mode == "n" else max(int(size * 0.66), 8)
         dy = 0 if mode == "n" else (int(size * 0.18) if mode == "sub" else -int(size * 0.36))
-        f = F(sz, bold)
+        f = F(sz, bold, fb)
         if tracking:
             for ch in chunk:
                 d.text((x, base + dy), ch, font=f, fill=fill, anchor="ls")
