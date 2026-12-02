@@ -331,8 +331,10 @@ def build_slides(data):
     title = fix_text(data.get("title", ""))
     series = os.getenv("NOTES_SERIES", "") or ("UMUMIY BIOLOGIYA" if str(data.get("subject", "")).lower().startswith("bio") else "UMUMIY KIMYO")
     pages, no = [], 1
-    ptxt = fix_text((data.get("problem_text") or "").strip())
+    ptxt = fix_text((data.get("problem_text") or "").strip()) if os.getenv("SHOW_PROBLEM", "0") == "1" else ""  # masala sharti sukut bo'yicha ko'rsatilmaydi
     board = Board(title, teachers, no, series, ptxt)
+    if data.get("mode") != "theory":  # masalada yozuv ixchamroq (shart ko'rsatilmasa ham)
+        board.base_k = float(os.getenv("NOTES_PROBLEM_SCALE", "0.8"))
     base_k0 = board.base_k
 
     def new_board():

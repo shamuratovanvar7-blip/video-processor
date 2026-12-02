@@ -119,10 +119,12 @@ def chain_text(nodes):
 class Page:
     def __init__(self, data, teachers):
         self.data, self.teachers = data, teachers
+        if os.getenv("SHOW_PROBLEM", "0") != "1" and not os.getenv("NOTEBOOK_SHOW_PROBLEM"):
+            self.data = dict(data, problem_text="")  # masala sharti ko'rsatilmaydi
         self.base = paper()
-        self.left_y0 = problem_box(self.base, (data.get("problem_text") or "").strip())[1]
+        self.left_y0 = problem_box(self.base, (self.data.get("problem_text") or "").strip())[1]
         signature(self.base, teachers)
-        has_problem = bool((data.get("problem_text") or "").strip())
+        has_problem = bool((self.data.get("problem_text") or "").strip())
         left = {"x": 40, "w": 470, "y0": self.left_y0 if has_problem else 30, "y1": 640}
         right = {"x": 545, "w": 690, "y0": 26, "y1": 640}
         self.cols = [right, left] if has_problem else [left, right]
