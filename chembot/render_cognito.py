@@ -33,9 +33,9 @@ HAND_B = os.path.join(_AF, "PlaywriteHR-Bold.ttf")
 HAND = HAND_R
 CMU_R, CMU_B = os.path.join(_AF, "cmunrm.ttf"), os.path.join(_AF, "cmunbx.ttf")
 DJ_R, DJ_B = _FD + "DejaVuSans.ttf", _FD + "DejaVuSans-Bold.ttf"
-TNR_R = os.path.join(_AF, "LiberationSerif-Regular.ttf")  # Times New Roman bilan bir xil metrikali (Liberation Serif)
-TNR_B = os.path.join(_AF, "LiberationSerif-Bold.ttf")
-_SCALE = {HAND_R: 0.88, HAND_B: 0.88, TNR_R: 1.08, TNR_B: 1.08, CMU_R: 1.16, CMU_B: 1.16, DJ_R: 1.0, DJ_B: 1.0}
+TNR_R = os.path.join(_AF, "EduFormula-Regular.ttf")  # formulalar uchun: ulanmagan aniq qo'lyozma (Edu NSW)
+TNR_B = os.path.join(_AF, "EduFormula-Bold.ttf")
+_SCALE = {HAND_R: 0.88, HAND_B: 0.88, TNR_R: 0.98, TNR_B: 0.98, CMU_R: 1.16, CMU_B: 1.16, DJ_R: 1.0, DJ_B: 1.0}
 
 COL = {
     "orange": {"edge": (247, 167, 62), "fill": (253, 236, 196), "text": (232, 138, 28)},
@@ -92,8 +92,8 @@ def F(size, bold=True):
 
 
 def _print_chain(bold):
-    # formulalar va raqamlar: CMU Serif Bold (oddiy va qalin yozuvda ham); zaxira: Liberation Serif, DejaVu
-    return [CMU_B, TNR_B, DJ_B]
+    # formulalar va raqamlar: qo'lyozma (Edu NSW, harflari ulanmagan va aniq); yo'q belgilar uchun zaxira CMU, DejaVu
+    return [TNR_B if bold else TNR_R, CMU_B if bold else CMU_R, DJ_B if bold else DJ_R]
 
 
 def _pick_in(ch, chain):
