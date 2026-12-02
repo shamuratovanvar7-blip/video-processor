@@ -28,12 +28,12 @@ STYLE = os.getenv("FONT_STYLE", "hand").lower()
 TYPING = os.getenv("TYPING", "1") == "1"
 CPS = float(os.getenv("TYPE_CPS", "30"))
 
-HAND_R = os.path.join(_AF, "EduSchool-Regular.ttf")  # Edu NSW ACT Foundation (maktab o'quv qo'lyozmasi), wght 600, zich (siz tanlagan 2-variant, qiyasiz)
-HAND_B = os.path.join(_AF, "EduSchool-Bold.ttf")     # wght 700
+HAND_R = os.path.join(_AF, "PlaywriteHR-Regular.ttf")  # Playwrite HR Lijeva (ulangan o'quv kursivi), siz tanlagan 6-variant
+HAND_B = os.path.join(_AF, "PlaywriteHR-Bold.ttf")
 HAND = HAND_R
 CMU_R, CMU_B = os.path.join(_AF, "cmunrm.ttf"), os.path.join(_AF, "cmunbx.ttf")
 DJ_R, DJ_B = _FD + "DejaVuSans.ttf", _FD + "DejaVuSans-Bold.ttf"
-_SCALE = {HAND_R: 1.0, HAND_B: 1.0, CMU_R: 1.16, CMU_B: 1.16, DJ_R: 1.0, DJ_B: 1.0}
+_SCALE = {HAND_R: 0.88, HAND_B: 0.88, CMU_R: 1.16, CMU_B: 1.16, DJ_R: 1.0, DJ_B: 1.0}
 
 COL = {
     "orange": {"edge": (247, 167, 62), "fill": (253, 236, 196), "text": (232, 138, 28)},
@@ -89,14 +89,42 @@ def F(size, bold=True):
     return _font(_chain(bold)[0], size)
 
 
+def _print_chain(bold):
+    return [CMU_B if bold else CMU_R, DJ_B if bold else DJ_R]
+
+
+def _pick_in(ch, chain):
+    for p in chain:
+        cm = _cmap(p)
+        if cm is None or ord(ch) in cm:
+            return p
+    return chain[-1]
+
+
+def _is_print_token(tok):
+    """Qo'lyozma shriftda o'qilishi qiyin so'zlar: raqamlar va kimyoviy formulalar/belgilar (bosma shriftda yoziladi)."""
+    core = tok.strip("()[]{}.,:;=+-—−·/%<>")
+    if not core:
+        return False
+    if any(c.isdigit() for c in core):
+        return True
+    letters = re.sub(r"[^A-Za-z]", "", core)
+    return bool(letters) and any(c.isupper() for c in letters) and _is_formula(re.sub(r"[()]", "", core))
+
+
 def _segments(chunk, bold):
     out = []
-    for ch in chunk:
-        p = _pick(ch, bold)
-        if out and out[-1][1] == p:
-            out[-1][0] += ch
-        else:
-            out.append([ch, p])
+    use_print = STYLE == "hand"
+    for tok in re.split(r"(\s+)", chunk):
+        if not tok:
+            continue
+        chain = _print_chain(bold) if (use_print and not tok.isspace() and _is_print_token(tok)) else None
+        for ch in tok:
+            p = _pick_in(ch, chain) if chain else _pick(ch, bold)
+            if out and out[-1][1] == p:
+                out[-1][0] += ch
+            else:
+                out.append([ch, p])
     return out
 
 
@@ -145,7 +173,9 @@ def rt_width(text, size, bold=True, tracking=0):
 
 
 def _stroke(size, bold):
-    """Qo'lyozma shriftda qalin yozuv: qalinlashtirish (Patrick Hand'ning qalin varianti yo'q)."""
+    """Playwrite'ning eng qalin varianti 400, shuning uchun sarlavha/atamalar qalinlashtiriladi."""
+    if STYLE == "hand" and bold:
+        return 1 if size < 56 else 2
     return 0
 
 
