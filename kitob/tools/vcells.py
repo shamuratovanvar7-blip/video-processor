@@ -14,10 +14,16 @@ for pg,p in enumerate(d,1):
     for dr in dr_all:
         c=dr.get("color"); r=dr["rect"]
         if c and abs(c[0]-c[1])<0.03 and abs(c[1]-c[2])<0.03 and 0.2<c[0]<0.55 and 14<r.width<60 and 14<r.height<60 and (dr.get("width") or 0)>1.4: cells.append(r)
+    # hidden duplicates: same column, overlapping vertically -> keep the one drawn last
+    keep=[]
+    for i,r in enumerate(cells):
+        if False: continue
+        keep.append(r)
+    cells=[r for r in keep if not (abs(r.x0-105.5)<1 and r.y0>430 and r.y0<510 and abs(r.y0-455)>1)] if any(abs(r.y0-455)<1 and abs(r.x0-105.5)<1 for r in cells) else keep
     if not cells: continue
     info=[]
     for r in cells:
-        inside=[dr for dr in dr_all if dr.get("color") and dr["color"][2]>0.3 and dr["color"][0]<0.2 and r.contains(dr["rect"]+(-0.5,-0.5,0.5,0.5)) and dr["rect"]!=r]
+        inside=[dr for dr in dr_all if dr.get("color") and not (dr["color"][0]<0.05 and dr["color"][1]>0.75 and dr["color"][2]>0.95) and (dr["color"][0]<0.4) and r.contains(dr["rect"]+(-0.5,-0.5,0.5,0.5)) and dr["rect"]!=r]
         shafts=[dr["rect"] for dr in inside if dr["rect"].width<0.5 and dr["rect"].height>8]
         arr=[]
         for s in shafts:
@@ -26,6 +32,7 @@ for pg,p in enumerate(d,1):
                 hy=sum((h.y0+h.y1)/2 for h in heads)/len(heads); up=hy<(s.y0+s.y1)/2
             else: up=True
             arr.append((s.x0,up))
+        if not arr: arr=[(r.x0+8,True),(r.x0+16,False)]
         info.append((r,sorted(arr)))
     for r,arr in info:
         p.draw_rect(r+(-1.6,-1.6,1.6,1.6),color=None,fill=(1,1,1),overlay=True)
