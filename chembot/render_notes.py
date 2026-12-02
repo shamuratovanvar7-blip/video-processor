@@ -386,9 +386,34 @@ class Board:
         self.acts += acts_after
         self.y = top + h + 14
 
+    def _add_image(self, ln):
+        """Tayyor rasm (masalan, kitobdagi chizma): bo'sh joyga sig'adigan o'lchamda, markazda, asta paydo bo'ladi."""
+        x, w = self.col["x"], self.col["w"]
+        path = ln.get("path", "")
+        if not os.path.isabs(path):
+            path = os.path.join(os.path.dirname(os.path.abspath(__file__)), path)
+        im = Image.open(path).convert("RGBA")
+        maxh = max(self.y1 - self.y - 10, 120)
+        k = min((w - 20) / im.width, maxh / im.height, 1.6)
+        im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+        lay = _blank()
+        lay.alpha_composite(im, (int(x + (w - im.width) / 2), int(self.y)))
+        self.acts.append(Act("fade", layer=lay, dur=0.8))
+        self.y += im.height + 16
+
+    def _add_arrow(self, ln):
+        """Teal ▶ belgili band."""
+        x, w = self.col["x"], self.col["w"]
+        tt = TypedText(x + self.sz(46), self.y, fix_text(ln.get("text", "")), self.sz(36), INK, w - self.sz(56), False, False, align="left")
+        lay = _blank()
+        cy = self.y + tt.lh * 0.55
+        ImageDraw.Draw(lay).polygon([(x + 14, cy - 12), (x + 14, cy + 12), (x + 36, cy)], fill=TEAL or (60, 170, 160))
+        self.acts += [Act("fade", layer=lay, dur=0.2), Act("type", typed=tt, dur=_tdur(tt.total))]
+        self.y += tt.height + 12
+
     def _add_line(self, k, ln):
         style = ln.get("style", "item")
-        if style in ("bar", "ybox", "mint", "cards"):
+        if style in ("bar", "ybox", "mint", "cards", "image", "arrow"):
             return getattr(self, "_add_" + style)(ln)
 
         text = fix_text(ln.get("text", ""))
