@@ -553,7 +553,7 @@ def reading_time(text, base=0.55, per_char=0.018):
 
 
 def build_slides(data):
-    theme = str(data.get("theme") or os.getenv("THEME", "light")).lower()
+    theme = str(data.get("theme") or os.getenv("THEME", "notes")).lower()  # sukut: kitob konspekti
     if theme == "dark":
         import render_dark
         return render_dark.build_slides(data)

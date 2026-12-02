@@ -20,6 +20,10 @@ PROBLEM_RULES = """MASALA (hisoblash talab qilinadi) bo'lsa: "mode": "problem".
 Masalani to'liq va to'g'ri yech, hisob-kitoblarni ikki marta tekshir. 3-7 ta qadam ("1-QADAM", ...),
 "problem_text" ga masala matnini yoz, "answers" ga yakuniy javoblarni yoz.
 
+KO'RINISH: yechim kitob konspekti shaklida chiqadi: "steps" = qadamlar, "title" = qadam nomi (2-4 so'z), "lines" =
+1-4 qisqa qator ("note": nima uchun, "equation": hisob, "result": qadam natijasi). "diagram"/"flow"/"scene" ni
+ishlatma. "problem_text" ni bo'sh qoldir (masala sharti videoda ko'rsatilmaydi). Javobni "answers" ga yoz.
+
 USLUB: QIYIN MASALANI OSON USULDA YECH (olimpiada va abituriyent o'qituvchisi usuli).
 Tenglama tuzib, noma'lumlar kiritib uzoq hisoblashdan qoch. Avval eng QISQA yo'lni qidir:
 1. QULAY MASSA TANLASH: massa ulushi a/b berilsa, eritma (yoki aralashma) massasini b gramm deb ol,
@@ -42,11 +46,16 @@ Misol (qisqa yo'l): "Metall nitrati tuzi o'z massasiga teng suvda eritilganda NO
 
 THEORY_RULES = """NAZARIYA (mavzu, tushuncha, qoida tushuntirilishi so'ralsa, masalan "Mol nima", "Alkanlar",
 "Oksidlanish-qaytarilish") bo'lsa: "mode": "theory".
-Mavzuni o'quvchiga video-dars shaklida tushuntir: 5-8 ta bo'lim ("1-QISM", "2-QISM", ...): ta'rif,
-asosiy tushunchalar, formula/qonunlar, misollar, reaksiya tenglamalari, qo'llanilishi.
-Har bo'limda 2-5 qisqa qator (<= 50 belgi). Uslub: ta'rif -> "box", atama -> "badge",
-formula/tenglama -> "equation", eng muhim qoida -> "result", izoh -> "note".
-"problem_text" o'rniga bo'sh qoldir, "answers" bo'sh ro'yxat, "rules" ga 3-5 ta xulosa ("Esda saqlang").
+Mavzuni o'quvchiga KONSPEKT (kitob sahifasi) shaklida tushuntir. "steps" = bo'limlar, har birining "title" i
+qisqa sarlavha (masalan "Ta'rif", "Asosiy xossalari", "Misollar", "Qo'llanilishi"); "label" kerak emas.
+Tuzilma: 1) Ta'rif (1 ta "note" qator), 2) Asosiy xossalari/tushunchalar (har biri "item"), 3) Formula yoki
+qonun bo'lsa ("equation", muhim qoida "result"), 4) Misollar ("item"), oxirgi bo'lim "Xulosa" (1 ta "box" qator).
+Jami 4-6 bo'lim. Qatorlar uslubi:
+- "item": "Atama — izoh" (atama va izoh ' — ' bilan ajratilgan, atama 1-3 so'z, izoh qisqa, <= 60 belgi).
+- "note": oddiy tushuntiruvchi gap (<= 90 belgi). "equation": formula/tenglama. "result": eng muhim qoida.
+- "box": faqat oxirgi "Xulosa" bo'limida, 1 ta to'liq xulosa gap.
+Har bo'limda 2-6 qator. Kimyoviy formulalarni Unicode indeks bilan yoz (H₂SO₄).
+"diagram"/"flow"/"scene" ni ishlatma. "problem_text" bo'sh, "answers" va "rules" bo'sh ro'yxat.
 
 AGAR foydalanuvchi o'zining nazariy MATNINI yuborgan bo'lsa (uzun matn): videoni aynan SHU MATN asosida tuz.
 Matndagi ta'rif, qoida, formula, misol va raqamlarni saqla, o'zingdan ziddiyatli yoki yangi ma'lumot qo'shma.
@@ -74,7 +83,7 @@ SCHEMA = """JSON sxemasi:
      "heat": true, "progress": 0.6, "progress_label": "0,9 / 3 mol e"
    },
    "lines": [             // 2-5 qator, har biri qisqa (<= 45-50 belgi)
-     {"text": "...", "style": "equation | note | result | badge | box"}
+     {"text": "...", "style": "item | equation | note | result | badge | box"}
    ],
    "flow": [              // IXTIYORIY: hisob zanjiri chizmasi (qorong'i tema), 3-4 quti
      {"text": "31 g NO₃⁻", "op": "÷ 62 g/ekv"}, {"text": "0,5 ekv", "op": "× valentlik"}, {"text": "A = 24"}
@@ -96,7 +105,7 @@ OG'ZAKI MATN ("narration", "rules_narration", "answers_narration") qoidalari:
 - Raqamlarni so'z bilan yoz ("nol butun ikki mol", "yuz oltmish gramm", "olti nuqta nol ikki karra o'n yigirma uchinchi daraja").
 - Birliklarni to'liq yoz ("gramm", "litr", "mol", "foiz").
 
-Uslublar: equation = reaksiya/formula (qalin), note = oddiy izoh, result = muhim natija (to'q sariq),
+Uslublar: item = "Atama — izoh" (nazariya), equation = reaksiya/formula (qalin), note = oddiy izoh, result = muhim natija (to'q sariq),
 badge = ko'k yorliq (qisqa), box = to'q ko'k quti (ta'rif/xulosa).
 Sahna: qizdirish -> test_tube; eritma/gaz/cho'kma -> beaker; elektroliz -> electrolysis; boshqasi -> none.
 """
