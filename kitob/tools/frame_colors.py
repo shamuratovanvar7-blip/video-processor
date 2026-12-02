@@ -9,7 +9,7 @@ pdf=pikepdf.open(src); seen=set(); cnt=[0]
 CY=(0.0,0.8,1.0)
 def iscy(c): return c is not None and abs(c[0]-0)<0.05 and abs(c[1]-0.8)<0.06 and abs(c[2]-1)<0.06
 def f(x): return float(x)
-def fix(stream,s0=1.0):
+def fix(stream,s0=1.0,res=None):
     ins=list(pikepdf.parse_content_stream(stream)); out=[]; calls=[]
     st=[]; scale=s0; col=None; w=1.0; dash=None; pts=[]; closed=False; isre=False
     for ops,op in ins:
@@ -22,6 +22,11 @@ def fix(stream,s0=1.0):
             except Exception: pass
         elif o=="RG": col=tuple(f(x) for x in ops)
         elif o in ("G","K","SC","SCN","CS"): col=None
+        elif o=="gs" and res is not None and "/ExtGState" in res:
+            g=res.ExtGState.get(ops[0])
+            if g is not None:
+                if "/LW" in g: w=f(g.LW)
+                if "/D" in g: dash=(g.D[0],g.D[1])
         elif o=="w": w=f(ops[0])
         elif o=="d": dash=(ops[0],ops[1])
         elif o in ("m","l"): pts.append((f(ops[0]),f(ops[1])))
@@ -32,7 +37,7 @@ def fix(stream,s0=1.0):
         elif o=="h": closed=True
         elif o=="Do": calls.append((scale,ops[0]))
         if o in ("S","s","B","b","B*","b*"):
-            if o in ("s","b","b*"): closed=True
+            if o in ("s","b","b*","B","B*"): closed=True
             if pts and dash is not None and len(dash[0])>0 and (closed or isre):
                 xs=[p[0] for p in pts]; ys=[p[1] for p in pts]
                 bw=(max(xs)-min(xs))*scale; bh=(max(ys)-min(ys))*scale
@@ -47,6 +52,7 @@ def fix(stream,s0=1.0):
         out.append((ops,op))
     return out,calls
 def walk(res,calls):
+    pass_res=res
     if res is None or "/XObject" not in res: return
     for scale,name in calls:
         v=res.XObject.get(name)
@@ -55,7 +61,7 @@ def walk(res,calls):
         key=(v.objgen,round(scale*fs,3))
         if key in seen: continue
         seen.add(key)
-        out,sub=fix(v,scale*fs)
+        out,sub=fix(v,scale*fs,v.get('/Resources') if v.get('/Resources') is not None else res)
         v.write(pikepdf.unparse_content_stream(out))
         for kk in ("/Filter","/DecodeParms"):
             if kk in v: del v[kk]
@@ -63,7 +69,7 @@ def walk(res,calls):
 for pg in pdf.pages:
     cs=pg.Contents if isinstance(pg.Contents,Array) else [pg.Contents]
     tmp=pdf.make_stream(b"\n".join(c.read_bytes() for c in cs))
-    out,calls=fix(tmp,1.0)
+    out,calls=fix(tmp,1.0,pg.get('/Resources'))
     pg.Contents=pdf.make_stream(pikepdf.unparse_content_stream(out))
     walk(pg.get("/Resources"),calls)
 pdf.save(dst,compress_streams=True,object_stream_mode=pikepdf.ObjectStreamMode.generate,recompress_flate=True)
