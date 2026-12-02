@@ -28,7 +28,7 @@ STYLE = os.getenv("FONT_STYLE", "hand").lower()
 TYPING = os.getenv("TYPING", "1") == "1"
 CPS = float(os.getenv("TYPE_CPS", "30"))
 
-HAND_R = os.path.join(_AF, "EduSchool-Regular.ttf")  # Edu NSW ACT Foundation (maktab o'quv qo'lyozmasi), wght 700 (siz tanlagan 3-variant)
+HAND_R = os.path.join(_AF, "EduSchool-Regular.ttf")  # Edu NSW ACT Foundation (maktab o'quv qo'lyozmasi), wght 600, zich (siz tanlagan 2-variant, qiyasiz)
 HAND_B = os.path.join(_AF, "EduSchool-Bold.ttf")     # wght 700
 HAND = HAND_R
 CMU_R, CMU_B = os.path.join(_AF, "cmunrm.ttf"), os.path.join(_AF, "cmunbx.ttf")
