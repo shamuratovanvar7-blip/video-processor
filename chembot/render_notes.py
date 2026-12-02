@@ -101,9 +101,10 @@ def _num_circle(draw, cx, cy, r, num, fill, edge, size, color=None):
 class Board:
     """Ikki ustunli taxta; elementlar ketma-ket joylashadi, sig'masa yangi sahifa."""
 
-    def __init__(self, title, teachers, pageno=1, series=""):
-        self.title, self.teachers, self.pageno, self.series = title, teachers, pageno, series
+    def __init__(self, title, teachers, pageno=1, series="", problem=""):
+        self.title, self.teachers, self.pageno, self.series, self.problem = title, teachers, pageno, series, problem
         self.k = 1.0  # yozuv masshtabi (bo'lim sig'masa kichrayadi)
+        self.base_k = float(os.getenv("NOTES_PROBLEM_SCALE", "0.8")) if (problem or "").strip() else 1.0  # masalada ixchamroq
         self.base = _bg()
         self.acts = []
         self.cols = [{"x": 46, "w": 556}, {"x": 676, "w": 560}] if FRAME else [{"x": 40, "w": 572}, {"x": 664, "w": 580}]
@@ -144,6 +145,25 @@ class Board:
         pill = _blank()
         _rrect(ImageDraw.Draw(pill), (W / 2 - pw / 2, 8, W / 2 + pw / 2, 14 + tt.height + 10), 36, TITLE_FILL)
         self.acts += [Act("fade", layer=pill, dur=0.3), Act("type", typed=tt, dur=_tdur(tt.total))]
+        if self.problem:
+            self._problem_banner(14 + tt.height + 22)
+
+    def _problem_banner(self, top):
+        """Masala sharti: tepada keng ixcham ramka (faqat 1-sahifada)."""
+        size = 34
+        while True:
+            pt = TypedText(60, top + 14, self.problem, size, INK, W - 150, False, False, align="left")
+            if pt.height <= 150 or size <= 22:
+                break
+            size -= 2
+        lay = _blank()
+        d = ImageDraw.Draw(lay)
+        _rrect(d, (40, top, W - 40, top + pt.height + 30), 22, (250, 252, 255))
+        if FRAME:
+            dashed_rrect(d, (40, top, W - 40, top + pt.height + 30), 22, FRAME)
+        self.acts += [Act("fade", layer=lay, dur=0.3), Act("type", typed=pt, dur=_tdur(pt.total) * 0.7)]
+        self.y0 = self.y = int(top + pt.height + 52)
+        self.cols = [{"x": 46, "w": 556}, {"x": 676, "w": 560}] if FRAME else [{"x": 40, "w": 572}, {"x": 664, "w": 580}]
 
     def sz(self, v):
         return max(int(round(v * self.k)), 14)
@@ -173,8 +193,10 @@ class Board:
         style = ln.get("style", "item")
         text = fix_text(ln.get("text", ""))
         w = self.col["w"]
-        if style in ("result", "box"):
+        if style == "box":
             return TypedText(0, 0, text, 38, INK, w - 60, False, False, align="left").height + 80
+        if style in ("equation", "result"):
+            return TypedText(0, 0, text, 40, INK, w - 20, style == "result", False, align="left").height + 14
         indent = 58 if style == "item" else 22
         return TypedText(0, 0, text, 36, INK, w - indent, False, False, align="left").height + 12
 
@@ -185,7 +207,7 @@ class Board:
         for _ in range(4):  # ustun/sahifa almashtirish
             mark = (len(self.acts), self.y, self.ci)
             for k in (1.0, 0.9, 0.8, 0.72, 0.64):
-                self.k = k
+                self.k = k * self.base_k
                 self._place(num, st, lines)
                 if self.y - 14 <= self.y1:
                     self.k = 1.0
@@ -194,7 +216,7 @@ class Board:
                 self.y, self.ci = mark[1], mark[2]
             self.k = 1.0
             if self.y == self.y0 and self.ci == len(self.cols) - 1:  # bo'sh ustunga ham sig'madi: eng kichigini qabul qilamiz
-                self.k = 0.64
+                self.k = 0.64 * self.base_k
                 self._place(num, st, lines)
                 self.k = 1.0
                 return True
@@ -214,7 +236,7 @@ class Board:
 
     def _place_inner(self, num, st, lines):
         x, w = self.col["x"], self.col["w"]
-        if fix_text(st.get("title", "")).strip().lower() == "xulosa" and all(l.get("style") in ("box", "result") for l in lines):
+        if fix_text(st.get("title", "")).strip().lower() == "xulosa" and all(l.get("style") == "box" for l in lines):
             for ln in lines:  # sarlavha takrorlanmasin: to'g'ridan-to'g'ri "Xulosa:" ramkasi
                 self._add_line(1, ln)
             self.y += 14
@@ -236,8 +258,18 @@ class Board:
         style = ln.get("style", "item")
         text = fix_text(ln.get("text", ""))
         x, w = self.col["x"], self.col["w"]
-        if style in ("result", "box"):
-            return self._add_conclusion(text)
+        if style == "box":
+            return self._add_conclusion(text, ln.get("label", "Xulosa:"))
+        if style in ("equation", "result"):
+            res = style == "result"
+            tt = TypedText(x + self.sz(18), self.y, text, self.sz(40), INK, w - self.sz(18) - 16, res, False, align="left")
+            if res:  # natija: sariq markerda
+                lay = _blank()
+                _rrect(ImageDraw.Draw(lay), (x + 6, self.y + 2, x + self.sz(18) + max(tt.widths) + 20, self.y + tt.height), 14, YELLOW)
+                self.acts.append(Act("fade", layer=lay, dur=0.25))
+            self.acts.append(Act("type", typed=tt, dur=_tdur(tt.total)))
+            self.y += tt.height + 14
+            return None
         if style == "note":
             tt = TypedText(x + 22, self.y, text, self.sz(36), INK, w - 22, False, False, align="left")
             self.acts.append(Act("type", typed=tt, dur=_tdur(tt.total)))
@@ -272,9 +304,8 @@ class Board:
             self.y += tt.height + 14
         return None
 
-    def _add_conclusion(self, text):
+    def _add_conclusion(self, text, label="Xulosa:"):
         x, w = self.col["x"], self.col["w"]
-        label = "Xulosa:"
         lt = TypedText(x + 18, self.y + 6, label, self.sz(54), INK, 280, True, False, align="left")
         tt = TypedText(x + 24, self.y + lt.height + 24, text, self.sz(38), INK, w - 60, False, False, align="left")
         lay = _blank()
@@ -294,21 +325,25 @@ def build_slides(data):
     title = fix_text(data.get("title", ""))
     series = os.getenv("NOTES_SERIES", "") or ("UMUMIY BIOLOGIYA" if str(data.get("subject", "")).lower().startswith("bio") else "UMUMIY KIMYO")
     pages, no = [], 1
-    board = Board(title, teachers, no, series)
+    ptxt = fix_text((data.get("problem_text") or "").strip())
+    board = Board(title, teachers, no, series, ptxt)
+    base_k0 = board.base_k
 
     def new_board():
         nonlocal board, no
         pages.append(board.finish())
         no += 1
-        board = Board(title, teachers, no, series)
+        board = Board(title, teachers, no, series, "")
+        board.base_k = base_k0
 
-    for i, st in enumerate(data.get("steps", []), 1):
+    first = 1
+    for i, st in enumerate(data.get("steps", []), first):
         if not board.add_section(i, st):
             new_board()
             board.add_section(i, st)
     for a in (data.get("answers") or [])[:3]:
-        st = {"title": a.get("label", "Javob"), "lines": [{"text": a.get("value", ""), "style": "box"}]}
-        k = len(data.get("steps", [])) + 1
+        st = {"title": "Xulosa", "lines": [{"text": a.get("value", ""), "style": "box", "label": (a.get("label") or "Javob") + ":"}]}
+        k = len(data.get("steps", [])) + first
         if not board.add_section(k, st):
             new_board()
             board.add_section(k, st)
