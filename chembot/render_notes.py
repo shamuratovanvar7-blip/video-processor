@@ -17,6 +17,10 @@ import render_cognito as C
 from render import H, W, fix_text
 from render_cognito import Act, CogSlide, TypedText
 
+NOTES_FONT = os.getenv("NOTES_FONT", "cmu").lower()   # cmu = kitobdagidek bosma shrift (sukut), hand = qo'lyozma
+C.STYLE = "hand" if NOTES_FONT == "hand" else "cmu"
+TERM_BLUE = (30, 40, 200)                              # kitobdagi atama rangi
+
 PALETTE = os.getenv("NOTES_PALETTE", "book").lower()
 if PALETTE == "book":  # sizning kitobingiz ranglari (rasmdan o'lchangan)
     INK = (22, 26, 70)
@@ -283,10 +287,12 @@ class Board:
         d = ImageDraw.Draw(lay)
         _num_circle(d, x + self.sz(28), self.y + self.sz(27), self.sz(25), k, GREEN_FILL, GREEN_EDGE, self.sz(32))
         if sep:
+            book = C.STYLE != "hand"   # kitob uslubi: atama ko'k rangda, markersiz
             probe = TypedText(x + 72, self.y, term, self.sz(36), INK, w - 92, True, False, align="left")
-            _rrect(d, (x + 62, self.y + 2, x + 62 + max(probe.widths) + 28, self.y + 4 + probe.lh), 14, BLUE_MARK)
+            if not book:
+                _rrect(d, (x + 62, self.y + 2, x + 62 + max(probe.widths) + 28, self.y + 4 + probe.lh), 14, BLUE_MARK)
             self.acts.append(Act("fade", layer=lay, dur=0.25))
-            tt = TypedText(x + 72, self.y, term, self.sz(36), INK, w - 92, True, False, align="left")
+            tt = TypedText(x + 72, self.y, term, self.sz(36), TERM_BLUE if book else INK, w - 92, True, False, align="left")
             self.acts.append(Act("type", typed=tt, dur=_tdur(tt.total)))
             tx = x + 72 + max(tt.widths) + 26
             if x + w - tx < 300:  # izoh uchun joy tor bo'lsa, keyingi qatorga
