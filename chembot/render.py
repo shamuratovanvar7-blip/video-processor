@@ -563,6 +563,9 @@ def build_slides(data):
     if theme == "notebook":
         import render_notebook
         return render_notebook.build_slides(data)
+    if theme == "notes":
+        import render_notes
+        return render_notes.build_slides(data)
     steps = data.get("steps", [])
     n = len(steps)
     slides = []

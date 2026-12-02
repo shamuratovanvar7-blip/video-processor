@@ -104,7 +104,7 @@ def hand_map(text):
     """Qo'lyozma shriftida yo'q belgilarni oddiy yozuvga almashtiradi."""
     text = re.sub(r"[ʻ’‘ʼ`´]", "'", text)
     if STYLE == "hand":
-        text = text.replace("→", "->").replace("−", "-").replace("–", "-").replace("—", "-").replace("÷", ":")
+        text = text.replace("→", "->")  # Kalam'da "→" yo'q; "—", "−", "×", "÷" bor
     return text
 
 
