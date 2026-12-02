@@ -41,6 +41,14 @@ def find_orphan(p):
         xr=np.where(cy[top,int(30*S):int(570*S)])[0]+int(30*S)
         return dict(pill=(px0/S,y0/S,px1/S,y1/S),top=top/S,x0=xr.min()/S,x1=xr.max()/S)
     return None
+import io
+from PIL import Image as _I
+def erase_cyan(page,R):
+    pm=page.get_pixmap(dpi=288,clip=R,alpha=False); B=np.frombuffer(pm.samples,np.uint8).reshape(pm.height,pm.width,3).astype(int)
+    m=(B[...,2]>215)&(B[...,1]>170)&(B[...,0]<120)&(B[...,2]-B[...,0]>110)
+    if not m.any(): return
+    rgba=np.zeros(m.shape+(4,),np.uint8); rgba[...,:3]=255; rgba[...,3]=m*255
+    bio=io.BytesIO(); _I.fromarray(rgba,"RGBA").save(bio,"PNG"); page.insert_image(R,stream=bio.getvalue(),overlay=True)
 log=[]
 for i in range(len(d)-1):
     p=d[i]; o=find_orphan(p)
@@ -101,10 +109,13 @@ for i in range(len(d)-1):
     nxt.show_pdf_page(pymupdf.Rect(30,top2-3+H,570,781),srcdoc,0,clip=pymupdf.Rect(30,top2-3,570,781-H))
     x0,x1=o["x0"],o["x1"]
     # erase the old top edge (now at top2+H) between corners, redraw frame upward
-    nxt.draw_rect(pymupdf.Rect(x0+6,top2+H-1.2,x1-6,top2+H+1.2),color=None,fill=(1,1,1),overlay=True)
-    sh=nxt.new_shape(); sh.draw_rect(pymupdf.Rect(x0,top2,x1,top2+H+14),radius=0.07); sh.finish(color=CY,fill=None,width=0.75,dashes="[2.25 1.8] 0",closePath=True); sh.commit()
-    # white out the lower dashed edge of the new rect (it lies inside the old card)
-    nxt.draw_rect(pymupdf.Rect(x0+1.5,top2+H+13.2,x1-1.5,top2+H+15.5),color=None,fill=(1,1,1),overlay=True)
+    erase_cyan(nxt,pymupdf.Rect(x0-3,top2+H-3.0,x1+3,top2+H+9.0))
+    r_=7.0; yb_=top2+H+8
+    sh=nxt.new_shape()
+    sh.draw_line((x0,yb_),(x0,top2+r_)); sh.draw_bezier((x0,top2+r_),(x0,top2+r_*0.4),(x0+r_*0.4,top2),(x0+r_,top2))
+    sh.draw_line((x0+r_,top2),(x1-r_,top2)); sh.draw_bezier((x1-r_,top2),(x1-r_*0.4,top2),(x1,top2+r_*0.4),(x1,top2+r_))
+    sh.draw_line((x1,top2+r_),(x1,yb_))
+    sh.finish(color=CY,fill=None,width=0.75,dashes="[2.25 1.8] 0",closePath=False); sh.commit()
     # heading
     cx=x0+20.5; cy_=top2+16
     sh=nxt.new_shape(); sh.draw_circle((cx,cy_),10.5); sh.finish(color=None,fill=MAR); sh.commit()
