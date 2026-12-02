@@ -17,13 +17,30 @@ import render_cognito as C
 from render import H, W, fix_text
 from render_cognito import Act, CogSlide, TypedText
 
-NAVY = (24, 30, 92)
-PINK_FILL, PINK_EDGE = (252, 214, 228), (236, 150, 186)
-YELLOW = (255, 230, 122)
-BLUE_MARK = (206, 230, 250)
-GREEN_FILL, GREEN_EDGE = (216, 238, 206), (86, 168, 84)
+PALETTE = os.getenv("NOTES_PALETTE", "book").lower()
+if PALETTE == "book":  # sizning kitobingiz ranglari (rasmdan o'lchangan)
+    INK = (22, 26, 70)
+    TITLE_FILL = (191, 232, 229)           # sarlavha qutisi: och yashil-ko'k
+    PINK_FILL, PINK_EDGE, NUM_TEXT = (116, 20, 35), (116, 20, 35), (255, 255, 255)  # to'q qizil doira, oq raqam
+    YELLOW = (255, 255, 126)               # sariq marker
+    BLUE_MARK = (217, 232, 246)            # och ko'k yorliq (atama)
+    GREEN_FILL, GREEN_EDGE = (191, 232, 229), (86, 183, 173)
+    FRAME = (88, 196, 232)                 # uzuq ramka
+    CONCL_FILL = (242, 250, 249)
+    TEAL = (86, 183, 173)                  # pastki polosa
+    LAV = (230, 222, 245)
+else:  # oldingi pastel palitra
+    INK = (24, 30, 92)
+    TITLE_FILL = (216, 238, 206)
+    PINK_FILL, PINK_EDGE, NUM_TEXT = (252, 214, 228), (236, 150, 186), (24, 30, 92)
+    YELLOW = (255, 230, 122)
+    BLUE_MARK = (206, 230, 250)
+    GREEN_FILL, GREEN_EDGE = (216, 238, 206), (86, 168, 84)
+    FRAME = None
+    CONCL_FILL = (252, 255, 250)
+    TEAL = None
+    LAV = (230, 222, 245)
 CARD_EDGE = (150, 206, 236)
-INK = (22, 28, 84)
 
 NOTES_CPS = float(os.getenv("NOTES_CPS", "26"))
 
@@ -40,34 +57,79 @@ def _rrect(draw, box, r, fill=None, edge=None, width=3):
     draw.rounded_rectangle(box, r, fill=fill, outline=edge, width=width)
 
 
+def dashed_rrect(draw, box, r, color, width=3, dash=11, gap=8):
+    """Yumaloq burchakli uzuq (punktir) ramka."""
+    import math
+    x0, y0, x1, y1 = box
+    pts = []
+    def arc(cx, cy, a0, a1):
+        steps = max(int(abs(a1 - a0) / 6), 3)
+        return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / steps)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / steps))) for i in range(steps + 1)]
+    pts += [(x0 + r, y0), (x1 - r, y0)] + arc(x1 - r, y0 + r, -90, 0) + [(x1, y1 - r)] + arc(x1 - r, y1 - r, 0, 90)
+    pts += [(x0 + r, y1)] + arc(x0 + r, y1 - r, 90, 180) + [(x0, y0 + r)] + arc(x0 + r, y0 + r, 180, 270)
+    pts.append(pts[0])
+    acc, on = 0.0, True
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        seg = math.hypot(bx - ax, by - ay)
+        if seg == 0:
+            continue
+        t = 0.0
+        while t < seg:
+            need = (dash if on else gap) - acc
+            step = min(need, seg - t)
+            if on:
+                p1 = (ax + (bx - ax) * t / seg, ay + (by - ay) * t / seg)
+                p2 = (ax + (bx - ax) * (t + step) / seg, ay + (by - ay) * (t + step) / seg)
+                draw.line((p1, p2), fill=color, width=width)
+            t += step
+            acc += step
+            if acc >= (dash if on else gap) - 1e-6:
+                on, acc = not on, 0.0
+
+
 def _bg():
     return Image.new("RGBA", (W, H), (255, 255, 255, 255))
 
 
-def _num_circle(draw, cx, cy, r, num, fill, edge, size):
+def _num_circle(draw, cx, cy, r, num, fill, edge, size, color=None):
     draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=fill, outline=edge, width=3)
     t = str(num)
     w = C.rt_width(t, size, True)
-    C.rt_draw(draw, cx - w / 2, cy - C.F(size, True).getmetrics()[0] * 0.62, t, size, INK, True)
+    C.rt_draw(draw, cx - w / 2, cy - C.F(size, True).getmetrics()[0] * 0.62, t, size, color or INK, True)
 
 
 class Board:
     """Ikki ustunli taxta; elementlar ketma-ket joylashadi, sig'masa yangi sahifa."""
 
-    def __init__(self, title, teachers):
-        self.title, self.teachers = title, teachers
+    def __init__(self, title, teachers, pageno=1, series=""):
+        self.title, self.teachers, self.pageno, self.series = title, teachers, pageno, series
         self.k = 1.0  # yozuv masshtabi (bo'lim sig'masa kichrayadi)
         self.base = _bg()
         self.acts = []
-        self.cols = [{"x": 40, "w": 572}, {"x": 664, "w": 580}]
-        self.ci, self.y0, self.y1 = 0, 128, 684
+        self.cols = [{"x": 46, "w": 556}, {"x": 676, "w": 560}] if FRAME else [{"x": 40, "w": 572}, {"x": 664, "w": 580}]
+        self.ci, self.y0, self.y1 = 0, 128, (650 if TEAL else 684)
         self.y = self.y0
         self._header()
 
     # --- sarlavha va imzo
     def _header(self):
         d = ImageDraw.Draw(self.base)
-        if self.teachers:
+        if TEAL:  # pastki teal polosa: ustoz nomi, fan va sahifa raqami
+            _rrect(d, (6, H - 50, W - 86, H - 10), 20, TEAL)
+            names = "  ".join(t.upper() for t in (self.teachers or []))
+            txt = (names + "   \u2022   " + self.series.upper()).strip(" \u2022")
+            f = R.font("sans", 24)
+            tr = 4
+            tw = sum(f.getlength(ch) + tr for ch in txt)
+            x = (W - 86 - tw) / 2 + 6
+            for ch in txt:
+                d.text((x, H - 44), ch, font=f, fill=(255, 255, 255))
+                x += f.getlength(ch) + tr
+            d.ellipse((W - 74, H - 56, W - 14, H - 4), fill=YELLOW, outline=(120, 190, 60), width=2)
+            pn = str(self.pageno)
+            pw = C.rt_width(pn, 34, True)
+            C.rt_draw(d, W - 44 - pw / 2, H - 52, pn, 34, INK, True)
+        elif self.teachers:
             txt = ("Ustoz: " if len(self.teachers) == 1 else "Ustozlar: ") + ", ".join(self.teachers)
             w = C.rt_width(txt, 22, False)
             C.rt_draw(d, W - 30 - w, H - 34, txt, 22, (160, 160, 170), False)
@@ -80,7 +142,7 @@ class Board:
         tt = TypedText(W / 2, 14, self.title, size, INK, W - 280, True, False)
         pw = max(tt.widths) + 90
         pill = _blank()
-        _rrect(ImageDraw.Draw(pill), (W / 2 - pw / 2, 8, W / 2 + pw / 2, 14 + tt.height + 10), 36, GREEN_FILL)
+        _rrect(ImageDraw.Draw(pill), (W / 2 - pw / 2, 8, W / 2 + pw / 2, 14 + tt.height + 10), 36, TITLE_FILL)
         self.acts += [Act("fade", layer=pill, dur=0.3), Act("type", typed=tt, dur=_tdur(tt.total))]
 
     def sz(self, v):
@@ -141,6 +203,16 @@ class Board:
         return False
 
     def _place(self, num, st, lines):
+        y_start, mark = self.y, len(self.acts)
+        self._place_inner(num, st, lines)
+        if FRAME and self.y > y_start:
+            x, w = self.col["x"], self.col["w"]
+            lay = _blank()
+            dashed_rrect(ImageDraw.Draw(lay), (x - 16, y_start - 8, x + w + 14, self.y - 4), 22, FRAME)
+            self.acts.insert(mark, Act("fade", layer=lay, dur=0.3))
+            self.y += 24  # ramkalar orasidagi bo'shliq
+
+    def _place_inner(self, num, st, lines):
         x, w = self.col["x"], self.col["w"]
         if fix_text(st.get("title", "")).strip().lower() == "xulosa" and all(l.get("style") in ("box", "result") for l in lines):
             for ln in lines:  # sarlavha takrorlanmasin: to'g'ridan-to'g'ri "Xulosa:" ramkasi
@@ -152,7 +224,7 @@ class Board:
         tt = TypedText(x + 90, self.y + 6, title, self.sz(52), INK, w - 110, True, False, align="left")
         lay = _blank()
         d = ImageDraw.Draw(lay)
-        _num_circle(d, x + self.sz(34), self.y + self.sz(36), self.sz(32), f"{num}.", PINK_FILL, PINK_EDGE, self.sz(40))
+        _num_circle(d, x + self.sz(34), self.y + self.sz(36), self.sz(32), f"{num}.", PINK_FILL, PINK_EDGE, self.sz(40), NUM_TEXT)
         _rrect(d, (x + 76, self.y + 4, x + 76 + max(tt.widths) + 44, self.y + 4 + tt.height + 14), 20, YELLOW)
         self.acts += [Act("fade", layer=lay, dur=0.3), Act("type", typed=tt, dur=_tdur(tt.total))]
         self.y += tt.height + 30
@@ -207,8 +279,8 @@ class Board:
         tt = TypedText(x + 24, self.y + lt.height + 24, text, self.sz(38), INK, w - 60, False, False, align="left")
         lay = _blank()
         d = ImageDraw.Draw(lay)
-        _rrect(d, (x, self.y + lt.height + 10, x + w, self.y + lt.height + 22 + tt.height + 22), 22, (252, 255, 250), GREEN_EDGE, 3)
-        _rrect(d, (x, self.y, x + max(lt.widths) + 36, self.y + lt.height + 14), 20, PINK_FILL)
+        _rrect(d, (x, self.y + lt.height + 10, x + w, self.y + lt.height + 22 + tt.height + 22), 22, CONCL_FILL, GREEN_EDGE, 3)
+        _rrect(d, (x, self.y, x + max(lt.widths) + 36, self.y + lt.height + 14), 20, YELLOW)
         self.acts += [Act("fade", layer=lay, dur=0.3), Act("type", typed=lt, dur=_tdur(lt.total)),
                       Act("type", typed=tt, dur=_tdur(tt.total))]
         self.y += lt.height + tt.height + 60
@@ -220,17 +292,25 @@ class Board:
 def build_slides(data):
     teachers = R.teachers_for(data.get("subject"))
     title = fix_text(data.get("title", ""))
-    pages, board = [], Board(title, teachers)
+    series = os.getenv("NOTES_SERIES", "") or ("UMUMIY BIOLOGIYA" if str(data.get("subject", "")).lower().startswith("bio") else "UMUMIY KIMYO")
+    pages, no = [], 1
+    board = Board(title, teachers, no, series)
+
+    def new_board():
+        nonlocal board, no
+        pages.append(board.finish())
+        no += 1
+        board = Board(title, teachers, no, series)
+
     for i, st in enumerate(data.get("steps", []), 1):
         if not board.add_section(i, st):
-            pages.append(board.finish())
-            board = Board(title, teachers)
+            new_board()
             board.add_section(i, st)
     for a in (data.get("answers") or [])[:3]:
         st = {"title": a.get("label", "Javob"), "lines": [{"text": a.get("value", ""), "style": "box"}]}
-        if not board.add_section(len(data.get("steps", [])) + 1, st):
-            pages.append(board.finish())
-            board = Board(title, teachers)
-            board.add_section(len(data.get("steps", [])) + 1, st)
+        k = len(data.get("steps", [])) + 1
+        if not board.add_section(k, st):
+            new_board()
+            board.add_section(k, st)
     pages.append(board.finish())
     return pages
