@@ -33,7 +33,9 @@ HAND_B = os.path.join(_AF, "PlaywriteHR-Bold.ttf")
 HAND = HAND_R
 CMU_R, CMU_B = os.path.join(_AF, "cmunrm.ttf"), os.path.join(_AF, "cmunbx.ttf")
 DJ_R, DJ_B = _FD + "DejaVuSans.ttf", _FD + "DejaVuSans-Bold.ttf"
-_SCALE = {HAND_R: 0.88, HAND_B: 0.88, CMU_R: 1.16, CMU_B: 1.16, DJ_R: 1.0, DJ_B: 1.0}
+TNR_R = os.path.join(_AF, "LiberationSerif-Regular.ttf")  # Times New Roman bilan bir xil metrikali (Liberation Serif)
+TNR_B = os.path.join(_AF, "LiberationSerif-Bold.ttf")
+_SCALE = {HAND_R: 0.88, HAND_B: 0.88, TNR_R: 1.08, TNR_B: 1.08, CMU_R: 1.16, CMU_B: 1.16, DJ_R: 1.0, DJ_B: 1.0}
 
 COL = {
     "orange": {"edge": (247, 167, 62), "fill": (253, 236, 196), "text": (232, 138, 28)},
@@ -90,7 +92,7 @@ def F(size, bold=True):
 
 
 def _print_chain(bold):
-    return [CMU_B if bold else CMU_R, DJ_B if bold else DJ_R]
+    return [TNR_B if bold else TNR_R, CMU_B if bold else CMU_R, DJ_B if bold else DJ_R]
 
 
 def _pick_in(ch, chain):
@@ -102,14 +104,19 @@ def _pick_in(ch, chain):
 
 
 def _is_print_token(tok):
-    """Qo'lyozma shriftda o'qilishi qiyin so'zlar: raqamlar va kimyoviy formulalar/belgilar (bosma shriftda yoziladi)."""
+    """Qo'lyozmada o'qilishi qiyin so'zlar: raqamlar, kimyoviy formulalar va o'zgaruvchilar (E, A, Mg, NO...)."""
     core = tok.strip("()[]{}.,:;=+-—−·/%<>")
     if not core:
         return False
     if any(c.isdigit() for c in core):
         return True
     letters = re.sub(r"[^A-Za-z]", "", core)
-    return bool(letters) and any(c.isupper() for c in letters) and _is_formula(re.sub(r"[()]", "", core))
+    if not letters or not any(c.isupper() for c in letters):
+        return False
+    parts = re.findall(r"[A-Z][a-z]?", letters)
+    if "".join(parts) != letters:   # "Metall", "Javob" kabi oddiy so'zlar emas
+        return False
+    return all(p in _ELS or len(p) == 1 for p in parts)
 
 
 def _segments(chunk, bold):
