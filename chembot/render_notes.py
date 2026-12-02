@@ -111,6 +111,7 @@ class Board:
         self.base_k = float(os.getenv("NOTES_PROBLEM_SCALE", "0.8")) if (problem or "").strip() else 1.0  # masalada ixchamroq
         self.base = _bg()
         self.acts = []
+        self.narr = []  # shu sahifadagi bo'limlarning og'zaki tushuntirishi
         self.cols = [{"x": 46, "w": 556}, {"x": 676, "w": 560}] if FRAME else [{"x": 40, "w": 572}, {"x": 664, "w": 580}]
         self.ci, self.y0, self.y1 = 0, 128, (650 if TEAL else 684)
         self.y = self.y0
@@ -215,6 +216,8 @@ class Board:
                 self._place(num, st, lines)
                 if self.y - 14 <= self.y1:
                     self.k = 1.0
+                    if st.get("narration"):
+                        self.narr.append(st["narration"])
                     return True
                 del self.acts[mark[0]:]
                 self.y, self.ci = mark[1], mark[2]
@@ -223,6 +226,8 @@ class Board:
                 self.k = 0.64 * self.base_k
                 self._place(num, st, lines)
                 self.k = 1.0
+                if st.get("narration"):
+                    self.narr.append(st["narration"])
                 return True
             if not self.next_col():
                 return False
@@ -323,7 +328,8 @@ class Board:
         self.y += lt.height + tt.height + 60
 
     def finish(self):
-        return CogSlide(self.base, self.acts, hold=1.5)
+        say = " ".join(x.strip() for x in self.narr if x and x.strip()) or None
+        return CogSlide(self.base, self.acts, hold=1.5, say=say)
 
 
 def build_slides(data):
@@ -355,5 +361,7 @@ def build_slides(data):
         if not board.add_section(k, st):
             new_board()
             board.add_section(k, st)
+    if data.get("answers_narration") and os.getenv("VOICE_SUMMARY", "1") == "1":
+        board.narr.append(data["answers_narration"])
     pages.append(board.finish())
     return pages
