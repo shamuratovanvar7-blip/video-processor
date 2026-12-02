@@ -102,6 +102,62 @@ def _num_circle(draw, cx, cy, r, num, fill, edge, size, color=None):
     C.rt_draw(draw, cx - w / 2, cy - C.F(size, True).getmetrics()[0] * 0.62, t, size, color or INK, True)
 
 
+# ---------------------------------------------------------------- kitob sahifasi elementlari
+MINT = (228, 244, 242)       # kichik kartochka sarlavhasi
+MINT2 = (222, 240, 240)      # yakuniy qator foni
+TEAL_TEXT = (40, 130, 125)
+
+
+def _icon(kind, size=84):
+    """Oddiy chizilgan belgilar (fotosurat emas). Qaytaradi: RGBA rasm size x size."""
+    S4 = 4
+    im = Image.new("RGBA", (size * S4, size * S4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    u = size * S4 / 100.0
+    def P(*pts):
+        return [(x * u, y * u) for x, y in pts]
+    def E(x0, y0, x1, y1, **kw):
+        d.ellipse((x0 * u, y0 * u, x1 * u, y1 * u), **kw)
+    def R_(x0, y0, x1, y1, r=0, **kw):
+        d.rounded_rectangle((x0 * u, y0 * u, x1 * u, y1 * u), r * u, **kw)
+    if kind == "daraxt":
+        R_(44, 62, 56, 96, 3, fill=(120, 84, 48))
+        for (a, b, c) in ((50, 30, 28), (32, 48, 22), (68, 48, 22), (50, 52, 24)):
+            E(a - c, b - c, a + c, b + c, fill=(70, 130, 48))
+    elif kind == "quyon":
+        E(26, 46, 76, 92, fill=(150, 130, 108))
+        E(48, 28, 84, 64, fill=(160, 140, 118))
+        R_(54, 4, 64, 40, 5, fill=(150, 130, 108))
+        R_(68, 8, 78, 42, 5, fill=(150, 130, 108))
+        E(70, 40, 74, 44, fill=(30, 30, 30))
+    elif kind == "tog":
+        d.polygon(P((8, 86), (30, 34), (46, 52), (62, 22), (92, 86)), fill=(110, 112, 118), outline=(70, 72, 78))
+        d.polygon(P((62, 22), (54, 40), (62, 36), (70, 42)), fill=(240, 240, 245))
+    elif kind == "suv":
+        d.polygon(P((50, 6), (24, 56), (76, 56)), fill=(120, 190, 240))
+        E(22, 38, 78, 94, fill=(120, 190, 240))
+        E(34, 54, 44, 72, fill=(220, 240, 255))
+    elif kind == "piyola":
+        d.polygon(P((24, 14), (76, 14), (68, 92), (32, 92)), fill=(226, 238, 246), outline=(130, 150, 170))
+        d.polygon(P((28, 44), (72, 44), (68, 92), (32, 92)), fill=(190, 218, 238))
+    elif kind == "qoshiq":
+        E(36, 6, 66, 44, fill=(190, 194, 200), outline=(120, 124, 130))
+        d.line(P((51, 42), (50, 96)), fill=(150, 154, 160), width=int(6 * u))
+    elif kind == "shar":
+        E(10, 10, 90, 90, fill=(250, 250, 250), outline=(30, 30, 30), width=int(3 * u))
+        d.polygon(P((50, 36), (64, 46), (59, 62), (41, 62), (36, 46)), fill=(30, 30, 30))
+    elif kind == "ruchka":
+        d.line(P((18, 86), (78, 14)), fill=(40, 70, 190), width=int(13 * u))
+        d.polygon(P((10, 96), (16, 80), (26, 88)), fill=(60, 60, 60))
+    else:  # nuqta
+        E(30, 30, 70, 70, fill=(120, 190, 240))
+    return im.resize((size, size), Image.LANCZOS)
+
+
+def _dashed_box(draw, box, r=16, color=None):
+    dashed_rrect(draw, box, r, color or FRAME or (150, 206, 236), 2, 9, 7)
+
+
 class Board:
     """Ikki ustunli taxta; elementlar ketma-ket joylashadi, sig'masa yangi sahifa."""
 
@@ -113,7 +169,7 @@ class Board:
         self.acts = []
         self.narr = []  # shu sahifadagi bo'limlarning og'zaki tushuntirishi
         self.cols = [{"x": 46, "w": 556}, {"x": 676, "w": 560}] if FRAME else [{"x": 40, "w": 572}, {"x": 664, "w": 580}]
-        self.ci, self.y0, self.y1 = 0, 128, (650 if TEAL else 684)
+        self.ci, self.y0, self.y1 = 0, 128, (640 if TEAL else 684)
         self.y = self.y0
         self._header()
 
@@ -263,8 +319,78 @@ class Board:
             self._add_line(k, ln)
         self.y += 14
 
+    def _add_bar(self, ln):
+        """Keng sariq lenta (markazlashgan matn)."""
+        x, w = self.col["x"], self.col["w"]
+        tt = TypedText(x + w / 2, self.y + 6, fix_text(ln.get("text", "")), self.sz(38), INK, w - 40, False, False)
+        lay = _blank()
+        _rrect(ImageDraw.Draw(lay), (x, self.y, x + w, self.y + tt.height + 14), 16, YELLOW)
+        self.acts += [Act("fade", layer=lay, dur=0.25), Act("type", typed=tt, dur=_tdur(tt.total))]
+        self.y += tt.height + 28
+
+    def _add_ybox(self, ln):
+        """Sariq quti: ▶ belgili qatorlar (bir nechta)."""
+        x, w = self.col["x"], self.col["w"]
+        rows = [fix_text(t) for t in ln.get("rows", [ln.get("text", "")])]
+        tts = []
+        y = self.y + 12
+        for r in rows:
+            tt = TypedText(x + 24, y, r, self.sz(36), INK, w - 48, False, False, align="left")
+            tts.append(tt)
+            y += tt.height + 4
+        lay = _blank()
+        _rrect(ImageDraw.Draw(lay), (x, self.y, x + w, y + 10), 18, YELLOW)
+        self.acts.append(Act("fade", layer=lay, dur=0.25))
+        for tt in tts:
+            self.acts.append(Act("type", typed=tt, dur=_tdur(tt.total)))
+        self.y = y + 28
+
+    def _add_mint(self, ln):
+        x, w = self.col["x"], self.col["w"]
+        tt = TypedText(x + 24, self.y + 8, fix_text(ln.get("text", "")), self.sz(36), INK, w - 48, False, False, align="left")
+        lay = _blank()
+        _rrect(ImageDraw.Draw(lay), (x, self.y, x + w, self.y + tt.height + 18), 16, MINT2)
+        self.acts += [Act("fade", layer=lay, dur=0.25), Act("type", typed=tt, dur=_tdur(tt.total))]
+        self.y += tt.height + 34
+
+    def _add_cards(self, ln):
+        """Ichma-ich kartochkalar: [{"title": "Jonli tabiat", "items": [["daraxt","Daraxt"], ["quyon","Quyon"]]}, ...]"""
+        x, w = self.col["x"], self.col["w"]
+        cards = ln.get("cards", [])
+        n = max(len(cards), 1)
+        gap = 18
+        cw = (w - gap * (n - 1)) / n
+        isz = self.sz(104)
+        top = self.y
+        lay = _blank()
+        d = ImageDraw.Draw(lay)
+        h = self.sz(52) + isz + self.sz(44) + 18
+        acts_after = []
+        for i, c in enumerate(cards):
+            cx0 = x + i * (cw + gap)
+            _dashed_box(d, (cx0, top, cx0 + cw, top + h), 18)
+            items = c.get("items", [])
+            m = max(len(items), 1)
+            slot = cw / m
+            for j, it in enumerate(items):
+                ic = _icon(it[0], isz)
+                icx = cx0 + slot * (j + 0.5)
+                lay.alpha_composite(ic, (int(icx - isz / 2), int(top + self.sz(50))))
+                lt = TypedText(icx, top + self.sz(50) + isz + 4, it[1], self.sz(30), (36, 40, 130), slot - 8, False, False)
+                acts_after.append(Act("type", typed=lt, dur=_tdur(lt.total)))
+            tt = TypedText(cx0 + cw / 2, top + 8, c.get("title", ""), self.sz(34), (40, 50, 130), cw - 40, False, False)
+            pw = max(tt.widths) + 36
+            _rrect(d, (cx0 + cw / 2 - pw / 2, top + 6, cx0 + cw / 2 + pw / 2, top + 6 + tt.height + 6), 14, MINT)
+            acts_after.insert(0, Act("type", typed=tt, dur=_tdur(tt.total)))
+        self.acts.append(Act("fade", layer=lay, dur=0.35))
+        self.acts += acts_after
+        self.y = top + h + 14
+
     def _add_line(self, k, ln):
         style = ln.get("style", "item")
+        if style in ("bar", "ybox", "mint", "cards"):
+            return getattr(self, "_add_" + style)(ln)
+
         text = fix_text(ln.get("text", ""))
         x, w = self.col["x"], self.col["w"]
         if style == "box":
@@ -342,6 +468,36 @@ def build_slides(data):
     if data.get("mode") != "theory":  # masalada yozuv ixchamroq (shart ko'rsatilmasa ham)
         board.base_k = float(os.getenv("NOTES_PROBLEM_SCALE", "0.8"))
     base_k0 = board.base_k
+    wide = data.get("layout") == "wide"
+    if wide:
+        board.cols = [{"x": 50, "w": 1180}]
+
+    intro = data.get("intro")
+    if intro:  # birinchi sahifa: katta bob sarlavhasi va ikki yonma-yon ta'rif ramkasi
+        b0 = Board("", teachers, no, series, "")
+        b0.k = 1.0
+        ch = fix_text(intro.get("chapter", ""))
+        tt = TypedText(W / 2, 40, ch, 64, INK, W - 340, False, False)
+        lay = _blank()
+        _rrect(ImageDraw.Draw(lay), (130, 24, W - 130, 40 + tt.height + 30), 44, TITLE_FILL)
+        b0.acts += [Act("fade", layer=lay, dur=0.3), Act("type", typed=tt, dur=_tdur(tt.total))]
+        by = 40 + tt.height + 70
+        boxes = [intro.get("left", ""), intro.get("right", "")]
+        for i, txt in enumerate(b for b in boxes if b):
+            x0 = 130 + i * ((W - 260) / 2 + 18)
+            bw = (W - 260) / 2 - 9
+            bt = TypedText(x0 + 18, by + 14, fix_text(txt), 34, INK, bw - 36, False, False, align="left")
+            lay = _blank()
+            _dashed_box(ImageDraw.Draw(lay), (x0, by, x0 + bw, by + bt.height + 30), 18)
+            b0.acts += [Act("fade", layer=lay, dur=0.3), Act("type", typed=bt, dur=_tdur(bt.total))]
+        if intro.get("narration"):
+            b0.narr.append(intro["narration"])
+        pages.append(b0.finish())
+        no += 1
+        board = Board(title, teachers, no, series, "")
+        board.base_k = base_k0
+        if wide:
+            board.cols = [{"x": 50, "w": 1180}]
 
     def new_board():
         nonlocal board, no
@@ -349,6 +505,8 @@ def build_slides(data):
         no += 1
         board = Board(title, teachers, no, series, "")
         board.base_k = base_k0
+        if wide:
+            board.cols = [{"x": 50, "w": 1180}]
 
     first = 1
     for i, st in enumerate(data.get("steps", []), first):
