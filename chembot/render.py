@@ -560,6 +560,9 @@ def build_slides(data):
     if theme == "cognito":
         import render_cognito
         return render_cognito.build_slides(data)
+    if theme == "notebook":
+        import render_notebook
+        return render_notebook.build_slides(data)
     steps = data.get("steps", [])
     n = len(steps)
     slides = []

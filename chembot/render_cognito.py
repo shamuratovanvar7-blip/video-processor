@@ -186,7 +186,7 @@ def prep(text, to_caps):
 class TypedText:
     """Markazlashtirilgan, bir necha qatorli matn; birinchi n ta belgisini chizadi (terish animatsiyasi)."""
 
-    def __init__(self, cx, top, text, size, fill, maxw, bold=True, to_caps=True, vcenter=None):
+    def __init__(self, cx, top, text, size, fill, maxw, bold=True, to_caps=True, vcenter=None, align="center"):
         track = 1.2 if (STYLE != "hand" and to_caps) else 0
         self.size, self.fill, self.bold, self.track = size, fill, bold, track
         self.lines = wrap_rt(prep(text, to_caps), size, maxw, bold, track)
@@ -196,7 +196,8 @@ class TypedText:
         if vcenter is not None:
             top = vcenter - self.lh * len(self.lines) / 2
         self.top = top
-        self.x0 = [cx - w / 2 for w in self.widths]
+        self.plus = False
+        self.x0 = [cx - w / 2 for w in self.widths] if align == "center" else [cx] * len(self.widths)
         pad = 14
         self.bx = int(min(self.x0) - pad)
         self.by = int(top - pad)
@@ -222,7 +223,12 @@ class TypedText:
                 break
         if cursor and last and n < self.total:
             cx_, cy_ = last
-            d.rectangle((cx_ + 3, cy_ + self.lh * 0.12, cx_ + 5, cy_ + self.lh * 0.92), fill=self.fill)
+            if self.plus:  # qalam uchi: kichik "+" belgisi (daftar uslubi)
+                px, py = cx_ + 12, cy_ + self.lh * 0.55
+                d.line((px - 9, py, px + 9, py), fill=(40, 40, 46), width=2)
+                d.line((px, py - 9, px, py + 9), fill=(40, 40, 46), width=2)
+            else:
+                d.rectangle((cx_ + 3, cy_ + self.lh * 0.12, cx_ + 5, cy_ + self.lh * 0.92), fill=self.fill)
         return im
 
     def paste_on(self, canvas, n=None, cursor=False):
@@ -413,8 +419,8 @@ def draw_sign(img, cx, y, sign):
 class Act:
     """Slayd harakati: 'fade' (qatlam asta paydo bo'ladi) yoki 'type' (yozuv terilib chiqadi)."""
 
-    def __init__(self, kind, layer=None, typed=None, dur=0.5):
-        self.kind, self.layer, self.typed, self.dur = kind, layer, typed, dur
+    def __init__(self, kind, layer=None, typed=None, dur=0.5, pause=0.0):
+        self.kind, self.layer, self.typed, self.dur, self.pause = kind, layer, typed, dur, pause
 
 
 def _tdur(n):
@@ -448,6 +454,8 @@ class CogSlide(Slide):
                     t.paste_on(f, n, cursor=TYPING and n < t.total)
                     yield f
                 t.paste_on(cur)
+            for _ in range(int(round(getattr(a, "pause", 0.0) * fps))):
+                yield cur
         for _ in range(int(self.hold * fps)):
             yield cur
 
