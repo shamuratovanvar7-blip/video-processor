@@ -92,7 +92,8 @@ def F(size, bold=True):
 
 
 def _print_chain(bold):
-    return [TNR_B if bold else TNR_R, CMU_B if bold else CMU_R, DJ_B if bold else DJ_R]
+    # formulalar va raqamlar: CMU Serif Bold (oddiy va qalin yozuvda ham); zaxira: Liberation Serif, DejaVu
+    return [CMU_B, TNR_B, DJ_B]
 
 
 def _pick_in(ch, chain):
