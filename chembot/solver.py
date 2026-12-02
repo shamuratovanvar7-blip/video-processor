@@ -63,6 +63,27 @@ Matnni mantiqiy bo'limlarga bo'l (matn uzunligiga qarab 5-12 bo'lim), ortiqcha t
 murakkab gaplarni qisqa, tushunarli qatorlarga aylantir. Matn tartibini imkon qadar saqla.
 """
 
+PAGE_RULES = """KITOB SAHIFASI REJIMI. Foydalanuvchi darslik sahifasining RASMINI yubordi. Sahifani video konspekt shaklida qayta tuz.
+"mode": "theory", "layout": "wide". Rasmdagi matnni AYNAN saqla (so'zma-so'z, o'zbekcha apostroflar bilan), o'zingdan ma'lumot qo'shma.
+Rasmda ko'rinmaydigan (kesilgan) qismlarni to'qima.
+JSON maydonlari:
+- "title": sahifa/paragraf nomi (qisqa). "intro" (ixtiyoriy, sahifa tepasida sarlavha va 1-2 ramka bo'lsa):
+  {"chapter": "8.2-§ Rezerford tajribasi (1911)", "left": "chap ramka matni", "right": "o'ng ramka matni", "narration": "..."}.
+- "steps": sahifadagi raqamli bo'limlar (1., 2., ...), har biri {"title": "...", "narration": "ustoz tushuntirishi", "lines": [...]}.
+- "lines" elementlari ("style"):
+  "note": oddiy matn; "item": "Atama — izoh"; "arrow": ▶ belgili band; "bar": keng sariq lenta (markazda matn);
+  "ybox": sariq quti {"rows": ["qator1", "▶ A     ▶ B", "(izoh)"]}; "mint": ajratilgan oxirgi qator; "equation": formula; "result": muhim natija;
+  "box": faqat xulosa; "cards": ichma-ich kartochkalar {"cards": [{"title": "Jonli tabiat", "items": [["daraxt","Daraxt"],["quyon","Quyon"]]}]}.
+  Kartochka belgilari FAQAT shulardan: daraxt, quyon, tog, suv, piyola, qoshiq, shar, ruchka. Boshqa rasm kerak bo'lsa, "cards" ishlatma,
+  o'rniga chizmani FIGURA sifatida ko'rsat: {"style": "image", "figure": "f1"} va "figures" ro'yxatida uning joyini ber.
+- "figures": [{"id": "f1", "box": [x0, y0, x1, y1]}] — rasmdagi chizma/fotosurat joyi, koordinatalar rasm o'lchamiga nisbatan
+  0 dan 1000 gacha (x0,y0 = chap-yuqori, x1,y1 = o'ng-pastki). Chizmani yozuvlari bilan birga to'liq qamrab ol, atrofiga biroz joy qoldir.
+  Chizma bo'lmasa "figures": [].
+- Rasmdagi tartibni saqla. Har bo'limda 1-7 element.
+- "narration": har bo'lim uchun 25-50 so'zli og'zaki tushuntirish (belgisiz, formulalar so'z bilan).
+"problem_text" bo'sh, "answers": [], "rules": [].
+"""
+
 SCHEMA = """JSON sxemasi:
 {
  "mode": "problem | theory",
@@ -123,6 +144,8 @@ def _system(mode):
 
 
 def _system_base(mode):
+    if mode == "page":
+        return HEAD + PAGE_RULES + SCHEMA
     if mode == "problem":
         return HEAD + PROBLEM_RULES + SCHEMA
     if mode == "theory":
@@ -165,6 +188,8 @@ def solve(problem_text="", image_bytes=None, mode="auto", subject=None, image_mi
             problem_text = "Nazariy mavzu (video-dars): " + problem_text
     if subject:
         problem_text = f"Fan: {subject}.\n" + problem_text
+    if mode == "page":
+        problem_text = (problem_text or "") + "\nUshbu darslik sahifasini video konspekt shaklida tuz."
     content.append({"type": "text", "text": problem_text or "Rasmdagi masalani yech."})
     last = None
     total_in = total_out = 0
@@ -177,7 +202,7 @@ def solve(problem_text="", image_bytes=None, mode="auto", subject=None, image_mi
         total_out += msg.usage.output_tokens
         try:
             data = _validate(_extract_json(raw))
-            data["mode"] = mode if mode in ("problem", "theory") else (data.get("mode") if data.get("mode") in ("problem", "theory") else "problem")
+            data["mode"] = "theory" if mode == "page" else mode if mode in ("problem", "theory") else (data.get("mode") if data.get("mode") in ("problem", "theory") else "problem")
             subj = subject or str(data.get("subject", "")).lower()
             data["subject"] = "biologiya" if "bio" in subj else "kimyo"
             data["_usage"] = {"input": total_in, "output": total_out}
@@ -185,3 +210,34 @@ def solve(problem_text="", image_bytes=None, mode="auto", subject=None, image_mi
         except Exception as e:  # noqa: BLE001
             last = e
     raise RuntimeError(f"Yechimni o'qib bo'lmadi: {last}")
+
+
+def attach_figures(data, image_bytes, out_dir):
+    """Claude bergan "figures" qutilari bo'yicha rasmdan chizmalarni qirqib, "figure" ni "path" ga almashtiradi."""
+    from io import BytesIO
+
+    from PIL import Image
+
+    figs = {f.get("id"): f.get("box") for f in (data.get("figures") or []) if isinstance(f, dict)}
+    for st in data.get("steps", []):
+        keep = []
+        for ln in st.get("lines", []):
+            if ln.get("style") != "image":
+                keep.append(ln)
+                continue
+            box = figs.get(ln.get("figure"))
+            try:
+                im = Image.open(BytesIO(image_bytes)).convert("RGB")
+                W, H = im.size
+                x0, y0, x1, y1 = [max(0.0, min(1000.0, float(v))) for v in box]
+                if x1 - x0 < 30 or y1 - y0 < 30:
+                    raise ValueError("kichik quti")
+                crop = im.crop((int(x0 * W / 1000), int(y0 * H / 1000), int(x1 * W / 1000), int(y1 * H / 1000)))
+                p = os.path.join(out_dir, f"{ln.get('figure')}.png")
+                crop.save(p)
+                ln["path"] = p
+                keep.append(ln)
+            except Exception:  # noqa: BLE001
+                continue  # chizma joyi noto'g'ri: shu element tashlab yuboriladi
+        st["lines"] = keep
+    return data

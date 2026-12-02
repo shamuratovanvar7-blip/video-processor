@@ -37,7 +37,7 @@ HELP = ("Salom! Men kimyo va biologiya nazariyasi hamda masalalarini video darsg
         "• «mavzu: Mol nima?»: nazariyani tushuntirib video qilaman.\n"
         "• «masala: 10 g CaCO3 parchalansa, necha l CO2 hosil bo'ladi?»: masalani yechib, tushuntirib video qilaman.\n"
         "• Fan: «biologiya mavzu: Mitoz» yoki «kimyo masala: ...». Fan yozilmasa, o'zim aniqlayman.\n\n"
-        "Masala rasmini ham yuborishingiz mumkin (izohiga «masala» deb yozing).\n\n"
+        "Rasm yuborsangiz: izohiga «masala» desangiz, masalani yechaman; «mavzu» desangiz, kitob sahifasini konspekt videoga aylantiraman (chizmalarni rasmdan qirqib qo'yaman).\n\n"
         "Video ~1-2 daqiqada tayyor bo'ladi.")
 
 
@@ -220,6 +220,8 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
             if m.group(2):
                 mode = "problem" if m.group(2).lower() == "masala" else "theory"
             text = text[m.end():].strip()
+    if img and mode == "theory":
+        mode = "page"   # darslik sahifasi rasmi: konspekt (chizmalar rasmdan qirqiladi)
     if not text and not img:
         if mode != "auto":
             await msg.reply_text("Kalit so'zdan keyin matnni yozing.\nMasalan: «mavzu: Mol nima?» yoki «masala: 10 g CaCO3 parchalansa...»")
@@ -228,7 +230,7 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
         await msg.reply_text("Soatlik limitga yetdingiz, birozdan so'ng urinib ko'ring.")
         return
 
-    status = await msg.reply_text("⏳ Mavzu tayyorlanmoqda..." if mode == "theory" else "⏳ Masala yechilmoqda...")
+    status = await msg.reply_text("⏳ Sahifa o'qilmoqda..." if mode == "page" else ("⏳ Mavzu tayyorlanmoqda..." if mode == "theory" else "⏳ Masala yechilmoqda..."))
     async with _sem:
         try:
             await ctx.bot.send_chat_action(msg.chat_id, ChatAction.TYPING)
@@ -241,6 +243,8 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
             await status.edit_text("🎬 Video tayyorlanmoqda...")
             await ctx.bot.send_chat_action(msg.chat_id, ChatAction.UPLOAD_VIDEO)
             with tempfile.TemporaryDirectory() as tmp:
+                if mode == "page":
+                    solver.attach_figures(data, img, tmp)
                 out = os.path.join(tmp, "yechim.mp4")
                 fb_errors = []
 
