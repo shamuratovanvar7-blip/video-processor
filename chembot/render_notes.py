@@ -56,10 +56,11 @@ class Board:
 
     def __init__(self, title, teachers):
         self.title, self.teachers = title, teachers
+        self.k = 1.0  # yozuv masshtabi (bo'lim sig'masa kichrayadi)
         self.base = _bg()
         self.acts = []
-        self.cols = [{"x": 46, "w": 560}, {"x": 664, "w": 570}]
-        self.ci, self.y0, self.y1 = 0, 118, 676
+        self.cols = [{"x": 40, "w": 572}, {"x": 664, "w": 580}]
+        self.ci, self.y0, self.y1 = 0, 128, 684
         self.y = self.y0
         self._header()
 
@@ -73,14 +74,17 @@ class Board:
         if not self.title:
             self.y0 = self.y = 30
             return
-        size = 60
+        size = 76
         while C.rt_width(fix_text(self.title), size, True) > W - 300 and size > 30:
             size -= 2
-        tt = TypedText(W / 2, 26, self.title, size, INK, W - 280, True, False)
+        tt = TypedText(W / 2, 14, self.title, size, INK, W - 280, True, False)
         pw = max(tt.widths) + 90
         pill = _blank()
-        _rrect(ImageDraw.Draw(pill), (W / 2 - pw / 2, 18, W / 2 + pw / 2, 26 + tt.height + 18), 34, GREEN_FILL)
+        _rrect(ImageDraw.Draw(pill), (W / 2 - pw / 2, 8, W / 2 + pw / 2, 14 + tt.height + 10), 36, GREEN_FILL)
         self.acts += [Act("fade", layer=pill, dur=0.3), Act("type", typed=tt, dur=_tdur(tt.total))]
+
+    def sz(self, v):
+        return max(int(round(v * self.k)), 14)
 
     def remaining(self):
         return self.y1 - self.y
@@ -98,7 +102,7 @@ class Board:
 
     # --- elementlar
     def measure_section(self, num, st):
-        h = 0 if fix_text(st.get("title", "")).strip().lower() == "xulosa" else 66
+        h = 0 if fix_text(st.get("title", "")).strip().lower() == "xulosa" else 74
         for ln in st.get("lines", []):
             h += self._item_height(ln)
         return h + 14
@@ -108,34 +112,53 @@ class Board:
         text = fix_text(ln.get("text", ""))
         w = self.col["w"]
         if style in ("result", "box"):
-            return TypedText(0, 0, text, 34, INK, w - 150, False, False, align="left").height + 56
+            return TypedText(0, 0, text, 38, INK, w - 60, False, False, align="left").height + 80
         indent = 58 if style == "item" else 22
-        return TypedText(0, 0, text, 32, INK, w - indent, False, False, align="left").height + 14
+        return TypedText(0, 0, text, 36, INK, w - indent, False, False, align="left").height + 12
 
     def add_section(self, num, st):
+        """Bo'limni haqiqiy joylashtirib ko'radi; sig'masa orqaga qaytarib: avval yozuvni kichraytiradi,
+        keyin keyingi ustun/sahifaga o'tadi."""
         lines = st.get("lines", [])
-        if self.measure_section(num, st) > self.remaining():
+        for _ in range(4):  # ustun/sahifa almashtirish
+            mark = (len(self.acts), self.y, self.ci)
+            for k in (1.0, 0.9, 0.8, 0.72, 0.64):
+                self.k = k
+                self._place(num, st, lines)
+                if self.y - 14 <= self.y1:
+                    self.k = 1.0
+                    return True
+                del self.acts[mark[0]:]
+                self.y, self.ci = mark[1], mark[2]
+            self.k = 1.0
+            if self.y == self.y0 and self.ci == len(self.cols) - 1:  # bo'sh ustunga ham sig'madi: eng kichigini qabul qilamiz
+                self.k = 0.64
+                self._place(num, st, lines)
+                self.k = 1.0
+                return True
             if not self.next_col():
                 return False
+        return False
+
+    def _place(self, num, st, lines):
         x, w = self.col["x"], self.col["w"]
         if fix_text(st.get("title", "")).strip().lower() == "xulosa" and all(l.get("style") in ("box", "result") for l in lines):
             for ln in lines:  # sarlavha takrorlanmasin: to'g'ridan-to'g'ri "Xulosa:" ramkasi
                 self._add_line(1, ln)
             self.y += 14
-            return True
+            return
         # bo'lim yorlig'i: pushti doira + sariq marker
         title = fix_text(st.get("title", ""))
-        tt = TypedText(x + 84, self.y + 4, title, 44, INK, w - 100, True, False, align="left")
+        tt = TypedText(x + 90, self.y + 6, title, self.sz(52), INK, w - 110, True, False, align="left")
         lay = _blank()
         d = ImageDraw.Draw(lay)
-        _num_circle(d, x + 30, self.y + 30, 28, f"{num}.", PINK_FILL, PINK_EDGE, 34)
-        _rrect(d, (x + 64, self.y + 2, x + 64 + max(tt.widths) + 40, self.y + 2 + tt.height + 14), 18, YELLOW)
+        _num_circle(d, x + self.sz(34), self.y + self.sz(36), self.sz(32), f"{num}.", PINK_FILL, PINK_EDGE, self.sz(40))
+        _rrect(d, (x + 76, self.y + 4, x + 76 + max(tt.widths) + 44, self.y + 4 + tt.height + 14), 20, YELLOW)
         self.acts += [Act("fade", layer=lay, dur=0.3), Act("type", typed=tt, dur=_tdur(tt.total))]
-        self.y += tt.height + 28
+        self.y += tt.height + 30
         for k, ln in enumerate(lines, 1):
             self._add_line(k, ln)
         self.y += 14
-        return True
 
     def _add_line(self, k, ln):
         style = ln.get("style", "item")
@@ -144,9 +167,9 @@ class Board:
         if style in ("result", "box"):
             return self._add_conclusion(text)
         if style == "note":
-            tt = TypedText(x + 22, self.y, text, 32, INK, w - 22, False, False, align="left")
+            tt = TypedText(x + 22, self.y, text, self.sz(36), INK, w - 22, False, False, align="left")
             self.acts.append(Act("type", typed=tt, dur=_tdur(tt.total)))
-            self.y += tt.height + 14
+            self.y += tt.height + 12
             return None
         # item: yashil raqam + atama (ko'k marker) + izoh
         term, sep, rest = text.partition(" — ")
@@ -154,25 +177,25 @@ class Board:
             term, sep, rest = text.partition(" - ")
         lay = _blank()
         d = ImageDraw.Draw(lay)
-        _num_circle(d, x + 26, self.y + 24, 22, k, GREEN_FILL, GREEN_EDGE, 28)
+        _num_circle(d, x + self.sz(28), self.y + self.sz(27), self.sz(25), k, GREEN_FILL, GREEN_EDGE, self.sz(32))
         if sep:
-            probe = TypedText(x + 70, self.y, term, 32, INK, w - 90, True, False, align="left")
-            _rrect(d, (x + 58, self.y + 2, x + 58 + max(probe.widths) + 28, self.y + 2 + probe.lh), 12, BLUE_MARK)
+            probe = TypedText(x + 72, self.y, term, self.sz(36), INK, w - 92, True, False, align="left")
+            _rrect(d, (x + 62, self.y + 2, x + 62 + max(probe.widths) + 28, self.y + 4 + probe.lh), 14, BLUE_MARK)
             self.acts.append(Act("fade", layer=lay, dur=0.25))
-            tt = TypedText(x + 70, self.y, term, 32, INK, w - 90, True, False, align="left")
+            tt = TypedText(x + 72, self.y, term, self.sz(36), INK, w - 92, True, False, align="left")
             self.acts.append(Act("type", typed=tt, dur=_tdur(tt.total)))
-            tx = x + 70 + max(tt.widths) + 20
-            if x + w - tx < 330:  # izoh uchun joy tor bo'lsa, keyingi qatorga
-                rt = TypedText(x + 70, self.y + tt.height + 2, rest, 32, INK, w - 70, False, False, align="left")
+            tx = x + 72 + max(tt.widths) + 26
+            if x + w - tx < 300:  # izoh uchun joy tor bo'lsa, keyingi qatorga
+                rt = TypedText(x + 72, self.y + tt.height + 2, rest, self.sz(36), INK, w - 72, False, False, align="left")
                 self.acts.append(Act("type", typed=rt, dur=_tdur(rt.total)))
                 self.y += tt.height + rt.height + 16
             else:
-                rt = TypedText(tx, self.y, "— " + rest, 32, INK, x + w - tx, False, False, align="left")
+                rt = TypedText(tx, self.y, "— " + rest, self.sz(36), INK, x + w - tx, False, False, align="left")
                 self.acts.append(Act("type", typed=rt, dur=_tdur(rt.total)))
-                self.y += max(tt.height, rt.height) + 14
+                self.y += max(tt.height, rt.height) + 12
         else:
             self.acts.append(Act("fade", layer=lay, dur=0.25))
-            tt = TypedText(x + 62, self.y, text, 32, INK, w - 62, False, False, align="left")
+            tt = TypedText(x + 66, self.y, text, self.sz(36), INK, w - 66, False, False, align="left")
             self.acts.append(Act("type", typed=tt, dur=_tdur(tt.total)))
             self.y += tt.height + 14
         return None
@@ -180,8 +203,8 @@ class Board:
     def _add_conclusion(self, text):
         x, w = self.col["x"], self.col["w"]
         label = "Xulosa:"
-        lt = TypedText(x + 16, self.y + 6, label, 40, INK, 200, True, False, align="left")
-        tt = TypedText(x + 22, self.y + lt.height + 22, text, 34, INK, w - 60, False, False, align="left")
+        lt = TypedText(x + 18, self.y + 6, label, self.sz(54), INK, 280, True, False, align="left")
+        tt = TypedText(x + 24, self.y + lt.height + 24, text, self.sz(38), INK, w - 60, False, False, align="left")
         lay = _blank()
         d = ImageDraw.Draw(lay)
         _rrect(d, (x, self.y + lt.height + 10, x + w, self.y + lt.height + 22 + tt.height + 22), 22, (252, 255, 250), GREEN_EDGE, 3)

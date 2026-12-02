@@ -28,12 +28,12 @@ STYLE = os.getenv("FONT_STYLE", "hand").lower()
 TYPING = os.getenv("TYPING", "1") == "1"
 CPS = float(os.getenv("TYPE_CPS", "30"))
 
-HAND_R = os.path.join(_AF, "Kalam-Regular.ttf")
-HAND_B = os.path.join(_AF, "Kalam-Bold.ttf")
+HAND_R = os.path.join(_AF, "PatrickHand-Slant.ttf")  # Patrick Hand, 0.15 qiya (rasmdagi yozuvga mos)
+HAND_B = HAND_R  # qalin yozuv: shu shrift + qalinlashtirish (stroke)
 HAND = HAND_R
 CMU_R, CMU_B = os.path.join(_AF, "cmunrm.ttf"), os.path.join(_AF, "cmunbx.ttf")
 DJ_R, DJ_B = _FD + "DejaVuSans.ttf", _FD + "DejaVuSans-Bold.ttf"
-_SCALE = {HAND_R: 0.95, HAND_B: 0.95, CMU_R: 1.16, CMU_B: 1.16, DJ_R: 1.0, DJ_B: 1.0}
+_SCALE = {HAND_R: 1.12, CMU_R: 1.16, CMU_B: 1.16, DJ_R: 1.0, DJ_B: 1.0}
 
 COL = {
     "orange": {"edge": (247, 167, 62), "fill": (253, 236, 196), "text": (232, 138, 28)},
@@ -145,6 +145,9 @@ def rt_width(text, size, bold=True, tracking=0):
 
 
 def _stroke(size, bold):
+    """Qo'lyozma shriftda qalin yozuv: qalinlashtirish (Patrick Hand'ning qalin varianti yo'q)."""
+    if STYLE == "hand" and bold:
+        return 2 if size >= 48 else 1
     return 0
 
 
