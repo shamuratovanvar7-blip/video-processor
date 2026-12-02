@@ -28,10 +28,12 @@ STYLE = os.getenv("FONT_STYLE", "hand").lower()
 TYPING = os.getenv("TYPING", "1") == "1"
 CPS = float(os.getenv("TYPE_CPS", "30"))
 
-HAND = os.path.join(_AF, "Rufscript.ttf")
+HAND_R = os.path.join(_AF, "Kalam-Regular.ttf")
+HAND_B = os.path.join(_AF, "Kalam-Bold.ttf")
+HAND = HAND_R
 CMU_R, CMU_B = os.path.join(_AF, "cmunrm.ttf"), os.path.join(_AF, "cmunbx.ttf")
 DJ_R, DJ_B = _FD + "DejaVuSans.ttf", _FD + "DejaVuSans-Bold.ttf"
-_SCALE = {HAND: 1.12, CMU_R: 1.16, CMU_B: 1.16, DJ_R: 1.0, DJ_B: 1.0}
+_SCALE = {HAND_R: 0.95, HAND_B: 0.95, CMU_R: 1.16, CMU_B: 1.16, DJ_R: 1.0, DJ_B: 1.0}
 
 COL = {
     "orange": {"edge": (247, 167, 62), "fill": (253, 236, 196), "text": (232, 138, 28)},
@@ -68,7 +70,7 @@ def _cmap(path):
 
 
 def _chain(bold):
-    main = (HAND, HAND) if STYLE == "hand" else (CMU_R, CMU_B)
+    main = (HAND_R, HAND_B) if STYLE == "hand" else (CMU_R, CMU_B)
     return [main[1] if bold else main[0], CMU_B if bold else CMU_R, DJ_B if bold else DJ_R]
 
 
@@ -143,7 +145,7 @@ def rt_width(text, size, bold=True, tracking=0):
 
 
 def _stroke(size, bold):
-    return 1 if (STYLE == "hand" and bold and size >= 30) else 0
+    return 0
 
 
 def rt_draw(d, x, top, text, size, fill, bold=True, tracking=0):
