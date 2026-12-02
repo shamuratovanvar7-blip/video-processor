@@ -518,6 +518,9 @@ def _states(base, items):
 
 
 def slide_frames(sl: Slide):
+    if hasattr(sl, "frames"):  # maxsus slaydlar (masalan, terib chiqadigan Cognito)
+        yield from sl.frames()
+        return
     states = _states(sl.base, sl.items)
     fade = 3
     frame_i = 0

@@ -1,11 +1,15 @@
-"""Cognito uslubi: oq fon, rasmli laboratoriya chizmalari, rangli bosh harfli yozuvlar, kulrang o'qlar.
+"""Cognito uslubi: oq fon, rasmli laboratoriya chizmalari, QO'LYOZMA shrift, yozuvlar harf-harf terilib chiqadi.
 
 Qadamda ixtiyoriy "diagram" maydoni (chap -> o'ng qatorda):
   {"icon": "atom|beaker|flask|tube|drop|salt|box|none", "text": "Mg", "label": "magniy 24 g",
-   "color": "orange|blue|pink|green|gray", "op": "÷ 62"}   # op: shu elementdan keyingi o'q ustidagi yozuv, "+" yoki "="
-"lines" -> pushti ramkali tushuntirish qutisida (equation/result/note).
+   "color": "orange|blue|green|gray", "op": "÷ 62"}   # op: shu elementdan keyingi o'q ustidagi yozuv, "+", "=", "−"
+"lines" -> tushuntirish qutisida (equation/result/note).
+
+Sozlamalar (muhit o'zgaruvchilari):
+  FONT_STYLE = hand (sukut, qo'lyozma) | cmu (kitob shrifti, bosh harfli yorliqlar)
+  TYPING = 1 (sukut, harf-harf terish) | 0 (yozuv birdan paydo bo'ladi)
+  TYPE_CPS = 24 (terish tezligi, belgi/soniya)
 """
-import math
 import os
 import re
 
@@ -14,44 +18,96 @@ from PIL import Image, ImageDraw, ImageFont
 import render as R
 from render import H, W, Slide, fix_text
 
-S = 3  # supersampling
-_FONTS = {}
-K = 1.0  # ikonka masshtabi (diagrammadagi elementlar soniga qarab)
+S = 3  # supersampling (ikonkalar uchun)
+K = 1.0  # ikonka masshtabi
+
 _HERE = os.path.dirname(os.path.abspath(__file__))
+_AF = os.path.join(_HERE, "assets", "fonts")
 _FD = "/usr/share/fonts/truetype/dejavu/"
-# CMU Serif Roman / Bold (loyiha ichida), yo'q belgilar (✓ ≈ ≠ ...) uchun DejaVu zaxira
-_BOLD = os.path.join(_HERE, "assets", "fonts", "cmunbx.ttf")
-_REG = os.path.join(_HERE, "assets", "fonts", "cmunrm.ttf")
-_FB_BOLD = _FD + "DejaVuSans-Bold.ttf"
-_FB_REG = _FD + "DejaVuSans.ttf"
-FS = 1.16  # CMU belgilari kichikroq, shuning uchun biroz kattalashtiramiz
+STYLE = os.getenv("FONT_STYLE", "hand").lower()
+TYPING = os.getenv("TYPING", "1") == "1"
+CPS = float(os.getenv("TYPE_CPS", "30"))
+
+HAND = os.path.join(_AF, "Rufscript.ttf")
+CMU_R, CMU_B = os.path.join(_AF, "cmunrm.ttf"), os.path.join(_AF, "cmunbx.ttf")
+DJ_R, DJ_B = _FD + "DejaVuSans.ttf", _FD + "DejaVuSans-Bold.ttf"
+_SCALE = {HAND: 1.12, CMU_R: 1.16, CMU_B: 1.16, DJ_R: 1.0, DJ_B: 1.0}
 
 COL = {
-    "orange": {"edge": (247, 167, 62), "fill": (253, 236, 196), "text": (238, 148, 36)},
-    "blue": {"edge": (46, 111, 191), "fill": (176, 226, 255), "text": (38, 98, 178)},
-    "callout": {"edge": (34, 64, 120), "fill": (225, 232, 245), "text": (34, 64, 120)},  # tushuntirish qutisi: to'q ko'k
-    "green": {"edge": (92, 176, 84), "fill": (212, 240, 204), "text": (66, 148, 60)},
-    "gray": {"edge": (150, 150, 150), "fill": (238, 238, 238), "text": (128, 128, 128)},
+    "orange": {"edge": (247, 167, 62), "fill": (253, 236, 196), "text": (232, 138, 28)},
+    "blue": {"edge": (46, 111, 191), "fill": (176, 226, 255), "text": (34, 92, 176)},
+    "green": {"edge": (92, 176, 84), "fill": (212, 240, 204), "text": (58, 140, 52)},
+    "gray": {"edge": (150, 150, 150), "fill": (238, 238, 238), "text": (120, 120, 120)},
+    "callout": {"edge": (34, 64, 120), "fill": (225, 232, 245), "text": (34, 64, 120)},
 }
-COL["pink"] = COL["blue"]  # pushti ishlatilmaydi: "pink" so'ralsa, ko'k chiqadi
+COL["pink"] = COL["blue"]  # pushti ishlatilmaydi
 GLASS = (160, 160, 160)
 ARROW = (168, 168, 168)
-DARK = (70, 70, 74)
+DARK = (60, 60, 66)
 
 
-def F(size, bold=True, fb=False):
-    key = (int(size), bold, fb)
+# ---------------------------------------------------------------- shriftlar
+_FONTS, _CMAPS = {}, {}
+
+
+def _font(path, size):
+    key = (path, int(size))
     if key not in _FONTS:
-        if fb:
-            _FONTS[key] = ImageFont.truetype(_FB_BOLD if bold else _FB_REG, int(size))
-        else:
-            _FONTS[key] = ImageFont.truetype(_BOLD if bold else _REG, int(round(size * FS)))
+        _FONTS[key] = ImageFont.truetype(path, max(int(round(size * _SCALE.get(path, 1.0))), 6))
     return _FONTS[key]
 
 
+def _cmap(path):
+    if path not in _CMAPS:
+        try:
+            from fontTools.ttLib import TTFont
+            _CMAPS[path] = set(TTFont(path, lazy=True).getBestCmap().keys())
+        except Exception:  # noqa: BLE001
+            _CMAPS[path] = None
+    return _CMAPS[path]
+
+
+def _chain(bold):
+    main = (HAND, HAND) if STYLE == "hand" else (CMU_R, CMU_B)
+    return [main[1] if bold else main[0], CMU_B if bold else CMU_R, DJ_B if bold else DJ_R]
+
+
+def _pick(ch, bold):
+    if ch == " ":
+        return _chain(bold)[0]
+    for p in _chain(bold):
+        cm = _cmap(p)
+        if cm is None or ord(ch) in cm:
+            return p
+    return _chain(bold)[-1]
+
+
+def F(size, bold=True):
+    """Asosiy shrift (metrika uchun)."""
+    return _font(_chain(bold)[0], size)
+
+
+def _segments(chunk, bold):
+    out = []
+    for ch in chunk:
+        p = _pick(ch, bold)
+        if out and out[-1][1] == p:
+            out[-1][0] += ch
+        else:
+            out.append([ch, p])
+    return out
+
+
+def hand_map(text):
+    """Qo'lyozma shriftida yo'q belgilarni oddiy yozuvga almashtiradi."""
+    text = re.sub(r"[ʻ’‘ʼ`´]", "'", text)
+    if STYLE == "hand":
+        text = text.replace("→", "->").replace("−", "-").replace("–", "-").replace("—", "-").replace("÷", ":")
+    return text
+
+
 # ---------------------------------------------------------------- matn (indekslar bilan)
-_ELS = set(R.fix_text.__globals__.get("_ELEMENTS_KEYS", [])) or set(
-    "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Ti Cr Mn Fe Co Ni Cu Zn Br Ag Sn I Ba W Pt Au Hg Pb U Se As Sr Rb Cs Me".split())
+_ELS = set("H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Ti Cr Mn Fe Co Ni Cu Zn Br Ag Sn I Ba W Pt Au Hg Pb U Se As Sr Rb Cs Me".split())
 _TOK = re.compile(r"[A-Za-z0-9₀-₉⁰-⁹⁺⁻'’ʻ‘]+")
 
 
@@ -64,11 +120,11 @@ def _is_formula(tok):
 
 
 def caps(text):
-    """So'zlarni bosh harfga o'tkazadi; kimyoviy formulalar (Mg, NO₃⁻, Fe2) va w(...) kabi belgilar o'zgarmaydi."""
+    """So'zlarni bosh harfga o'tkazadi; kimyoviy formulalar va w(...) kabi belgilar o'zgarmaydi."""
     def rep(m):
         tok = m.group(0)
         nxt = text[m.end(): m.end() + 1]
-        if nxt == "(" and len(tok) <= 2:      # w(...), m(...), n(...) belgilari
+        if nxt == "(" and len(tok) <= 2:
             return tok
         if _is_formula(tok) and any(c.isupper() or c.isdigit() or c in "₀₁₂₃₄₅₆₇₈₉⁺⁻" for c in tok):
             return tok
@@ -79,26 +135,33 @@ def caps(text):
 
 def rt_width(text, size, bold=True, tracking=0):
     w = 0
-    for chunk, mode, fb in R.to_runs(text):
+    for chunk, mode, _fb in R.to_runs(text):
         sz = size if mode == "n" else max(int(size * 0.66), 8)
-        w += F(sz, bold, fb).getlength(chunk) + tracking * len(chunk)
+        for seg, path in _segments(chunk, bold):
+            w += _font(path, sz).getlength(seg) + tracking * len(seg)
     return w
+
+
+def _stroke(size, bold):
+    return 1 if (STYLE == "hand" and bold and size >= 30) else 0
 
 
 def rt_draw(d, x, top, text, size, fill, bold=True, tracking=0):
     asc = F(size, bold).getmetrics()[0]
     base = top + asc
-    for chunk, mode, fb in R.to_runs(text):
+    sw = _stroke(size, bold)
+    for chunk, mode, _fb in R.to_runs(text):
         sz = size if mode == "n" else max(int(size * 0.66), 8)
         dy = 0 if mode == "n" else (int(size * 0.18) if mode == "sub" else -int(size * 0.36))
-        f = F(sz, bold, fb)
-        if tracking:
-            for ch in chunk:
-                d.text((x, base + dy), ch, font=f, fill=fill, anchor="ls")
-                x += f.getlength(ch) + tracking
-        else:
-            d.text((x, base + dy), chunk, font=f, fill=fill, anchor="ls")
-            x += f.getlength(chunk)
+        for seg, path in _segments(chunk, bold):
+            f = _font(path, sz)
+            if tracking:
+                for ch in seg:
+                    d.text((x, base + dy), ch, font=f, fill=fill, anchor="ls", stroke_width=sw, stroke_fill=fill)
+                    x += f.getlength(ch) + tracking
+            else:
+                d.text((x, base + dy), seg, font=f, fill=fill, anchor="ls", stroke_width=sw, stroke_fill=fill)
+                x += f.getlength(seg)
     return x
 
 
@@ -115,18 +178,56 @@ def wrap_rt(text, size, maxw, bold=True, tracking=0):
     return lines
 
 
-def text_block(img, cx, top, text, size, fill, maxw, bold=True, tracking=1.2, to_caps=True, line_gap=1.25):
-    """Matnni markazda yozadi, balandlikni qaytaradi."""
-    d = ImageDraw.Draw(img)
-    text = fix_text(text)
-    if to_caps:
-        text = caps(text)
-    lines = wrap_rt(text, size, maxw, bold, tracking)
-    lh = int(size * line_gap)
-    for i, ln in enumerate(lines):
-        w = rt_width(ln, size, bold, tracking)
-        rt_draw(d, cx - w / 2, top + i * lh, ln, size, fill, bold, tracking)
-    return lh * len(lines)
+def prep(text, to_caps):
+    text = hand_map(fix_text(text))
+    return caps(text) if (to_caps and STYLE != "hand") else text
+
+
+class TypedText:
+    """Markazlashtirilgan, bir necha qatorli matn; birinchi n ta belgisini chizadi (terish animatsiyasi)."""
+
+    def __init__(self, cx, top, text, size, fill, maxw, bold=True, to_caps=True, vcenter=None):
+        track = 1.2 if (STYLE != "hand" and to_caps) else 0
+        self.size, self.fill, self.bold, self.track = size, fill, bold, track
+        self.lines = wrap_rt(prep(text, to_caps), size, maxw, bold, track)
+        self.lh = int(size * 1.28)
+        self.widths = [rt_width(l, size, bold, track) for l in self.lines]
+        self.total = sum(len(l) for l in self.lines)
+        if vcenter is not None:
+            top = vcenter - self.lh * len(self.lines) / 2
+        self.top = top
+        self.x0 = [cx - w / 2 for w in self.widths]
+        pad = 14
+        self.bx = int(min(self.x0) - pad)
+        self.by = int(top - pad)
+        self.bw = int(max(self.widths) + 2 * pad)
+        self.bh = int(self.lh * len(self.lines) + 2 * pad)
+        self.height = self.lh * len(self.lines)
+
+    def layer(self, n=None, cursor=False):
+        n = self.total if n is None else n
+        im = Image.new("RGBA", (self.bw, self.bh), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        left, last = n, None
+        for i, line in enumerate(self.lines):
+            take = line[: max(min(left, len(line)), 0)]
+            x = self.x0[i] - self.bx
+            y = self.top + i * self.lh - self.by
+            if take:
+                x = rt_draw(d, x, y, take, self.size, self.fill, self.bold, self.track)
+            if left > 0:
+                last = (x, y)
+            left -= len(line)
+            if left <= 0:
+                break
+        if cursor and last and n < self.total:
+            cx_, cy_ = last
+            d.rectangle((cx_ + 3, cy_ + self.lh * 0.12, cx_ + 5, cy_ + self.lh * 0.92), fill=self.fill)
+        return im
+
+    def paste_on(self, canvas, n=None, cursor=False):
+        lay = self.layer(n, cursor)
+        canvas.paste(lay, (self.bx, self.by), lay)
 
 
 # ---------------------------------------------------------------- belgilar (ikonkalar)
@@ -142,16 +243,12 @@ def _s(v):
     return int(round(v * S))
 
 
-def icon_atom(sym, color):
+def icon_atom(color):
     c = COL[color]
     im = _canvas(130, 130)
     d = ImageDraw.Draw(im)
     d.ellipse((_s(6), _s(6), _s(124), _s(124)), fill=c["fill"], outline=c["edge"], width=_s(6))
     d.ellipse((_s(22), _s(18), _s(52), _s(44)), fill=(255, 255, 255, 120))
-    sym = fix_text(sym)
-    size = 52 if len(sym) <= 2 else (38 if len(sym) <= 4 else 28)
-    w = rt_width(sym, size * S)
-    rt_draw(d, _s(65) - w / 2, _s(65) - F(size * S).getmetrics()[0] * 0.62, sym, size * S, c["text"])
     return _down(im, 130, 130)
 
 
@@ -242,39 +339,41 @@ def icon_salt(color):
     return _down(im, 150, 120)
 
 
-def icon_box(text, color, size=44):
+BOX_SIZE = 46
+
+
+def icon_box(text, color):
     c = COL[color]
-    text = fix_text(text)
-    w = int(rt_width(text, size) + 64)
-    w = max(w, 130)
+    w = max(int(rt_width(prep(text, False), BOX_SIZE) + 64), 130)
     h = 104
     im = _canvas(w, h)
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((_s(4), _s(4), _s(w - 4), _s(h - 4)), _s(22), fill=c["fill"], outline=c["edge"], width=_s(6))
-    tw = rt_width(text, size * S)
-    rt_draw(d, _s(w) / 2 - tw / 2, _s(h) / 2 - F(size * S).getmetrics()[0] * 0.62, text, size * S, c["text"])
     return _down(im, w, h)
 
 
 def make_icon(node):
+    """Ikonka rasmi (ichidagi yozuvsiz) va ichidagi yozuv parametrlari."""
     kind = node.get("icon", "box")
     color = node.get("color", "orange") if node.get("color", "orange") in COL else "orange"
     text = node.get("text", "")
     if kind == "atom":
-        return icon_atom(text, color)
+        sym = fix_text(text)
+        size = 52 if len(sym) <= 2 else (38 if len(sym) <= 4 else 28)
+        return icon_atom(color), (sym, size, color)
     if kind == "beaker":
-        return icon_beaker(color)
+        return icon_beaker(color), None
     if kind == "flask":
-        return icon_flask(color)
+        return icon_flask(color), None
     if kind == "tube":
-        return icon_tube(color)
+        return icon_tube(color), None
     if kind == "drop":
-        return icon_drop(color if node.get("color") else "blue")
+        return icon_drop(color if node.get("color") else "blue"), None
     if kind == "salt":
-        return icon_salt(color if node.get("color") else "blue")
+        return icon_salt(color if node.get("color") else "blue"), None
     if kind == "none":
-        return None
-    return icon_box(text, color)
+        return None, None
+    return icon_box(text, color), (fix_text(text), BOX_SIZE, color)
 
 
 def draw_arrow(img, x1, x2, y, op=""):
@@ -290,12 +389,12 @@ def draw_arrow(img, x1, x2, y, op=""):
     img.alpha_composite(ln, (x1 - 8, y - 30))
     if op:
         d2 = ImageDraw.Draw(img)
-        op = caps(fix_text(op))
-        size = 21
-        while rt_width(op, size, True, 1) > (x2 - x1) + 20 and size > 14:
+        op = prep(op, True)
+        size = 26
+        while rt_width(op, size, True) > (x2 - x1) + 24 and size > 15:
             size -= 1
-        w = rt_width(op, size, True, 1)
-        rt_draw(d2, (x1 + x2) / 2 - w / 2, y - 18 - F(size).getmetrics()[0], op, size, (150, 150, 150), True, 1)
+        w = rt_width(op, size, True)
+        rt_draw(d2, (x1 + x2) / 2 - w / 2, y - 14 - F(size).getmetrics()[0] - 6, op, size, (140, 140, 140), True)
 
 
 def draw_sign(img, cx, y, sign):
@@ -311,46 +410,86 @@ def draw_sign(img, cx, y, sign):
 
 
 # ---------------------------------------------------------------- slayd tarkibi
-def base_frame(title, teachers, atoms=None):
+class Act:
+    """Slayd harakati: 'fade' (qatlam asta paydo bo'ladi) yoki 'type' (yozuv terilib chiqadi)."""
+
+    def __init__(self, kind, layer=None, typed=None, dur=0.5):
+        self.kind, self.layer, self.typed, self.dur = kind, layer, typed, dur
+
+
+def _tdur(n):
+    return max(0.45, n / CPS) / max(R.SPEED, 0.1) if TYPING else 0.3
+
+
+class CogSlide(Slide):
+    def __init__(self, base, acts, hold=1.0, say=None):
+        super().__init__(base, acts, None, None, hold=hold, reveal=[a.dur for a in acts], say=say)
+        self.acts = acts
+
+    def frames(self):
+        cur = self.base.convert("RGB")
+        fps = R.FPS
+        for _ in range(int(0.35 * fps)):
+            yield cur
+        for k, a in enumerate(self.acts):
+            dur = max(self.reveal[k] if k < len(self.reveal) else a.dur, 0.12)
+            nfr = max(int(round(dur * fps)), 1)
+            if a.kind == "fade":
+                full = cur.copy()
+                full.paste(a.layer, (0, 0), a.layer)
+                for j in range(nfr):
+                    yield Image.blend(cur, full, min((j + 1) / max(nfr * 0.6, 1), 1.0))
+                cur = full
+            else:
+                t = a.typed
+                for j in range(nfr):
+                    n = t.total if not TYPING else int(round(t.total * (j + 1) / nfr))
+                    f = cur.copy()
+                    t.paste_on(f, n, cursor=TYPING and n < t.total)
+                    yield f
+                t.paste_on(cur)
+        for _ in range(int(self.hold * fps)):
+            yield cur
+
+
+def base_frame(title, teachers):
     im = Image.new("RGBA", (W, H), (255, 255, 255, 255))
+    d = ImageDraw.Draw(im)
+    tt = None
     if title:
-        d = ImageDraw.Draw(im)
-        t = caps(fix_text(title))
-        size = 40
-        while rt_width(t, size, True, 3) > W - 330 and size > 24:
+        size = 60 if STYLE == "hand" else 40
+        t = prep(title, True)
+        while rt_width(t, size, True, 0 if STYLE == "hand" else 3) > W - 330 and size > 26:
             size -= 2
-        tw = rt_width(t, size, True, 3)
+        tt = TypedText(W / 2, 22, title, size, COL["orange"]["text"], W - 330, True, True)
+        tw = max(tt.widths)
         x0 = (W - tw) / 2
-        rt_draw(d, x0, 30, t, size, COL["orange"]["text"], True, 3)
-        # sarlavha yonidagi juft doiralar
         c = COL["orange"]
+        cy = 22 + tt.lh * 0.52
         for base_x in (x0 - 100, x0 + tw + 22):
             for k in range(2):
-                cx, cy = base_x + 24 + k * 32, 30 + size * 0.6
+                cx = base_x + 24 + k * 32
                 d.ellipse((cx - 22, cy - 22, cx + 22, cy + 22), fill=c["fill"], outline=c["edge"], width=3)
-                if atoms:
-                    sw = rt_width(atoms, 20)
-                    rt_draw(d, cx - sw / 2, cy - 12, atoms, 20, c["text"])
     if teachers:
-        d = ImageDraw.Draw(im)
         txt = ("Ustoz: " if len(teachers) == 1 else "Ustozlar: ") + ", ".join(teachers)
-        w = rt_width(txt, 19, False)
-        rt_draw(d, W - 36 - w, H - 38, txt, 19, (170, 170, 170), False)
-    return im
+        w = rt_width(txt, 22, False)
+        rt_draw(d, W - 36 - w, H - 42, txt, 22, (170, 170, 170), False)
+    return im, tt
 
 
-def diagram_layers(nodes, yc=310, kscale=1.0):
-    """Har bir element (o'q/belgi + ikonka + yozuv) alohida qatlam. Qatlamlar to'liq kadr o'lchamida."""
+def diagram_acts(nodes, yc=310, kscale=1.0):
+    """Har bir element: ikonka (+o'q/belgi) fade, ichidagi yozuv va tagidagi yorliq terilib chiqadi."""
     global K
     n = len(nodes)
     K = (1.45 if n <= 3 else (1.15 if n == 4 else 0.95)) * kscale
-    while True:  # ikonkalar va ular orasidagi o'qlar kenglikka sig'ishi kerak
-        icons = [make_icon(nd) for nd in nodes]
+    while True:
+        made = [make_icon(nd) for nd in nodes]
+        icons = [m[0] for m in made]
         need = sum(ic.width for ic in icons if ic is not None) + 150 * (n - 1)
         if need <= W - 110 or K <= 0.55:
             break
         K *= 0.92
-    lab_size = 28 if n <= 3 else (25 if n == 4 else 22)
+    lab_size = (40 if n <= 3 else (35 if n == 4 else 31)) if STYLE == "hand" else (28 if n <= 3 else (25 if n == 4 else 22))
     widths = [ic.width if ic is not None else 130 for ic in icons]
     gap = min(240, (W - 120 - sum(widths)) / (n - 1)) if n > 1 else 0
     x = (W - (sum(widths) + gap * max(n - 1, 0))) / 2
@@ -358,21 +497,16 @@ def diagram_layers(nodes, yc=310, kscale=1.0):
     for w_ in widths:
         centers.append(int(x + w_ / 2))
         x += w_ + gap
-    cell = int(max(widths) + gap * 0.6)
-    layers = []
+    acts = []
+    bottom = yc + max((ic.height // 2 if ic is not None else 0) for ic in icons) + 10
     for i, nd in enumerate(nodes):
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ic = icons[i]
+        ic, inner = made[i]
         cx = centers[i]
         if ic is not None:
             lay.alpha_composite(ic, (cx - ic.width // 2, yc - ic.height // 2))
-        color = nd.get("color", "orange") if nd.get("color", "orange") in COL else "orange"
-        if nd.get("label"):
-            top = yc + (ic.height // 2 if ic is not None else 0) + 22
-            text_block(lay, cx, top, nd["label"], lab_size, COL[color]["text"], int(min(max(widths[i] + gap - 30, 150), 2 * (min(cx, W - cx) - 18))))
         if i > 0:
-            prev = nodes[i - 1]
-            op = prev.get("op", "")
+            op = nodes[i - 1].get("op", "")
             pic = icons[i - 1]
             left = centers[i - 1] + (pic.width // 2 if pic is not None else 0)
             right = cx - (ic.width // 2 if ic is not None else 0)
@@ -384,47 +518,54 @@ def diagram_layers(nodes, yc=310, kscale=1.0):
                 x1, x2 = left + 16, right - 20
                 if x2 - x1 > 30:
                     draw_arrow(lay, x1, x2, yc, op)
-        layers.append(lay)
-    return layers
+        acts.append(Act("fade", layer=lay, dur=0.4))
+        color = nd.get("color", "orange") if nd.get("color", "orange") in COL else "orange"
+        if inner:
+            txt, size, ccolor = inner
+            tt = TypedText(cx, 0, txt, size * K, COL[ccolor]["text"], 600, True, False, vcenter=yc + (2 if STYLE == "hand" else 0))
+            acts.append(Act("type", typed=tt, dur=_tdur(tt.total)))
+        if nd.get("label"):
+            top = yc + (ic.height // 2 if ic is not None else 0) + 20
+            mw = int(min(max(widths[i] + gap - 30, 150), 2 * (min(cx, W - cx) - 18)))
+            tt = TypedText(cx, top, nd["label"], lab_size, COL[color]["text"], mw, True, True)
+            acts.append(Act("type", typed=tt, dur=_tdur(tt.total)))
+            bottom = max(bottom, top + tt.height)
+    return acts, bottom
 
 
-def callout_layer(lines, y_top, maxw=1000):
-    """Pushti ramkali tushuntirish qutisi."""
-    pink = COL["callout"]
+def callout_acts(lines, y_top, maxw=1000):
+    """Tushuntirish qutisi: ramka fade, ichidagi qatorlar birin-ketin terilib chiqadi. (acts, quti balandligi)"""
+    co = COL["callout"]
+    hand = STYLE == "hand"
     rows = []
     for ln in lines:
         style = ln.get("style", "note")
-        text = fix_text(ln.get("text", ""))
+        text = ln.get("text", "")
         if style == "equation":
-            rows.append((text, 38, DARK, False, False))
+            rows.append((text, 46 if hand else 38, DARK, False, False))
         elif style == "result":
-            rows.append((text, 42, pink["text"], True, False))
+            rows.append((text, 48 if hand else 42, co["text"], True, False))
         elif style in ("badge", "box"):
-            rows.append((text, 36, COL["blue"]["text"], True, False))
+            rows.append((text, 42 if hand else 36, COL["blue"]["text"], True, False))
         else:
-            rows.append((text, 28, pink["text"], True, True))
-    total, prepared = 0, []
+            rows.append((text, 38 if hand else 28, co["text"], True, True))
+    gap = 10
+    probes = []
     for text, size, fill, bold, cp in rows:
-        t = caps(text) if cp else text
-        wl = wrap_rt(t, size, maxw - 60, bold, 1.0 if cp else 0)
-        h = int(size * 1.3) * len(wl)
-        prepared.append((wl, size, fill, bold, cp, h))
-        total += h + 12
-    bh = total + 30
-    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    widths = [max(rt_width(l, s, b, 1.0 if c else 0) for l in wl) for wl, s, _f, b, c, _h in prepared]
-    bw = int(min(max(max(widths) + 90, 520), W - 100))
+        probes.append(TypedText(W / 2, 0, text, size, fill, maxw - 60, bold, cp))
+    inner_h = sum(p.height for p in probes) + gap * (len(probes) - 1)
+    bh = inner_h + 36
+    bw = int(min(max(max(max(p.widths) for p in probes) + 90, 520), W - 100))
     x0 = (W - bw) // 2
-    d.rectangle((x0, y_top, x0 + bw, y_top + bh), outline=pink["edge"], width=5)
-    y = y_top + 20
-    for wl, size, fill, bold, cp, h in prepared:
-        for l in wl:
-            w = rt_width(l, size, bold, 1.0 if cp else 0)
-            rt_draw(d, W / 2 - w / 2, y, l, size, fill, bold, 1.0 if cp else 0)
-            y += int(size * 1.3)
-        y += 12
-    return lay, bh
+    box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(box).rectangle((x0, y_top, x0 + bw, y_top + bh), outline=co["edge"], width=5)
+    acts = [Act("fade", layer=box, dur=0.3)]
+    y = y_top + 18
+    for (text, size, fill, bold, cp) in rows:
+        tt = TypedText(W / 2, y, text, size, fill, maxw - 60, bold, cp)
+        acts.append(Act("type", typed=tt, dur=_tdur(tt.total)))
+        y += tt.height + gap
+    return acts, bh
 
 
 def _flow_to_nodes(flow):
@@ -435,45 +576,44 @@ def _flow_to_nodes(flow):
     return nodes
 
 
-def _reveal(text):
-    return R.reading_time(fix_text(text or ""), 0.8, 0.02)
-
-
 def build_slides(data):
     teachers = R.teachers_for(data.get("subject"))
-    atoms = data.get("title_atoms")
     slides = []
     for st in data.get("steps", []):
-        base = base_frame(fix_text(st.get("title", "")), teachers, atoms)
+        base, title_t = base_frame(fix_text(st.get("title", "")), teachers)
+        acts = [Act("type", typed=title_t, dur=_tdur(title_t.total))] if title_t else []
         nodes = st.get("diagram") or (_flow_to_nodes(st["flow"]) if st.get("flow") else None)
-        items, reveals = [], []
         lines = st.get("lines", [])
         if nodes:
             tall = len(lines) >= 3
-            for lay in diagram_layers(nodes, 270 if tall else 310, 0.82 if tall else 1.0):
-                items.append((lay, 0))
-                reveals.append(1.2)
+            yc, ks = (270 if tall else 310), (0.82 if tall else 1.0)
+            bh0 = callout_acts(lines, 0)[1] if lines else 0
+            for attempt in range(4):
+                dacts, bottom = diagram_acts(nodes, yc, ks)
+                top = max(min(505, 680 - bh0), bottom + 14)
+                if not lines or top + bh0 <= 700 or attempt == 3:
+                    break
+                yc = max(yc - (top + bh0 - 700), 210)
+                ks *= 0.92
+            acts += dacts
             if lines:
-                _dry, bh0 = callout_layer(lines, 0)
-                lay, _bh = callout_layer(lines, min(505, 680 - bh0))
-                items.append((lay, 0))
-                reveals.append(max(1.4, sum(_reveal(l.get("text")) for l in lines) * 0.6))
+                ca, _bh = callout_acts(lines, top)
+                acts += ca
         elif lines:
-            lay, _bh = callout_layer(lines, 210)
-            items.append((lay, 0))
-            reveals.append(max(1.6, sum(_reveal(l.get("text")) for l in lines)))
-        slides.append(Slide(base, items, None, None, hold=1.0, reveal=reveals, say=st.get("narration")))
+            ca, _bh = callout_acts(lines, 210)
+            acts += ca
+        slides.append(CogSlide(base, acts, hold=1.0, say=st.get("narration")))
 
     answers = data.get("answers") or []
     if answers:
-        base = base_frame("Javob", teachers, atoms)
-        items, reveals, y = [], [], 190
+        base, title_t = base_frame("Javob", teachers)
+        acts = [Act("type", typed=title_t, dur=_tdur(title_t.total))]
+        y = 190
         for a in answers[:4]:
             lines = [{"text": a.get("label", ""), "style": "note"}, {"text": a.get("value", ""), "style": "result"}]
-            lay, bh = callout_layer(lines, y)
-            items.append((lay, 0))
-            reveals.append(1.3)
+            ca, bh = callout_acts(lines, y)
+            acts += ca
             y += bh + 30
-        slides.append(Slide(base, items, None, None, hold=2.2, reveal=reveals,
-                            say=data.get("answers_narration") if os.getenv("VOICE_SUMMARY", "1") == "1" else None))
+        slides.append(CogSlide(base, acts, hold=2.2,
+                               say=data.get("answers_narration") if os.getenv("VOICE_SUMMARY", "1") == "1" else None))
     return slides
