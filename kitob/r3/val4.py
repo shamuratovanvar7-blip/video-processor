@@ -3,7 +3,7 @@ import pymupdf
 sys=__import__("sys"); sys.path.insert(0,"tools")
 import reaction_style as rs
 d=pymupdf.open("Kimyo_3-qism_yakuniy_v33.pdf")
-YEL=(1,0.93,0.35)
+YEL=(1,1,0.35)
 NA=[(0.1059,0.1451,0.3765),(0.165,0.235,0.43)]
 def close(a,b,t=0.03): return all(abs(x-y)<t for x,y in zip(a,b))
 def isarrow(x): 
@@ -16,12 +16,37 @@ def replay(p,x):
         elif it[0]=='re': sh.draw_rect(it[1])
     cap=x.get('lineCap',(0,)); cap=cap[0] if isinstance(cap,(tuple,list)) else cap
     sh.finish(color=x['color'],fill=None,width=x.get('width') or 0.75,lineCap=cap,closePath=False); sh.commit()
-def fillcell(p,r,arrows,paired=None):
-    cx,cy=(r.x0+r.x1)/2,(r.y0+r.y1)/2; h=r.width/2-0.9
-    p.draw_rect(pymupdf.Rect(cx-h,cy-h,cx+h,cy+h),color=None,fill=YEL,overlay=True)
+JOBS=[]
+CELLS={}
+def fillcell(p,r,arrows,paired=None,cell=None):
+    JOBS.append((p,r,arrows,paired))
+def flush():
+    for p,r,arrows,paired in JOBS:
+        cy=(r.y0+r.y1)/2; cx=(r.x0+r.x1)/2
+        hw=r.width/2
+        oth=[c for c in CELLS.get(p.number,[]) if abs((c.y0+c.y1)/2-cy)<3]
+        ml=2.0 if not any(-2*hw-3<(c.x0+c.x1)/2-cx<-hw for c in oth) else 0.3
+        mr=2.0 if not any(hw<(c.x0+c.x1)/2-cx<2*hw+3 for c in oth) else 0.3
+        p.draw_rect(pymupdf.Rect(cx-hw-ml,cy-hw-2.8,cx+hw+mr,cy+hw+5.0),color=None,fill=(1,1,1),overlay=True)
+    for p,r,arrows,paired in JOBS:
+        cx,cy=(r.x0+r.x1)/2,(r.y0+r.y1)/2
+        hw=r.width/2-0.3; sh=p.new_shape(); sh.draw_rect(pymupdf.Rect(cx-hw,cy-hw,cx+hw,cy+hw),radius=0.22)
+        sh.finish(color=(0.165,0.235,0.43),fill=YEL,width=0.85); sh.commit()
+        drawarrows(p,r,arrows,paired)
+        sh=p.new_shape(); sh.draw_rect(pymupdf.Rect(cx-hw,cy-hw,cx+hw,cy+hw),radius=0.22); sh.finish(color=(0.165,0.235,0.43),fill=None,width=0.85); sh.commit()
+    JOBS.clear()
+def drawarrows(p,r,arrows,paired):
+    cx,cy=(r.x0+r.x1)/2,(r.y0+r.y1)/2
     mine=[a for a in arrows if abs((a['rect'].y0+a['rect'].y1)/2-cy)<0.45 and r.x0<a['rect'].x0+a['rect'].width/2<r.x1]
     # heads: exact alignment with vertical lines
     lines=[a for a in mine if a['rect'].width<0.5 and a['rect'].height>7]
+    if paired is not None:
+        def okx(a):
+            x=a['rect'].x0; up=a['color'][2]>0.7
+            k=r.width/14
+            if paired: return (cx-3.6*k<x<cx-1.2*k) if up else (cx+1.2*k<x<cx+3.6*k)
+            return cx-1.3*k<x<cx+1.3*k
+        lines=[a for a in lines if okx(a)]
     best={}
     for a in lines:
         k=a['color'][2]>0.7
@@ -72,6 +97,7 @@ for pn in (28,29):
     p=d[pn]; W=p.get_text("words"); dr=p.get_drawings()
     cand=[(x['rect'],x) for x in dr if x['color'] and any(close(x['color'],c) for c in NA) and 12.5<x['rect'].width<17.6 and abs(x['rect'].width-x['rect'].height)<0.4]
     arrows=[x for x in dr if isarrow(x)]
+    CELLS[pn]=[r for r,x in cand]
     zrows=[w for w in W if w[4].isdigit() and 1<=int(w[4])<=30 and w[0]<100 and w[1]>60]
     seen=set()
     for w in zrows:
@@ -95,7 +121,7 @@ for pn in (28,29):
         for name,(r,x) in zip(layout(n),out):
             i=idx[name]; idx[name]+=1
             m=1 if name[1]=='s' else 3 if name[1]=='p' else 5
-            if name in val and i<cfg[name]: fillcell(p,r,arrows,paired=(cfg[name]>m+i)); tot+=1
+            if name in val and i<cfg[name]: fillcell(p,r,arrows,paired=(cfg[name]>m+i),cell=x); tot+=1
         for t in W:
             if t[0]>380 and abs((t[1]+t[3])/2-yc)<6 and re.fullmatch(r"\d[spd]\d+",t[4]) and t[4][:2] in val: textpill(p,t[:4])
 for pn,val in ((32,("2s","2p")),(33,("3d","4s"))):
@@ -103,17 +129,24 @@ for pn,val in ((32,("2s","2p")),(33,("3d","4s"))):
     cells={}
     for x in dr:
         r=x['rect']
-        if x['color'] and any(close(x['color'],c) for c in NA) and 12.5<r.width<17.6 and abs(r.width-r.height)<0.4: cells[(round((r.x0+r.x1)/4),round((r.y0+r.y1)/4))]=r
+        if x['color'] and any(close(x['color'],c) for c in NA) and 12.5<r.width<17.6 and abs(r.width-r.height)<0.4: cells[(round((r.x0+r.x1)*10),round((r.y0+r.y1)*10))]=(r,x)
     arrows=[x for x in dr if isarrow(x)]
+    CELLS[pn]=[r for r,x in cells.values()]
     labs=[w for w in W if w[4] in val and w[1]>60]
-    for r in cells.values():
+    done_k=set()
+    for r,cx_ in cells.values():
         cx,cy=(r.x0+r.x1)/2,(r.y0+r.y1)/2
+        kk=(round(cx/3),round(cy/3))
         cand=[l for l in labs if 3<cy-l[3]<40 and abs((l[0]+l[2])/2-cx)<70]
         if not cand: continue
         if not any(abs((a['rect'].y0+a['rect'].y1)/2-cy)<0.45 and r.x0<a['rect'].x0+a['rect'].width/2<r.x1 for a in arrows): continue
-        fillcell(p,r,arrows); tot+=1
+        if kk in done_k: continue
+        done_k.add(kk)
+        pr=any(abs((a['rect'].y0+a['rect'].y1)/2-cy)<0.45 and r.x0<a['rect'].x0<r.x1 and a['color'][0]>0.8 and a['rect'].width<0.5 and a['rect'].height>5 for a in arrows)
+        fillcell(p,r,arrows,paired=pr,cell=cx_); tot+=1
     for t in W:
         if re.fullmatch(r"\d[spd]\d+",t[4]) and t[4][:2] in val and t[1]>60: textpill(p,t[:4])
+flush()
 print("cells",tot)
 d.save("r3/t3_val4.pdf",garbage=3,deflate=True)
 d=pymupdf.open("r3/t3_val4.pdf")
