@@ -60,16 +60,12 @@ bullet([[("Tugunlarda ",K),("neytral molekulalar ",BLU),("(I2, CO2, H2O, P4, S8)
  [("Qattiq holatda ham, suyuqlanmada ham elektr tokini o‘tkazmaydi.",K)]],
  ix+wA+18,538,iy+14)
 # ---- card B
-tB=tA+HA+12;wB=477;hB_img=wB*im48.height/im48.width;HB=40+hB_img+12
+SP=fitz.open("r4/sp3_uz.pdf");sr=SP[0].rect
+tB=tA+HA+12;wB=477;hB_img=wB*sr.height/sr.width;HB=40+hB_img+12
 frame(R(57.4,tB,552.4,tB+HB))
-header(tB,2,"sp³-gibridlanish: 1 ta s + 3 ta p → 4 ta sp³")
-bx,by=66,tB+38;sc=wB/im48.width
-p.insert_image(R(bx,by,bx+wB,by+hB_img),stream=png(im48))
-def lab(t,xpx,ypx,size,right=False,col=NAVY,bold=True):
-    w=tw(t,size,bold);put(t,bx+xpx*sc-(w if right else 0),by+ypx*sc,size,col,bold)
-lab("1 ta s",118,250,11.5,True);lab("3 ta p",432,250,11.5,True);lab("4 ta sp³",1050,250,11.5,True)
-lab("Bunda uglerod atomi 4 ta boshqa atom bilan",50,578,10.5,False,K,False)
-lab("4 ta σ-bog‘ hosil qiladi:",50,636,10.5,False,K,False)
+header(tB,2,"sp³-gibridlanish: 1s + 3p → 4sp³")
+bx,by=66,tB+38
+p.show_pdf_page(R(bx,by,bx+wB,by+hB_img),SP,0)
 cv.flush()
 print(tA,tA+HA,tB,tB+HB)
 d.save("r4/q4_e1.pdf",garbage=4,clean=True,deflate=True)
