@@ -6,7 +6,7 @@ R=fitz.Rect
 IM="/tmp/claude-0/-home-user-video-processor/e38f87eb-8760-5547-8662-11b395051bca/images/"
 BLUE=(0.30,0.30,0.95);BLK=(0,0,0);LB=(0.184,0.435,0.753);RD=(0.816,0.188,0.188)
 def prep(n,boxes):
-    im=Image.open(IM+f"{n}.png").convert("RGBA");bg=Image.new("RGBA",im.size,"white");bg.alpha_composite(im);im=bg.convert("RGB")
+    im=Image.open("r4/i77_clean.png" if n==77 else IM+f"{n}.png").convert("RGBA");bg=Image.new("RGBA",im.size,"white");bg.alpha_composite(im);im=bg.convert("RGB")
     d=ImageDraw.Draw(im)
     for b in boxes:d.rectangle(b,fill="white")
     b=io.BytesIO();im.save(b,"PNG",optimize=True);return b.getvalue(),im.size
@@ -44,7 +44,7 @@ picture(76,[(205,20,345,57),(56,166,176,206),(1068,48,1303,92)],c1,[
 clip(323,357,dy1)
 # ---- card 2
 frame(T2,B2);clip(379.5,482,dy2)
-picture(77,[(5,155,97,192),(800,282,932,343)],c2,[
+picture(77,[(5,162,112,188),(800,282,932,343)],c2,[
  ("bog‘lanish",2,182,6.8,BLUE,False),
  ("Tugun",812,300,7.5,BLK,False),
  ("tekisligi",812,328,7.5,BLK,False)])
