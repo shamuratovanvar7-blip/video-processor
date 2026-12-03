@@ -5,7 +5,13 @@ R=fitz.Rect
 NAVY=(0.12,0.16,0.36);ORG=(0.95,0.58,0.10);PUR=(0.53,0.10,0.60);TQ=(0.71,0.92,0.90);YL=(1,1,0.0);BL=(0.80,0.90,0.98);BLB=(0.55,0.75,0.90)
 def runs_of(t):
     out=[];prev=""
-    for ch in t:
+    for ch in t.replace('⁺','\x01+').replace('⁻','\x01−'):
+        pass
+    t2=t.replace('⁺','\x01+').replace('⁻','\x01−');sup=False
+    for ch in t2:
+        if ch=='\x01': sup=True; continue
+        if sup:
+            out.append((ch,'sup'));sup=False;prev=ch;continue
         sub=ch.isdecimal() and (prev.isalpha() or prev==")" or (out and out[-1][1]=="sub" and prev.isdecimal()))
         st="sub" if sub else "n"
         if out and out[-1][1]==st: out[-1]=(out[-1][0]+ch,st)

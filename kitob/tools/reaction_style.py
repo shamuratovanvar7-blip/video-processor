@@ -22,6 +22,7 @@ STIX = pymupdf.Font(fontfile=f"{HERE}/fonts/stix/STIXTwoText-latin.ttf")
 FALL = pymupdf.Font(fontfile="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 STIXB = pymupdf.Font(fontfile=f"{HERE}/fonts/stix/STIXTwoText-latin-bold.ttf")
 FALLB = pymupdf.Font(fontfile="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+GREEK = pymupdf.Font(fontfile=f"{HERE}/fonts/stix/STIXTwoText-greek.ttf")
 
 ACCENT = (1 / 255, 249 / 255, 198 / 255)            # #01F9C6
 CARD = (235 / 255, 254 / 255, 250 / 255)            # light tint of the accent
@@ -57,11 +58,13 @@ def runs_of(s):
 
 
 def _pieces(text, bold=False):
-    """split text into chunks drawn with STIX or the fallback font (bold variants when bold=True)"""
+    """split text into chunks drawn with STIX, STIX greek or the fallback font (bold variants when bold=True)"""
     main, fb = (STIXB, FALLB) if bold else (STIX, FALL)
     res, cur, cf = [], "", None
     for ch in text:
-        f = main if (main.has_glyph(ord(ch)) or ch.isspace()) else fb
+        if main.has_glyph(ord(ch)) or ch.isspace(): f = main
+        elif GREEK.has_glyph(ord(ch)): f = GREEK
+        else: f = fb
         if cf is None or f is cf:
             cur += ch
         else:
@@ -80,8 +83,8 @@ class Canvas:
     def text(self, x, y, runs, size, color, bold=False):
         """runs: [(text, style)]; style n / sub ; returns end x"""
         for text, st in runs:
-            sz = size * (0.68 if st == "sub" else 1.0)
-            yy = y + (size * 0.20 if st == "sub" else 0)
+            sz = size * (0.68 if st in ("sub", "sup") else 1.0)
+            yy = y + (size * 0.20 if st == "sub" else (-size * 0.38 if st == "sup" else 0))
             for chunk, f in _pieces(text, bold):
                 szc = sz * (0.92 if f in (FALL, FALLB) else 1.0)
                 self.ops.append((color, (x, yy), chunk, f, szc))
@@ -91,7 +94,7 @@ class Canvas:
     def width(self, runs, size, bold=False):
         w = 0.0
         for text, st in runs:
-            sz = size * (0.68 if st == "sub" else 1.0)
+            sz = size * (0.68 if st in ("sub", "sup") else 1.0)
             for chunk, f in _pieces(text, bold):
                 w += f.text_length(chunk, fontsize=sz * (0.92 if f in (FALL, FALLB) else 1.0))
         return w

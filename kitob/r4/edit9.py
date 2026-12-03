@@ -26,7 +26,7 @@ t=left(S[99],300,500)
 p=W[99];blank(p)
 frame(p,t,74,444);head(p,t,74,1,"Tuzilishi va bog‘lar");minis(p,t,74,specs.OLD6)
 top=528;frame(p,t,top,172);head(p,t,top,2,"Tuzilishi va bog‘lar (davomi)");minis(p,t,top,[specs.n2h4,specs.s2cl2])
-q=W[100];q.draw_rect(R(30,521,565,790),color=None,fill=(1,1,1),width=0)
+q=W[100];blank(q);frame(q,t,74,444);head(q,t,74,3,"Tuzilishi va bog‘lar (davomi)");minis(q,t,74,[specs.nh4cl,specs.na2s2,specs.cac2,specs.etnh3cl,specs.na2s2o3,specs.k2c2o4])
 W.save("r4/e9.pdf");print(len(W))
 from PIL import Image
 ims=[]
