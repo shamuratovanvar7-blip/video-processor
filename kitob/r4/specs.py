@@ -36,7 +36,7 @@ def cac2(m):
     C1,C2=(112,62),(158,62); m.bond(C1,C2,n=3,sh=8,gap=2.8); m.text("C",*C1,12); m.text("C",*C2,12); m.text("2−",178,52,9)
     m.bond((56,62),(104,62),dash=True,sh=0,sh2=0,w=1.3)
     m.pill("ion bog'",78,32,"t");m.arrow((78,39),(78,57)); m.pill("C≡C qutbsiz",150,32,"t");m.arrow((140,39),(135,52))
-    m.tags([("ion: 1","b"),("qutbsiz: 1","t"),("σ = 1, π = 2","b")])
+    m.tags([("ion: 1","b"),("qutbsiz: 3","t"),("σ = 1, π = 2","b")])
 def etnh3cl(m):
     m.title("[C2H5NH3]Cl — etilammoniy xlorid")
     N=[("CH3",34),("CH2",80),("NH3",126)]
@@ -54,9 +54,9 @@ def na2s2o3(m):
     m.ion("Na⁺",30,40,10);m.ion("Na⁺",30,90,10)
     m.bond((40,42),(64,46),dash=True,sh=0,sh2=0,w=1.2);m.bond((40,89),(64,88),dash=True,sh=0,sh2=0,w=1.2)
     m.pill("ion bog' ×2",34,65,"t")
-    m.pill("S=O, S–O qutbli ×3",186,36,"y",left=False) if False else m.pill("qutbli ×3",192,52,"y");m.arrow((166,52),(154,48))
+    m.pill("S=O, S–O qutbli ×3",186,36,"y",left=False) if False else m.pill("qutbli ×4",192,52,"y");m.arrow((166,52),(154,48))
     m.pill("S=S qutbsiz",192,84,"t");m.arrow((166,84),(154,88))
-    m.tags([("ion: 2","b"),("qutbli: 3","y"),("qutbsiz: 1","t"),("σ = 4, π = 2","b")])
+    m.tags([("ion: 2","b"),("qutbli: 4","y"),("qutbsiz: 2","t"),("σ = 4, π = 2","b")])
 def k2c2o4(m):
     m.title("K2C2O4 — kaliy oksalat"); C1,C2=(98,56),(130,56)
     m.bond(C1,C2,sh=8); Ot=[(98,32),(130,32)]; Ob=[(80,80),(148,80)]
@@ -66,9 +66,9 @@ def k2c2o4(m):
     m.ion("K⁺",40,92,10);m.ion("K⁺",188,92,10)
     m.bond((50,90),(72,84),dash=True,sh=0,sh2=0,w=1.2);m.bond((156,84),(178,90),dash=True,sh=0,sh2=0,w=1.2)
     m.pill("C–C qutbsiz",114,98,"t");m.arrow((114,91),(114,63))
-    m.pill("qutbli ×4",186,40,"y");m.arrow((160,40),(139,36))
+    m.pill("qutbli ×6",186,40,"y");m.arrow((160,40),(139,36))
     m.pill("ion bog' ×2",44,52,"t");m.arrow((44,59),(44,82))
-    m.tags([("ion: 2","b"),("qutbli: 4","y"),("qutbsiz: 1","t"),("σ = 5, π = 2","b")])
+    m.tags([("ion: 2","b"),("qutbli: 6","y"),("qutbsiz: 1","t"),("σ = 5, π = 2","b")])
 ALL=[n2h4,s2cl2,nh4cl,na2s2,cac2,etnh3cl,na2s2o3,k2c2o4]
 if __name__=="__main__":
     d=fitz.open();p=d.new_page(width=595,height=842)
@@ -104,7 +104,7 @@ def c2h2(m):
     for t,p in (("C",C1),("C",C2),("H",H1),("H",H2)): m.text(t,p[0],p[1],12)
     m.pill("C≡C qutbsiz",114,34,"t");m.arrow((114,41),(114,54))
     m.pill("C–H qutbli ×2",114,94,"y");m.arrow((96,88),(70,70));m.arrow((132,88),(158,70))
-    m.tags([("qutbli: 2","y"),("qutbsiz: 1","t"),("σ = 3, π = 2","b")])
+    m.tags([("qutbli: 2","y"),("qutbsiz: 3","t"),("σ = 3, π = 2","b")])
 def na2o2(m):
     m.title("Na2O2 — natriy peroksid");O1,O2=(92,62),(136,62)
     m.bond(O1,O2,sh=9);m.text("O⁻",*O1,12);m.text("O⁻",*O2,12)
@@ -121,7 +121,7 @@ def nano3(m):
     m.pill("N=O qutbli",182,34,"y");m.arrow((156,34),(126,36))
     m.pill("N→O: D–A",190,62,"b");m.arrow((166,66),(158,76))
     m.pill("ion bog'",40,58,"t");m.arrow((46,65),(52,80))
-    m.tags([("ion: 1","b"),("kovalent: 3","y"),("σ = 3, π = 1","b")])
+    m.tags([("ion: 1","b"),("kovalent: 4","y"),("σ = 3, π = 1","b")])
 OLD6=[h2o2,ch4,c2h6,c2h2,na2o2,nano3]
 if __name__=="__main__":
     d=fitz.open();p=d.new_page(width=595,height=842)
