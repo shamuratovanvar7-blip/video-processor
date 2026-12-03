@@ -24,7 +24,16 @@ def place(kp,box,src,clip,cap=None,pad=4):
         cv.text(box.x0+(box.width-tw)/2,y+h+12,ru,10,NAVY);cv.flush()
     return sc
 # schemes
-print(place(317,R(60,511.5,550,776),0,L()))
+sc=place(317,R(60,511.5,550,776),0,L())
+p317=d[2];bw=490-8;sh=540*sc;y0=511.5+4+(262-8-sh)/2
+# move scheme up: redo with tighter box so molecule fits below
+p317.draw_rect(R(60,511.5,550,776),color=None,fill=(1,1,1))
+sc=bw/1418;x0=64;ys=548
+p317.show_pdf_page(R(x0,ys,x0+bw*1410/1418,ys+540*sc),H,0,clip=R(0,0,1410,540))
+mc=M[1];mw=136;mh=mw*mc.height/mc.width
+cx=545-mw/2-4;my=ys+433*sc-mh/2
+p317.show_pdf_page(R(cx-mw/2,my,cx+mw/2,my+mh),H,0,clip=mc)
+print("317",ys+540*sc,my+mh)
 print(place(318,R(53,119,527,270),1,L()))
 print(place(320,R(53,134,527,364),2,L()))
 print(place(323,R(68,378,542,564),4,L()))
