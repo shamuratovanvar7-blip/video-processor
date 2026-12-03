@@ -1,6 +1,8 @@
 import sys,warnings;warnings.filterwarnings("ignore")
 sys.path.insert(0,"/home/user/video-processor/kitob/tools")
 import fitz,reaction_style as rs
+import numpy as np
+YEL=(1,1,0.4)
 R=fitz.Rect;RED=(0.816,0.188,0.188);TEAL=0x0e877e
 d=fitz.open("Kimyo_4-qism_yakuniy_v14.pdf")
 for i in range(17,21):
@@ -15,14 +17,26 @@ for i in range(17,21):
                     if any(x["text"].strip() for x in cur): groups.append(cur)
                     cur=[]
             if any(x["text"].strip() for x in cur): groups.append(cur)
-    pm=p.get_pixmap(dpi=144);ops=[]
+    pm=p.get_pixmap(dpi=288);A=np.frombuffer(pm.samples,np.uint8).reshape(pm.h,pm.w,pm.n)[...,:3].astype(int);ops=[]
+    def ext(bb,bg):
+        bgv=np.array([int(v*255) for v in bg]);S=4
+        near=lambda x,y: np.abs(A[int(y*S),int(x*S)]-bgv).sum()<40
+        cy=(bb.y0+bb.y1)/2;x=bb.x0-0.8
+        while near(x-0.25,cy): x-=0.25
+        L=x;x=bb.x1+0.8
+        while near(x+0.25,cy): x+=0.25
+        Rr=x;cx=bb.x0-0.8;y=cy
+        while near(cx,y-0.25): y-=0.25
+        T=y;y=cy
+        while near(cx,y+0.25): y+=0.25
+        return R(L,T,Rr,y)
     for g in groups:
         g=[s for s in g if s["text"].strip()]
         bb=R(g[0]["bbox"])
         for s in g: bb|=R(s["bbox"])
-        px=pm.pixel(max(0,int((bb.x0-1.2)*2)),int((bb.y0+bb.y1)))
-        ops.append((bb,tuple(v/255 for v in px[:3]),g))
-    for bb,bg,g in ops: p.draw_rect(R(bb.x0-0.3,bb.y0+0.5,bb.x1+0.4,bb.y1-0.3),color=None,fill=bg)
+        px=pm.pixel(max(0,int((bb.x0-1.2)*4)),int((bb.y0+bb.y1)*2))
+        bg=tuple(v/255 for v in px[:3]);ops.append((bb,ext(bb,bg),g))
+    for bb,pr,g in ops: p.draw_rect(pr,color=None,fill=YEL,radius=min(0.45,2.6/max(1,pr.height)))
     cv=rs.Canvas(p)
     for bb,bg,g in ops:
         x=None
