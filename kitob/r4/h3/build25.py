@@ -27,7 +27,9 @@ p=d[2];W(p,R(54,200,557,782))
 dy=206.6-145.875
 p.show_pdf_page(R(55,144+dy,555,333+dy),S,8,clip=R(55,144,555,333))
 T=lambda r:R(r[0],r[1]+dy,r[2],r[3]+dy)
-for bx in (207.1,229.2,427.2,449.0): W(p,T((bx+1.3,269.6,bx+17.9,286.2)))
+for bx in (207.1,229.2,427.2,449.0):
+    W(p,T((bx+1.3,269.6,bx+17.9,286.2)))
+    _s=p.new_shape();_s.draw_rect(T((bx,268.3,bx+19.2,287.5)),radius=0.18);_s.finish(color=(0.165,0.235,0.43),width=1.44);_s.commit()
 NV=(0x1b/255,0x25/255,0x60/255)
 cv=rs.Canvas(p)
 tt="Berilliyning qo‘zg‘algan holati";tw=cv.width([(tt,'n')],12.5,False)
