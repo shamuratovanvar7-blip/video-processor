@@ -75,3 +75,56 @@ if __name__=="__main__":
     for i,f in enumerate(ALL):
         m=Mini(p,57+(i%2)*243,40+(i//2)*136);f(m);m.done()
     p.get_pixmap(dpi=110,clip=fitz.Rect(40,30,560,590)).save("/home/user/video-processor/kitob/r4/mt.png")
+BLU=(0.15,0.40,0.80)
+def h2o2(m):
+    m.title("H2O2 — vodorod peroksid");O1,O2=(92,56),(136,56);H1,H2=(66,84),(162,84)
+    m.bond(O1,O2,sh=8);m.bond(O1,H1);m.bond(O2,H2)
+    for t,p in (("O",O1),("O",O2),("H",H1),("H",H2)): m.text(t,p[0],p[1],12)
+    m.pill("O–O qutbsiz",114,34,"t");m.arrow((114,41),(114,50))
+    m.pill("O–H qutbli ×2",114,94,"y");m.arrow((98,88),(80,84));m.arrow((130,88),(148,84))
+    m.tags([("qutbli: 2","y"),("qutbsiz: 1","t"),("σ = 3","b")])
+def ch4(m):
+    m.title("CH4 — metan");C=(80,62);Hs=[(80,36),(50,62),(110,62),(80,88)]
+    for h in Hs: m.bond(h,C,sh=8);m.text("H",h[0],h[1],12)
+    m.text("C",C[0],C[1],12)
+    m.pill("C–H qutbli ×4",170,62,"y");m.arrow((136,56),(100,42));m.arrow((136,68),(100,84))
+    m.tags([("qutbli: 4","y"),("σ = 4","b")])
+def c2h6(m):
+    m.title("C2H6 — etan");C1,C2=(96,64),(134,64)
+    m.bond(C1,C2,sh=8)
+    Hs=[((96,44),C1),((96,86),C1),((134,44),C2),((134,86),C2),((66,64),C1),((164,64),C2)]
+    for h,c in Hs: m.bond(h,c,sh=8);m.text("H",h[0],h[1],12)
+    m.text("C",*C1,12);m.text("C",*C2,12)
+    m.pill("C–C qutbsiz",114,30,"t");m.arrow((114,37),(114,58))
+    m.pill("C–H qutbli ×6",190,98,"y");m.arrow((166,93),(142,86))
+    m.tags([("qutbli: 6","y"),("qutbsiz: 1","t"),("σ = 7","b")])
+def c2h2(m):
+    m.title("C2H2 — etin (asetilen)");C1,C2=(88,62),(140,62);H1,H2=(50,62),(178,62)
+    m.bond(C1,C2,n=3,sh=8,gap=2.8);m.bond(H1,C1,sh=8);m.bond(C2,H2,sh=8)
+    for t,p in (("C",C1),("C",C2),("H",H1),("H",H2)): m.text(t,p[0],p[1],12)
+    m.pill("C≡C qutbsiz",114,34,"t");m.arrow((114,41),(114,54))
+    m.pill("C–H qutbli ×2",114,94,"y");m.arrow((96,88),(70,70));m.arrow((132,88),(158,70))
+    m.tags([("qutbli: 2","y"),("qutbsiz: 1","t"),("σ = 3, π = 2","b")])
+def na2o2(m):
+    m.title("Na2O2 — natriy peroksid");O1,O2=(92,62),(136,62)
+    m.bond(O1,O2,sh=9);m.text("O⁻",*O1,12);m.text("O⁻",*O2,12)
+    m.ion("Na⁺",34,62,12);m.ion("Na⁺",194,62,12)
+    m.bond((46,62),(80,62),dash=True,sh=0,sh2=0,w=1.3);m.bond((148,62),(182,62),dash=True,sh=0,sh2=0,w=1.3)
+    m.pill("ion bog'",64,32,"t");m.arrow((64,39),(64,56));m.pill("ion bog'",164,32,"t");m.arrow((164,39),(164,56))
+    m.pill("O–O qutbsiz",114,96,"t");m.arrow((114,89),(114,70))
+    m.tags([("ion: 2","b"),("qutbsiz: 1","t"),("σ = 1","b")])
+def nano3(m):
+    m.title("NaNO3 — natriy nitrat");N=(118,62);O1,O2,O3=(118,36),(82,84),(154,84)
+    m.bond(N,O1,n=2,sh=8);m.bond(N,O2,sh=8);m.bond(N,O3,sh=8,sh2=9)
+    for t,p in (("N",N),("O",O1),("O⁻",O2),("O",O3)): m.text(t,p[0],p[1],12)
+    m.ion("Na⁺",40,92,11);m.bond((51,89),(68,86),dash=True,sh=0,sh2=0,w=1.3)
+    m.pill("N=O qutbli",182,34,"y");m.arrow((156,34),(126,36))
+    m.pill("N→O: D–A",190,62,"b");m.arrow((166,66),(158,76))
+    m.pill("ion bog'",40,58,"t");m.arrow((46,65),(52,80))
+    m.tags([("ion: 1","b"),("kovalent: 3","y"),("σ = 3, π = 1","b")])
+OLD6=[h2o2,ch4,c2h6,c2h2,na2o2,nano3]
+if __name__=="__main__":
+    d=fitz.open();p=d.new_page(width=595,height=842)
+    for i,f in enumerate(OLD6):
+        m=Mini(p,57+(i%2)*243,40+(i//2)*136);f(m);m.done()
+    p.get_pixmap(dpi=110,clip=fitz.Rect(40,30,560,460)).save("/home/user/video-processor/kitob/r4/mt.png")
