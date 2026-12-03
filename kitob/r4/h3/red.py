@@ -10,7 +10,7 @@ for i in range(17,22):
         for l in b.get("lines",[]):
             sp=l["spans"]
             for j,s in enumerate(sp[:-1]):
-                if s["text"].strip()=="s–sp" and sp[j+1]["text"].strip()=="2" and s["color"]!=0: hits.append((s,sp[j+1]))
+                if s["text"].strip()=="s–sp" and sp[j+1]["text"].strip() in ("2","3") and s["color"]!=0: hits.append((s,sp[j+1]))
     if not hits: continue
     pm=p.get_pixmap(dpi=144)
     for s,t in hits:
