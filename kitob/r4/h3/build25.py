@@ -27,9 +27,18 @@ p=d[2];W(p,R(54,200,557,782))
 dy=206.6-145.875
 p.show_pdf_page(R(55,144+dy,555,333+dy),S,8,clip=R(55,144,555,333))
 T=lambda r:R(r[0],r[1]+dy,r[2],r[3]+dy)
-for bx in (207.1,229.2,427.2,449.0):
-    W(p,T((bx+1.3,269.6,bx+17.9,286.2)))
-    _s=p.new_shape();_s.draw_rect(T((bx,268.3,bx+19.2,287.5)),radius=0.18);_s.finish(color=(0.165,0.235,0.43),width=1.44);_s.commit()
+W(p,T((172,265.5,275,290.5)));W(p,T((370,265.5,473,290.5)))
+_s=p.new_shape()
+def _ea(x,y0,y1,up):
+    P=fitz.Point
+    if up: _s.draw_line(P(x,y1),P(x,y0));_s.draw_polyline([P(x-2.7,y0+3.2),P(x,y0),P(x+2.7,y0+3.2)])
+    else: _s.draw_line(P(x,y0),P(x,y1));_s.draw_polyline([P(x-2.7,y1-3.2),P(x,y1),P(x+2.7,y1-3.2)])
+    _s.finish(color=(0.24,0.47,0.82) if up else (0.85,0.25,0.27),width=1.15,closePath=False)
+for bx,c in ((177.1,"ud"),(207.1,""),(229.2,""),(251.0,""),(375.1,"u"),(405.1,"u"),(427.2,""),(449.0,"")):
+    r=T((bx,268.3,bx+19.2,287.5));_s.draw_rect(r,radius=0.18);_s.finish(color=(0.165,0.235,0.43),width=1.44,fill=(1,1,1))
+    if c=="ud": _ea(r.x0+19.2*0.32,r.y0+3.3,r.y1-3.3,True);_ea(r.x0+19.2*0.68,r.y0+3.3,r.y1-3.3,False)
+    elif c=="u": _ea(r.x0+9.6,r.y0+3.3,r.y1-3.3,True)
+_s.commit()
 NV=(0x1b/255,0x25/255,0x60/255)
 cv=rs.Canvas(p)
 tt="Berilliyning qo‘zg‘algan holati";tw=cv.width([(tt,'n')],12.5,False)
