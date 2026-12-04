@@ -37,8 +37,8 @@ lpara(p,322.3,201.75,400,t,10.99)
 n=rep(d[B(407)],"250 ml suvda eritildi.","eritildi, V = 250 ml.");print('407',n)
 # ---- 6: 393
 p=d[B(393)]
-swap(p,(367.7,705.9,433.2,719.6),"foizi (394-bet)",716.2)
-swap(p,(463.6,705.9,529.0,719.6),"foizi (395-bet)",716.2)
+swap(p,(367.7,705.9,433.2,719.6),"foizi (406-bet)",716.2)
+swap(p,(463.6,705.9,529.0,719.6),"foizi (407-bet)",716.2)
 # ---- 7: 414
 p=d[B(414)]
 for b in p.get_text('rawdict')['blocks']:
