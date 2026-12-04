@@ -230,5 +230,6 @@ def renum(p,old,new,yr=(0,900)):
                     lpara(p,cx-lwidth(str(new),10.99,0)/2,cy+3,50,str(new),10.99,color=(1,1,1),sp=0)
                     return
     print('renum miss',p.number,old)
-print('477sub',rep(B(477),"omillar, birgalikdagi gidroliz","omillar",centered=True,yr=(250,320)));renum(B(477),3,5,(700,780));renum(B(477),2,4,(540,600))
+print('477sub',rep(B(477),"omillar, birgalikdagi gidroliz","omillar",centered=True,yr=(250,320)));renum(B(477),3,2,(700,780));renum(B(477),2,1,(540,600))
+renum(B(479),3,5,(255,275));renum(B(479),2,4,(78,98));renum(B(478),1,3,(576,600))
 d.save('p1.pdf',garbage=3,deflate=True)
