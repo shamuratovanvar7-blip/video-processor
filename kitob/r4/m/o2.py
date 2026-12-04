@@ -54,4 +54,11 @@ sh=p.new_shape();sh.draw_circle(P(92,348),10.5);sh.finish(color=None,fill=(0.709
 sh=p.new_shape();sh.draw_circle(P(92,348),10.65);sh.finish(color=None,fill=(0.5,0,0.125));sh.commit()
 lpara(p,92-lwidth("3",10.99,0)/2,350.2,50,"3",10.99,color=(1,1,1),sp=0)
 lpara(p,111.4,351.0,500,t,12.5,color=(0,0,0))
+# ---- 23.7 heading -> Algebraik usul
+p=B(511)
+p.add_redact_annot(R(50,168,505,245),fill=False);p.apply_redactions(images=0,graphics=0)
+sh=p.new_shape();sh.draw_rect(R(27,168,527,249));sh.finish(color=None,fill=(1,1,1));sh.commit()
+t="23.7-§ Algebraik usul";w=lwidth(t,30,2.55);cx=276.6
+sh=p.new_shape();sh.draw_rect(R(cx-w/2-22,170.25,cx+w/2+22,213.75),radius=16/43.5);sh.finish(color=None,fill=(0.7098,0.9176,0.902));sh.commit()
+lpara(p,cx-w/2,199.5,600,t,30,color=(0,0,0),sp=2.55)
 d.save('o2.pdf',garbage=3,deflate=True)
