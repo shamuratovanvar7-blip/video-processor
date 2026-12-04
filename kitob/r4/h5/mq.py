@@ -30,7 +30,7 @@ def steps(p,x,y,w,items,size=10.2,lead=13.4):
         y=para(p,x+20,y,w-20,s,size,lead=lead)+3
     return y
 # ======================= PAGE 383
-p=newpage();y=heading(p,66,"Muvozanat: qo‘shimcha",sub="Masalalar, sanoat va test",size=24)
+p=newpage();y=heading(p,66,"15.7-§ Muvozanat masalalari",sub="Q va K, ulush va unum, sanoat, test",size=24)
 # ---- card 1: Q va K
 y0=y;y=card_head(p,y0,1,"Reaksiya qaysi tomonga boradi? (Q va K)")
 y=para(p,X0+12,y+4,X1-X0-24,"{p:**Reaksiya nisbati (Q)**} K bilan bir xil yoziladi, lekin unga {p:hozirgi (ixtiyoriy)} konsentratsiyalar qo‘yiladi. Q ni K bilan solishtirib, reaksiya qaysi tomonga borishini oldindan aytish mumkin.",10.3,lead=13.4)
