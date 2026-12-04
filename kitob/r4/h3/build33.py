@@ -21,6 +21,16 @@ LOB={0:[(180,127),(0,127)],1:[(90,113),(-30,113),(-150,113)],3:[(133,79),(90,113
      4:[(45,73),(-135,73),(90,113),(174,101),(-6,101),(-90,113)]}
 ICX={0:[354.7,493.5],1:[285.3,424.1,562.8],2:[216.0,354.7,493.5,632.2],3:[146.6,285.3,424.1,562.8,701.6],4:[71.6,210.3,349.1,487.8,626.6,765.3]}
 CAP={2:646.95,5:307.09,13:307.09,14:642.49}
+# --- sp page: bigger top row, no BeH2
+RG=fitz.open("r4/h3/rangli.pdf");p=d[2];s0=476/(1344.7-38);K=1.35;top=401.825
+p.draw_rect(R(54,top-4,557,782),color=None,fill=(1,1,1))
+hT=290*s0*K;hB=400*s0;bot=top+7+hT+hB+7
+sh=p.new_shape();sh.draw_rect(R(57.4,top,552.4,bot),radius=0.02);sh.finish(color=(0,.8,1),width=.75,dashes="[2.25 1.8] 0",fill=(1,1,1));sh.commit()
+cxp=67+(715-38)*s0;wT=490*s0*K
+p.show_pdf_page(R(cxp-wT/2,top+7,cxp+wT/2,top+7+hT),RG,0,clip=R(470,122,960,412))
+p.show_pdf_page(R(67,top+7+hT,543,top+7+hT+hB),RG,0,clip=R(38,412,1344.7,812))
+fy2=top+7+hT-292*s0;CAP[2]+=fy2-408.825;PAGES[2]=(67,fy2,1344.7,0)
+print("sp card bottom",bot)
 for idx,(bx0,fy,x1,ri) in PAGES.items():
     p=d[idx];s=476/(x1-38);T=lambda X,Y:P(bx0+(X-38)*s,fy+(Y-120)*s)
     # hybrid icons
@@ -30,7 +40,7 @@ for idx,(bx0,fy,x1,ri) in PAGES.items():
         lobe(sh,c,270,36.5*s,23.9*s);lobe(sh,c,90,112.3*s,75.8*s);sh.commit()
     if ri==2: continue
     # geometry
-    c=T(1170,660);a=T(985,500);b=T(x1,0)
+    c=T(1170,660);a=T(985,506);b=T(x1,0)
     p.draw_rect(R(a.x,a.y,b.x,CAP[idx]-0.8),color=None,fill=(1,1,1))
     Lm=max(L for _,L in LOB[ri])*s*0.95;Wd=Lm*0.675
     H=Lm+16
