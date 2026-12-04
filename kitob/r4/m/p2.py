@@ -15,7 +15,12 @@ def frame_hf(p,tpl,bk):
     p.show_pdf_page(R(0,782,W,H),SRC,tpl-436,clip=R(0,782,W,H))
     number(p,bk)
 # ---- reflow 18.5-18.6 (old 443-445) ----
-BL=[(443,273,317,'R',1),(443,327,475,'F',0),(443,485,780,'F',0),
+BL=[(438,74,175,'F',0),(438,389,433,'R',1),(438,443,620.5,'F',0),
+(438,630,693.5,'F',0),(438,178.2,372,'C',0),(438,693.5,780,'C',0),
+(439,74,537,'C',0),(439,554,780,'F',0),
+(440,74,279,'F',0),(440,292.5,515.5,'F',0),(440,528.5,780,'F',0),
+(441,74,250.5,'F',0),(441,260,434.5,'F',0),(441,444.5,648,'F',0),(441,657.5,780,'F',0),
+(443,273,317,'R',1),(443,327,475,'F',0),(443,485,780,'F',0),
 (444,75,376,'F',0),(444,392,436,'R',1),(444,452,780,'F',0),
 (445,75,255,'F',0),(445,264,462,'F',0),(445,478,661,'F',0)]
 PAD=8;GAP=10;TOP=75;BOT=780
@@ -42,7 +47,7 @@ for pn,y0,y1,k,kn in BL:
             run=0
     ct=inner.y0+f/2;cb=inner.y0+(l+1)/2
     top=max(inner.y0,ct-PAD+0.75);bot=min(inner.y1,cb+PAD-0.75)
-    blocks.append(dict(pn=pn,clip=R(inner.x0,top,inner.x1,bot),h=bot-top+2.4,k=k,kn=kn,bands=[232.15] if (pn,y0)==(444,75) else [b for b in bands if b-top>80 and bot-b>60]))
+    blocks.append(dict(pn=pn,clip=R(inner.x0,top,inner.x1,bot),h=bot-top+2.4,k=k,kn=kn,bands=[] if (pn,y0)==(438,178.2) else [232.15] if (pn,y0)==(444,75) else [b for b in bands if b-top>80 and bot-b>60]))
 pages=[[]];y=TOP;i=0
 while i<len(blocks):
     b=blocks[i];need=b['h']
@@ -59,10 +64,10 @@ while i<len(blocks):
         pages.append([]);y=TOP;gap=0
     pages[-1].append((b,gap));y+=gap+b['h'];i+=1
 for n,pg in enumerate(pages):
-    used=sum(b['h']+g for b,g in pg);print(442+n,[(b['pn'],b['k'],round(b['h'])) for b,g in pg],'free',round(BOT-TOP-used))
-out=fitz.open();out.insert_pdf(SRC,from_page=0,to_page=441-436)
+    used=sum(b['h']+g for b,g in pg);print(438+n,[(b['pn'],b['k'],round(b['h'])) for b,g in pg],'free',round(BOT-TOP-used))
+out=fitz.open();out.insert_pdf(SRC,from_page=0,to_page=437-436)
 for n,pg in enumerate(pages):
-    bk=442+n
+    bk=438+n
     p=out.new_page(width=W,height=H);frame_hf(p,437 if odd(bk) else 438,bk)
     used=sum(b['h']+g for b,g in pg);slack=BOT-TOP-used
     ng=sum(1 for b,g in pg if g==GAP);last=n==len(pages)-1
@@ -93,7 +98,7 @@ def copy_page(o,m,ch):
         frame_hf(p,TPL[ch][0] if odd(m) else TPL[ch][1],m)
         dx=xr(m)[0]-xr(o)[0]
         p.show_pdf_page(R(dx,66,W+dx,782),SRC,o-436,clip=R(0,66,W,782))
-m=442+len(pages)
+m=438+len(pages)
 for o in range(446,452): copy_page(o,m,19);m+=1
 DROP={(452,2),(452,3),(458,1)}
 RB=[]
@@ -119,6 +124,7 @@ for n,pg in enumerate(rp):
         p.show_pdf_page(R(dx,y,W+dx,y+c.height),SRC,b['pn']-436,clip=c);y+=c.height+GAP+extra
     m+=1
 for o in range(459,480):
+    if o==465: continue
     copy_page(o,m,20 if o<471 else 21);m+=1
 print('pages',len(out),'last',435+len(out))
 out.save('p2.pdf',garbage=3,deflate=True)
