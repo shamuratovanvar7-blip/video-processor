@@ -52,6 +52,7 @@ def _fnt(ch,bold):
     if ch in '↑↓←→' : return ARW
     for c,f in rs._pieces(ch,bold): return f
 DONE={}
+REDACT=[False]
 def rep(p,old,new,centered=False,yr=None,minvis=0.05,pad=0.5):
     """replace word old->new in visible lines of page p (char level). returns count"""
     Z=2;pix=p.get_pixmap(matrix=fitz.Matrix(Z,Z))
@@ -110,6 +111,10 @@ def rep(p,old,new,centered=False,yr=None,minvis=0.05,pad=0.5):
         for c in ch[st:]: bb.include_rect(c['bb'])
         if sz<14: cov=R(bb.x0-pad,bb.y0-0.6,bb.x1+pad,bb.y1+0.2)
         else: cov=R(bb.x0-pad,bb.y0+sz*0.08,bb.x1+pad,bb.y1-sz*0.05)
+        if REDACT[0]:
+            yb=ch[k]['y']
+            p.add_redact_annot(R(bb.x0+0.3,yb-sz*0.45,bb.x1+0.5,yb-sz*0.2),fill=False)
+            p.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE,graphics=fitz.PDF_REDACT_LINE_ART_NONE)
         p.draw_rect(cov,color=None,fill=bg(pix,cov))
         for c in newl[st:]:
             if not c['c'].strip(): continue

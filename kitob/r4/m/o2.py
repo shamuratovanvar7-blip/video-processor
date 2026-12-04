@@ -2,6 +2,7 @@ import sys;sys.path.insert(0,'/home/user/video-processor/kitob/r4/m');sys.path.i
 from mlib import *
 from lsp import lpara,lwidth
 d=fitz.open('o1.pdf')
+import mlib;mlib.REDACT[0]=True
 def B(n): return d[n-477]
 NAV=(0x14/255,0x20/255,0x6a/255)
 # ---- straight apostrophes -> ‘
@@ -10,9 +11,16 @@ for n,o,nw in [(477,"bog' deb","bog‘ deb"),(479,"bog' va","bog‘ va"),(479,"a
   (490,"yo'qotadi","yo‘qotadi"),(492,"ko'rinishida","ko‘rinishida"),(494,"o'tishlar","o‘tishlar"),(512,"cho'kma","cho‘kma")]:
     k=rep(B(n),o,nw,centered=n in (484,485,494) and False);print(n,o,k)
 # ---- terms
-print(rep(B(477),'"tegishli"',"“tegishli”"))
+print('teg',rep(B(477),'"tegishli"',"“tegishli”")+rep(B(477),'" tegishli"',"“tegishli”"))
+print('pill',rep(B(479),"bog'","bog‘",centered=True,yr=(420,440)))
 print(rep(B(491),"elektromanfiy","elektrmanfiy"))
-print(rep(B(497),"OQ da","OQR da",centered=True))
+p=B(497);FB=(0.8118,0.8941,0.9686)
+p.add_redact_annot(R(139,567,386,573),fill=False);p.apply_redactions(images=0,graphics=0)
+p.draw_rect(R(134,561.5,391,581.7),color=None,fill=FB)
+o="OQ da ishtirok etgan mol soni";sp=0
+for _ in range(30): sp+=(243.4-lwidth(o,16,sp))/max(len(o)-1,1)
+t="OQR da ishtirok etgan mol soni";w=lwidth(t,16,sp)
+lpara(p,262.4-w/2,576.8,600,t,16,color=(0x1b/255,0x25/255,0x60/255),sp=sp)
 print(rep(B(494),"(OD)","(O.D.)",centered=True))
 print(rep(B(494),"OD oshdi","O.D. oshdi",centered=True))
 print(rep(B(494),"OD pasaydi","O.D. pasaydi",centered=True))
@@ -40,6 +48,7 @@ print(rep(B(495),"redoksda","OQR da"))
 print(rep(B(495),"(redoks emas)","(OQR emas)"))
 print(rep(B(497),"redoksda","OQR da"))
 p=B(488);t="Oksidlanish-qaytarilish reaksiyalarining ahamiyati";w=lwidth(t,12.5)
+p.add_redact_annot(R(111.8,343,330,347),fill=False);p.apply_redactions(images=0,graphics=0)
 box(p,R(93.5,338.25,119.4+w,357.75),(1,1,0.4),rad=0.5)
 sh=p.new_shape();sh.draw_circle(P(92,348),10.5);sh.finish(color=None,fill=(0.7098,0.9176,0.902));sh.commit()
 sh=p.new_shape();sh.draw_circle(P(92,348),10.65);sh.finish(color=None,fill=(0.5,0,0.125));sh.commit()
