@@ -29,4 +29,20 @@ def ctr(cx,y,s,size=10.99):
 ctr(184.25,381.0,"$K3$[$Cr(OH)6$]",10.2)
 ctr(131.2,398.2,"kulrang-yashil");ctr(131.2,411.0,"cho‘kma")
 ctr(184.25,398.2,"yashil");ctr(184.25,411.0,"eritma")
+
+# ---- "redoks" -> OQR / oksidlanish-qaytarilish
+from q_lib import box
+print(rep(B(487),"(redoks)","(OQR)"))
+print(rep(B(487),"Redoks emas","OQR emas",centered=True))
+print(rep(B(488),"ham redoks","ham OQR",centered=True))
+print(rep(B(488),"jarayon","jarayoni",centered=True,yr=(465,475)))
+print(rep(B(495),"redoksda","OQR da"))
+print(rep(B(495),"(redoks emas)","(OQR emas)"))
+print(rep(B(497),"redoksda","OQR da"))
+p=B(488);t="Oksidlanish-qaytarilish reaksiyalarining ahamiyati";w=lwidth(t,12.5)
+box(p,R(93.5,338.25,119.4+w,357.75),(1,1,0.4),rad=0.5)
+sh=p.new_shape();sh.draw_circle(P(92,348),10.5);sh.finish(color=None,fill=(0.7098,0.9176,0.902));sh.commit()
+sh=p.new_shape();sh.draw_circle(P(92,348),10.65);sh.finish(color=None,fill=(0.5,0,0.125));sh.commit()
+lpara(p,92-lwidth("3",10.99,0)/2,350.2,50,"3",10.99,color=(1,1,1),sp=0)
+lpara(p,111.4,351.0,500,t,12.5,color=(0,0,0))
 d.save('o2.pdf',garbage=3,deflate=True)
