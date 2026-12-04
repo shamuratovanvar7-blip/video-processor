@@ -89,26 +89,24 @@ y+=287
 # comparison table
 y+=2
 box(p,R(58,y,537,y+30),LY,(0.95,0.8,0.2),rad=0.2,width=0.8)
-para(p,66,y+12.5,465,"**Eslab qoling:** qaytar reaksiya {p:yopiq idishda} muvozanatga keladi. Agar mahsulot (gaz, cho‘kma) sistemadan chiqib ketsa, teskari reaksiya bo‘lmaydi va reaksiya oxirigacha boradi.",9.6,lead=11.8)
+para(p,66,y+12.5,465,"**Eslab qoling:** tenglamada {p:→} — qaytmas, {p:⇄} — qaytar reaksiya. Qaytar reaksiya {p:yopiq idishda} oxirigacha bormaydi, balki {p:muvozanat} holatiga keladi.",9.6,lead=11.8)
 y+=37
 card_frame(p,y0,y)
 # ================= card 2
-y0=y+10;yy=card_head(p,y0,2,"Tezlik va muvozanat")
-para(p,62,yy+6,255,"Boshida faqat reagentlar bor: {p:v_{1} eng katta}, v_{2} = 0.",10.3,lead=13,bullet=True)
-para(p,62,yy+36,255,"Mahsulot to‘planadi: {p:v_{2} ortadi}, v_{1} esa kamayadi.",10.3,lead=13,bullet=True)
-para(p,62,yy+66,255,"{p:v_{1} = v_{2}} bo‘lganda — {p:kimyoviy muvozanat}: reaksiya to‘xtamaydi (dinamik), konsentratsiyalar o‘zgarmaydi.",10.3,lead=13,bullet=True)
-gx0,gy0,gx1,gy1=345,yy-6,525,yy+84
-axes(p,gx0,gy0,gx1,gy1,"t","v")
-tm=gx0+105;lv=gy0+44
-pts1=[(gx0+2+i*(tm-gx0-2)/30,lv-(lv-gy0-4)*(1-i/30)**2) for i in range(31)]
-pts2=[(gx0+2+i*(tm-gx0-2)/30,lv+(gy1-1-lv)*(1-i/30)**2) for i in range(31)]
-poly(p,pts1,ORG,2);poly(p,pts2,PUR,2)
-line(p,(tm,lv),(gx1,lv),TEAL,2.4)
-line(p,(tm,gy0),(tm,gy1),GRAY,0.7,"[2 2] 0")
-para(p,gx0+16,gy0+10,100,"v_{1}",9.5,color=ORG);para(p,gx0+16,gy1-6,100,"v_{2}",9.5,color=PUR)
-para(p,tm+6,lv-5,100,"v_{1} = v_{2}",9,color=TEAL)
-para(p,tm+4,gy0+8,100,"muvozanat",8.5,color=GRAY)
-y=gy1+18
+y0=y+10;yy=card_head(p,y0,2,"Qaytar reaksiyani oxirigacha olib borish mumkinmi?")
+para(p,62,yy+2,470,"Ha — mahsulotlardan birini sistemadan {p:chiqarib turilsa}, teskari reaksiya bo‘lmaydi va qaytar reaksiya amalda {p:oxirigacha} boradi.",10.3,lead=13)
+yy+=22;bw=(537-58-2*8)/3
+items=[("Gaz chiqib ketadi","$CaCO3$ ⇄ CaO + $CO2$↑","ochiq idishda qizdirilsa, $CO2$ uchib ketadi — ohak to‘liq parchalanadi",ORG),
+ ("Cho‘kma tushadi","$Ba^{2+}$ + $SO4^{2−}$ → $BaSO4$↓","ionlar cho‘kmaga o‘tib eritmadan chiqadi",PUR),
+ ("Mahsulot ajratib olinadi","$N2$ + 3$H2$ ⇄ 2$NH3$","zavodda $NH3$ sovitib suyultiriladi va doim chiqarib turiladi",TEAL)]
+for k,(t,eq,ex,c) in enumerate(items):
+    x=58+k*(bw+8)
+    dashed(p,R(x,yy,x+bw,yy+84),c,0.12,(1,1,1))
+    box(p,R(x+6,yy+6,x+bw-6,yy+22),c,rad=0.5)
+    para(p,x+bw/2-tw(t,10,True)/2,yy+17.6,200,t,10,color=(1,1,1),bold=True)
+    para(p,x+bw/2-tw(eq,10.3)/2,yy+38,200,eq,10.3,color=NAVY)
+    para(p,x+8,yy+54,bw-16,ex,9.2,lead=11.4,align='c')
+y=yy+91
 card_frame(p,y0,y)
 print('bottom',y)
 d.save('s4.pdf',garbage=4,deflate=True)
