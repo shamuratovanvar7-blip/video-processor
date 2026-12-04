@@ -1,7 +1,7 @@
 import sys;sys.path.insert(0,'/home/user/video-processor/kitob/r4/m');sys.path.insert(0,'/home/user/video-processor/kitob/r4/h5')
 from mlib import *
 from q_lib import YEL,BLK
-SRC=fitz.open('../../Kimyo_5-qism_yakuniy_v7.pdf');BK0=421
+SRC=fitz.open(sys.argv[2] if len(sys.argv)>2 else '../../Kimyo_5-qism_yakuniy_v7.pdf');BK0=421
 W,H=SRC[0].rect.width,SRC[0].rect.height
 odd=lambda n:n%2==1
 def number(p,bk):

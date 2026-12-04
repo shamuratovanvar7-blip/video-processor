@@ -62,3 +62,7 @@ CuCl₂ va AuCl₃ tenglamalari muvozanatlangan; “1 F (farad)” → “farade
 
 ## To‘g‘ri chiqqanlar
 Barcha suyuqlanma va eritma tenglamalari (CuCl₂, NaCl, K₂CO₃, NaOH, KOH, Na₂SO₄, Al₂O₃, NaBr, NaI, MnSO₄, MnCl₂, AgNO₃, CuSO₄, Cu(NO₃)₂, HgCl₂, AuCl₃) muvozanatli. Faradey hisoblari to‘g‘ri: E(Cu) = 32, E(Ag) = 108, 160·96500/(80·5) = 38600 s ≈ 10 soat 43 daqiqa. 513, 517, 518, 521–530-betlardagi rasmlarda qutblar to‘g‘ri.
+
+## v2 da tuzatilganlar
+№1–2 (5 ta rasmda qutblar: «−» katodga, «+» anodga; simlar rangi moslandi), №3 (24.8-§: AgNO₃ → Hg(NO₃)₂, Hg²⁺ + 2ē → Hg), №4, №5, №6, №8 (H₂O → H₂↑ + ½O₂↑), №10, №11, №12 (CaCl₂, KBr, NaOH, BaO, LiCl), №13, №14, №15, №16, №18, №20 (Kl/mol — Faradey doimiysi), №22, №25, №26, №28, №29, №31, №33, №34.
+Ataylab qoldirilganlar: №7 (FeCl₃ — ekvivalent hisobi uchun shartli misol), №9 (matnda «haqiqiy natija sharoitga bog‘liq» izohi bor), №17 (Cl₂⁰ — Na⁰ kabi oksidlanish darajasi belgisi, xato emas), №19 (F⁻ istisnosi pastdagi «Diqqat» izohida tushuntirilgan), №21, №23, №24, №27, №30, №32, №35, №36 va D-bo‘limdagi maket kamchiliklari.
