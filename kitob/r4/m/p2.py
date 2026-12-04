@@ -82,18 +82,43 @@ for n,pg in enumerate(pages):
             frames.append((fy0,y+b['h']+fe))
             p.show_pdf_page(dst,SRC,b['pn']-436,clip=c);y+=b['h']+fe
     for fy0,fy1 in frames: dashed(p,R(x0,fy0,x1,fy1),rad=0.04)
-# ---- chapters XIX-XXI renumbered ----
-nxt=442+len(pages);shift=nxt-446
+# ---- chapters XIX-XXI renumbered (XIX 452-458 reflowed, particles + gas summary removed) ----
+from seg import segs
 TPL={19:(447,448),20:(461,460),21:(473,472)}
-for o in range(446,480):
-    ch=19 if o<459 else (20 if o<471 else 21)
-    m=o+shift;p=out.new_page(width=W,height=H)
+def copy_page(o,m,ch):
+    p=out.new_page(width=W,height=H)
     if odd(m)==odd(o):
         p.show_pdf_page(p.rect,SRC,o-436);number(p,m) if m!=o else None
     else:
-        tpl=TPL[ch][0] if odd(m) else TPL[ch][1]
-        frame_hf(p,tpl,m)
+        frame_hf(p,TPL[ch][0] if odd(m) else TPL[ch][1],m)
         dx=xr(m)[0]-xr(o)[0]
         p.show_pdf_page(R(dx,66,W+dx,782),SRC,o-436,clip=R(0,66,W,782))
+m=442+len(pages)
+for o in range(446,452): copy_page(o,m,19);m+=1
+DROP={(452,2),(452,3),(458,1)}
+RB=[]
+for o in [452,454,455,456,457,458]:
+    for k,(a,b) in enumerate(segs(SRC[o-436])):
+        if (o,k) in DROP: continue
+        RB.append(dict(pn=o,y0=a-0.5,y1=b+0.5,kn=(o,k) in {(454,0),(457,0)}))
+rp=[[]];y=TOP
+for i,b in enumerate(RB):
+    h=b['y1']-b['y0'];need=h+(GAP+RB[i+1]['y1']-RB[i+1]['y0'] if b['kn'] else 0)
+    gap=GAP if rp[-1] else 0
+    if y+gap+need>BOT+1 and rp[-1]: rp.append([]);y=TOP;gap=0
+    rp[-1].append(b);y+=gap+h
+for n,pg in enumerate(rp):
+    p=out.new_page(width=W,height=H);frame_hf(p,TPL[19][0] if odd(m) else TPL[19][1],m)
+    used=sum(b['y1']-b['y0'] for b in pg)+GAP*(len(pg)-1);slack=BOT-TOP-used
+    last=n==len(rp)-1
+    extra=min(slack/(len(pg)-1),30) if len(pg)>1 and not last else 0
+    print('XIX',m,[(b['pn'],round(b['y1']-b['y0'])) for b in pg],'free',round(slack))
+    y=TOP
+    for b in pg:
+        dx=xr(m)[0]-xr(b['pn'])[0];c=R(0,b['y0'],W,b['y1'])
+        p.show_pdf_page(R(dx,y,W+dx,y+c.height),SRC,b['pn']-436,clip=c);y+=c.height+GAP+extra
+    m+=1
+for o in range(459,480):
+    copy_page(o,m,20 if o<471 else 21);m+=1
 print('pages',len(out),'last',435+len(out))
 out.save('p2.pdf',garbage=3,deflate=True)
