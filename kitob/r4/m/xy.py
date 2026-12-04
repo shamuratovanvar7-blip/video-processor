@@ -16,7 +16,7 @@ def tri(x,y):
 def ctr(y,s,size=12,col=NAVY,sp=0.75):
     lpara(p,(X0+X1)/2-lwidth(s,size,sp)/2,y,700,s,size,color=col,sp=sp)
 y0=75
-head(y0,2,"Algebraik usul: oksidlovchi — x, qaytaruvchi — y")
+head(y0,1,"Algebraik usul: oksidlovchi — x, qaytaruvchi — y")
 y=y0+46;tri(X0+12,y-1)
 y=lpara(p,X0+24,y,X1-X0-34,"Oksidlovchi ($KMnO4$) oldiga {p:x}, qaytaruvchi ($HCl$) oldiga {p:y} koeffitsient qo‘yamiz. Qolgan moddalarning koeffitsientlari atomlar balansidan x va y orqali topiladi:",10.99,lead=14.2,color=BLK,sp=0.23)
 by=y-4;box(p,R(X0+12,by,X1-12,by+26),(1,1,1),PUR,rad=0.35,width=0.9)
