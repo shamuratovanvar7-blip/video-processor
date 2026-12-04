@@ -21,7 +21,7 @@ def copy_page(o,m):
     p.show_pdf_page(R(dx,66,W+dx,782),SRC,o-B0,clip=R(0,66,W,782))
 out=fitz.open()
 for o in range(477,488): copy_page(o,o)
-DROP={(488,2),(488,3),(489,0),(489,1),(490,0),(490,1),(496,2),(496,3),(497,0),(497,1)}
+DROP={(488,1),(488,2),(488,3),(489,0),(489,1),(490,0),(490,1),(496,2),(496,3),(497,0),(497,1)}
 PAD=8;GAP=10;TOP=75;BOT=780
 def src(pn): return (SRC,pn-B0)
 def so(pn): d_,i_=src(pn);return d_[i_]
@@ -56,7 +56,7 @@ def flow(BL,bk0,tpl,special={}):
     while i<len(blocks):
         b=blocks[i];need=b['h']
         if b['kn'] and i+1<len(blocks): need+=GAP+(min(blocks[i+1]['h'],130) if blocks[i+1].get('bands') else blocks[i+1]['h'])
-        gap=0 if not pages[-1] else (4 if b['k']=='C' else GAP)
+        gap=0 if not pages[-1] else (4 if b['k']=='C' else (3 if b['k']=='R' and pages[-1][-1][0]['k']=='R' and b['pn']>=498 and pages[-1][-1][0]['pn']>=498 else GAP))
         if y+gap+need>BOT and pages[-1]:
             room=BOT-y-gap
             sp=[v for v in b.get('bands',[]) if (v-b['clip'].y0)+8.4<=room]
@@ -72,14 +72,14 @@ def flow(BL,bk0,tpl,special={}):
         used=sum(b['h']+g for b,g in pg);slack=BOT-TOP-used
         print(bk,[(b['pn'],b['k'],round(b['h'])) for b,g in pg],'free',round(slack))
         p=out.new_page(width=W,height=H);hf(p,bk)
-        ng=sum(1 for b,g in pg if g==GAP);last=n==len(pages)-1
+        ng=sum(1 for b,g in pg if g in (GAP,3));last=n==len(pages)-1
         extra=min(slack/ng,30) if ng and not last else 0
         nf=sum(1 for b,g in pg if b['k']!='R')
         fe=0 if last or not nf else min((slack-extra*ng)/nf,70)
         if any(b['k']=='C' and g==4 for b,g in pg): fe=0;extra=min(slack/ng,45) if ng and not last else 0
         y=TOP;x0,x1=xr(bk);frames=[]
         for b,g in pg:
-            y+=g+(extra if g==GAP else 0)
+            y+=g+(extra if g in (GAP,3) else 0)
             dx=x0-sxr(b['pn'])[0]
             if b['k']=='R':
                 c=b['clip'];p.show_pdf_page(R(c.x0+dx,y,c.x1+dx,y+c.height),*src(b['pn']),clip=c);y+=c.height
@@ -103,5 +103,13 @@ for o in range(488,504):
 print(BL)
 m=488+flow(BL,488,TPL,{(489,568.5):[731.5],(491,76.5):[160,193],(491,281.5):[379,420,444,468],(491,555.0):[655,691,716],(492,130.5):[223,244,269,293,317,341,366],(492,451.0):[550,575,599,624,662,701],(493,76.5):[174,199,237,276,300,324,349,387],(493,469.5):[563,585,609,633,658,682,707]})
 for o in range(504,517): copy_page(o,m);m+=1
+# ---- "ahamiyati" card moved to chapter end (card 4 of 23.11)
+from lsp import lpara,lwidth
+p=out.new_page(width=W,height=H);hf(p,m);dx=xr(m)[0]-sxr(488)[0];c=R(0,319.5,W,501.0)
+p.show_pdf_page(R(dx,TOP,W+dx,TOP+c.height),SRC,488-B0,clip=c)
+cx=92+dx;cy=348-319.5+TOP
+sh=p.new_shape();sh.draw_circle(P(cx,cy),10.65);sh.finish(color=None,fill=(0.5,0,0.125));sh.commit()
+lpara(p,cx-lwidth("4",10.99,0)/2,cy+2.2,50,"4",10.99,color=(1,1,1),sp=0)
+m+=1
 print('pages',len(out),'last',m-1)
 out.save('o3.pdf',garbage=3,deflate=True)
