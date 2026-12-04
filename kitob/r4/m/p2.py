@@ -1,0 +1,99 @@
+import sys;sys.path.insert(0,'/home/user/video-processor/kitob/r4/m');sys.path.insert(0,'/home/user/video-processor/kitob/r4/h5')
+from mlib import *
+from q_lib import dashed,YEL,BLK
+SRC=fitz.open('p1.pdf')
+def so(pn): return SRC[pn-436]
+W,H=SRC[0].rect.width,SRC[0].rect.height
+def odd(n): return n%2==1
+def xr(pn): return (43.1,538.1) if odd(pn) else (57.1,552.1)
+def number(p,bk):
+    cx=546.0 if odd(bk) else 49.15
+    sh=p.new_shape();sh.draw_circle(P(cx,805.85),17.9);sh.finish(color=(0,.8,1),fill=YEL,width=1.1);sh.commit()
+    cv=rs.Canvas(p);s=str(bk);w=cv.width([(s,'n')],14);cv.text(cx-w/2,810.8,[(s,'n')],14,BLK);cv.flush()
+def frame_hf(p,tpl,bk):
+    p.show_pdf_page(R(0,0,W,66),SRC,tpl-436,clip=R(0,0,W,66))
+    p.show_pdf_page(R(0,782,W,H),SRC,tpl-436,clip=R(0,782,W,H))
+    number(p,bk)
+# ---- reflow 18.5-18.6 (old 443-445) ----
+BL=[(443,273,317,'R',1),(443,327,475,'F',0),(443,485,780,'F',0),
+(444,75,376,'F',0),(444,392,436,'R',1),(444,452,780,'F',0),
+(445,75,255,'F',0),(445,264,462,'F',0),(445,478,661,'F',0)]
+PAD=8;GAP=10;TOP=75;BOT=780
+blocks=[]
+for pn,y0,y1,k,kn in BL:
+    p=so(pn);x0,x1=xr(pn)
+    if k=='R':
+        blocks.append(dict(pn=pn,clip=R(x0-1.5,y0-0.5,x1+1.5,y1+0.5),h=y1-y0+1,k=k,kn=kn));continue
+    inner=R(x0+1.2,y0+1.2,x1-1.2,y1-1.2)
+    pix=p.get_pixmap(matrix=fitz.Matrix(2,2),clip=inner)
+    rows=[]
+    for yy in range(pix.height):
+        dark=False
+        for xx in range(40,pix.width-40,2):
+            q=pix.pixel(xx,yy)
+            if sum(q)<735: dark=True;break
+        rows.append(dark)
+    f=rows.index(True);l=len(rows)-1-rows[::-1].index(True)
+    bands=[];run=0
+    for k2 in range(f,l+1):
+        if not rows[k2]: run+=1
+        else:
+            if run>=10: bands.append(inner.y0+(k2-run/2)/2)
+            run=0
+    ct=inner.y0+f/2;cb=inner.y0+(l+1)/2
+    top=max(inner.y0,ct-PAD+0.75);bot=min(inner.y1,cb+PAD-0.75)
+    blocks.append(dict(pn=pn,clip=R(inner.x0,top,inner.x1,bot),h=bot-top+2.4,k=k,kn=kn,bands=[232.15] if (pn,y0)==(444,75) else [b for b in bands if b-top>80 and bot-b>60]))
+pages=[[]];y=TOP;i=0
+while i<len(blocks):
+    b=blocks[i];need=b['h']
+    if b['kn'] and i+1<len(blocks): need+=GAP+blocks[i+1]['h']
+    gap=0 if not pages[-1] else (4 if b['k']=='C' else GAP)
+    if y+gap+need>BOT and pages[-1]:
+        room=BOT-y-gap
+        sp=[v for v in b.get('bands',[]) if (v-b['clip'].y0)+8.4<=room]
+        if sp and not b['kn']:
+            v=max(sp);c=b['clip']
+            b1=dict(b,clip=R(c.x0,c.y0,c.x1,v+0.4),h=v+0.4-c.y0+2.4+6,bands=[])
+            b2=dict(b,clip=R(c.x0,v-0.4,c.x1,c.y1),h=c.y1-v+0.4+2.4+6,off=6,k='C',kn=0,bands=[q for q in b['bands'] if q>v+60])
+            blocks[i:i+1]=[b1,b2];continue
+        pages.append([]);y=TOP;gap=0
+    pages[-1].append((b,gap));y+=gap+b['h'];i+=1
+for n,pg in enumerate(pages):
+    used=sum(b['h']+g for b,g in pg);print(442+n,[(b['pn'],b['k'],round(b['h'])) for b,g in pg],'free',round(BOT-TOP-used))
+out=fitz.open();out.insert_pdf(SRC,from_page=0,to_page=441-436)
+for n,pg in enumerate(pages):
+    bk=442+n
+    p=out.new_page(width=W,height=H);frame_hf(p,437 if odd(bk) else 438,bk)
+    used=sum(b['h']+g for b,g in pg);slack=BOT-TOP-used
+    ng=sum(1 for b,g in pg if g==GAP);last=n==len(pages)-1
+    extra=min(slack/ng,30) if ng and not last else 0
+    nf=sum(1 for b,g in pg if b['k']!='R')
+    fe=0 if last or not nf else min((slack-extra*ng)/nf,70)
+    y=TOP;x0,x1=xr(bk);frames=[]
+    for b,g in pg:
+        y+=g+(extra if g==GAP else 0)
+        dx=x0-xr(b['pn'])[0]
+        if b['k']=='R':
+            c=b['clip'];p.show_pdf_page(R(c.x0+dx,y,c.x1+dx,y+c.height),SRC,b['pn']-436,clip=c);y+=c.height
+        else:
+            fy0=y;c=b['clip']
+            if b['k']=='C' and frames and g==4: fy0=frames[-1][0];frames.pop()
+            o=b.get('off',0);dst=R(c.x0+dx,y+1.2+fe/2+o,c.x1+dx,y+1.2+fe/2+o+c.height)
+            frames.append((fy0,y+b['h']+fe))
+            p.show_pdf_page(dst,SRC,b['pn']-436,clip=c);y+=b['h']+fe
+    for fy0,fy1 in frames: dashed(p,R(x0,fy0,x1,fy1),rad=0.04)
+# ---- chapters XIX-XXI renumbered ----
+nxt=442+len(pages);shift=nxt-446
+TPL={19:(447,448),20:(461,460),21:(473,472)}
+for o in range(446,480):
+    ch=19 if o<459 else (20 if o<471 else 21)
+    m=o+shift;p=out.new_page(width=W,height=H)
+    if odd(m)==odd(o):
+        p.show_pdf_page(p.rect,SRC,o-436);number(p,m) if m!=o else None
+    else:
+        tpl=TPL[ch][0] if odd(m) else TPL[ch][1]
+        frame_hf(p,tpl,m)
+        dx=xr(m)[0]-xr(o)[0]
+        p.show_pdf_page(R(dx,66,W+dx,782),SRC,o-436,clip=R(0,66,W,782))
+print('pages',len(out),'last',435+len(out))
+out.save('p2.pdf',garbage=3,deflate=True)
