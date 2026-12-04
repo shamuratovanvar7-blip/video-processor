@@ -41,9 +41,6 @@ cover(p,R(360,331,490,350),(1,1,1))
 t="O‘rta kuchli va kuchsiz kislotalar";w=lwidth(t)
 box(p,R(424.5-w/2-8,332.25,424.5+w/2+8,348.75),PILL,rad=0.5)
 ctext(p,424.5,343.5,t)
-cover(p,R(312,508,538,541))
-ctext(p,424.8,520.5,"kam eriydi, lekin eriganining hammasi",10.5,sp=0.6)
-ctext(p,424.8,534.75,"ionlanadi (masalan $CaCO3$, $BaSO4$, AgCl)",10.5,sp=0.6)
 for o,n in [(2,4),(3,5),(4,6),(5,7)]: renum(p,o,n)
 # 425
 p=d[B(425)];renum(p,6,8)
@@ -56,14 +53,11 @@ cover(p,R(189.6,479.6,199.9,491.6));ctext(p,194.9,489.0,"→",sp=0)
 p=d[B(427)]
 cover(p,R(276,626,548,659))
 lpara(p,277,639,268,"$OH$^{−} (gidroksid ioni), kation sifatida esa metall (yoki $NH4$^{+}) ionini hosil qiladigan moddalar.",10.99,lead=15,color=BLK,sp=0.23)
-# 428
-p=d[B(428)]
-cover(p,R(79,748,548,766))
-lpara(p,80.2,760.5,470,"Oz eriydigan tuz ($BaSO4$) kam eriydi, lekin eriganining hammasi ionlarga ajraladi.",10.99,color=BLK,sp=0.23)
-# 430
-p=d[B(430)]
-cover(p,R(314,738,537,769))
-ctext(p,425.6,750,"Kam eriydi, lekin eriganining hammasi");ctext(p,425.6,764.25,"ionlarga ajraladi (kuchli elektrolit)")
+# 429 jadval: cho'kmalar
+p=d[B(429)]
+for (ya,yb),t in [((579,602),"$MgSO4$ → Mg^{2+} + $SO4$^{2−}"),((602,625),"$Ca3(PO4)2$ ↓ — cho‘kma, ionlanmaydi"),((625,648),"$Ca2P2O7$ ↓ — cho‘kma, ionlanmaydi"),((715,738),"$AlPO4$ ↓ — cho‘kma, ionlanmaydi")]:
+    cover(p,R(312.5,ya+1.2,525.3,yb-1.2))
+    ctext(p,418.85,(ya+yb)/2+3.6,t,10.99,col=BLK,sp=0.23)
 # 433-435
 p=d[B(433)];print("433h",rep(p,"17.5","17.4"));print("433",rep(p,"mol/L","mol/l"))
 renum(p,4,2)
