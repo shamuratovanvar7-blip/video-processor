@@ -5,9 +5,16 @@ R=fitz.Rect
 d=fitz.open("r4/h5/out4.pdf");v14=fitz.open("Kimyo_4-qism_yakuniy_v14.pdf")
 d.delete_pages(17,20);d.insert_pdf(v14,from_page=17,to_page=20,start_at=17)
 NAVY=np.array([27,37,96.]);WHITE=np.array([255,255,255.])
-NEW={"H":((255,238,228),(236,96,68)),"C":((234,236,241),(98,102,118)),"N":((212,226,255),(58,92,198)),
-     "O":((255,208,208),(192,44,44)),"P":((255,224,172),(206,122,30))}
-SIG=((1.0,0.965,0.75),(0.84,0.66,0.12));PI=((0.86,0.91,1.0),(0.28,0.44,0.83))
+import os
+PAL={
+"A":({"H":((236,246,255),(80,150,235)),"C":((226,246,241),(22,140,125)),"N":((234,230,255),(110,85,215)),"O":((255,228,222),(230,90,75)),"P":((255,240,200),(225,155,25))},
+     ((1.0,0.975,0.86),(0.90,0.66,0.20)),((0.94,0.90,1.0),(0.52,0.35,0.85))),
+"B":({"H":((255,248,214),(214,170,40)),"C":((226,236,255),(60,110,205)),"N":((222,246,226),(50,150,85)),"O":((255,226,236),(215,60,110)),"P":((255,232,210),(225,120,40))},
+     ((0.94,0.98,0.98),(0.18,0.62,0.60)),((1.0,0.92,0.84),(0.92,0.50,0.15))),
+"C":({"H":((255,210,200),(215,60,45)),"C":((214,218,226),(70,76,92)),"N":((170,200,255),(40,80,200)),"O":((255,160,160),(185,30,30)),"P":((255,200,130),(200,110,10))},
+     ((0.82,0.96,0.90),(0.10,0.55,0.40)),((0.88,0.82,1.0),(0.45,0.28,0.80))),
+}
+NEW,SIG,PI=PAL[os.environ.get("PALV","A")]
 def remap(A,old,new):
     old=np.array(old,float);new=np.array(new,float);sh=A.shape;C=A.reshape(-1,3).astype(float)
     best=np.full(len(C),1e18);out=np.zeros_like(C)
@@ -105,5 +112,5 @@ for pi in range(17,21):
         x=cur[0]["origin"][0]
         for s in cur: x=cv.text(x,s["origin"][1],[(s["text"].strip() if s is not cur[0] else s["text"],'n')],s["size"],(0,0,0))+0.15
     cv.flush();print(pi+315,len(pills))
-d.save("r4/h5/out5.pdf",garbage=4,clean=True,deflate=True)
-o=fitz.open("r4/h5/out5.pdf");o[20].get_pixmap(dpi=200,clip=R(60,470,330,600)).save("r4/h5/z.png")
+d.save(os.environ.get("OUTP","r4/h5/out5.pdf"),garbage=4,clean=True,deflate=True)
+o=fitz.open(os.environ.get("OUTP","r4/h5/out5.pdf"));o[20].get_pixmap(dpi=200,clip=R(60,470,330,600)).save("r4/h5/z.png")
