@@ -1,15 +1,16 @@
 import sys;sys.path.insert(0,'/home/user/video-processor/kitob/r4/m');sys.path.insert(0,'/home/user/video-processor/kitob/r4/h5')
 from mlib import *
 from q_lib import dashed
-SRC=fitz.open('d1.pdf')
+SRC=fitz.open('d1.pdf');EX=fitz.open('ex.pdf')
+def so(pn): return (EX,0) if pn>1000 else (SRC,pn-421)
 W,H=SRC[0].rect.width,SRC[0].rect.height
 BOOK0=421
 def odd(n): return n%2==1
 # blocks: (page, y0, y1, kind, keepnext)  kind: F frame, C continuation frame, R raw
 BL=[(423,75,351,'F',0),(423,362,534,'F',0),
 (424,136,283,'F',0),(424,294,441,'F',0),(424,452,575,'F',0),(424,586,780,'F',0),
-(425,75,189,'C',0),(425,379,455,'R',1),(425,466,593,'F',0),(425,603,780,'F',0),
-(426,75,219,'C',0),(426,238,556,'F',0),(426,576,780,'F',0),
+(425,75,189,'C',0),(425,379,455,'R',1),(425,466,593,'F',0),(1001,79.5,134.5,'R',0),(425,603,780,'F',0),
+(426,75,219,'C',0),(426,238,556,'F',0),(426,576,780,'F',0),(1001,200,490,'F',0),
 (427,575,692,'F',0),(427,702,780,'F',0),
 (428,75,153,'C',0),(428,163,380,'F',0),(428,390,580,'F',0),(428,595,634,'R',1),(428,648,780,'F',0),
 (429,75,303,'F',0),(429,340,777,'F',0),
@@ -23,7 +24,7 @@ PAD=8;GAP=10;TOP=75;BOT=780
 def xr(pn): return (43.1,538.1) if odd(pn) else (57.1,552.1)
 blocks=[]
 for pn,y0,y1,k,kn in BL:
-    p=SRC[pn-BOOK0];x0,x1=xr(pn)
+    p=so(pn)[0][so(pn)[1]];x0,x1=xr(pn)
     if k=='R':
         blocks.append(dict(pn=pn,clip=R(x0-1.5,y0-0.5,x1+1.5,y1+0.5),h=y1-y0+1,k=k,kn=kn));continue
     inner=R(x0+1.2,y0+1.2,x1-1.2,y1-1.2)
@@ -85,14 +86,14 @@ for n,pg in enumerate(pages):
         dx=x0-xr(b['pn'])[0]
         if b['k']=='R':
             c=b['clip'];dst=R(c.x0+dx,y,c.x1+dx,y+c.height)
-            p.show_pdf_page(dst,SRC,b['pn']-BOOK0,clip=c);y+=c.height
+            p.show_pdf_page(dst,*so(b['pn']),clip=c);y+=c.height
         else:
             fy0=y;c=b['clip']
             if b['k']=='C' and frames and g==4:
                 fy0=frames[-1][0];frames.pop()
             o=b.get('off',0);dst=R(c.x0+dx,y+1.2+fe/2+o,c.x1+dx,y+1.2+fe/2+o+c.height)
             frames.append((fy0,y+b['h']+fe))
-            p.show_pdf_page(dst,SRC,b['pn']-BOOK0,clip=c);y+=b['h']+fe
+            p.show_pdf_page(dst,*so(b['pn']),clip=c);y+=b['h']+fe
             if b['k']=='C' and g==4 and fy0!=y-b['h']:
                 pass
         b['dy']=y
