@@ -1,7 +1,7 @@
 import sys;sys.path.insert(0,'/home/user/video-processor/kitob/r4/m');sys.path.insert(0,'/home/user/video-processor/kitob/r4/h5')
 from mlib import *
 from q_lib import dashed
-SRC=fitz.open('d1.pdf');EX=fitz.open('ex.pdf')
+SRC=fitz.open('d1v.pdf');EX=fitz.open('ex.pdf')
 def so(pn): return (EX,0) if pn>1000 else (SRC,pn-421)
 W,H=SRC[0].rect.width,SRC[0].rect.height
 BOOK0=421
