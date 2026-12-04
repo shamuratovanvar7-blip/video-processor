@@ -217,18 +217,18 @@ cover(p,R(150,723.4,460,765),(1,1,1))
 t="pH ≈ 7";lpara(p,304.6-lwidth(t,22.9,spfit("pH = 7",22.9,86.4))/2,741.4,400,t,22.9,color=ORGt,sp=spfit("pH = 7",22.9,86.4))
 t="kation va anion bo‘yicha gidroliz";s2=spfit(t,14.83,243.1)
 lpara(p,304.6-lwidth(t,14.83,s2)/2,758.0,400,t,14.83,color=ORGt,sp=s2)
-def renum(p,old,new):
+def renum(p,old,new,yr=(0,900)):
     circ=[g['rect'] for g in p.get_drawings() if g.get('fill') and g['fill'][0]>0.4 and g['fill'][1]<0.1 and g['rect'].width<30]
     for b in p.get_text('dict')['blocks']:
         for l in b.get('lines',[]):
             for s_ in l['spans']:
                 if s_['text'].strip()==str(old):
                     c=[r for r in circ if r.contains(P((s_['bbox'][0]+s_['bbox'][2])/2,(s_['bbox'][1]+s_['bbox'][3])/2))]
-                    if not c: continue
+                    if not c or not (yr[0]<=s_['bbox'][1]<=yr[1]): continue
                     r=c[0];cx=(r.x0+r.x1)/2;cy=(r.y0+r.y1)/2
                     sh=p.new_shape();sh.draw_circle(P(cx,cy),10.65);sh.finish(color=None,fill=MAR);sh.commit()
                     lpara(p,cx-lwidth(str(new),10.99,0)/2,cy+3,50,str(new),10.99,color=(1,1,1),sp=0)
                     return
     print('renum miss',p.number,old)
-renum(B(477),3,4);renum(B(477),2,3)
+print('477sub',rep(B(477),"omillar, birgalikdagi gidroliz","omillar",centered=True,yr=(250,320)));renum(B(477),3,5,(700,780));renum(B(477),2,4,(540,600))
 d.save('p1.pdf',garbage=3,deflate=True)
