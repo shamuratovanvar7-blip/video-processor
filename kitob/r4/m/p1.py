@@ -195,4 +195,40 @@ p=B(471);Q.COL['c']=(0x2b/255,0x72/255,0xc8/255)
 cover(p,R(64,431,530,462),(1,1,1))
 yy=lpara(p,66,442.5,462,"{p:Tuzlar gidrolizi} — tuzlarning dissotsilanishidan hosil bo‘lgan ionlarning suv molekulalari bilan ta’sirlashib, {c:kuchsiz elektrolit} hosil bo‘lishiga aytiladi.",10.99,lead=15,color=BLK,sp=0.23)
 print('471 end',yy)
+# ---------- 472 diagram: arrows + labels ----------
+p=B(472);ORGt=(0xf2/255,0x8c/255,0x1e/255);REDt=(0xd6/255,0x28/255,0x28/255)
+def spfit(t,size,width):
+    k=0
+    while lwidth(t,size,k*0.05)<width and k<80: k+=1
+    return k*0.05
+cover(p,R(243.6,595,364.6,602.7),(1,1,1))
+cover(p,R(60,602.6,546,674.6),(1,1,1));cover(p,R(235,601.6,243.7,602.8),(1,1,1))
+cover(p,R(150,674.5,172,678.6),(1,1,1));Q.line(p,(149,675.6),(173,675.6),(0.8784,0.5412,0.0),1.94)
+cover(p,R(433,674.5,455,678.6),(1,1,1));Q.line(p,(432,675.6),(456,675.6),(0.1059,0.1451,0.3765),1.94)
+for x0 in (223,364):
+    pass
+sp1=spfit("kation bo‘yicha",14.83,113.5)
+for t,yb,col,cx in [("kation bo‘yicha",624,REDt,128.0),("gidroliz",639,REDt,128.0),("(pH < 7)",655,REDt,128.0),
+                    ("anion bo‘yicha",624,NAVY,483.2),("gidroliz",639,NAVY,483.2),("(pH > 7)",655,NAVY,483.2)]:
+    lpara(p,cx-lwidth(t,14.83,sp1)/2,yb,300,t,14.83,color=col,sp=sp1)
+Q.arrow(p,(236,606),(372,671),col=NAVY,width=2.2,head=13,both=True)
+Q.arrow(p,(372,606),(236,671),col=REDt,width=2.2,head=13,both=True)
+cover(p,R(150,723.4,460,765),(1,1,1))
+t="pH ≈ 7";lpara(p,304.6-lwidth(t,22.9,spfit("pH = 7",22.9,86.4))/2,741.4,400,t,22.9,color=ORGt,sp=spfit("pH = 7",22.9,86.4))
+t="kation va anion bo‘yicha gidroliz";s2=spfit(t,14.83,243.1)
+lpara(p,304.6-lwidth(t,14.83,s2)/2,758.0,400,t,14.83,color=ORGt,sp=s2)
+def renum(p,old,new):
+    circ=[g['rect'] for g in p.get_drawings() if g.get('fill') and g['fill'][0]>0.4 and g['fill'][1]<0.1 and g['rect'].width<30]
+    for b in p.get_text('dict')['blocks']:
+        for l in b.get('lines',[]):
+            for s_ in l['spans']:
+                if s_['text'].strip()==str(old):
+                    c=[r for r in circ if r.contains(P((s_['bbox'][0]+s_['bbox'][2])/2,(s_['bbox'][1]+s_['bbox'][3])/2))]
+                    if not c: continue
+                    r=c[0];cx=(r.x0+r.x1)/2;cy=(r.y0+r.y1)/2
+                    sh=p.new_shape();sh.draw_circle(P(cx,cy),10.65);sh.finish(color=None,fill=MAR);sh.commit()
+                    lpara(p,cx-lwidth(str(new),10.99,0)/2,cy+3,50,str(new),10.99,color=(1,1,1),sp=0)
+                    return
+    print('renum miss',p.number,old)
+renum(B(477),3,4);renum(B(477),2,3)
 d.save('p1.pdf',garbage=3,deflate=True)
