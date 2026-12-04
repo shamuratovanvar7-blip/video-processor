@@ -1,4 +1,24 @@
 from q_lib import *
+import q_p6
+p=q_p6.p;y=q_p6.y
+y0=y;y=card_head(p,y0,2,"Ko‘p uchraydigan xatolar")
+ERR=[("$Fe + 2HCl → FeCl2 + H2↑$ uchun $v = k·[Fe]·[HCl]^{2}$","Qattiq Fe konsentratsiyasi o‘zgarmas — ifodaga yozilmaydi, faqat [HCl] qatnashadi."),
+("Bosim har qanday reaksiya tezligiga ta’sir qiladi.","Bosim faqat {p:gazlar} ishtirokidagi reaksiyalarga ta’sir qiladi; eritmadagi $NaOH + HCl$ ga ta’sir qilmaydi."),
+("50 °C dan 30 °C ga sovutilsa (γ = 2): $2^{2}$ = 4 marta ortadi.","Δt = −20 °C, daraja manfiy: $2^{−2}$ = 1/4 — tezlik {p:4 marta kamayadi}."),
+("Tezlik 4 marta ortsa, reaksiya vaqti ham 4 marta ortadi.","Vaqt tezlikka {p:teskari} proporsional: $τ_{2} = τ_{1}/4$ — vaqt 4 marta qisqaradi."),
+("$2NO + O2 → 2NO2$: bosim 2 marta oshsa, tezlik 2 marta ortadi.","Har bir gaz konsentratsiyasi 2 marta ortadi: $v = k·[NO]^{2}·[O2]$ → $2^{2}·2$ = {p:8 marta}."),
+("Temperatura oshsa, faqat ekzotermik reaksiya tezlashadi.","Temperatura {p:har qanday} reaksiyani — ekzo- va endotermikni ham — tezlashtiradi.")]
+cw=(X1-X0-28-8)/2
+for a,b in ERR:
+    h=max(nlines(a,9.8,cw-30),nlines(b,9.8,cw-30))*12.6+10
+    if y+h>768:
+        card_frame(p,y0,y+4);p=newpage();y=66
+        y0=y;y=card_head(p,y0,1,"Ko‘p uchraydigan xatolar (davomi)")
+    box(p,R(X0+14,y,X0+14+cw,y+h),LR,rad=0.12);box(p,R(X0+22+cw,y,X1-14,y+h),LG,rad=0.12)
+    para(p,X0+20,y+15,20,"{r:✗}",11);para(p,X0+28+cw,y+15,20,"{g:✓}",11)
+    para(p,X0+34,y+15,cw-30,a,9.8,lead=12.6);para(p,X0+42+cw,y+15,cw-30,b,9.8,lead=12.6)
+    y+=h+4
+card_frame(p,y0,y+4);y+=14;print('p8 end',y)
 p=newpage();y=66
 y=heading(p,y,"Bob yakuni: umumiy xulosa")
 y0=y;y=card_head(p,y0,1,"Reaksiya tezligiga ta’sir etuvchi omillar")
@@ -14,26 +34,7 @@ dashed(p,R(X0+14,y0+42,X1-14,y),CY,0.01)
 y=para(p,X0+14,y+16,470,"{t:Asosiy xulosa:} konsentratsiya, bosim va sirt yuzasi to‘qnashuvlar {p:sonini}, temperatura va katalizator esa faol to‘qnashuvlar {p:ulushini} oshiradi.",10.3)
 card_frame(p,y0,y-4);y+=6
 
-y0=y;y=card_head(p,y0,2,"Ko‘p uchraydigan xatolar")
-ERR=[("$Fe + 2HCl → FeCl2 + H2↑$ uchun $v = k·[Fe]·[HCl]^{2}$","Qattiq Fe konsentratsiyasi o‘zgarmas — ifodaga yozilmaydi, faqat [HCl] qatnashadi."),
-("Bosim har qanday reaksiya tezligiga ta’sir qiladi.","Bosim faqat {p:gazlar} ishtirokidagi reaksiyalarga ta’sir qiladi; eritmadagi $NaOH + HCl$ ga ta’sir qilmaydi."),
-("Katalizator muvozanatni mahsulot tomonga siljitadi.","Katalizator to‘g‘ri va teskari reaksiyani {p:teng} tezlashtiradi — muvozanat siljimaydi, faqat tezroq qaror topadi."),
-("50 °C dan 30 °C ga sovutilsa (γ = 2): $2^{2}$ = 4 marta ortadi.","Δt = −20 °C, daraja manfiy: $2^{−2}$ = 1/4 — tezlik {p:4 marta kamayadi}."),
-("Tezlik 4 marta ortsa, reaksiya vaqti ham 4 marta ortadi.","Vaqt tezlikka {p:teskari} proporsional: $τ_{2} = τ_{1}/4$ — vaqt 4 marta qisqaradi."),
-("Katalizator reaksiyada sarflanadi.","Katalizator reaksiya oxirida {p:o‘zgarmagan holda} qoladi."),
-("$2NO + O2 → 2NO2$: bosim 2 marta oshsa, tezlik 2 marta ortadi.","Har bir gaz konsentratsiyasi 2 marta ortadi: $v = k·[NO]^{2}·[O2]$ → $2^{2}·2$ = {p:8 marta}."),
-("Temperatura oshsa, faqat ekzotermik reaksiya tezlashadi.","Temperatura {p:har qanday} reaksiyani — ekzo- va endotermikni ham — tezlashtiradi.")]
-cw=(X1-X0-28-8)/2
-for a,b in ERR:
-    h=max(nlines(a,9.8,cw-30),nlines(b,9.8,cw-30))*12.6+10
-    if y+h>768:
-        card_frame(p,y0,y+4);p=newpage();y=66
-        y0=y;y=card_head(p,y0,1,"Ko‘p uchraydigan xatolar (davomi)")
-    box(p,R(X0+14,y,X0+14+cw,y+h),LR,rad=0.12);box(p,R(X0+22+cw,y,X1-14,y+h),LG,rad=0.12)
-    para(p,X0+20,y+15,20,"{r:✗}",11);para(p,X0+28+cw,y+15,20,"{g:✓}",11)
-    para(p,X0+34,y+15,cw-30,a,9.8,lead=12.6);para(p,X0+42+cw,y+15,cw-30,b,9.8,lead=12.6)
-    y+=h+4
-card_frame(p,y0,y+4);y+=14;print('p8 end',y)
+
 
 # ================= MASALALAR =================
 def masala(p,x,y,w,num,tag,cond,steps,ans):
