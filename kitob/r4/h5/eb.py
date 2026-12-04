@@ -74,7 +74,7 @@ o.lab(160,746,[("sp",'n'),("2",'sup'),(" σ-skelet + 6 ta p",'n'),("z",'sub'),("
 o.lab(410,746,"12 σ-bog‘ + umumiy π-bulut (6e⁻)",8.5,GREY,False)
 o.done()
 # ================= ETHANE (324, idx 9)
-p=d[9];p.draw_rect(R(48,106,284,224),color=None,fill=(1,1,1))
+p=d[9];p.draw_rect(R(48,106,277,224),color=None,fill=(1,1,1))
 mol.OR=GR;mol.ORS=GRS;mol.ATC["H"]=(HR,HRS)
 a1=P(124,158);a2=P(198,158)
 mol.molecule(p,{"A":(a1,"C"),"B":(a2,"C")},[("A",0,"plane","B"),("A",120,"plane","H"),("A",235,"front","H"),("A",200,"back","H"),
