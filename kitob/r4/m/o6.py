@@ -28,8 +28,7 @@ for pn in range(496,501):
                     if c['bb'].x0>=X0-0.5 and c['c'].strip() and vis(c['bb']) or (c['c']==' ' and False): row.append(c)
         row.sort(key=lambda c:c['o'].x)
         t=''.join(c['c'] for c in row)
-        if ')' not in t or not re.search(r'(oksidlovchi|qaytaruvchi)',t+''): 
-            if ')' not in t: continue
+        if ')' not in t or not re.search(r'(oksidlovchi|qaytaruvchi)',t): continue
         k=next(i for i,c in enumerate(row) if c['c']==')')
         jobs.append((R(X0-0.5,y0+2,566,y1-2),row,k))
     for band,row,k in jobs: p.add_redact_annot(band,fill=False)

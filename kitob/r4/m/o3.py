@@ -11,11 +11,11 @@ def number(p,bk):
     sh=p.new_shape();sh.draw_circle(P(cx,805.85),17.9);sh.finish(color=(0,.8,1),fill=YEL,width=1.1);sh.commit()
     cv=rs.Canvas(p);s=str(bk);w=cv.width([(s,'n')],14);cv.text(cx-w/2,810.8,[(s,'n')],14,BLK);cv.flush()
 from lsp import lpara as _lp,lwidth as _lw
-for n_,cx_,cy_,yb_,dg in [(494,92,654,656.25,"1"),(495,49.75,97.5,99.75,"2")]:
+for n_,cx_,cy_,yb_,dg in [(494,92,654,656.25,"1"),(495,49.75,97.5,99.75,"2"),(508,92,618.75,621,"12"),(509,49.75,225.75,228.75,"13"),(509,49.75,537,540,"14"),(510,92,92.25,95.25,"15"),(510,92,357,360,"16"),(510,92,621.75,624,"17"),(488,92,348,350.2,"4")]:
     pp=SRC[n_-B0];sh=pp.new_shape();sh.draw_circle(P(cx_,cy_),10.65);sh.finish(color=None,fill=(0.5,0,0.125));sh.commit()
     _lp(pp,cx_-_lw(dg,10.99,0)/2,yb_,50,dg,10.99,color=(1,1,1),sp=0)
 TPL=(491,492)
-sxr=lambda n:(29.1,524.1) if odd(n) else (71.1,566.1)
+sxr=lambda n:(43.1,538.1) if n>1000 else ((29.1,524.1) if odd(n) else (71.1,566.1))
 def hf(p,m,tp=None):
     tp=tp or TPL;t=tp[0] if odd(m) else tp[1]
     p.show_pdf_page(R(0,0,W,66),SRC,t-B0,clip=R(0,0,W,66));p.show_pdf_page(R(0,782,W,H),SRC,t-B0,clip=R(0,782,W,H));number(p,m)
@@ -27,7 +27,8 @@ out=fitz.open()
 for o in range(477,488): copy_page(o,o)
 DROP={(494,1),(494,2),(488,1),(488,2),(488,3),(489,0),(489,1),(490,0),(490,1),(496,2),(496,3),(497,0),(497,1)}
 PAD=8;GAP=10;TOP=75;BOT=780
-def src(pn): return (SRC,pn-B0)
+XY=fitz.open('xy.pdf')
+def src(pn): return (XY,0) if pn>1000 else (SRC,pn-B0)
 def so(pn): d_,i_=src(pn);return d_[i_]
 def flow(BL,bk0,tpl,special={}):
     blocks=[]
@@ -43,7 +44,7 @@ def flow(BL,bk0,tpl,special={}):
             for xx in range(40,pix.width-40,2):
                 px_=pix.pixel(xx,yy);q=sum(px_)
                 if q<735: dark=True
-                if q<690 and not (px_[2]>200 and px_[1]>150 and px_[0]<120): td=True;break
+                if q<(560 if 503<pn<1000 else 690) and not (px_[2]>200 and px_[1]>150 and px_[0]<120): td=True;break
             rows.append(dark);trows.append(td)
         f=rows.index(True);l=len(rows)-1-rows[::-1].index(True)
         bands=[];run=0
@@ -59,7 +60,7 @@ def flow(BL,bk0,tpl,special={}):
     pages=[[]];y=TOP;i=0
     while i<len(blocks):
         b=blocks[i];need=b['h']
-        if b['kn'] and i+1<len(blocks): need+=GAP+(min(blocks[i+1]['h'],130) if blocks[i+1].get('bands') else blocks[i+1]['h'])
+        if b['kn'] and i+1<len(blocks): need+=GAP+(min(blocks[i+1]['h'],100) if blocks[i+1].get('bands') else blocks[i+1]['h'])
         gap=0 if not pages[-1] else (4 if b['k']=='C' else (3 if b['k']=='R' and pages[-1][-1][0]['k']=='R' and b['pn']>=498 and pages[-1][-1][0]['pn']>=498 else GAP))
         if y+gap+need>BOT and pages[-1]:
             room=BOT-y-gap
@@ -106,16 +107,27 @@ for o in range(488,504):
         if (o,k) in {(491,0),(493,0),(496,0)}: BL.append((o,a_+2.5,b_+0.5,'C',0));continue
         if (o,k)==(494,0): BL.append((o,a_+1.5,b_-1.5,'R',1));continue
         BL.append((o,a_-0.5,b_+0.5,'R' if b_-a_<100 else 'F',1 if b_-a_<100 else 0))
-print(BL)
-m=488+flow(BL,488,TPL,{(489,568.5):[731.5],(491,76.5):[160,193],(491,281.5):[379,420,444,468],(491,555.0):[655,691,716],(492,130.5):[223,244,269,293,317,341,366],(492,451.0):[550,575,599,624,662,701],(493,76.5):[174,199,237,276,300,324,349,387],(493,469.5):[563,585,609,633,658,682,707]})
-for o in range(504,517): copy_page(o,m);m+=1
-# ---- "ahamiyati" card moved to chapter end (card 4 of 23.11)
-from lsp import lpara,lwidth
-p=out.new_page(width=W,height=H);hf(p,m);dx=xr(m)[0]-sxr(488)[0];c=R(0,319.5,W,501.0)
-p.show_pdf_page(R(dx,TOP,W+dx,TOP+c.height),SRC,488-B0,clip=c)
-cx=92+dx;cy=348-319.5+TOP
-sh=p.new_shape();sh.draw_circle(P(cx,cy),10.65);sh.finish(color=None,fill=(0.5,0,0.125));sh.commit()
-lpara(p,cx-lwidth("4",10.99,0)/2,cy+2.2,50,"4",10.99,color=(1,1,1),sp=0)
-m+=1
+def cyan_frac(pg,y,x0,x1):
+    pix=pg.get_pixmap(matrix=fitz.Matrix(2,2),clip=R(x0+15,y-1.5,x1-15,y+1.5));best=0
+    for yy in range(pix.height):
+        n=0
+        for xx in range(pix.width):
+            q=pix.pixel(xx,yy)
+            if q[2]>200 and q[1]>150 and q[0]<150: n+=1
+        best=max(best,n/pix.width)
+    return best
+SKIP={(511,3),(511,4),(512,0)}
+for o in range(504,517):
+    pg=SRC[o-B0];x0,x1=sxr(o)
+    for k,(a_,b_) in enumerate(segs(pg)):
+        if (o,k) in SKIP: continue
+        top=cyan_frac(pg,a_+0.3,x0,x1)>0.25;bot=cyan_frac(pg,b_-0.3,x0,x1)>0.25
+        kd='F' if top else ('C' if bot else 'R')
+        if (o,k) in {(506,0),(508,0),(509,0),(511,0),(514,0),(515,0),(516,0)}: kd='C'
+        BL.append((o,a_+(2.5 if kd=='C' else (1.5 if kd=='F' else -0.5)),b_+(-1.5 if kd!='R' else 0.5),kd,1 if kd=='R' else 0))
+        if (o,k)==(511,2): BL.append((1001,76.5,375.5,"F",0))
+BL.append((488,319.5,501.0,'F',0))
+print([(b[0],round(b[1]),b[3]) for b in BL if b[0]>=504 or b[0]>1000])
+m=488+flow(BL,488,TPL,{(1001,76.5):[279.4],(504,323.5):[],(489,568.5):[731.5],(491,76.5):[160,193],(491,281.5):[379,420,444,468],(491,555.0):[655,691,716],(492,130.5):[223,244,269,293,317,341,366],(492,451.0):[550,575,599,624,662,701],(493,76.5):[174,199,237,276,300,324,349,387],(493,469.5):[563,585,609,633,658,682,707]})
 print('pages',len(out),'last',m-1)
 out.save('o3.pdf',garbage=3,deflate=True)

@@ -9,7 +9,7 @@ for p in [d[i] for i in range(496-477,501-477)]:
             for s in l['spans']:
                 if s['color']!=0: continue
                 for c in s['chars']:
-                    if c['c']!='–': continue
+                    if c['c']!='–' or c['origin'][0]<380: continue
                     bb=R(c['bbox']);oy=c['origin'][1];cy=oy-s['size']*0.27
                     xm=(bb.x0+bb.x1)/2;q=[sum(pix.pixel(int(xm*2),yy)) for yy in range(int((oy-sz_*0.5)*2),int(oy*2))] if (sz_:=s['size']) else []
                     if q and min(q)<250:
