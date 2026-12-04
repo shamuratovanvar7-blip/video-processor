@@ -5,7 +5,7 @@ R=fitz.Rect;P=fitz.Point
 NV=(0x1b/255,0x25/255,0x60/255)
 OR=(1.0,0.55,0.12);ORS=(0.78,0.36,0.05);LP=(0.62,0.76,1.0);LPS=(0.30,0.45,0.80)
 ATC={"C":((0.78,0.78,0.82),(0.35,0.35,0.42)),"N":((0.66,0.75,1.0),(0.25,0.35,0.75)),"O":((1.0,0.66,0.66),(0.75,0.2,0.2)),
-     "Cl":((0.74,0.92,0.52),(0.30,0.55,0.15)),"H":((0.80,0.95,0.80),(0.25,0.58,0.30))}
+     "Cl":((0.74,0.92,0.52),(0.30,0.55,0.15)),"H":((0.80,0.95,0.80),(0.25,0.58,0.30)),"Si":((0.95,0.85,0.66),(0.62,0.45,0.18))}
 def lobe(sh,c,ang,L,W,fill,stroke,op,dash=None,sw=0.7):
     a=math.radians(ang);ux,uy=math.cos(a),-math.sin(a);nx,ny=-uy,ux
     f=lambda u,v:P(c.x+ux*u+nx*v,c.y+uy*u+ny*v)
@@ -29,7 +29,7 @@ def molecule(p,atoms,bonds,Lb,Hr=8,Ar=10):
             c=atoms[at][0];kl,kw,op,dash=KIND[kind]
             if tg=="lp":
                 lobe(sh,c,ang,Lb*0.82*kl,Lb*0.62*kw,LP,LPS,op+0.05,dash)
-            elif tg=="H":
+            elif tg=="H" or tg.startswith("@"):
                 lobe(sh,c,ang,Lb*kl-Hr*0.2,Lb*0.5*kw,OR,ORS,op,dash)
             else:
                 t=atoms[tg][0];L=abs(t-c)/2+1.5
@@ -38,9 +38,9 @@ def molecule(p,atoms,bonds,Lb,Hr=8,Ar=10):
         for at,ang,kind,tg in order:
             if kind!=ph: continue
             c=atoms[at][0];kl=KIND[kind][0];a=math.radians(ang)
-            if tg=="H":
-                hp=P(c.x+math.cos(a)*Lb*kl,c.y-math.sin(a)*Lb*kl)
-                ball(p,cv,hp,"H",Hr*(0.85 if kind=="back" else (1.08 if kind=="front" else 1)),kind=="back")
+            if tg=="H" or tg.startswith("@"):
+                hp=P(c.x+math.cos(a)*Lb*kl,c.y-math.sin(a)*Lb*kl);sym="H" if tg=="H" else tg[1:]
+                ball(p,cv,hp,sym,(Hr if sym=="H" else Hr*1.2)*(0.85 if kind=="back" else (1.08 if kind=="front" else 1)),kind=="back")
             if tg=="lp":
                 d=Lb*0.55*kl;q=P(c.x+math.cos(a)*d,c.y-math.sin(a)*d);nx,ny=-math.sin(a),-math.cos(a)
                 sh=p.new_shape()
