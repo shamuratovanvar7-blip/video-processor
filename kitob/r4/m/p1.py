@@ -168,4 +168,25 @@ for s in ["Platina (yoki nixrom) sim konsentrlangan $HCl$ ga botirilib, alanga r
     tri(p,X0+12,y)
     y=lpara(p,X0+24,y,X1-X0-34,s,10.99,lead=14,color=BLK,sp=0.23)+1.5
 print('459 card text ends',y)
+# ---------- 5. 472: H3PO4, H2SO3 -> o'rta kuchli ----------
+p=B(472)
+def chiprow(y,items,cx=425.3):
+    ws=[lwidth(t)+15 for t,c in items];tot=sum(ws)+7.5*(len(ws)-1);x=cx-tot/2
+    for (t,c),w in zip(items,ws):
+        box(p,R(x,y,x+w,y+15.7),(1,1,1),c,rad=0.45,width=0.75 if c==PUR else 1.0)
+        lpara(p,x+7.5,y+10.1,300,t,10.99,color=NAVY,sp=0.75);x+=w+7.5
+cover(p,R(312,124,539,193.5),(1,1,1))
+t="Kuchli va {o:o‘rta kuchli} kislotalar";w=lwidth(t)
+box(p,R(425.3-w/2-9,129,425.3+w/2+9,144),(0.8392,0.9529,0.9451),rad=0.35)
+lpara(p,425.3-w/2,138.75,300,t,10.99,color=NAVY,sp=0.75)
+chiprow(147.4,[("$HNO3$",PUR),("$H2SO4$",PUR),("$HCl$",PUR),("$HBr$",PUR)])
+chiprow(169.1,[("$HI$",PUR),("$HClO4$",PUR),("$H3PO4$",Q.OR2),("$H2SO3$",Q.OR2)])
+cover(p,R(312,228,539,269),(1,1,1))
+chiprow(229.9,[("$HNO2$",PUR),("$HF$",PUR),("$H2CO3$",PUR),("$H2S$",PUR)])
+chiprow(251.6,[("$HClO$",PUR),("$HClO2$",PUR)])
+# 451 note, 475 text
+p=B(451)
+cover(p,R(76,720.8,532,749.5),YEL)
+lpara(p,77.4,732.4,452,"$H3PO4$ (o‘rta kuchli) va $CH3COOH$ (kuchsiz) kislotalar ham ionlarga ajratilmasdan, molekula holida yoziladi.",10.99,lead=14.3,color=BLK,sp=0.23)
+print('475k',rep(B(475),"uch asosli kuchsiz kislota","uch asosli o‘rta kuchli kislota"))
 d.save('p1.pdf',garbage=3,deflate=True)
