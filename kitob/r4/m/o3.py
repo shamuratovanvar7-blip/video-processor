@@ -10,6 +10,10 @@ def number(p,bk):
     cx=546.0 if odd(bk) else 49.15
     sh=p.new_shape();sh.draw_circle(P(cx,805.85),17.9);sh.finish(color=(0,.8,1),fill=YEL,width=1.1);sh.commit()
     cv=rs.Canvas(p);s=str(bk);w=cv.width([(s,'n')],14);cv.text(cx-w/2,810.8,[(s,'n')],14,BLK);cv.flush()
+from lsp import lpara as _lp,lwidth as _lw
+for n_,cx_,cy_,yb_,dg in [(494,92,654,656.25,"1"),(495,49.75,97.5,99.75,"2")]:
+    pp=SRC[n_-B0];sh=pp.new_shape();sh.draw_circle(P(cx_,cy_),10.65);sh.finish(color=None,fill=(0.5,0,0.125));sh.commit()
+    _lp(pp,cx_-_lw(dg,10.99,0)/2,yb_,50,dg,10.99,color=(1,1,1),sp=0)
 TPL=(491,492)
 sxr=lambda n:(29.1,524.1) if odd(n) else (71.1,566.1)
 def hf(p,m,tp=None):
@@ -21,7 +25,7 @@ def copy_page(o,m):
     p.show_pdf_page(R(dx,66,W+dx,782),SRC,o-B0,clip=R(0,66,W,782))
 out=fitz.open()
 for o in range(477,488): copy_page(o,o)
-DROP={(488,1),(488,2),(488,3),(489,0),(489,1),(490,0),(490,1),(496,2),(496,3),(497,0),(497,1)}
+DROP={(494,1),(494,2),(488,1),(488,2),(488,3),(489,0),(489,1),(490,0),(490,1),(496,2),(496,3),(497,0),(497,1)}
 PAD=8;GAP=10;TOP=75;BOT=780
 def src(pn): return (SRC,pn-B0)
 def so(pn): d_,i_=src(pn);return d_[i_]
@@ -97,8 +101,10 @@ for o in range(488,504):
     for k,(a_,b_) in enumerate(segs(SRC[o-B0])):
         if (o,k) in DROP: continue
         if o>=498:
+            if (o,k)==(498,3): continue
             kd={(498,0):'C',(498,1):'F'}.get((o,k),'R');BL.append((o,a_+(2.5 if kd=='C' else -0.5),b_+0.5,kd,1 if (o,k)==(498,2) else 0));continue
         if (o,k) in {(491,0),(493,0),(496,0)}: BL.append((o,a_+2.5,b_+0.5,'C',0));continue
+        if (o,k)==(494,0): BL.append((o,a_+1.5,b_-1.5,'R',1));continue
         BL.append((o,a_-0.5,b_+0.5,'R' if b_-a_<100 else 'F',1 if b_-a_<100 else 0))
 print(BL)
 m=488+flow(BL,488,TPL,{(489,568.5):[731.5],(491,76.5):[160,193],(491,281.5):[379,420,444,468],(491,555.0):[655,691,716],(492,130.5):[223,244,269,293,317,341,366],(492,451.0):[550,575,599,624,662,701],(493,76.5):[174,199,237,276,300,324,349,387],(493,469.5):[563,585,609,633,658,682,707]})
