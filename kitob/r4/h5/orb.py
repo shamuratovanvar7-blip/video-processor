@@ -14,7 +14,8 @@ class O:
         ry=ry or rx;sh=s.p.new_shape();sh.draw_oval(R(c.x-rx,c.y-ry,c.x+rx,c.y+ry));sh.finish(color=None,fill=(0.88,0.89,0.92),fill_opacity=0.45);sh.commit()
     def ball(s,c,r=9.5):
         sh=s.p.new_shape();sh.draw_circle(c,r);sh.finish(color=HRS,fill=HR,width=0.8);sh.commit()
-        sh=s.p.new_shape();sh.draw_circle(P(c.x-r*0.3,c.y-r*0.32),r*0.35);sh.finish(color=None,fill=(1,1,1),fill_opacity=0.45);sh.commit();s.dot(c,1.3)
+        sh=s.p.new_shape();sh.draw_circle(P(c.x-r*0.3,c.y-r*0.32),r*0.35);sh.finish(color=None,fill=(1,1,1),fill_opacity=0.45);sh.commit()
+        sz=r*1.05;w=s.cv.width([('H','n')],sz,True);s.cv.text(c.x-w/2,c.y+sz*0.35,[('H','n')],sz,(0.1,0.12,0.15),True)
     def dot(s,c,r=2.2):
         sh=s.p.new_shape();sh.draw_circle(c,r);sh.finish(color=None,fill=(0.12,0.12,0.14));sh.commit()
     def el(s,c,ang,dist):
