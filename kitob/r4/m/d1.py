@@ -43,7 +43,7 @@ box(p,R(424.5-w/2-8,332.25,424.5+w/2+8,348.75),PILL,rad=0.5)
 ctext(p,424.5,343.5,t)
 for o,n in [(2,4),(3,5),(4,6),(5,7)]: renum(p,o,n)
 # 425
-p=d[B(425)];renum(p,6,8)
+p=d[B(425)];renum(p,6,2)
 print('425',rep(p,"17.4","17.3"))
 # 426
 p=d[B(426)]
@@ -55,13 +55,18 @@ cover(p,R(276,626,548,659))
 lpara(p,277,639,268,"$OH$^{−} (gidroksid ioni), kation sifatida esa metall (yoki $NH4$^{+}) ionini hosil qiladigan moddalar.",10.99,lead=15,color=BLK,sp=0.23)
 # 429 jadval: cho'kmalar
 p=d[B(429)]
-for (ya,yb),t in [((579,602),"$MgSO4$ → Mg^{2+} + $SO4$^{2−}"),((602,625),"$Ca3(PO4)2$ ↓ — cho‘kma, ionlanmaydi"),((625,648),"$Ca2P2O7$ ↓ — cho‘kma, ionlanmaydi"),((715,738),"$AlPO4$ ↓ — cho‘kma, ionlanmaydi")]:
+for (ya,yb),t in [((579,602),"$MgSO4$ → Mg^{2+} + $SO4$^{2−}")]:
     cover(p,R(312.5,ya+1.2,525.3,yb-1.2))
     ctext(p,418.85,(ya+yb)/2+3.6,t,10.99,col=BLK,sp=0.23)
+# 429: cho'kma qatorlarini olib tashlash
+tmp=fitz.open('pdf',d.tobytes())
+sh=p.new_shape();sh.draw_rect(R(50,602.6,530,740));sh.finish(color=None,fill=(1,1,1));sh.commit()
+p.show_pdf_page(R(50,602.6,530,669.6),tmp,B(429),clip=R(50,648.6,530,715.6))
+sh=p.new_shape();sh.draw_rect(R(50,669.6,530,740));sh.finish(color=None,fill=(1,1,1));sh.commit()
 # 433-435
 p=d[B(433)];print("433h",rep(p,"17.5","17.4"));print("433",rep(p,"mol/L","mol/l"))
-renum(p,4,2)
+renum(p,4,3)
 p=d[B(434)]
-for o,n in [(1,3),(2,4),(3,5),(4,6)]: renum(p,o,n)
-p=d[B(435)];print('435',rep(p,"mol/L","mol/l",centered=True));renum(p,5,7)
+for o,n in [(1,4),(2,5),(3,6),(4,7)]: renum(p,o,n)
+p=d[B(435)];print('435',rep(p,"mol/L","mol/l",centered=True));renum(p,5,8)
 d.save('d1.pdf',garbage=3,deflate=True)
