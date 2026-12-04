@@ -18,24 +18,24 @@ def ctr(y,s,size=12,col=NAVY,sp=0.75):
 y0=75
 head(y0,2,"Algebraik usul: oksidlovchi — x, qaytaruvchi — y")
 y=y0+46;tri(X0+12,y-1)
-y=lpara(p,X0+24,y,X1-X0-34,"Oksidlovchi ($KMnO4$) oldiga {p:x}, qaytaruvchi ($C2H5OH$) oldiga {p:y} koeffitsient qo‘yamiz. Qolgan moddalarning koeffitsientlari atomlar balansidan x va y orqali topiladi:",10.99,lead=14.2,color=BLK,sp=0.23)
+y=lpara(p,X0+24,y,X1-X0-34,"Oksidlovchi ($KMnO4$) oldiga {p:x}, qaytaruvchi ($HCl$) oldiga {p:y} koeffitsient qo‘yamiz. Qolgan moddalarning koeffitsientlari atomlar balansidan x va y orqali topiladi:",10.99,lead=14.2,color=BLK,sp=0.23)
 by=y-4;box(p,R(X0+12,by,X1-12,by+26),(1,1,1),PUR,rad=0.35,width=0.9)
-ctr(by+17.5,"{p:x} $KMnO4$ + {p:y} $C2H5OH$ + $H2SO4$ → $MnSO4$ + $CH3COOH$ + $K2SO4$ + $H2O$",11.5)
+ctr(by+17.5,"{p:x} $KMnO4$ + {p:y} $HCl$ → $KCl$ + $MnCl2$ + $Cl2$ + $H2O$",11.5)
 sy=by+36
-steps=["{r:**1.**} Mn, K va C balansidan: $MnSO4$ — {p:x}; $K2SO4$ — {p:0,5x}; $CH3COOH$ — {p:y}.",
-"{r:**2.**} S balansidan: $H2SO4$ = x + 0,5x = {p:1,5x}.",
-"{r:**3.**} H balansidan: 6y + 2·1,5x = 4y + 2·n($H2O$) ⇒ n($H2O$) = {p:y + 1,5x}.",
-"{r:**4.**} O balansidan: 4x + y + 4·1,5x = 4x + 2y + 4·0,5x + n($H2O$) ⇒ n($H2O$) = {p:4x − y}.",
-"{r:**5.**} y + 1,5x = 4x − y ⇒ 2y = 2,5x ⇒ y = 1,25x. Butun son bo‘lishi uchun {p:x = 4}, {p:y = 5}."]
+steps=["{r:**1.**} K va Mn balansidan: $KCl$ — {p:x}; $MnCl2$ — {p:x}.",
+"{r:**2.**} O balansidan: 4x = n($H2O$) ⇒ n($H2O$) = {p:4x}.",
+"{r:**3.**} H balansidan: y = 2·4x ⇒ {p:y = 8x}.",
+"{r:**4.**} Cl balansidan: y = x + 2x + 2·n($Cl2$) ⇒ n($Cl2$) = (8x − 3x) : 2 = {p:2,5x}.",
+"{r:**5.**} Butun son bo‘lishi uchun {p:x = 2} ⇒ {p:y = 16}; n($Cl2$) = 5; n($H2O$) = 8."]
 yy=sy+16
 for s in steps: yy=lpara(p,X0+22,yy,X1-X0-44,s,10.99,lead=14.2,color=NAVY,sp=0.3)+2
 box(p,R(X0+12,sy,X1-12,yy-6),(0.93,0.975,0.975),Q.CY,rad=0.06,width=0.6)
 yy=sy+16
 for s in steps: yy=lpara(p,X0+22,yy,X1-X0-44,s,10.99,lead=14.2,color=NAVY,sp=0.3)+2
 print('split',yy+1);by=yy+8;box(p,R(X0+12,by,X1-12,by+26),(1,1,1),PUR,rad=0.35,width=0.9)
-ctr(by+17.5,"4$KMnO4$ + 5$C2H5OH$ + 6$H2SO4$ → 4$MnSO4$ + 5$CH3COOH$ + 2$K2SO4$ + 11$H2O$",11.5)
+ctr(by+17.5,"2$KMnO4$ + 16$HCl$ → 2$KCl$ + 2$MnCl2$ + 5$Cl2$ + 8$H2O$",11.5)
 y=by+44;tri(X0+12,y-1)
-y=lpara(p,X0+24,y,X1-X0-34,"Tekshirish (O): chapda 16 + 5 + 24 = 45; o‘ngda 16 + 10 + 8 + 11 = 45. Koeffitsientlar nisbati {p:x : y = 4 : 5} — bu oksidlovchi va qaytaruvchi o‘rtasidagi elektronlar almashinuvi (4·5 = 5·4 = 20 e^{−}) bilan mos keladi.",10.99,lead=14.2,color=BLK,sp=0.23)
+y=lpara(p,X0+24,y,X1-X0-34,"Tekshirish (Cl): chapda 16; o‘ngda 2 + 4 + 10 = 16. 16 ta $HCl$ dan {p:10 tasi} qaytaruvchi (5$Cl2$ hosil qiladi), {p:6 tasi} esa tuz hosil qilishga (muhit) sarflanadi. Elektronlar: 2·5 = 10·1 = 10 e^{−}.",10.99,lead=14.2,color=BLK,sp=0.23)
 y1=y+4;dashed(p,R(X0,y0,X1,y1))
 print('card',y0,y1)
 d.save('xy.pdf')
