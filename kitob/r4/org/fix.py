@@ -1,0 +1,288 @@
+# Alkanlar bobi: xato va kamchiliklarni tuzatish + qayta taxlash
+import fitz, sys
+sys.path.insert(0, '/home/user/video-processor/kitob/r4/org')
+from olib import *
+from sep import clean
+from pack import build_strip, pack, render, GAP
+
+SRC = K + 'Organik_kimyo_Alkanlar.pdf'
+OUT = sys.argv[1]
+orig = fitz.open(SRC)
+ed = fitz.open(SRC)
+for p in ed: clean(p)
+NEW = fitz.open()
+OPS = {}
+
+
+def op(pno, a, b, blk=None): OPS.setdefault(pno, []).append((a, b, blk))
+
+
+def newblock(fn, kind='closed', pad=10.0):
+    """fn(page, y) -> pastki y. Ikki bosqich: o'lchash, keyin ramka + kontent."""
+    t = fitz.open(); tp = t.new_page(width=595.28, height=2000)
+    yb = fn(tp, 100.0)
+    h = yb - 100.0 + pad
+    p = NEW.new_page(width=595.28, height=max(841.89, h + 200))
+    if kind == 'closed': card(p, 100.0, 100.0 + h)
+    else: sides(p, 100.0, 100.0 + h)
+    fn(p, 100.0)
+    return (NEW, len(NEW) - 1, 100.0, 100.0 + h, kind)
+
+
+def cover(p, r, fill=(1, 1, 1)): white(p, fitz.Rect(r), fill)
+
+
+def baseline(bb_bottom, size=11.46): return bb_bottom - 0.205 * size
+
+
+# ---------------------------------------------------------------- A. mazmun
+# A1 (14-bet) gomolog ta'rifi
+p = ed[1]
+cover(p, (73.0, 171.0, 530.5, 185.0))
+html(p, fitz.Rect(73.7 - 1, 171.0, 531, 200), 'Gomologlar <b>bitta sinfga</b> mansub, tuzilishi o‘xshash, tarkibi n·CH<sub>2</sub> ga farq qiladi.', align='left')
+
+# A8 (15-bet) valent orbitallar
+p = ed[2]
+cover(p, (78.0, 717.5, 214.0, 746.0))
+text(p, 78.8, 728.4, 'jami valent', 'r', BODY)
+text(p, 78.8, 741.8, 'orbitallar soni', 'r', BODY)
+
+# A7 (17-bet) izomeriya ta'rifi — yangi blok bilan almashtiriladi
+def izo_par(pg, y):
+    return para(pg, y + 11, '<span class="t">Izomerlar</span> – molekulyar formulasi bir xil, lekin atomlarning bog‘lanish tartibi (tuzilishi) har xil bo‘lgan moddalar. Alkanlarda tuzilish izomeriyasining faqat bitta turi – <b>uglerod skeleti (zanjir) izomeriyasi</b> bo‘ladi: zanjir tarmoqlanmagan yoki tarmoqlangan. C<sub>7</sub>H<sub>16</sub> dan boshlab <b>optik (fazoviy) izomerlar</b> ham uchraydi.') + 4
+op(4, 474.5, 513.5, newblock(izo_par, 'inner', pad=0))
+
+# A9 (21-bet) izobutan/izopentan izohlari
+p = ed[8]
+for (x0, x1, s) in ((133.5, 220.2, 'izobutan (izo- = 2-metil)'), (369.2, 460.7, 'izopentan (izo- = 2-metil)')):
+    cover(p, (x0 - 1, 191.5, x1 + 1, 204.5))
+    w = tlen(s, 'r', 10.9); text(p, (x0 + x1) / 2 - w / 2, 200.9, s, 'r', 10.9)
+
+# A2 raqamlash qoidasi (22, 26, 27-betlar)
+p = ed[9]
+cover(p, (110.5, 472.5, 519.5, 514.0))
+html(p, fitz.Rect(111.1, 472.6, 518.4, 540), 'Raqamlash o‘rinbosarga eng yaqin uchdan boshlanadi; ikkala uchdan teng bo‘lsa, <b>birinchi farq qiluvchi raqami kichik</b> tomon tanlanadi; u ham teng bo‘lsa, alifbo bo‘yicha birinchi o‘rinbosarga kichik raqam beriladi.')
+p = ed[13]
+cover(p, (110.5, 233.5, 519.5, 275.0))
+html(p, fitz.Rect(111.1, 233.6, 518.4, 300), 'Ikkala uchdan teng uzoqlikda bo‘lsa, raqamlar to‘plamini solishtiring: <b>birinchi farq qiluvchi raqami kichik</b> bo‘lgan tomondan raqamlang (raqamlar yig‘indisi emas).')
+p = ed[14]
+cover(p, (385.5, 155.0, 519.5, 183.0))
+text(p, 386.6, 165.6, '2,5,5- (birinchi farq', 'r', BODY)
+text(p, 386.6, 179.0, 'qiluvchi raqam: 2 < 5)', 'r', BODY)
+
+# A4 (29-bet) 1897-yil sintezi — 2 qatorli blok
+def syn(pg, y):
+    return para(pg, y + 11, '<span class="t">1897-yil:</span> 1200 °C da uglerod va vodoroddan katalizatorsiz <span class="hl">metan</span> olingan. Nikel katalizatori ishtirokida bu reaksiya ancha past haroratda (~500 °C) boradi.') + 4
+op(16, 643.0, 663.0, newblock(syn, 'inner', pad=0))
+
+# A3 (36-bet) metanning parchalanishi
+def parc(pg, y):
+    return para(pg, y + 11, '<span class="t">Metanning mono-, di-, tri- va tetraxlorlanishi</span> (xlor miqdoriga qarab). Kuchli yorug‘likda (to‘g‘ridan-to‘g‘ri quyosh nurida) metan bilan xlor aralashmasi <b>portlab</b>, C va HCl ga parchalanadi:') + 4
+op(23, 233.0, 261.5, newblock(parc, 'inner', pad=0))
+
+# D3 (36-bet) etanning xlorlanishi: izoh
+def etan_note(pg, y):
+    return para(pg, y + 13, 'Amalda etan xlorlanganda izomerlar aralashmasi hosil bo‘ladi (masalan, 1,1,1- va 1,1,2-trixloretan); tenglamalarda asosiy mahsulot ko‘rsatilgan.') + 2
+op(23, 672.0, 672.0, newblock(etan_note, 'inner', pad=0))
+op(25, 390.0, 408.9, None)   # katalitik kreking: ortiqcha bo'sh satr
+
+# A5 (33-bet) Vyurs: radikallarni rangda ko'rsatish
+RED, GRN = (0.86, 0.13, 0.20), (0.05, 0.55, 0.30)
+p = ed[20]
+cover(p, (120.0, 437.5, 470.0, 598.0))
+
+
+def grp(pg, x, y, s, col):
+    return rich(pg, x, y, s, 'r', BODY, col)
+
+
+def bond(pg, x0, x1, y, col=(0, 0, 0)):
+    sh = pg.new_shape(); sh.draw_line(fitz.Point(x0, y - 3.6), fitz.Point(x1, y - 3.6)); sh.finish(color=col, width=0.5); sh.commit()
+
+
+def vbond(pg, x, y0, y1, col):
+    sh = pg.new_shape(); sh.draw_line(fitz.Point(x, y0), fitz.Point(x, y1)); sh.finish(color=col, width=0.5); sh.commit()
+
+
+def chain(pg, x, y, parts, B=9.0):
+    """parts: [(matn, rang, ustidagi, ostidagi)] — ketma-ket guruhlar, orasida bog'."""
+    pos = []
+    for k, (s, col, up, dn) in enumerate(parts):
+        if k:
+            bond(pg, x + 1.5, x + B - 1.5, y, parts[k - 1][1] if parts[k - 1][1] == col else (0, 0, 0)); x += B
+        w = rich_len(s, 'r', BODY); cx = x + w / 2
+        if s.startswith('H_3C'): cx = x + rich_len('H_3', 'r', BODY) + tlen('C', 'r', BODY) / 2
+        if s.startswith('CH'): cx = x + tlen('C', 'r', BODY) / 2
+        grp(pg, x, y, s, col)
+        if up:
+            vbond(pg, cx, y - 19.5, y - 10.5, col); ww = rich_len(up, 'r', BODY); grp(pg, cx - tlen('C', 'r', BODY) / 2, y - 22.5, up, col)
+        if dn:
+            vbond(pg, cx, y + 3.5, y + 12.5, col); grp(pg, cx - tlen('C', 'r', BODY) / 2, y + 24.0, dn, col)
+        pos.append((x, x + w)); x += w
+    return x
+
+
+y1 = 473.0
+xe = chain(p, 178.0, y1, [('H_3C', RED, None, None), ('CH', RED, 'CH_3', None), ('CH_2', RED, None, None), ('Br', (0, 0, 0), None, None)])
+text(p, 196.6, y1 + 14.6, 'izobutil bromid', 'r', SMALL, GRAY)
+text(p, xe + 10, y1, '+', 'r', BODY)
+xe2 = chain(p, xe + 27, y1, [('H_3C', GRN, None, None), ('C', GRN, 'CH_3', 'CH_3'), ('Br', (0, 0, 0), None, None)])
+text(p, 304.3, y1 + 37.5, 'uchlamchi butil bromid', 'r', SMALL, GRAY)
+y2 = 555.5
+arrow(p, 178.0, 222.0, y2 - 3.4, '2Na, efir')
+xe3 = chain(p, 228.0, y2, [('H_3C', RED, None, None), ('CH', RED, 'CH_3', None), ('CH_2', RED, None, None),
+                           ('C', GRN, 'CH_3', 'CH_3'), ('CH_3', GRN, None, None)])
+text(p, xe3 + 8, y2, '+ 2 NaBr', 'r', BODY)
+w = tlen('2,2,4-trimetilpentan', 'r', SMALL); text(p, 300 - w / 2 + 20, y2 + 37.0, '2,2,4-trimetilpentan', 'r', SMALL, GRAY)
+
+# A6 (40-bet) galogenli hosilalar jadvali
+p = ed[27]
+cover(p, (289.5, 493.0, 528.5, 507.0)); text(p, 290.7, 503.4, 'erituvchi; ilgari o‘t o‘chirgich (zaharli)', 'r', BODY)
+cover(p, (176.0, 527.5, 252.0, 542.0)); s = 'etil bromid'; text(p, 213.0 - tlen(s) / 2, 537.75, s)
+cover(p, (289.5, 527.5, 528.5, 555.0))
+text(p, 290.7, 537.75, 'ilgari narkoz (og‘riqsizlantirish) uchun;', 'r', BODY)
+text(p, 290.7, 551.15, 'organik sintezda etillovchi reagent', 'r', BODY)
+cover(p, (176.0, 558.0, 252.0, 572.5)); s = 'etil xlorid'; text(p, 213.0 - tlen(s) / 2, 568.45, s)
+cover(p, (289.5, 558.0, 528.5, 585.5))
+text(p, 290.7, 568.45, 'tetraetilqo‘rg‘oshin olishda; tibbiyotda', 'r', BODY)
+text(p, 290.7, 581.95, 'sovutib og‘riqsizlantiruvchi purkagich', 'r', BODY)
+
+# ---------------------------------------------------------------- B. tuzilish
+# B10 izomeriya bo'limi: 2.2-§ + karta sarlavhalari asosiy uslubda
+p = ed[4]
+cover(p, (50.3, 395.0, 545.0, 437.0))
+band(p, 397.0, '2.2-§ Alkanlar izomeriyasi')
+TIT = [(4, 457.5, 469.7, 223.1, 1, 'C_4H_{10}: butan va izobutan'),
+       (5, 89.7, 100.7, 179.5, 2, 'Pentan izomerlari'),
+       (5, 321.7, 334.3, 259.5, 3, 'Izomerlar soni: C_4H_{10} → C_{12}H_{26}'),
+       (5, 486.9, 499.5, 261.1, 4, 'C_3H_7 – 2 ta radikal (propandan)'),
+       (6, 88.6, 101.2, 333.6, 5, 'C_4H_9 – 4 ta radikal (n-butan va izobutandan)'),
+       (6, 304.6, 317.2, 353.1, 6, 'C_5H_{11} – 4 ta radikal (n-pentan va neopentandan)'),
+       (6, 518.8, 531.3, 279.9, 7, 'C_5H_{11} – 4 ta radikal (izopentandan)')]
+for pno, t0, t1, x1, n, s in TIT:
+    p = ed[pno]; c = (t0 + t1) / 2 + 0.3
+    cover(p, (56.5, c - 9.0, x1 + 5.0, c + 8.2))
+    pill(p, c - 9.0, n, s, h=18.0)
+
+# B11 nomenklatura kartalari raqamlari; B13 kimyoviy xossalar raqamlari
+for pno, org_y, n in ((10, 683.03, 4), (13, 96.19, 5), (13, 444.01, 6),
+                      (24, 284.41, 2), (24, 582.29, 3), (25, 160.02, 4), (25, 571.27, 5)):
+    p = ed[pno]; c = fitz.Point(74.95, org_y - 3.55)
+    sh = p.new_shape(); sh.draw_circle(c, 9.6); sh.finish(fill=MAROON, color=None); sh.commit()
+    s = str(n); w = tlen(s, 'b', 10.96); text(p, c.x - w / 2, org_y, s, 'b', 10.96, (1, 1, 1))
+
+# bo'lim raqamlari: izomeriya 2.2 bo'lgani uchun keyingilari +1
+for pno, org_y, s in ((7, 96.05, '2.3-§ Alkanlar nomenklaturasi'), (15, 346.8, '2.4-§ Tabiatda uchrashi'),
+                      (16, 368.38, '2.5-§ Alkanlarning olinishi'), (22, 434.25, '2.6-§ Alkanlarning fizik xossalari'),
+                      (22, 622.8, '2.7-§ Alkanlarning kimyoviy xossalari'), (27, 95.79, '2.8-§ Alkanlarning ishlatilishi')):
+    p = ed[pno]; top = org_y - 24.9
+    cover(p, (53.0, top + 1.6, 542.3, top + 37.2), fill=BAND)
+    w = tlen(s, 'b', BANDSZ); text(p, 297.64 - w / 2, org_y, s, 'b', BANDSZ)
+
+# B12 takroriy "2 ta yangi misol" kartasi olib tashlanadi (25-bet)
+op(12, 494.0, 682.0)
+
+# B14 atamalar: karbonat angidrid -> uglerod(IV) oksid
+for pno, y0, y1, xa, xb in ((25, 631.6, 642.6, 284.8, 371.3), (25, 675.9, 686.8, 287.6, 374.2), (25, 720.1, 731.1, 286.6, 373.2),
+                            (26, 99.4, 110.4, 287.4, 373.9), (26, 143.7, 154.6, 289.8, 376.3)):
+    p = ed[pno]; cover(p, (xa - 1, y0 - 0.5, xb + 1, y1 + 0.8))
+    s = 'uglerod(IV) oksid'; w = tlen(s, 'r', SMALL); text(p, (xa + xb) / 2 - w / 2, y1 - 2.4, s, 'r', SMALL, GRAY)
+
+# metanning bosqichma-bosqich xlorlanishi: tartib (mahsulot + HCl) va hν
+STEP = [(22, 744.95, ('CH_4', 'metan'), ('CH_3[Cl]', 'xlormetan'), 'mono'),
+        (23, 94.85, ('CH_3Cl', 'xlormetan'), ('CH_2[Cl_2]', 'dixlormetan'), 'di'),
+        (23, 139.25, ('CH_2Cl_2', 'dixlormetan'), ('CH[Cl_3]', 'trixlormetan (xloroform)'), 'tri'),
+        (23, 183.55, ('CHCl_3', 'xloroform'), ('C[Cl_4]', 'tetraxlormetan'), 'tetra')]
+for pno, y, r, pr, tg in STEP:
+    p = ed[pno]; cover(p, (65.6, y - 20.0, 529.9, y + 18.0))
+    equation(p, y, [r, '+', ('Cl_2', 'xlor'), ('->', 'hν'), pr, '+', ('HCl', 'vodorod xlorid')], tg)
+
+# C15 (37-bet) to'liq xlorlanish tenglamasi (HCl yorliq ostida qolgan edi)
+p = ed[24]
+cover(p, (65.6, 199.0, 529.9, 238.0))
+equation(p, 219.25, [('C_nH_{2n+2}', 'alkan'), '+', ('(2n+2) Cl_2', 'xlor'), ('->', 'hν'), ('C_nCl_{2n+2}', 'perxloralkan'), '+',
+                     ('(2n+2) HCl', 'vodorod xlorid')], 'to‘la xlorlanish', gap=7)
+
+# C20 (21-bet) singan o'ng ramka
+p = ed[8]
+cover(p, (540.9, 103.0, 543.0, 231.5))
+white(p, fitz.Rect(FX1 - 0.7, 100.0, FX1, 234.0), fill=TEAL)
+
+# C21 (13-bet) 1-kartadagi ortiqcha bo'sh joy
+op(0, 155.0, 166.0)
+
+# ---------------------------------------------------------------- D. yangi kartalar
+# D1 fizik xossalar
+def fiz(pg, y):
+    pill(pg, y + 10, 2, 'Eruvchanlik, zichlik va qaynash harorati')
+    yy = para(pg, y + 47, '<span class="t">Eruvchanligi:</span> alkanlar qutbsiz moddalar – suvda deyarli erimaydi, organik erituvchilarda (benzin, efir, CCl<sub>4</sub>) yaxshi eriydi.')
+    yy = para(pg, yy + 16, '<span class="t">Zichligi:</span> suvnikidan kichik (0,6–0,8 g/sm<sup>3</sup>), shuning uchun suyuq alkanlar suv betida qalqib turadi.')
+    yy = para(pg, yy + 16, '<span class="t">Gomologik qatorda</span> M<sub>r</sub> ortishi bilan molekulalararo ta’sir kuchayadi – <b>qaynash va suyuqlanish harorati ortadi</b>:')
+    return table(pg, yy + 10, ['Alkan', 'CH_4', 'C_2H_6', 'C_3H_8', 'C_4H_{10}', 'C_5H_{12}', 'C_6H_{14}'],
+                 [['t_{qay}, °C', '−161,5', '−88,6', '−42,1', '−0,5', '36,1', '68,7']], [1.3, 1, 1, 1, 1, 1, 1])
+op(22, 583.0, 583.0, newblock(fiz))
+
+# D2 kimyoviy xossalar: yangi reaksiyalar
+def izomer(pg, y):
+    pill(pg, y + 10, 6, 'Izomerlanish')
+    yy = para(pg, y + 47, '<span class="t">Izomerlanish:</span> normal alkanlar AlCl<sub>3</sub> ishtirokida qizdirilganda tarmoqlangan izomerga aylanadi. Bu benzinning oktan sonini oshirishda muhim.')
+    equation(pg, yy + 30, [('CH_3–CH_2–CH_2–CH_3', 'butan'), ('->', 'AlCl_3, t°'), ('CH_3–CH(CH_3)–CH_3', 'izobutan')])
+    return yy + 46
+
+
+def brom(pg, y):
+    pill(pg, y + 10, 7, 'Bromlanish va tanlanuvchanlik')
+    yy = para(pg, y + 47, '<span class="t">Bromlanish:</span> brom xlorga qaraganda sustroq, lekin <b>tanlanuvchan</b> ta’sir qiladi: avvalo uchlamchi, so‘ng ikkilamchi uglerod atomidagi H almashadi (uchlamchi &gt; ikkilamchi &gt; birlamchi).')
+    equation(pg, yy + 30, [('CH_3–CH_2–CH_3', 'propan'), '+', ('Br_2', 'brom'), ('->', 'hν'), ('CH_3–CHBr–CH_3', '2-brompropan'), '+', ('HBr', 'vodorod bromid')])
+    equation(pg, yy + 74, [('(CH_3)_3CH', 'izobutan'), '+', ('Br_2', 'brom'), ('->', 'hν'), ('(CH_3)_3CBr', '2-brom-2-metilpropan'), '+', ('HBr', 'vodorod bromid')])
+    return yy + 90
+
+
+def metan(pg, y):
+    pill(pg, y + 10, 8, 'Metanning sanoatda qayta ishlanishi')
+    yy = para(pg, y + 47, '<span class="t">Metandan</span> atsetilen, sintez gaz (CO + H<sub>2</sub>), vodorod va qurum (texnik uglerod) olinadi:')
+    equation(pg, yy + 30, [('2 CH_4', 'metan'), ('->', '1500 °C'), ('C_2H_2', 'atsetilen'), '+', ('3 H_2', 'vodorod')], 'piroliz')
+    equation(pg, yy + 74, [('CH_4', 'metan'), '+', ('H_2O', 'suv bug‘i'), ('->', 'Ni, 800 °C'), ('CO', 'uglerod(II) oksid'), '+', ('3 H_2', 'vodorod')], 'konversiya')
+    equation(pg, yy + 118, [('CH_4', 'metan'), ('->', '1000 °C'), ('C', 'qurum'), '+', ('2 H_2', 'vodorod')], 'parchalanish')
+    return yy + 134
+
+
+def oks(pg, y):
+    pill(pg, y + 10, 9, 'Katalitik oksidlanish')
+    yy = para(pg, y + 47, '<span class="t">Katalizator ishtirokida</span> alkanlar to‘liq yonmasdan, kislorodli organik moddalargacha oksidlanadi:')
+    equation(pg, yy + 30, [('CH_4', 'metan'), '+', ('O_2', 'kislorod'), ('->', 'kat., t°'), ('HCHO', 'formaldegid'), '+', ('H_2O', 'suv')])
+    equation(pg, yy + 74, [('2 C_4H_{10}', 'butan'), '+', ('5 O_2', 'kislorod'), ('->', 'kat., t°, p'), ('4 CH_3COOH', 'sirka kislota'), '+', ('2 H_2O', 'suv')])
+    return yy + 90
+
+
+Y26 = 503.0
+for fn in (izomer, brom, metan, oks):
+    op(26, Y26, Y26, newblock(fn))
+
+# D4 ishlatilishi: suyuq va qattiq alkanlar
+def neft(pg, y):
+    pill(pg, y + 10, 2, 'Suyuq va qattiq alkanlar aralashmalari')
+    yy = para(pg, y + 47, '<span class="t">Neftni qayta ishlashda</span> olinadigan alkanlar aralashmalari keng ishlatiladi:')
+    return table(pg, yy + 10, ['Mahsulot', 'Tarkibi', 'Ishlatilishi'],
+                 [['Benzin', 'C_5–C_{11}', 'avtomobil yoqilg‘isi, erituvchi'],
+                  ['Kerosin', 'C_{12}–C_{16}', 'reaktiv (aviatsiya) yoqilg‘isi'],
+                  ['Dizel yoqilg‘isi', 'C_{15}–C_{20}', 'dizel dvigatellari uchun yoqilg‘i'],
+                  ['Vazelin (moyi)', 'C_{12}–C_{25}', 'tibbiyot, kosmetika, surtma dorilar asosi'],
+                  ['Parafin', 'C_{19}–C_{35}', 'sham, gugurt, qog‘ozga shimdirish, elektr izolyatsiyasi']],
+                 [1.15, 0.85, 2.6], align=['l', 'c', 'l'])
+op(27, 599.0, 599.0, newblock(neft))
+
+# ---------------------------------------------------------------- taxlash
+ed = fitz.open('pdf', ed.tobytes())   # overlaylarni muhrlash
+NEWD = fitz.open('pdf', NEW.tobytes())
+ops = {k: [(a, b, (NEWD, blk[1], blk[2], blk[3], blk[4]) if blk else None) for a, b, blk in v] for k, v in OPS.items()}
+st = build_strip([(ed, i) for i in range(len(ed))], ops)
+import pack as PK; PK.DEBUG = True
+if len(sys.argv) > 2:
+    T, B = st.profile(); a, b = map(float, sys.argv[2].split(','))
+    for k in range(int(a * 2), int(b * 2), 120): print(k / 2, ''.join(T[k:k + 120]), int(B[k:k + 120].sum()))
+    sys.exit()
+cuts = pack(st)
+print(len(cuts), 'bet;', [round(b - a) for a, b in cuts])
+hf = [(orig, min(k, len(orig) - 1)) for k in range(len(cuts))]
+render(st, cuts, hf, OUT)
