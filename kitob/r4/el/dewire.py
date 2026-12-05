@@ -175,7 +175,7 @@ if __name__=='__main__':
         if X in (84,): continue
         pm=fitz.Pixmap(d,X);a=np.frombuffer(pm.samples,dtype=np.uint8).reshape(pm.h,pm.w,pm.n)[...,:3].astype(float)
         if pm.w==1774 and X not in GEOM: print('skip panel',X);continue
-        out,info,rm=fix(a,X);import caps,sides;out=sides.fix_sides(out,a,rm,GEOM.get(X,SINGLE),X,panel=X in GEOM);out,lg=caps.fixcaps(out,X,GEOM.get(X,SINGLE));print(X,int(rm.sum()),[l for l in lg if l[2]=='fixed'])
+        out,info,rm=fix(a,X);import caps,sides;out=sides.fix_sides(out,a,rm,GEOM.get(X,SINGLE),X,panel=True);out,lg=caps.fixcaps(out,X,GEOM.get(X,SINGLE));print(X,int(rm.sum()),[l for l in lg if l[2]=='fixed'])
         I.fromarray(out).save(S+f'{X}.png')
         if len(sys.argv)>2:
             buf=io.BytesIO();I.fromarray(out).save(buf,'JPEG',quality=92)
