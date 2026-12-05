@@ -267,7 +267,8 @@ class Board:
         lines = st.get("lines", [])
         for _ in range(4):  # ustun/sahifa almashtirish
             mark = (len(self.acts), self.y, self.ci)
-            for k in (1.0, 0.9, 0.8, 0.72, 0.64):
+            # sahifada boshqa bo'lim bo'lsa, juda kichraytirmay keyingi sahifaga o'tadi
+            for k in ((1.0, 0.9, 0.8, 0.72, 0.64) if self.y == self.y0 else (1.0, 0.92, 0.85)):
                 self.k = k * self.base_k
                 self._place(num, st, lines)
                 if self.y - 14 <= self.y1:
