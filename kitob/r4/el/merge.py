@@ -54,6 +54,17 @@ for i in range(1,20):
         hd=any(abs(sp['size']-27)<0.5 and y0-2<=sp['bbox'][1]<=y1 for b in SRC[i].get_text('dict')['blocks'] for l in b.get('lines',[]) for sp in l['spans'])
         items.append(['old',i,y0-1.5,y1+1.5,g,(k==len(bs)-1 and (i+1) in CONT),hd])
 
+items=[it for it in items if not (it[1]==9 and 485<it[2]<495)]
+ia=[n for n,it in enumerate(items) if it[1]==9][-1];ib=ia+1
+A=items[ia];B=items[ib];assert B[1]==10
+def glue(p,y,A=A,B=B):
+    ca,cb=773.4,83.2;ha=ca-A[2];hb=B[3]-cb
+    p.show_pdf_page(R(0,y,W,y+ha),SRC,9,clip=R(0,A[2],W,ca))
+    if p.parent is not None and hasattr(p,'_isov'): pass
+    apply_ov(p,9,A[2],ca,y-A[2])
+    p.show_pdf_page(R(0,y+ha,W,y+ha+hb),SRC,10,clip=R(0,cb,W,B[3]))
+    return y+ha+hb
+items[ia:ib+1]=[['new',glue]]
 # ---- yangi bloklar
 def card_fn(num,title,body):
     def fn(p,y):
@@ -98,6 +109,12 @@ def overlays(i):
                 m=re.match(r'(\(?)(24\.\d)-§',t)
                 if m and m.group(2) in RENUM:
                     out.append(('sec',s,t.replace(m.group(2),RENUM[m.group(2)],1)))
+    if i==9:
+        for b in SRC[i].get_text('dict')['blocks']:
+            for l in b.get('lines',[]):
+                for s in l['spans']:
+                    if s['text'].strip()=='3' and abs(s['size']-9)<0.3 and s['bbox'][0]<70 and s['bbox'][1]>600:
+                        out.append(('num',s,'2'))
     if i==16:
         for b in SRC[i].get_text('dict')['blocks']:
             for l in b.get('lines',[]):
