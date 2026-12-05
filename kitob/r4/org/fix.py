@@ -41,6 +41,47 @@ p = ed[1]
 cover(p, (73.0, 171.0, 530.5, 185.0))
 html(p, fitz.Rect(73.7 - 1, 171.0, 531, 200), 'Gomologlar <b>bitta sinfga</b> mansub, tuzilishi o‘xshash, tarkibi n·CH<sub>2</sub> ga farq qiladi.', align='left')
 
+# A10 (14-bet) gomologik qator: qurtcha o'xshatmasi (4-karta ichida)
+LT = (0.75, 0.90, 0.91)
+
+
+def qurt(pg, y):
+    """Gomologik qator — qurtcha o'xshatmasi (har bir bo'g'in bitta CH2), ikki ustunda."""
+    yy = para(pg, y + 11, '<span class="t">Qurtcha o‘xshatmasi:</span> har bir bo‘g‘in – bitta CH<sub>2</sub> guruhi; M<sub>r</sub> har qadamda <b>14</b> ga ortadi.')
+    rows = [('metan', 'CH_4', ['CH_4'], 16), ('etan', 'C_2H_6', ['CH_3', 'CH_3'], 30),
+            ('propan', 'C_3H_8', ['CH_3', 'CH_2', 'CH_3'], 44), ('butan', 'C_4H_{10}', ['CH_3'] + ['CH_2'] * 2 + ['CH_3'], 58),
+            ('pentan', 'C_5H_{12}', ['CH_3'] + ['CH_2'] * 3 + ['CH_3'], 72), ('geksan', 'C_6H_{14}', ['CH_3'] + ['CH_2'] * 4 + ['CH_3'], 86)]
+    P, R, ST = 20.0, 7.0, 16.6
+    c0 = yy + 16
+    for i, (nm, fm, segs, mr) in enumerate(rows):
+        x0 = 74.0 if i < 3 else 306.0
+        cy = c0 + (i % 3) * P
+        text(pg, x0, cy + 3.6, nm, 'b', 10.0)
+        rich(pg, x0 + 41.0, cy + 3.6, fm, 'r', 10.0)
+        X0 = x0 + 80.0
+        xs = [X0 + k * ST for k in range(len(segs))]
+        sh = pg.new_shape()
+        for a, b in zip(xs, xs[1:]): sh.draw_line(fitz.Point(a + R, cy), fitz.Point(b - R, cy))
+        sh.finish(color=TEAL, width=1.0); sh.commit()
+        hx = xs[0]
+        for dx in (-3.0, 3.0):
+            tip = fitz.Point(hx + dx * 1.4, cy - R - 3.0)
+            sh = pg.new_shape(); sh.draw_line(fitz.Point(hx + dx * 0.7, cy - R + 0.4), tip)
+            sh.finish(color=TEAL, width=0.7); sh.commit()
+            sh = pg.new_shape(); sh.draw_circle(tip, 1.25); sh.finish(fill=(1, 1, 1), color=TEAL, width=0.55); sh.commit()
+        for x, s in zip(xs, segs):
+            dark = s == 'CH_2'
+            sh = pg.new_shape(); sh.draw_circle(fitz.Point(x, cy), R)
+            sh.finish(fill=MAROON if dark else LT, color=MAROON if dark else TEAL, width=0.55); sh.commit()
+            w = rich_len(s, 'b', 5.9)
+            rich(pg, x - w / 2, cy + 1.9, s, 'b', 5.9, (1, 1, 1) if dark else (0, 0, 0))
+        mt = 'M_r = %d' % mr
+        rich(pg, x0 + 222.0 - rich_len(mt, 'r', 10.0), cy + 3.6, mt, 'r', 10.0)
+    return c0 + 2 * P + R + 1
+
+
+op(1, 186.0, 186.0, newblock(qurt, 'inner', pad=0))
+
 # A8 (15-bet) valent orbitallar
 p = ed[2]
 cover(p, (78.0, 717.5, 214.0, 746.0))
