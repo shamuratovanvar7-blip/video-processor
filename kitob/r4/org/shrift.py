@@ -55,7 +55,7 @@ def render(p):
     return np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width, pm.n)[:, :, :3].astype(int)
 
 
-def convert(page, log=None):
+def convert(page, log=None, dst=None):
     spans = []
     for b in page.get_text('rawdict', flags=fitz.TEXT_CLIP | fitz.TEXT_PRESERVE_WHITESPACE)['blocks']:
         for l in b.get('lines', []):
@@ -123,10 +123,13 @@ def convert(page, log=None):
         if s['seq'] >= 0 and hidden(s): drop.add(i)
     if log is not None: log.extend(('ustma-ust', spans[i]['text']) for i in drop)
     O = render(page)
-    for s in spans:
-        page.add_redact_annot(fitz.Rect(s['bbox']), fill=False)
-    page.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=fitz.PDF_REDACT_LINE_ART_NONE,
-                          text=fitz.PDF_REDACT_TEXT_REMOVE)
+    if dst is None:
+        for s in spans:
+            page.add_redact_annot(fitz.Rect(s['bbox']), fill=False)
+        page.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=fitz.PDF_REDACT_LINE_ART_NONE,
+                              text=fitz.PDF_REDACT_TEXT_REMOVE)
+    else:
+        page = dst      # strip.py matni allaqachon olib tashlagan nusxa (fayl hajmi o'smaydi)
     B = render(page)
     D = (np.abs(O - B).max(2) > 40)
     # ustma-ust tushgan, matni har xil spanlar: qaysi biri haqiqatan ko'rinishini asl shrift glifi bilan tekshirish
@@ -221,15 +224,16 @@ def convert(page, log=None):
     return len(spans), len(keep)
 
 
-def run(src, dst, pages):
-    d = fitz.open(src)
-    d.select(pages)
+def run(src, dst, pages, stripped=None):
+    d = fitz.open(src); d.select(pages)
+    t = None
+    if stripped: t = fitz.open(stripped); t.select(pages)
     for k, p in enumerate(d):
         log = []
-        n, m = convert(p, log)
-        print(pages[k], n, m, [t for _, t in log][:6], flush=True)
-    d.save(dst, garbage=4, deflate=True)
+        n, m = convert(p, log, t[k] if t else None)
+        print(pages[k], n, m, [x for _, x in log][:6], flush=True)
+    (t or d).save(dst, garbage=4, deflate=True)
 
 
 if __name__ == '__main__':
-    run(sys.argv[1], sys.argv[2], [int(x) for x in sys.argv[3].split(',')])
+    run(sys.argv[1], sys.argv[2], [int(x) for x in sys.argv[3].split(',')], sys.argv[4] if len(sys.argv) > 4 else None)
