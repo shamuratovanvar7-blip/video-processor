@@ -10,7 +10,7 @@ RED=(0.80,0.16,0.10);GRN=(0.05,0.55,0.20);GRAY=(0.45,0.47,0.50)
 FX0,FX1=43.1,553.1;IX0,IX1=54.8,541.5;TX=69.0;TW=IX1-TX
 TOP,BOT=72.0,772.0
 import os
-SRC=fitz.open(os.environ.get('ELSRC','/home/user/video-processor/kitob/Kimyo_5-qism_elektroliz_v14g.pdf'))
+SRC=fitz.open(os.environ.get('ELSRC','/home/user/video-processor/kitob/Kimyo_5-qism_elektroliz_v14t.pdf'))
 FIRST=533
 doc=fitz.open()
 SZ=10.3;LEAD=14.0
