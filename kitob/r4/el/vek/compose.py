@@ -3,6 +3,7 @@ import fitz,json,io,os,sys,math,numpy as np
 from PIL import Image
 D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D)
 from draw import *
+from pal import *
 SPEC=json.load(open(os.path.join(D,'..','shaffof','specs.json')))
 OVL=json.load(open(os.path.join(D,'ovl.json')))
 # eritma rangi va elektrod jarayonlari: har bir idish uchun (eritma, anod, katod)
@@ -47,9 +48,10 @@ def build(x,A,out):
         rr=fitz.Rect(r);txt=[l for l in ov if fitz.Rect(l[:4]).intersects(rr+(-4,-4,4,4)) and rr.contains(fitz.Point((l[0]+l[2])/2,(l[1]+l[3])/2))]
         t=' '.join(l[4] for l in txt)
         for l in txt: rr|=fitz.Rect(l[0]-8,l[1]-4,l[2]+8,l[3]+4)
-        typ='anod' if 'Anod' in t else 'katod' if 'Katod' in t else 'umumiy' if 'Umumiy' in t else 'eritma' if 'eritmasi' in t else 'sarlavha' if t[:2] in ('1.','2.') else 'modda'
+        typ='sarlavha' if t[:2] in ('1.','2.') else 'anod' if 'Anod' in t else 'katod' if 'Katod' in t else 'umumiy' if 'Umumiy' in t else 'eritma' if 'eritmasi' in t else 'modda'
         sub=[l for l in txt if 'lish)' in l[4] or 'lanish)' in l[4]]
-        labs.append(dict(r=rr,t=t,typ=typ,sub=max(l[3] for l in sub) if sub else None))
+        hl=[l for l in txt if 'Anod' in l[4] or 'Katod' in l[4]]
+        labs.append(dict(r=rr,t=t,typ=typ,sub=max(l[3] for l in sub) if sub else (max(l[3] for l in hl)-4 if hl else None)))
     elec=[fitz.Rect(e) for e in sp['rects']]
     def panel_of(px): return 0 if len(beaks)==1 or px<W/2 else 1
     # elektrod qutbi: anod yorlig'iga yaqin elektrod
@@ -100,16 +102,21 @@ def build(x,A,out):
     for r in sp.get('keepsat',[]):
         r=fitz.Rect(r);m=r.y0+r.height/2;hl=r.width*0.30;sw=r.height*0.32
         pts=[fitz.Point(r.x0,m-sw),fitz.Point(r.x1-hl,m-sw),fitz.Point(r.x1-hl,r.y0),fitz.Point(r.x1,m),fitz.Point(r.x1-hl,r.y1),fitz.Point(r.x1-hl,m+sw),fitz.Point(r.x0,m+sw)]
-        poly(pg,pts,fill=(0.62,0.80,0.98),color=(0.22,0.50,0.88),width=3)
+        poly(pg,pts,fill=ARR,color=ARR_B,width=3)
     for r in sp.get('keep',[]):
         line(pg,fitz.Point(r[0]+0.5,6),fitz.Point(r[0]+0.5,H-6),(0.45,0.46,0.5),2.5)
     # 6) yorliqlar va strelkalar
     for l in labs:
         fill,head,split=analyse_label(A,[int(v) for v in sp['labels'][labs.index(l)]])
-        if l['typ'] in ('anod','katod') and head is None:
-            head=(0.96,0.66,0.70) if l['typ']=='anod' else (0.65,0.80,0.96);fill=(1,1,1);split=l['r'].y0+l['r'].height*0.45
-        if l['typ'] in ('anod','katod') and l['sub'] and head is not None: split=l['sub']+13
-        border=(0.82,0.30,0.40) if l['typ']=='anod' else (0.30,0.55,0.85) if l['typ']=='katod' else hue_border(fill)
+        if l['typ'] in ('anod','katod') and head is None: split=l['r'].y0+l['r'].height*0.45
+        if l['typ'] in ('anod','katod') and l['sub']: split=l['sub']+12
+        T=l['typ']
+        if T=='anod': head,fill,border=ANOD_H,OQ,ANOD_B
+        elif T=='katod': head,fill,border=KAT_H,OQ,KAT_B
+        elif T=='umumiy': head,fill,border=None,YASH,YASH_B
+        elif T=='eritma': head,fill,border=None,ERI,ERI_B
+        elif T=='sarlavha': head,fill,border=(None,TOQ,TOQ_B) if l['t'].startswith('1.') else (None,YASH,YASH_B)
+        else: head,fill,border=None,SAR,SAR_B
         l.update(fill=fill,head=head,split=split,border=border)
     for l in labs:
         if l['typ'] in ('umumiy','sarlavha','eritma'): continue

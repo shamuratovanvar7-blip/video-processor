@@ -4,6 +4,7 @@ from PIL import Image
 D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D)
 from draw import *
 from lab import *
+from pal import *
 OVL=json.load(open(os.path.join(D,'ovl2.json')))
 FREE={'Ag','Ag+','Cu2+','Cl−','DC'}
 def P2(L,R2): return dict(L=L,R=R2)
@@ -131,7 +132,18 @@ def build(x,A,out):
             a=P(r.x1+2 if side>0 else r.x0-2,cy);b=P(ec-side*(rw/2+22),cy+18)
             black_arrow(pg,a,b)
     for lb in labs:
-        f=lb['fill'];label(pg,lb['r'],f,hue_border(f),rad=12,bw=2.6)
+        r=lb['r'];ins=[l for l in ov if r.contains(fitz.Point((l[0]+l[2])/2,(l[1]+l[3])/2))]
+        t=' '.join(l[4] for l in sorted(ins,key=lambda l:l[1]))
+        head=None;split=None
+        if 'Anod (' in t or 'Katod (' in t:
+            hl=[l for l in ins if 'Anod (' in l[4] or 'Katod (' in l[4]]
+            an='Anod (' in t;head=ANOD_H if an else KAT_H;fill=OQ;bd=ANOD_B if an else KAT_B;split=max(l[3] for l in hl)+7
+        elif t[:2] in ('1.',) : fill,bd=TOQ,TOQ_B
+        elif t[:2] in ('2.',) or (len(t)>2 and t[1]==')') or t[:3]=='3) ' : fill,bd=YASH,YASH_B
+        elif r.y0>H*0.86: fill,bd=YASH,YASH_B
+        elif 'ko‘k' in t or 'rangsiz' in t: fill,bd=ERI,ERI_B
+        else: fill,bd=SAR,SAR_B
+        label(pg,r,fill,bd,head,split,rad=12,bw=2.6)
     for (tx,ty,t,s) in sp.get('extra',[]):
         if t.startswith('m '):
             e=text(pg,tx-12,ty,'m',s,(0.1,0.1,0.12),anchor='r');ax=tx+8;up=t.endswith('↑')

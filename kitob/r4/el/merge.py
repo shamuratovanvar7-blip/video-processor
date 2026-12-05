@@ -91,9 +91,8 @@ gal=[head_fn('24.2-§ Elektroliz va galvanik element')]+[card_fn(n+1,t,b) for n,
 gt=[('Ajralgan gazlar hajmi',GAZ[0][1]),(GAZ[1][0],GAZ[1][1]),(GAZ[2][0],GAZ[2][1]),('Tok unumi',TOK[0][1]),(TOK[1][0],TOK[1][1])]
 gas=[card_fn(5+n,t,b) for n,(t,b) in enumerate(gt)]
 eri=[head_fn('24.8-§ Elektrolizdan keyingi eritma')]+[card_fn(n+1,t,b) for n,(t,b) in enumerate(EL)]
-end=[head_fn('24.12-§ Elektrodlar atrofida muhit')]+[card_fn(n+1,t,b) for n,(t,b) in enumerate(MUH)]+\
-    [head_fn('24.13-§ Grafikli masalalar')]+[card_fn(n+1,t,b) for n,(t,b) in enumerate(GRF)]
-ins_after(19,-1,end)
+# 24.12 (muhit) va 24.13 (grafikli masalalar) bo'limlari olib tashlandi
+items=[it for it in items if not (it[0]=='old' and it[1]==18 and it[2]<190<it[3] and it[3]<320)]   # 'Taqqoslash' kartochkasi
 ins_after(17,0,eri)
 ins_after(16,0,gas)
 ins_after(1,0,gal)
@@ -158,23 +157,83 @@ def newpg():
     return p
 def hgt(it): return it[3]-it[2] if it[0]=='old' else measure(it[1])
 def ishead(it): return it[6] if it[0]=='old' else getattr(it[1],'is_head',False)
-p=newpg();y=None;prev=None;LOG=[]
-for n,it in enumerate(items):
-    nxt=(hgt(items[n+1])+12) if (ishead(it) and n+1<len(items)) else 0
-    if it[0]=='old':
-        _,i,y0,y1,g,brk,hd=it;h=y1-y0
-        gap=(g-3 if (prev and prev[0]=='old' and prev[1]==i and g is not None) else 11)
-        ny=TOPY if y is None else y+gap
-        if ny+h+nxt>BOTY+1.5: p=newpg();ny=TOPY
-        p.show_pdf_page(R(0,ny,W,ny+h),SRC,i,clip=R(0,y0,W,y1));apply_ov(p,i,y0,y1,ny-y0)
-        y=ny+h;LOG.append((len(out),'old',i,round(ny),round(h)))
-        if brk: p=newpg();y=None
+FR_C=(0.0,0.8,1.0);FX0,FX1,FRAD=43.1,553.1,7.0
+def blank_rows(i,y0,y1):
+    Z=3;pix=SRC[i].get_pixmap(dpi=72*Z,clip=R(50,y0,546,y1))
+    a=np.frombuffer(pix.samples,np.uint8).reshape(pix.height,pix.width,pix.n)[:,:,:3]
+    return y0+np.where(~(a<245).any(2).any(1))[0]/Z
+def cap(p,y,bottom):
+    # ramkani yopuvchi (pastki) yoki ochuvchi (yuqori) yumaloq qism
+    sh=p.new_shape()
+    if bottom:
+        sh.draw_line(P(FX0,y-FRAD),P(FX0,y-FRAD+0.01));sh.draw_curve(P(FX0,y-FRAD),P(FX0,y),P(FX0+FRAD,y))
+        sh.draw_line(P(FX0+FRAD,y),P(FX1-FRAD,y));sh.draw_curve(P(FX1-FRAD,y),P(FX1,y),P(FX1,y-FRAD))
     else:
-        fn=it[1];h=measure(fn)
-        ny=TOPY+1.5 if y is None else y+12
-        if ny+h+nxt>BOTY-2: p=newpg();ny=TOPY+1.5
-        y=fn(p,ny);LOG.append((len(out),'new',round(ny),round(h)))
-    prev=it
+        sh.draw_curve(P(FX0,y+FRAD),P(FX0,y),P(FX0+FRAD,y))
+        sh.draw_line(P(FX0+FRAD,y),P(FX1-FRAD,y));sh.draw_curve(P(FX1-FRAD,y),P(FX1,y),P(FX1,y+FRAD))
+    sh.finish(color=FR_C,width=0.75,dashes='[2.25 1.8] 0',closePath=False);sh.commit()
+def vlines(p,ya,yb):
+    for x in (FX0,FX1):
+        sh=p.new_shape();sh.draw_line(P(x,ya),P(x,yb));sh.finish(color=FR_C,width=0.75,dashes='[2.25 1.8] 0');sh.commit()
+def find_split(i,y0,y1,room):
+    br=blank_rows(i,y0+40,y1-40)
+    if len(br)==0: return None
+    # bo'sh qatorlar oraliqlari
+    runs=[];s=br[0];pv=br[0]
+    for v in br[1:]:
+        if v-pv>0.5: runs.append((s,pv));s=v
+        pv=v
+    runs.append((s,pv))
+    ok=[(a,b) for a,b in runs if b-a>=2.5 and (a+1-y0)+9<=room and a-y0>=50 and y1-b>=40]
+    return ok[-1] if ok else None
+# yangi bloklarni vaqtinchalik betga chizib, eski bloklar kabi qirqib joylash
+TMP=fitz.open()
+def to_band(it):
+    if it[0]=='old': return dict(doc=SRC,i=it[1],y0=it[2],y1=it[3],g=it[4],brk=it[5],hd=it[6],ov=True,new=False)
+    fn=it[1];tp=TMP.new_page(width=W,height=2600);y1=fn(tp,100)
+    return dict(doc=TMP,i=len(TMP)-1,y0=98.5,y1=y1+1.5,g=None,brk=False,hd=getattr(fn,'is_head',False),ov=False,new=True)
+BANDS=[to_band(it) for it in items]
+def blank_rows2(bd,y0,y1):
+    Z=3;pix=bd['doc'][bd['i']].get_pixmap(dpi=72*Z,clip=R(50,y0,546,y1))
+    a=np.frombuffer(pix.samples,np.uint8).reshape(pix.height,pix.width,pix.n)[:,:,:3]
+    return y0+np.where(~(a<245).any(2).any(1))[0]/Z
+def find_split2(bd,y0,y1,room):
+    br=blank_rows2(bd,y0+40,y1-40)
+    if len(br)==0: return None
+    runs=[];s=br[0];pv=br[0]
+    for v in br[1:]:
+        if v-pv>0.5: runs.append((s,pv));s=v
+        pv=v
+    runs.append((s,pv))
+    ok=[(a,b) for a,b in runs if b-a>=2.5 and (a+1-y0)+9<=room and a-y0>=50 and y1-b>=40]
+    return ok[-1] if ok else None
+def show(p,bd,ny,y0,y1):
+    p.show_pdf_page(R(0,ny,W,ny+(y1-y0)),bd['doc'],bd['i'],clip=R(0,y0,W,y1))
+    if bd['ov']: apply_ov(p,bd['i'],y0,y1,ny-y0)
+p=newpg();y=None;prev=None;LOG=[];pend_brk=False
+for n,bd in enumerate(BANDS):
+    y0,y1=bd['y0'],bd['y1'];h=y1-y0
+    nb=BANDS[n+1] if n+1<len(BANDS) else None
+    nxt=((nb["y1"]-nb["y0"] if n+1==len(BANDS)-1 else min(nb["y1"]-nb["y0"],100))+12) if (bd['hd'] and nb) else 0
+    if prev is not None and not prev['new'] and not bd['new'] and prev['doc'] is bd['doc'] and prev['i']==bd['i'] and bd['g'] is not None: gap=bd['g']-3
+    else: gap=11.5
+    ny=TOPY if y is None else y+gap
+    if pend_brk:
+        pend_brk=False
+        if ny+h>BOTY+1.5: p=newpg();ny=TOPY
+    elif ny+h+nxt>BOTY+1.5:
+        sp=None if (bd['hd'] or BOTY-ny<80 or n==len(BANDS)-1) else find_split2(bd,y0,y1,BOTY-ny)
+        if sp:
+            a,b=sp;h1=a+1-y0
+            show(p,bd,ny,y0,a+1);vlines(p,ny+h1-1,ny+h1+3);cap(p,ny+h1+8,True)
+            LOG.append((len(out),'split1',bd['i'],round(ny),round(h1)))
+            p=newpg();cap(p,TOPY,False);vlines(p,TOPY+FRAD,TOPY+12)
+            y0=b-1;h=y1-y0;ny=TOPY+11
+        else: p=newpg();ny=TOPY
+    show(p,bd,ny,y0,y1)
+    y=ny+h;LOG.append((len(out),'new' if bd['new'] else 'old',bd['i'],round(ny),round(h)))
+    if bd['brk']: pend_brk=True
+    prev=bd
 if len(out[-1].get_text('text').strip())<5 and False: pass
 for l in LOG: print(l)
 out.save(OUTP,garbage=4,deflate=True)

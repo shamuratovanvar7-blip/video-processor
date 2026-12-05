@@ -109,7 +109,7 @@ def sparkle(pg,rng,cx,rw,y0,y1,n,side=1):
 def blue_arrow(pg,a,b,col=(0.10,0.18,0.72),w=5,hl=30,hw=24):
     c=P(b.x-hl,b.y);line(pg,a,c,col,w,cap=0);poly(pg,[b,P(c.x,c.y-hw/2),P(c.x,c.y+hw/2)],fill=col)
 def tri(pg,r):
-    poly(pg,[P(r.x0,r.y0),P(r.x1,(r.y0+r.y1)/2),P(r.x0,r.y1)],fill=(0.35,0.60,0.96),color=(0.16,0.40,0.82),width=2.5)
+    poly(pg,[P(r.x0,r.y0),P(r.x1,(r.y0+r.y1)/2),P(r.x0,r.y1)],fill=(0.36,0.64,1.00),color=(0.12,0.42,0.88),width=2.5)
     poly(pg,[P(r.x0+6,r.y0+12),P(r.x0+r.width*0.55,(r.y0+r.y1)/2-4),P(r.x0+6,(r.y0+r.y1)/2)],fill=(1,1,1),fo=0.35)
 def grads(pg,xt,ys,vals):
     for y,v in zip(ys,vals):
