@@ -92,14 +92,18 @@ def fix(a,X):
     out=np.clip(out,0,255).astype(np.uint8)
     return out,geo,rm
 if __name__=='__main__':
-    d=fitz.open(sys.argv[1]);res={}
-    for X in XS:
+    d=fitz.open(sys.argv[1]);xs=set()
+    for p in d:
+        for im in p.get_images(full=True):
+            if (im[2],im[3]) in ((1200,800),(1774,887)): xs.add(im[0])
+    for X in sorted(xs):
+        if X in (84,): continue
         pm=fitz.Pixmap(d,X);a=np.frombuffer(pm.samples,dtype=np.uint8).reshape(pm.h,pm.w,pm.n)[...,:3].astype(float)
-        out,info,rm=fix(a,X);print(X,info,rm.sum())
-        I.fromarray(out).save(S+f'{X}.png');res[X]=out
-    if len(sys.argv)>2:
-        for X,o in res.items():
-            buf=io.BytesIO();I.fromarray(o).save(buf,'JPEG',quality=92)
-            for p in d:
-                if any(i[0]==X for i in p.get_images()): p.replace_image(X,stream=buf.getvalue());break
-        d.save(sys.argv[2],garbage=3,deflate=True)
+        if pm.w==1774 and X not in GEOM: print('skip panel',X);continue
+        out,info,rm=fix(a,X);print(X,int(rm.sum()),d.xref_get_key(X,'Filter'))
+        I.fromarray(out).save(S+f'{X}.png')
+        if len(sys.argv)>2:
+            buf=io.BytesIO();I.fromarray(out).save(buf,'JPEG',quality=92)
+            d.update_stream(X,buf.getvalue(),compress=0)
+            d.xref_set_key(X,'Filter','/DCTDecode');d.xref_set_key(X,'DecodeParms','null')
+    if len(sys.argv)>2: d.save(sys.argv[2],garbage=3,deflate=True)
