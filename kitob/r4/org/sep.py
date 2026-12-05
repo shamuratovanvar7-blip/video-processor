@@ -17,5 +17,5 @@ def find_lines(page):
 def clean(page):
     ys=find_lines(page)
     for y in ys:
-        sh=page.new_shape();sh.draw_rect(fitz.Rect(51.45,y-0.7,543.85,y+1.0));sh.finish(fill=(1,1,1),color=None);sh.commit()
+        sh=page.new_shape();sh.draw_rect(fitz.Rect(51.95,y-0.7,543.35,y+1.0));sh.finish(fill=(1,1,1),color=None);sh.commit()
     return ys

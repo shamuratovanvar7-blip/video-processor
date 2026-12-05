@@ -137,13 +137,13 @@ w = tlen('2,2,4-trimetilpentan', 'r', SMALL); text(p, 300 - w / 2 + 20, y2 + 37.
 
 # A6 (40-bet) galogenli hosilalar jadvali
 p = ed[27]
-cover(p, (289.5, 493.0, 528.5, 507.0)); text(p, 290.7, 503.4, 'erituvchi; ilgari o‘t o‘chirgich (zaharli)', 'r', BODY)
+cover(p, (289.5, 493.0, 525.8, 507.0)); text(p, 290.7, 503.4, 'erituvchi; ilgari o‘t o‘chirgich (zaharli)', 'r', BODY)
 cover(p, (176.0, 527.5, 252.0, 542.0)); s = 'etil bromid'; text(p, 213.0 - tlen(s) / 2, 537.75, s)
-cover(p, (289.5, 527.5, 528.5, 555.0))
+cover(p, (289.5, 527.5, 525.8, 555.0))
 text(p, 290.7, 537.75, 'ilgari narkoz (og‘riqsizlantirish) uchun;', 'r', BODY)
 text(p, 290.7, 551.15, 'organik sintezda etillovchi reagent', 'r', BODY)
 cover(p, (176.0, 558.0, 252.0, 572.5)); s = 'etil xlorid'; text(p, 213.0 - tlen(s) / 2, 568.45, s)
-cover(p, (289.5, 558.0, 528.5, 585.5))
+cover(p, (289.5, 558.0, 525.8, 585.5))
 text(p, 290.7, 568.45, 'tetraetilqo‘rg‘oshin olishda; tibbiyotda', 'r', BODY)
 text(p, 290.7, 581.95, 'sovutib og‘riqsizlantiruvchi purkagich', 'r', BODY)
 
@@ -268,12 +268,14 @@ def neft(pg, y):
                   ['Kerosin', 'C_{12}–C_{16}', 'reaktiv (aviatsiya) yoqilg‘isi'],
                   ['Dizel yoqilg‘isi', 'C_{15}–C_{20}', 'dizel dvigatellari uchun yoqilg‘i'],
                   ['Vazelin (moyi)', 'C_{12}–C_{25}', 'tibbiyot, kosmetika, surtma dorilar asosi'],
-                  ['Parafin', 'C_{19}–C_{35}', 'sham, gugurt, qog‘ozga shimdirish, elektr izolyatsiyasi']],
+                  ['Parafin', 'C_{19}–C_{35}', 'sham, gugurt, elektr izolyatsiyasi']],
                  [1.15, 0.85, 2.6], align=['l', 'c', 'l'])
 op(27, 599.0, 599.0, newblock(neft))
 
 # ---------------------------------------------------------------- taxlash
 ed = fitz.open('pdf', ed.tobytes())   # overlaylarni muhrlash
+import os
+if os.environ.get('DUMP'): ed.save(os.environ['DUMP']); NEW.save(os.environ['DUMP'] + '.new.pdf'); raise SystemExit
 NEWD = fitz.open('pdf', NEW.tobytes())
 ops = {k: [(a, b, (NEWD, blk[1], blk[2], blk[3], blk[4]) if blk else None) for a, b, blk in v] for k, v in OPS.items()}
 st = build_strip([(ed, i) for i in range(len(ed))], ops)
@@ -286,3 +288,7 @@ cuts = pack(st)
 print(len(cuts), 'bet;', [round(b - a) for a, b in cuts])
 hf = [(orig, min(k, len(orig) - 1)) for k in range(len(cuts))]
 render(st, cuts, hf, OUT)
+# ramkalar: Kimyo 1-5 qismlari uslubi (punktir #00CCFF)
+import ramka
+ramka.run(OUT, OUT + '.tmp')
+import os; os.replace(OUT + '.tmp', OUT)
