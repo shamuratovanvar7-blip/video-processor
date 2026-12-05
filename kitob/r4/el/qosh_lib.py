@@ -9,7 +9,8 @@ LT=(0.8667,0.9608,0.9569);LY=(1,1,0.6);TC=(0x13/255,0xbb/255,0xaf/255);NAVY=Q.NA
 RED=(0.80,0.16,0.10);GRN=(0.05,0.55,0.20);GRAY=(0.45,0.47,0.50)
 FX0,FX1=43.1,553.1;IX0,IX1=54.8,541.5;TX=69.0;TW=IX1-TX
 TOP,BOT=72.0,772.0
-SRC=fitz.open('/home/user/video-processor/kitob/Kimyo_5-qism_elektroliz_v14.pdf')
+import os
+SRC=fitz.open(os.environ.get('ELSRC','/home/user/video-processor/kitob/Kimyo_5-qism_elektroliz_v14g.pdf'))
 FIRST=533
 doc=fitz.open()
 SZ=10.3;LEAD=14.0
