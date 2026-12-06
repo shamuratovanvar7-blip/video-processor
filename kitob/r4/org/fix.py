@@ -365,6 +365,18 @@ for pno, org_y, n in ((1, 95.62, 2), (1, 229.97, 3), (1, 484.22, 4),
     sh = p.new_shape(); sh.draw_circle(c, 9.6); sh.finish(fill=MAROON, color=None); sh.commit()
     s_ = str(n); w = tlen(s_, 'b', 10.96); text(p, c.x - w / 2, org_y, s_, 'b', 10.96, (1, 1, 1))
 
+# ichki punktir ramkalar (CnH2n+1, CH4): tashqi ramka rangida (#00CCFF)
+for pno, (x0, y0) in ((1, (173.0, 266.4)), (16, (106.8, 234.8))):
+    for dr in orig[pno].get_drawings():
+        if '.99628' not in (dr.get('dashes') or '') or abs(dr['rect'].x0 - x0) > 1 or abs(dr['rect'].y0 - y0) > 1: continue
+        for col, w, ds in (((1, 1, 1), 2.8, None), ((0.0, 0.8, 1.0), 1.0, '[1 2] 0')):
+            sh = ed[pno].new_shape()
+            for it in dr['items']:
+                if it[0] == 'l': sh.draw_line(it[1], it[2])
+                elif it[0] == 'c': sh.draw_bezier(*it[1:5])
+            sh.finish(color=col, width=w, dashes=ds, closePath=False); sh.commit()
+        break
+
 # ---------------------------------------------------------------- taxlash
 ed = fitz.open('pdf', ed.tobytes())   # overlaylarni muhrlash
 import os
