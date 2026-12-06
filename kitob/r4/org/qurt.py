@@ -13,6 +13,7 @@ KIND = {
     'no': ((0.886, 0.851, 0.949), (0.55, 0.42, 0.75), (0, 0, 0)),
     'oh': ((0.957, 0.808, 0.796), (0.75, 0.36, 0.36), (0, 0, 0)),
     'h': ((1, 1, 1), (0.33, 0.58, 0.62), (0, 0, 0)),
+    'y': ((1.0, 0.95, 0.45), (0.82, 0.66, 0.08), (0, 0, 0)),            # sariq (etil radikali)
     'c': (MAROON, MAROON, (1, 1, 1)),                                     # xlorlanishdagi markaziy C
 }
 BOND = (0.33, 0.58, 0.62)
@@ -625,7 +626,7 @@ def _ratcell(pg, x, y, n, title, cen, arms, rname, iupac, yo=128.0, co=66.0):
         for (px, py) in pts:
             bond(pg, prev, (px, py), pr, R); prev = (px, py); pr = R
         for (px, py), lb in zip(pts, labs):
-            atom(pg, px, py, lb, 'p' if (lb == 'CH_3' or len(labs) > 1) else 't', R, 6.4)   # radikal (etil) bir rangda
+            atom(pg, px, py, lb, 'y' if len(labs) > 1 else 'p', R, 6.4)   # etil – bir rangda, metildan farqli
         ex, ey = pts[-1]
         # radikal nomi va strelka
         if side == 'up':
