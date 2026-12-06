@@ -218,7 +218,13 @@ for pno, org_y, s in ((7, 96.05, '2.3-§ Alkanlar nomenklaturasi'), (15, 346.8, 
     w = tlen(s, 'b', BANDSZ); text(p, 297.64 - w / 2, org_y, s, 'b', BANDSZ)
 
 # B12 takroriy "2 ta yangi misol" kartasi olib tashlanadi (25-bet)
-op(12, 494.0, 682.0)
+op(12, 0.0, 800.0)      # ratsional kartalar (propan ... 3,3-dimetilpentan) va 2 ta yangi misol
+op(11, 335.0, 800.0)    # ratsional kartalar: dimetilmetan ... dimetilpropilmetan
+op(14, 0.0, 390.0)      # "Raqamlash qoidasi" jadvali
+op(14, 448.0, 800.0); op(15, 0.0, 322.0)   # Struktura / IUPAK nomi / Formula jadvali
+op(16, 551.0, 590.0)
+op(13, 276.6, 276.6, newblock(lambda pg, y: y + 8.0, 'inner', pad=0))   # sistematik jadval 4-qoidadan keyin bo'linishi mumkin
+op(9, 532.6, 532.6, newblock(lambda pg, y: y + 8.0, 'inner', pad=0))   # jadval 3-qoidadan keyin bo'linishi mumkin    # Al4C3 + H2SO4 tenglamasi
 
 # B14 atamalar: karbonat angidrid -> uglerod(IV) oksid
 for pno, y0, y1, xa, xb in ((25, 631.6, 642.6, 284.8, 371.3), (25, 675.9, 686.8, 287.6, 374.2), (25, 720.1, 731.1, 286.6, 373.2),
@@ -313,9 +319,9 @@ op(27, 599.0, 599.0, newblock(neft))
 # ---------------------------------------------------------------- E. qurtcha chizmalar (muallif namunalari)
 def _nitro(pg, y): return Q.fig_nitro_izo(pg, Q.fig_nitro(pg, y) + 2)
 for pno, yy, fn in ((11, 154.6, Q.fig_turlar),
-                    (13, 634.0, Q.fig_iupak), (20, 250.0, Q.fig_kolbe), (20, 613.0, Q.fig_vyurs),
+                    (13, 634.0, Q.fig_iupak), (20, 250.0, Q.fig_kolbe), (20, 250.0, lambda pg, y: y + 8.0), (20, 250.0, Q.fig_kolbe_b), (20, 613.0, Q.fig_vyurs),
                     (23, 206.0, Q.fig_xlor), (25, 116.0, _nitro)):
-    op(pno, yy, yy, newblock(fn, 'innerk', pad=2))
+    op(pno, yy, yy, newblock(fn, 'inner' if fn.__name__ == '<lambda>' else 'innerk', pad=0 if fn.__name__ == '<lambda>' else 2))
 
 # ---------------------------------------------------------------- F. soddalashtirish (muallif so'rovi)
 # 13-bet: "Formulani yasash tartibi", "Teskari masala", "Formula tuzish: 2 ta misol" olib tashlanadi;
@@ -337,6 +343,8 @@ op(3, 223.5, 377.5)
 op(4, 221.0, 374.5)
 # 17-bet: butan/izobutan kartasi o'rniga zanjir izomeriyasi
 op(4, 452.0, 679.0, newblock(Q.fig_izo_head, 'innerk', pad=2))
+op(4, 679.0, 679.0, newblock(lambda pg, y: y + 8.0, 'inner', pad=0))   # bo'linish nuqtasi
+op(4, 679.0, 679.0, newblock(Q.fig_izomer_b, 'innerk', pad=2))
 # radikal izomerlari: jadvallar o'rniga sharcha ko'rinishi
 for pno, a, b, fn in ((5, 536.0, 616.0, Q.fig_rad3), (6, 104.0, 272.0, Q.fig_rad4)):
     op(pno, a, b, newblock(fn, 'innerk', pad=2))
@@ -355,6 +363,7 @@ def _rats(pg, y):
     card(pg, y, y + 40, open_bot=True)
     pill(pg, y + 10, 3, 'Ratsional nomenklatura', h=18.0); return y + 32
 op(11, 146.8, 154.5, newblock(_rats, 'inner', pad=0))
+op(11, 226.0, 226.0, newblock(lambda pg, y: y + 8.0, 'inner', pad=0))   # bo'linish nuqtasi
 op(11, 226.0, 226.0, newblock(Q.fig_ratsional, 'innerk', pad=2))   # muallif namunasi: markaziy C + radikallar
 p = ed[8]; c = (265.0 + 277.5) / 2 + 0.3
 cover(p, (56.5, c - 10.6, 260.0, c + 9.6)); pill(p, c - 9.0, 2, 'Radikal nomenklatura', h=18.0)

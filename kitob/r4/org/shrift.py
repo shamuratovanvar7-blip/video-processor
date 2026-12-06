@@ -63,9 +63,28 @@ def render(p):
     return np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width, pm.n)[:, :, :3].astype(int)
 
 
+# matndagi aniq xatolar: Bertolle -> Bertlo (Marcellin Berthelot, 1856)
+FIXW = {'Bertolle': 'Bertlo'}
+
+
 def convert(page, log=None, dst=None):
     spans = []
-    for b in page.get_text('rawdict', flags=fitz.TEXT_CLIP | fitz.TEXT_PRESERVE_WHITESPACE)['blocks']:
+    blocks = page.get_text('rawdict', flags=fitz.TEXT_CLIP | fitz.TEXT_PRESERVE_WHITESPACE)['blocks']
+    # qo'sh/uch bog' (=, ≡): manbada bir x da 2 pt oraliqda ustma-ust qo'yilgan "–" lar.
+    # Shrift almashtirilganda bitta chiziqqa aylanib qolmasligi uchun chiziq sifatida chiziladi.
+    dsh = [(c, s) for b in blocks for l in b.get('lines', []) if l['dir'] == (1.0, 0.0)
+           for s in l['spans'] for c in s['chars'] if c['c'] in '–—' and not s['font'].startswith('CMSY')]
+    for c, s in dsh:
+        grp = [d for d, _ in dsh if abs(d['origin'][0] - c['origin'][0]) < 0.3 and abs(d['origin'][1] - c['origin'][1]) < 4.5]
+        if len(grp) < 2 or not (55 < c['origin'][1] < 783): continue
+        k = s['color']; col = ((k >> 16) / 255, ((k >> 8) & 255) / 255, (k & 255) / 255)
+        ya = c['origin'][1] - 0.27 * s['size']; xa, xb = c['bbox'][0] + 0.05, c['bbox'][2] - 0.1
+        sh = (dst or page).new_shape(); sh.draw_line(fitz.Point(xa, ya), fitz.Point(xb, ya))
+        sh.finish(color=col, width=0.04 * s['size']); sh.commit()
+        c['bond'] = True
+    for c, s in dsh:
+        if c.get('bond'): c['c'] = ' '
+    for b in blocks:
         for l in b.get('lines', []):
             if l['dir'] != (1.0, 0.0): continue
             for s in l['spans']:
@@ -223,11 +242,17 @@ def convert(page, log=None, dst=None):
                 ww0 = (seg[m + 1]['origin'][0] if m + 1 < len(seg) else seg[m]['bbox'][2]) - wx
                 ww1 = f.text_length(wt, fontsize=size)
                 wsx = min(1.18, max(0.85, ww0 / ww1)) if ww1 > 0 and ww0 > 0 else 1.0
+                if any(k in wt for k in FIXW):
+                    for k, v in FIXW.items(): wt = wt.replace(k, v)
+                    wsx = 1.0
                 if len(wt) <= 2: wsx = min(1.12, max(0.92, wsx)); wx += (ww0 - ww1 * wsx) / 2
                 page.insert_text(fitz.Point(wx, y), wt, fontsize=size, fontname=name, fontfile=ffile,
                                  color=col, morph=(fitz.Point(wx, y), fitz.Matrix(wsx, 1)))
                 k = m + 1
             continue
+        if any(k in txt for k in FIXW):
+            for k, v in FIXW.items(): txt = txt.replace(k, v)
+            sx = 1.0
         page.insert_text(fitz.Point(x0, y), txt, fontsize=size, fontname=name, fontfile=ffile,
                          color=col, morph=(fitz.Point(x0, y), fitz.Matrix(sx, 1)))
     return len(spans), len(keep)

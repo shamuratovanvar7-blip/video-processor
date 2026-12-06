@@ -115,7 +115,7 @@ def chainh(pg, x, y, kinds, labels, ST=21.0, R=8.6, head=True):
 
 # ---------------------------------------------------------------- 1. metanning xlorlanishi
 def fig_xlor(pg, y):
-    yy = lead(pg, y + 11, 'Qurtcha ko‘rinishi:', 'har bosqichda bitta H atomi Cl ga almashadi, HCl ajraladi.')
+    yy = lead(pg, y + 11, 'Chizmada:', 'har bosqichda bitta H atomi Cl ga almashadi, HCl ajraladi.')
     cy = yy + 40
     R, Rc, D = 8.4, 9.6, 21.0
     mols = [('metan', 'CH_4', 'gaz', 'HHHH'), ('xlormetan', 'CH_3Cl', 'gaz', 'HHCH'),
@@ -280,7 +280,11 @@ def fig_kolbe(pg, y):
     yy = dimer(pg, y, '<span class="t">Izobutirat</span> (ikkilamchi uglerod): COO “dumi” CO<sub>2</sub> bo‘lib uziladi, radikallar birlashadi.',
                't', 2, 'COO', 'oh', 'anod: –2e^–', 'CO2', '2 (CH_3)_2CHCOONa + 2 H_2O → (CH_3)_2CH–CH(CH_3)_2 + 2 CO_2 + H_2 + 2 NaOH',
                '2,3-dimetilbutan', 'C_6H_{14}', '(3 ta C → 6 ta C)')
-    yy = dimer(pg, yy + 4, '<span class="t">Pivalat</span> (uchlamchi uglerod):',
+    return yy
+
+
+def fig_kolbe_b(pg, y):
+    yy = dimer(pg, y + 4, '<span class="t">Pivalat</span> (uchlamchi uglerod):',
                'q', 3, 'COO', 'oh', 'anod: –2e^–', 'CO2', '2 (CH_3)_3CCOONa + 2 H_2O → (CH_3)_3C–C(CH_3)_3 + 2 CO_2 + H_2 + 2 NaOH',
                '2,2,3,3-tetrametilbutan', 'C_8H_{18}', '(4 ta C → 8 ta C)')
     return para(pg, yy + 16, '<span class="t">Eslatma:</span> karboksil guruh CO<sub>2</sub> sifatida ketadi, qolgan radikallar birlashadi (<i>n</i> + <i>n</i> = 2<i>n</i>). Shoxlangan kislota tuzlarida mahsulot unumi tekis zanjirlilarga qaraganda pastroq bo‘lishi mumkin.') + 4
@@ -288,7 +292,7 @@ def fig_kolbe(pg, y):
 
 # ---------------------------------------------------------------- 4. uglerod atomlari turlari
 def fig_turlar(pg, y):
-    yy = lead(pg, y + 11, 'Qurtcha ko‘rinishi:', 'atom turi qo‘shni C atomlari soniga qarab rang bilan ajratiladi.')
+    yy = lead(pg, y + 11, 'Chizmada:', 'atom turi qo‘shni C atomlari soniga qarab rang bilan ajratiladi.')
     R, ST = 9.2, 34.0
     cy = yy + 40
     x0 = 210.0
@@ -315,7 +319,7 @@ def fig_turlar(pg, y):
 
 # ---------------------------------------------------------------- 5. alkil radikallari
 def fig_alkil(pg, y):
-    yy = lead(pg, y + 11, 'Qurtcha ko‘rinishi:', 'radikalda qurtning bitta uchi “uzilgan” (punktir) bo‘ladi.')
+    yy = lead(pg, y + 11, 'Chizmada:', 'radikalda zanjirning bitta uchi “uzilgan” (punktir) bo‘ladi.')
     R = 8.6
     c1, c2 = yy + 30, yy + 64
     rows = [((80.0, c1), ['p'], ['CH_3'], 'metil', '–CH_3', None),
@@ -335,7 +339,7 @@ def fig_alkil(pg, y):
 
 # ---------------------------------------------------------------- 6. IUPAK: 2 ta misol (qurtcha)
 def fig_iupak(pg, y):
-    yy = lead(pg, y + 11, 'Qurtcha misollar:', 'asosiy zanjir – qurtning tanasi, o‘rinbosarlar – undan chiqqan “oyoqlar”.')
+    yy = lead(pg, y + 11, 'Misollar:', 'asosiy zanjir – gorizontal qator, o‘rinbosarlar – undan chiqqan tarmoqlar.')
     R, ST = 8.4, 25.0
     cy = yy + 44
     # A: 2-metilgeksan
@@ -361,7 +365,7 @@ def fig_iupak(pg, y):
 
 # ---------------------------------------------------------------- 7. zanjir izomeriyasi
 def fig_izomer(pg, y):
-    yy = lead(pg, y + 11, 'Qurtcha ko‘rinishi:', 'qurt tekis yoki shoxlangan; shoxlanish ortgani sari t<sub>qay</sub> pasayadi.')
+    yy = lead(pg, y + 11, 'Chizmada:', 'zanjir tekis yoki shoxlangan; shoxlanish ortgani sari t<sub>qay</sub> pasayadi.')
     R, ST = 8.2, 18.4
     def row(x, cy, nm, sub, kinds, labs, br, t):
         text(pg, x, cy - 1.0, nm, 'b', 9.6); text(pg, x, cy + 9.5, sub, 'r', 8.2, GRAY)
@@ -486,42 +490,43 @@ def _izocell(pg, x, cy, nm, t, groups, br):
     rich(pg, xr, cy + (43.0 if any(b[1] < 0 for b in br) else 18.0), tq, 'r', 8.6, GRAY)
 
 
-def fig_izomer_z(pg, y):
+_P, _S, _T, _Q = ('CH_3', 'p'), ('CH_2', 's'), ('CH', 't'), ('C', 'q')
+
+
+def fig_izomer_a(pg, y):
+    """Zanjir izomeriyasi, 1-qism: C4H10 va C5H12 (sahifaga bo'linishi uchun alohida blok)."""
     yy = para(pg, y + 11, '<span class="t">Izomeriya – zanjir ko‘rinishida:</span> bo‘g‘inlar soni bir xil, ulanish tartibi har xil; shoxlanish ortgani sari t<sub>qay</sub> pasayadi.')
-    P, S, T, Q = ('CH_3', 'p'), ('CH_2', 's'), ('CH', 't'), ('C', 'q')
+    P, S, T, Q = _P, _S, _T, _Q
     BR = 'CH_3'
     xl, xr = 94.0, 322.0
     y0 = yy + 16
     rich(pg, xl - 14, y0, 'C_4H_{10} – 2 ta izomer', 'b', 9.2, MAROON)
-    rich(pg, xr - 14, y0, 'C_6H_{14} – 5 ta izomer', 'b', 9.2, MAROON)
-    U = 27.0   # yuqori shox uchun joy
-    # chap ustun
-    c = y0 + 18
+    c = y0 + 22
     _izocell(pg, xl, c, 'butan', '−0,5 °C', [P, S, S, P], [])
-    c += 33 + U
-    _izocell(pg, xl, c, 'izobutan', '−11,7 °C', [P, T, P], [(1, 1, BR, 'p')])
+    _izocell(pg, xr, c, 'izobutan', '−11,7 °C', [P, T, P], [(1, 1, BR, 'p')])
     c += 40
     rich(pg, xl - 14, c, 'C_5H_{12} – 3 ta izomer', 'b', 9.2, MAROON)
-    c += 18
-    _izocell(pg, xl, c, 'pentan', '36,1 °C', [P, S, S, S, P], [])
-    c += 33 + U
-    _izocell(pg, xl, c, 'izopentan', '27,8 °C', [P, T, S, P], [(1, 1, BR, 'p')])
-    c += 33 + U
-    _izocell(pg, xl, c, 'neopentan', '9,5 °C', [P, Q, P], [(1, 1, BR, 'p'), (1, -1, BR, 'p')])
-    yl = c + 56
-    # o'ng ustun
-    c = y0 + 18
-    _izocell(pg, xr, c, 'geksan', '68,7 °C', [P, S, S, S, S, P], [])
-    c += 33 + U
-    _izocell(pg, xr, c, '2-metilpentan', '60,3 °C', [P, T, S, S, P], [(1, 1, BR, 'p')])
-    c += 33 + U
-    _izocell(pg, xr, c, '3-metilpentan', '63,3 °C', [P, S, T, S, P], [(2, 1, BR, 'p')])
-    c += 33 + U
-    _izocell(pg, xr, c, '2,2-dimetilbutan', '49,7 °C', [P, Q, S, P], [(1, 1, BR, 'p'), (1, -1, BR, 'p')])
-    c += 60 + U
-    _izocell(pg, xr, c, '2,3-dimetilbutan', '58,0 °C', [P, T, T, P], [(1, 1, BR, 'p'), (2, 1, BR, 'p')])
-    yr = c + 31
-    yb = max(yl, yr)
+    c += 22
+    _izocell(pg, 80.0, c, 'pentan', '36,1 °C', [P, S, S, S, P], [])
+    _izocell(pg, 240.0, c, 'izopentan', '27,8 °C', [P, T, S, P], [(1, 1, BR, 'p')])
+    _izocell(pg, 405.0, c, 'neopentan', '9,5 °C', [P, Q, P], [(1, 1, BR, 'p'), (1, -1, BR, 'p')])
+    return c + 52
+
+
+def fig_izomer_b(pg, y):
+    """Zanjir izomeriyasi, 2-qism: C6H14, rang izohi va xulosa."""
+    P, S, T, Q = _P, _S, _T, _Q
+    BR = 'CH_3'
+    xl, xr = 94.0, 322.0
+    rich(pg, xl - 14, y + 12, 'C_6H_{14} – 5 ta izomer', 'b', 9.2, MAROON)
+    c = y + 34
+    _izocell(pg, xl, c, 'geksan', '68,7 °C', [P, S, S, S, S, P], [])
+    _izocell(pg, xl, c + 60, '2-metilpentan', '60,3 °C', [P, T, S, S, P], [(1, 1, BR, 'p')])
+    _izocell(pg, xl, c + 120, '3-metilpentan', '63,3 °C', [P, S, T, S, P], [(2, 1, BR, 'p')])
+    r = y + 44
+    _izocell(pg, xr, r, '2,2-dimetilbutan', '49,7 °C', [P, Q, S, P], [(1, 1, BR, 'p'), (1, -1, BR, 'p')])
+    _izocell(pg, xr, r + 88, '2,3-dimetilbutan', '58,0 °C', [P, T, T, P], [(1, 1, BR, 'p'), (2, 1, BR, 'p')])
+    yb = max(c + 120 + 24, r + 88 + 24) + 8
     yb = para(pg, yb + 6, '<span style="color:#4d99a3"><b>Ko‘k-yashil</b></span> – CH<sub>3</sub>, <span style="color:#7b0d2a"><b>bordo</b></span> – CH<sub>2</sub>, <span style="color:#db8738"><b>to‘q sariq</b></span> – CH (shox chiqqan joy), <span style="color:#243a5f"><b>ko‘k</b></span> – C (4 ta shox).', bullet=False, size=9.6, align='left')
     return para(pg, yb + 14, '<span class="t">Xulosa:</span> shoxlangan zanjir ixchamroq, molekulalararo tortishish kamayadi – t<sub>qay</sub> pasayadi: 68,7 &gt; 63,3 &gt; 60,3 &gt; 58,0 &gt; 49,7 °C (C<sub>6</sub>H<sub>14</sub>).') + 4
 
@@ -591,7 +596,7 @@ def fig_rad5b(pg, y): return fig_radikal(pg, y, RAD5B)
 
 def fig_izo_head(pg, y):
     pill(pg, y + 2, 1, 'Zanjir izomeriyasi: C_4H_{10} – C_6H_{14}', h=18.0)
-    return fig_izomer_z(pg, y + 22)
+    return fig_izomer_a(pg, y + 22)
 
 
 # ---------------------------------------------------------------- ratsional nomenklatura: markaziy C (metan) + radikallar
@@ -657,7 +662,7 @@ def fig_ratsional(pg, y):
              'tetrametilmetan', '2,2-dimetilpropan', yo=118.0)
     t2 = b1 + 14
     b3 = _ratcell(pg, xl, t2, 3, 'Izopentan', 'CH', [(-1, 0, ['CH_3'], 'metil', 'up'), (1, 0, ['CH_3'], 'metil', 'up'),
-                                                     (0, 1, ['CH_2', 'CH_3'], 'etil', 'down')], 'dimetiletilmetan', '2-metilbutan', yo=122.0, co=44.0)
+                                                     (0, 1, ['CH_2', 'CH_3'], 'etil', 'down')], 'etildimetilmetan', '2-metilbutan', yo=122.0, co=44.0)
     _ratcell(pg, xr, t2, 4, '3-Metilpentan', 'CH', [(-1, 0, ['CH_2', 'CH_3'], 'etil', 'up'), (1, 0, ['CH_2', 'CH_3'], 'etil', 'up'),
                                                     (0, 1, ['CH_3'], 'metil', 'down')], 'dietilmetilmetan', '3-metilpentan', yo=122.0, co=44.0)
     return b3 + 4
