@@ -62,9 +62,12 @@ class Strip:
     def __init__(self):
         self.items = []   # (doc, pno, y0, y1)
         self.compress = True
+        self.keep = set()   # bo'linmaydigan bloklar (items indekslari)
 
-    def add(self, doc, pno, y0, y1):
+    def add(self, doc, pno, y0, y1, keep=False):
         if y1 - y0 <= 0.4: return
+        if keep:
+            self.keep.add(len(self.items)); self.items.append([doc, pno, y0, y1]); return
         if not self.compress:
             self.items.append([doc, pno, y0, y1]); return
         h = _hashes(doc, pno)
@@ -89,7 +92,7 @@ class Strip:
     def profile(self):
         """butun lenta bo'ylab qator turlari (Z qadam)."""
         T, B = [], []
-        for doc, pno, y0, y1 in self.items:
+        for k, (doc, pno, y0, y1) in enumerate(self.items):
             n = int(round((y1 - y0) * Z))
             if doc is None:
                 T.append(np.full(n, 'w')); B.append(np.zeros(n, bool)); continue
@@ -97,6 +100,8 @@ class Strip:
             t = t[:n]; b = b[:n]
             if len(t) < n:
                 t = np.concatenate([t, np.full(n - len(t), 'w')]); b = np.concatenate([b, np.zeros(n - len(b), bool)])
+            if k in self.keep:
+                t = t.copy(); t[2:-2] = 'c'
             T.append(t); B.append(b)
         return np.concatenate(T), np.concatenate(B)
 
@@ -128,12 +133,13 @@ def build_strip(pages, ops=None):
             st.add(doc, pno, y, min(a, y1))
             if blk:
                 bd, bp, by0, by1, kind = blk
-                if kind == 'closed':
+                keep = kind.endswith('k') and kind != 'k'
+                if kind.startswith('closed'):
                     if st.items and st.items[-1][0] is not None: st.gap(GAP)
-                    st.add(bd, bp, by0, by1)
+                    st.add(bd, bp, by0, by1, keep)
                     if b < y1 - 2: st.gap(GAP)
                 else:
-                    st.add(bd, bp, by0, by1)
+                    st.add(bd, bp, by0, by1, keep)
             y = max(y, b)
         st.add(doc, pno, y, y1)
         prev_open = ex['open_bot']

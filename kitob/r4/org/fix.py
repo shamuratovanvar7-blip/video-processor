@@ -4,6 +4,7 @@ sys.path.insert(0, '/home/user/video-processor/kitob/r4/org')
 from olib import *
 from sep import clean
 from pack import build_strip, pack, render, GAP
+import qurt as Q
 
 SRC = K + 'Organik_kimyo_Alkanlar.pdf'
 OUT = sys.argv[1]
@@ -23,7 +24,7 @@ def newblock(fn, kind='closed', pad=10.0):
     yb = fn(tp, 100.0)
     h = yb - 100.0 + pad
     p = NEW.new_page(width=595.28, height=max(841.89, h + 200))
-    if kind == 'closed': card(p, 100.0, 100.0 + h)
+    if kind.startswith('closed'): card(p, 100.0, 100.0 + h)
     else: sides(p, 100.0, 100.0 + h)
     fn(p, 100.0)
     return (NEW, len(NEW) - 1, 100.0, 100.0 + h, kind)
@@ -259,8 +260,9 @@ def fiz(pg, y):
     yy = para(pg, y + 47, '<span class="t">Eruvchanligi:</span> alkanlar qutbsiz moddalar – suvda deyarli erimaydi, organik erituvchilarda (benzin, efir, CCl<sub>4</sub>) yaxshi eriydi.')
     yy = para(pg, yy + 16, '<span class="t">Zichligi:</span> suvnikidan kichik (0,6–0,8 g/sm<sup>3</sup>), shuning uchun suyuq alkanlar suv betida qalqib turadi.')
     yy = para(pg, yy + 16, '<span class="t">Gomologik qatorda</span> M<sub>r</sub> ortishi bilan molekulalararo ta’sir kuchayadi – <b>qaynash va suyuqlanish harorati ortadi</b>:')
-    return table(pg, yy + 10, ['Alkan', 'CH_4', 'C_2H_6', 'C_3H_8', 'C_4H_{10}', 'C_5H_{12}', 'C_6H_{14}'],
-                 [['t_{qay}, °C', '−161,5', '−88,6', '−42,1', '−0,5', '36,1', '68,7']], [1.3, 1, 1, 1, 1, 1, 1])
+    yt = table(pg, yy + 10, ['Alkan', 'CH_4', 'C_2H_6', 'C_3H_8', 'C_4H_{10}', 'C_5H_{12}', 'C_6H_{14}'],
+               [['t_{qay}, °C', '−161,5', '−88,6', '−42,1', '−0,5', '36,1', '68,7']], [1.3, 1, 1, 1, 1, 1, 1])
+    return Q.fig_tqay(pg, yt + 2)
 op(22, 583.0, 583.0, newblock(fiz))
 
 # D2 kimyoviy xossalar: yangi reaksiyalar
@@ -313,6 +315,13 @@ def neft(pg, y):
                  [1.15, 0.85, 2.6], align=['l', 'c', 'l'])
 op(27, 599.0, 599.0, newblock(neft))
 
+# ---------------------------------------------------------------- E. qurtcha chizmalar (muallif namunalari)
+def _nitro(pg, y): return Q.fig_nitro_izo(pg, Q.fig_nitro(pg, y) + 2)
+for pno, yy, fn in ((4, 679.0, Q.fig_izomer), (8, 706.0, Q.fig_alkil), (11, 129.0, Q.fig_turlar),
+                    (13, 634.0, Q.fig_iupak), (20, 250.0, Q.fig_kolbe), (20, 613.0, Q.fig_vyurs),
+                    (23, 206.0, Q.fig_xlor), (25, 116.0, _nitro)):
+    op(pno, yy, yy, newblock(fn, 'innerk', pad=2))
+
 # ---------------------------------------------------------------- taxlash
 ed = fitz.open('pdf', ed.tobytes())   # overlaylarni muhrlash
 import os
@@ -327,8 +336,19 @@ if len(sys.argv) > 2:
     sys.exit()
 cuts = pack(st)
 print(len(cuts), 'bet;', [round(b - a) for a, b in cuts])
-hf = [(orig, min(k, len(orig) - 1)) for k in range(len(cuts))]
-render(st, cuts, hf, OUT)
+N0 = len(orig)
+hf = [(orig, k if k < N0 else N0 - 2 + k % 2) for k in range(len(cuts))]
+outd = render(st, cuts, hf)
+# bob 28 betdan oshsa: yangi betlarga to'g'ri raqam (13 + k)
+for k in range(N0, len(outd)):
+    p = outd[k]
+    cx = 564.2 if k % 2 == 0 else 31.4
+    pm = p.get_pixmap(clip=fitz.Rect(cx + 7, 796, cx + 8, 797))
+    col = tuple(v / 255 for v in pm.pixel(0, 0)[:3])
+    sh = p.new_shape(); sh.draw_circle(fitz.Point(cx, 803.0), 9.2); sh.finish(fill=col, color=None); sh.commit()
+    s_ = str(13 + k); w = tlen(s_, 'b', 13.0)
+    p.insert_text(fitz.Point(cx - w / 2, 808.0), s_, fontname='pgnum', fontfile=FFILE['b'], fontsize=13.0, color=(0, 0, 0))
+outd.save(OUT, garbage=4, deflate=True)
 # ramkalar: Kimyo 1-5 qismlari uslubi (punktir #00CCFF)
 import ramka
 ramka.run(OUT, OUT + '.tmp')
