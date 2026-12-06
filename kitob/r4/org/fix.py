@@ -237,9 +237,7 @@ STEP = [(22, 744.95, ('CH_4', 'metan'), ('CH_3[Cl]', 'xlormetan'), 'mono'),
         (23, 94.85, ('CH_3Cl', 'xlormetan'), ('CH_2[Cl_2]', 'dixlormetan'), 'di'),
         (23, 139.25, ('CH_2Cl_2', 'dixlormetan'), ('CH[Cl_3]', 'trixlormetan (xloroform)'), 'tri'),
         (23, 183.55, ('CHCl_3', 'xloroform'), ('C[Cl_4]', 'tetraxlormetan'), 'tetra')]
-for pno, y, r, pr, tg in STEP:
-    p = ed[pno]; cover(p, (65.6, y - 20.0, 529.9, y + 18.0))
-    equation(p, y, [r, '+', ('Cl_2', 'xlor'), ('->', 'hν'), pr, '+', ('HCl', 'vodorod xlorid')], tg)
+op(22, 724.0, 800.0); op(23, 0.0, 204.0)   # bosqichma-bosqich tenglamalar olib tashlandi (muallif so'rovi)
 
 # C15 (37-bet) to'liq xlorlanish tenglamasi (HCl yorliq ostida qolgan edi)
 p = ed[24]
