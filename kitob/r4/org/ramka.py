@@ -76,10 +76,7 @@ def boxes(a):
             cand.append((R[0] - L[0], i, k)); break
     cand.sort()
     used = set(); res = []
-    for _, i, k in cand:
-        if i in used or k in used: continue
-        L, R = vl[i], vl[k]
-        # orada boshqa mos vertikal chiziq bo'lsa (ichma-ich), eng yaqinini olish uchun narx bo'yicha saralangan
+    def make(L, R):
         xl, xr = L[0], R[0]
         ja, jb = int(xl + 10 * Z), int(xr - 10 * Z)
         ia, ib = min(L[1], R[1]), max(L[2], R[2])
@@ -96,13 +93,26 @@ def boxes(a):
         r = None
         if top is not None: r = (ia - top) / Z
         elif bot is not None: r = (bot - ib) / Z
-        if r is not None and r < 2.5: continue          # to'g'ri burchak — jadval
+        if r is not None and r < 2.5: return None          # to'g'ri burchak — jadval
         main = abs(X(xl) - 51.0) < 1 and X(xr) > 540
-        if not main and (top is None or bot is None): continue
-        if r is None and not main: continue
-        used.add(i); used.add(k)
-        res.append(dict(xls=[X(x) for x in L[4]], xrs=[X(x) for x in R[4]], xl=X(xl), xr=X(xr), ya=P(ia), yb=P(ib), top=None if top is None else P(top),
-                        bot=None if bot is None else P(bot), r=r if r else 7.0))
+        if not main and (top is None or bot is None): return None
+        if r is None and not main: return None
+        return dict(xls=[X(x) for x in L[4]], xrs=[X(x) for x in R[4]], xl=X(xl), xr=X(xr), ya=P(ia), yb=P(ib), top=None if top is None else P(top),
+                    bot=None if bot is None else P(bot), r=r if r else 7.0)
+    for _, i, k in cand:
+        if i in used or k in used: continue
+        bx = make(vl[i], vl[k])
+        if bx is None: continue
+        used.add(i); used.add(k); res.append(bx)
+    # o'ng chizig'i siljigan/bo'lak-bo'lak asosiy kartalar: chap chiziq bo'yicha (o'ng tomon 543.9 da)
+    for i, L in enumerate(vl):
+        if i in used or not (50 * Z <= L[0] <= 52.5 * Z) or (L[2] - L[1]) < 30 * Z: continue
+        if any(bx['ya'] - 3 < P(L[1]) < bx['yb'] + 3 and abs(bx['xl'] - 51) < 2 for bx in res): continue
+        xs = [v[0] for v in vl if 536 * Z <= v[0] <= 547 * Z and min(v[2], L[2]) - max(v[1], L[1]) > 0]
+        R = (543.9 * Z, L[1], L[2], 1, sorted(set(xs + [543.9 * Z])))
+        bx = make(L, R)
+        if bx is None: continue
+        bx['orphan'] = True; used.add(i); res.append(bx)
     return res
 
 
@@ -144,7 +154,20 @@ def erase(page, a, b):
     nonwhite = sub.min(2) < 250
     teal = ((np.abs(sub - TEAL).sum(2) < 260) & (sub[:, :, 1] > sub[:, :, 0] + 15)) | \
            ((sub[:, :, 1] > sub[:, :, 0] + 10) & (sub[:, :, 2] > sub[:, :, 0] + 10))   # och (anti-alias) cheti ham
-    kill = m & nonwhite & teal
+    tint = (sub[:, :, 1] > sub[:, :, 0] + 3) & (sub[:, :, 2] > sub[:, :, 0] + 3) & (sub.min(2) < 254)
+    yy2 = Y0 + (i0 + yy + 0.5) / Z; xx2 = (j0 + xx + 0.5) / Z
+    t_ = b['top'] if b['top'] is not None else b['ya'] - 50
+    bo_ = b['bot'] if b['bot'] is not None else b['yb'] + 50
+    band = np.zeros_like(m)
+    if abs(b['xl'] - 51) < 2 and b['xr'] > 538:     # asosiy karta: yon chiziqlar atrofidagi barcha qoldiq
+        band |= (np.abs(xx2 - b['xl']) < 2.4) | ((xx2 > b['xr'] - 4.5) & (xx2 < b['xr'] + 2.6))
+    rr = b['r'] + 1.5                                # burchaklardagi eski yoy qoldiqlari
+    cx_ = (xx2 < b['xl'] + rr) | (xx2 > b['xr'] - rr); cy_ = (yy2 < t_ + rr) | (yy2 > bo_ - rr)
+    band |= cx_ & cy_
+    band &= (yy2 > t_ - 2.5) & (yy2 < bo_ + 2.5)
+    if b['top'] is None: band &= yy2 >= b['ya'] - 0.3
+    if b['bot'] is None: band &= yy2 <= b['yb'] + 0.3
+    kill = (m & nonwhite & (teal | tint)) | (band & nonwhite & (teal | tint))
     sh = page.new_shape()
     for i in range(H):
         row = np.where(kill[i])[0]
