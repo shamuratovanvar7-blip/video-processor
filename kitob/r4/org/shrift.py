@@ -2,9 +2,17 @@
 # Har bir ko'rinadigan span: redaksiya bilan o'chiriladi va o'sha joyga, o'sha o'lcham/rangda
 # Libertinus bilan qayta yoziladi; kenglik asl span kengligiga moslanadi (gorizontal masshtab).
 import sys, fitz, numpy as np
-FD = '/home/user/video-processor/kitob/fonts/libertinus/LibertinusSerif-%s.otf'
+import os
 STY = ('Regular', 'Bold', 'Italic', 'BoldItalic')
-FONTS = {k: fitz.Font(fontfile=FD % k) for k in STY}
+if os.environ.get('SHRIFT') == 'termes':
+    _TD = '/home/user/video-processor/kitob/fonts/termes/texgyretermes-%s.otf'
+    FD = {k: _TD % k.lower() for k in STY}
+else:
+    FD = {k: '/home/user/video-processor/kitob/fonts/libertinus/LibertinusSerif-%s.otf' % k for k in STY}
+FONTS = {k: fitz.Font(fontfile=FD[k]) for k in STY}
+# asosiy shriftda yo'q belgilar (′ ⇒ ∼ ...) uchun zaxira: Libertinus
+FDL = {k: '/home/user/video-processor/kitob/fonts/libertinus/LibertinusSerif-%s.otf' % k for k in STY}
+FONTL = {k: fitz.Font(fontfile=FDL[k]) for k in STY}
 Z = 2
 
 
@@ -171,7 +179,9 @@ def convert(page, log=None, dst=None):
     used = {}
     for s in keep:
         st = style(s)
-        f = FONTS[st]
+        f = FONTS[st]; ffile = FD[st]; name = 'lib' + st
+        if any(c['c'].strip() and not f.has_glyph(ord(c['c'])) for c in s['chars']):
+            f = FONTL[st]; ffile = FDL[st]; name = 'zx' + st
         ch = [c for c in s['chars']]
         i0 = next(i for i, c in enumerate(ch) if c['c'].strip())
         i1 = max(i for i, c in enumerate(ch) if c['c'].strip())
@@ -196,12 +206,11 @@ def convert(page, log=None, dst=None):
         if len(txt) >= 2 and set(txt) <= set('−→') and txt.endswith('→'):
             fa = FONTS['Regular']; wa = fa.text_length('→', fontsize=size)
             xe = x0 + w0
-            page.insert_text(fitz.Point(xe - wa, y), '→', fontsize=size, fontname='libRegular', fontfile=FD % 'Regular', color=col)
+            page.insert_text(fitz.Point(xe - wa, y), '→', fontsize=size, fontname='libRegular', fontfile=FD['Regular'], color=col)
             ya = y - 0.25 * size
             sh = page.new_shape(); sh.draw_line(fitz.Point(x0, ya), fitz.Point(xe - wa * 0.5, ya))
             sh.finish(color=col, width=0.045 * size); sh.commit()
             continue
-        name = 'lib' + st
         if ' ' in txt and len(txt) > 2 and '′' not in txt:
             # so'zma-so'z: har bir so'z asl joyida (tekislangan satrlardagi bo'shliqlar saqlanadi)
             seg = ch[i0:i1 + 1]; k = 0
@@ -215,11 +224,11 @@ def convert(page, log=None, dst=None):
                 ww1 = f.text_length(wt, fontsize=size)
                 wsx = min(1.18, max(0.85, ww0 / ww1)) if ww1 > 0 and ww0 > 0 else 1.0
                 if len(wt) <= 2: wsx = min(1.12, max(0.92, wsx)); wx += (ww0 - ww1 * wsx) / 2
-                page.insert_text(fitz.Point(wx, y), wt, fontsize=size, fontname=name, fontfile=FD % st,
+                page.insert_text(fitz.Point(wx, y), wt, fontsize=size, fontname=name, fontfile=ffile,
                                  color=col, morph=(fitz.Point(wx, y), fitz.Matrix(wsx, 1)))
                 k = m + 1
             continue
-        page.insert_text(fitz.Point(x0, y), txt, fontsize=size, fontname=name, fontfile=FD % st,
+        page.insert_text(fitz.Point(x0, y), txt, fontsize=size, fontname=name, fontfile=ffile,
                          color=col, morph=(fitz.Point(x0, y), fitz.Matrix(sx, 1)))
     return len(spans), len(keep)
 
