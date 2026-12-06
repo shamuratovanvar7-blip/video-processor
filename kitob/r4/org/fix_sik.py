@@ -38,6 +38,20 @@ def baseline(bb_bottom, size=11.46): return bb_bottom - 0.205 * size
 
 FIRST = 41
 
+# bo'lim raqamlari: "Olinishi" 5 takrorlangan edi -> 6, keyingilari +1
+for pno, org_y, n in ((4, 94.732, 6), (6, 473.75, 7), (6, 557.874, 8), (9, 571.587, 9), (10, 343.94, 10)):
+    p = ed[pno]; c = fitz.Point(74.98, org_y - 3.55)
+    sh = p.new_shape(); sh.draw_circle(c, 9.6); sh.finish(fill=MAROON, color=None); sh.commit()
+    s_ = str(n); w = tlen(s_, 'b', 10.96); text(p, c.x - w / 2, org_y, s_, 'b', 10.96, (1, 1, 1))
+
+# fizik holat (sikloalkanlar): C5–C11 suyuq, C12 dan qattiq
+p = ed[6]
+for x, s_ in ((209.3, '11'), (273.1, '12')):
+    cover(p, (x - 0.3, 485.0, x + 10.6, 495.5)); text(p, x, 492.7, s_, 'r', 10.37)
+
+# 1,1-/1,2-/1,3-dimetilsiklobutan kartalari qatori bo'linmasin
+op(3, 66.0, 171.0, 'keep')
+
 # siljigan ramka yon chiziqlari (manbadagi xato): to'g'ri joyga (51.02 / 544.26) ko'chirish
 import numpy as _np
 def _fixsides(p):

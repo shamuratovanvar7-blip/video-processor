@@ -31,8 +31,9 @@ def strip(ops, allt=False):
         elif o == 'T*': tm = tlm = mul([1, 0, 0, 1, 0, -TL], tlm)
         elif o in ("'", '"'): tm = tlm = mul([1, 0, 0, 1, 0, -TL], tlm)
         if o in ('Tj', 'TJ', "'", '"'):
-            y = mul(tm, ctm)[5]
-            if allt or Y0 < y < Y1:
+            m = mul(tm, ctm); y = m[5]
+            rot = abs(m[1]) > 1e-3 or abs(m[2]) > 1e-3   # burilgan matn (shrift.py uni qayta yozmaydi) qoladi
+            if not rot and (allt or Y0 < y < Y1):
                 n += 1
                 if o == "'": out.append(([], pikepdf.Operator('T*')))
                 elif o == '"':
