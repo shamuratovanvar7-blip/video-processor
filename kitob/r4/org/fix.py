@@ -81,7 +81,7 @@ def qurt(pg, y):
     return c0 + 2 * P + R + 1
 
 
-op(1, 186.0, 186.0, newblock(qurt, 'inner', pad=0))
+op(1, 186.0, 186.0, newblock(Q.fig_gomolog_z, 'innerk', pad=2))   # zanjir ko'rinishi (oldingi qurtcha o'rniga)
 
 # A8 (15-bet) valent orbitallar
 p = ed[2]
@@ -317,7 +317,7 @@ op(27, 599.0, 599.0, newblock(neft))
 
 # ---------------------------------------------------------------- E. qurtcha chizmalar (muallif namunalari)
 def _nitro(pg, y): return Q.fig_nitro_izo(pg, Q.fig_nitro(pg, y) + 2)
-for pno, yy, fn in ((4, 679.0, Q.fig_izomer), (8, 706.0, Q.fig_alkil), (11, 129.0, Q.fig_turlar),
+for pno, yy, fn in ((4, 679.0, Q.fig_izomer_z), (8, 706.0, Q.fig_alkil), (11, 129.0, Q.fig_turlar),
                     (13, 634.0, Q.fig_iupak), (20, 250.0, Q.fig_kolbe), (20, 613.0, Q.fig_vyurs),
                     (23, 206.0, Q.fig_xlor), (25, 116.0, _nitro)):
     op(pno, yy, yy, newblock(fn, 'innerk', pad=2))

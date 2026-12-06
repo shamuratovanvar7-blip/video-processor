@@ -411,3 +411,111 @@ def fig_tqay(pg, y):
     w = rich_len('Uglerod atomlari soni, n', 'r', 8.6); rich(pg, (X0 + X1) / 2 - w / 2, Yb + 22, 'Uglerod atomlari soni, n', 'r', 8.6)
     rich(pg, X0 - 52, Yt - 2, 't_{qay}, °C', 'r', 8.6)
     return Yb + 26
+
+
+# ---------------------------------------------------------------- ZANJIR (halqalar) uslubi
+LK = {'p': (0.30, 0.60, 0.64), 's': MAROON, 't': (0.86, 0.53, 0.22), 'q': (0.141, 0.227, 0.373), 'n': (0.86, 0.53, 0.22)}
+LW, LH, LS, LT_ = 35.0, 13.4, 27.0, 1.9
+VW = 21.0    # shox halqasining eni     # halqa uzunligi, balandligi, qadami, chiziq qalinligi
+
+
+def _stadium(pg, cx, cy, w, h, col, vertical=False):
+    if vertical: w, h = VW, w
+    r = fitz.Rect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+    sh = pg.new_shape(); sh.draw_rect(r, radius=0.5); sh.finish(color=col, width=LT_, fill=None); sh.commit()
+
+
+def _arc(pg, cx, cy, r, a0, a1, col, n=10):
+    import math
+    pts = [fitz.Point(cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
+    sh = pg.new_shape(); sh.draw_polyline(pts); sh.finish(color=col, width=LT_, closePath=False); sh.commit()
+
+
+def links(pg, x, y, groups, branches=(), size=6.6):
+    """groups: [(yorliq, tur)] gorizontal zanjir (x — birinchi halqa markazi);
+    branches: [(indeks, +1 yuqori / -1 past, yorliq, tur)]. Halqalar bir-biriga kirib turadi."""
+    xs = [x + k * LS for k in range(len(groups))]
+    r = LH / 2
+    # shoxlar (vertikal halqalar) — asosiy zanjir ostida
+    vb = []
+    for i, up, s, kd in branches:
+        vy = y - up * (LH / 2 + LW / 2 - 4.2)
+        _stadium(pg, xs[i], vy, LW, LH, LK[kd], vertical=True); vb.append((xs[i], vy, up, s, kd))
+    for k, (s, kd) in enumerate(groups):
+        _stadium(pg, xs[k], y, LW, LH, LK[kd])
+        if k:   # oldingi halqaning o'ng uchi ustdan o'tadi (yuqori chorak)
+            pk = groups[k - 1][1]; ex = xs[k - 1] + LW / 2 - r
+            _arc(pg, ex, y, r, -90, 0, LK[pk])
+    for vx, vy, up, s, kd in vb:   # shox halqasi asosiy zanjirni bir tomondan "o'rab" turadi
+        rv = VW / 2; ey = vy + up * (LW / 2 - rv)
+        _arc(pg, vx, ey, rv, 0 if up > 0 else 180, 90 if up > 0 else 270, LK[kd])
+        ctext(pg, vx, vy - up * 3.0 + size * 0.33, s, 'b', size, LK[kd])
+    for k, (s, kd) in enumerate(groups):
+        ctext(pg, xs[k], y + size * 0.36, s, 'b', size, LK[kd])
+    return xs
+
+
+def fig_gomolog_z(pg, y):
+    yy = para(pg, y + 11, '<span class="t">Gomologlar – zanjir:</span> har bir CH<sub>2</sub> – zanjirning bitta bo‘g‘ini; yangi bo‘g‘in qo‘shilganda M<sub>r</sub> 14 ga ortadi.')
+    rows = [('metan', 'CH_4', 1, 16), ('etan', 'C_2H_6', 2, 30), ('propan', 'C_3H_8', 3, 44),
+            ('butan', 'C_4H_{10}', 4, 58), ('pentan', 'C_5H_{12}', 5, 72), ('geksan', 'C_6H_{14}', 6, 86)]
+    P = 20.0; c0 = yy + 17
+    for i, (nm, fm, n, mr) in enumerate(rows):
+        cy = c0 + i * P
+        text(pg, 80.0, cy + 3.6, nm, 'b', 10.0); rich(pg, 128.0, cy + 3.6, fm, 'r', 10.0)
+        if n == 1: g = [('CH_4', 'p')]
+        else: g = [('CH_3', 'p')] + [('CH_2', 's')] * (n - 3) + ([('CH_2', 'n')] if n > 2 else []) + [('CH_3', 'p')]
+        links(pg, 196.0, cy, g)
+        mt = 'M_r = %d' % mr; rich(pg, 470.0 - rich_len(mt, 'r', 10.0), cy + 3.6, mt, 'r', 10.0)
+        if i: rich(pg, 478.0, cy - P / 2 + 3.0, '+ CH_2 (+14)', 'b', 7.6, MAROON)
+    yl = c0 + 5 * P + 22
+    return para(pg, yl, '<span style="color:#4d99a3"><b>Ko‘k-yashil</b></span> – zanjir uchlari (CH<sub>3</sub>), <span style="color:#7b0d2a"><b>bordo</b></span> – CH<sub>2</sub> bo‘g‘ini, <span style="color:#db8738"><b>to‘q sariq</b></span> – yangi qo‘shilgan bo‘g‘in.', bullet=False, size=9.6, align='left') + 2
+
+
+def _izocell(pg, x, cy, nm, t, groups, br):
+    links(pg, x, cy, groups, br)
+    w = (len(groups) - 1) * LS
+    s = nm; tq = 't_{qay} = ' + t
+    text(pg, x - LW / 2, cy + (43.0 if any(b[1] < 0 for b in br) else 18.0), s, 'b', 8.8)
+    xr = x - LW / 2 + tlen(s, 'b', 8.8) + 6
+    rich(pg, xr, cy + (43.0 if any(b[1] < 0 for b in br) else 18.0), tq, 'r', 8.6, GRAY)
+
+
+def fig_izomer_z(pg, y):
+    yy = para(pg, y + 11, '<span class="t">Izomeriya – zanjir ko‘rinishida:</span> bo‘g‘inlar soni bir xil, ulanish tartibi har xil; shoxlanish ortgani sari t<sub>qay</sub> pasayadi.')
+    P, S, T, Q = ('CH_3', 'p'), ('CH_2', 's'), ('CH', 't'), ('C', 'q')
+    BR = 'CH_3'
+    xl, xr = 94.0, 322.0
+    y0 = yy + 16
+    rich(pg, xl - 14, y0, 'C_4H_{10} – 2 ta izomer', 'b', 9.2, MAROON)
+    rich(pg, xr - 14, y0, 'C_6H_{14} – 5 ta izomer', 'b', 9.2, MAROON)
+    U = 27.0   # yuqori shox uchun joy
+    # chap ustun
+    c = y0 + 18
+    _izocell(pg, xl, c, 'butan', '−0,5 °C', [P, S, S, P], [])
+    c += 33 + U
+    _izocell(pg, xl, c, 'izobutan', '−11,7 °C', [P, T, P], [(1, 1, BR, 'p')])
+    c += 40
+    rich(pg, xl - 14, c, 'C_5H_{12} – 3 ta izomer', 'b', 9.2, MAROON)
+    c += 18
+    _izocell(pg, xl, c, 'pentan', '36,1 °C', [P, S, S, S, P], [])
+    c += 33 + U
+    _izocell(pg, xl, c, 'izopentan', '27,8 °C', [P, T, S, P], [(1, 1, BR, 'p')])
+    c += 33 + U
+    _izocell(pg, xl, c, 'neopentan', '9,5 °C', [P, Q, P], [(1, 1, BR, 'p'), (1, -1, BR, 'p')])
+    yl = c + 56
+    # o'ng ustun
+    c = y0 + 18
+    _izocell(pg, xr, c, 'geksan', '68,7 °C', [P, S, S, S, S, P], [])
+    c += 33 + U
+    _izocell(pg, xr, c, '2-metilpentan', '60,3 °C', [P, T, S, S, P], [(1, 1, BR, 'p')])
+    c += 33 + U
+    _izocell(pg, xr, c, '3-metilpentan', '63,3 °C', [P, S, T, S, P], [(2, 1, BR, 'p')])
+    c += 33 + U
+    _izocell(pg, xr, c, '2,2-dimetilbutan', '49,7 °C', [P, Q, S, P], [(1, 1, BR, 'p'), (1, -1, BR, 'p')])
+    c += 60 + U
+    _izocell(pg, xr, c, '2,3-dimetilbutan', '58,0 °C', [P, T, T, P], [(1, 1, BR, 'p'), (2, 1, BR, 'p')])
+    yr = c + 31
+    yb = max(yl, yr)
+    yb = para(pg, yb + 6, '<span style="color:#4d99a3"><b>Ko‘k-yashil</b></span> – CH<sub>3</sub>, <span style="color:#7b0d2a"><b>bordo</b></span> – CH<sub>2</sub>, <span style="color:#db8738"><b>to‘q sariq</b></span> – CH (shox chiqqan joy), <span style="color:#243a5f"><b>ko‘k</b></span> – C (4 ta shox).', bullet=False, size=9.6, align='left')
+    return para(pg, yb + 14, '<span class="t">Xulosa:</span> shoxlangan zanjir ixchamroq, molekulalararo tortishish kamayadi – t<sub>qay</sub> pasayadi: 68,7 &gt; 63,3 &gt; 60,3 &gt; 58,0 &gt; 49,7 °C (C<sub>6</sub>H<sub>14</sub>).') + 4
