@@ -175,6 +175,9 @@ def _mask_local(shape, b, i0, j0, tol):
 def draw(page, b):
     r = b['r']; xl, xr = b['xl'], b['xr']
     t, bo = b['top'], b['bot']
+    # sahifada uzilgan karta ham yopiq ko'rinsin: ochiq uchiga chiziq
+    if t is None: t = b['ya'] + 0.5
+    if bo is None: bo = b['yb'] - 0.5
     if t is not None and bo is not None and bo - t < 2 * r + 1:
         print('ramka: tashlab ketildi', page.number, round(t, 1), round(bo, 1)); return
     k = 0.5523 * r

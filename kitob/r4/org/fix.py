@@ -365,7 +365,9 @@ def _rats(pg, y):
     pill(pg, y + 10, 3, 'Ratsional nomenklatura', h=18.0); return y + 32
 op(11, 146.8, 154.5, newblock(_rats, 'inner', pad=0))
 op(11, 226.0, 226.0, newblock(lambda pg, y: y + 8.0, 'inner', pad=0))   # bo'linish nuqtasi
-op(11, 226.0, 226.0, newblock(Q.fig_ratsional, 'innerk', pad=2))   # muallif namunasi: markaziy C + radikallar
+op(11, 226.0, 226.0, newblock(Q.fig_ratsional, 'innerk', pad=2))
+op(11, 226.0, 226.0, newblock(lambda pg, y: y + 8.0, 'inner', pad=0))   # bo'linish nuqtasi
+op(11, 226.0, 226.0, newblock(Q.fig_ratsional_b, 'innerk', pad=2))   # muallif namunasi: markaziy C + radikallar
 p = ed[8]; c = (265.0 + 277.5) / 2 + 0.3
 cover(p, (56.5, c - 10.6, 260.0, c + 9.6)); pill(p, c - 9.0, 2, 'Radikal nomenklatura', h=18.0)
 # karta raqamlari: 3..9 -> 2..8

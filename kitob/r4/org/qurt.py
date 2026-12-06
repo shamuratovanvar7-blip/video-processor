@@ -365,7 +365,7 @@ def fig_iupak(pg, y):
 
 # ---------------------------------------------------------------- 7. zanjir izomeriyasi
 def fig_izomer(pg, y):
-    yy = lead(pg, y + 11, 'Chizmada:', 'zanjir tekis yoki shoxlangan; shoxlanish ortgani sari t<sub>qay</sub> pasayadi.')
+    yy = lead(pg, y + 11, 'Chizmada:', 'zanjir tekis yoki tarmoqlangan; tarmoqlanish ortgani sari t<sub>qay</sub> pasayadi.')
     R, ST = 8.2, 18.4
     def row(x, cy, nm, sub, kinds, labs, br, t):
         text(pg, x, cy - 1.0, nm, 'b', 9.6); text(pg, x, cy + 9.5, sub, 'r', 8.2, GRAY)
@@ -495,7 +495,7 @@ _P, _S, _T, _Q = ('CH_3', 'p'), ('CH_2', 's'), ('CH', 't'), ('C', 'q')
 
 def fig_izomer_a(pg, y):
     """Zanjir izomeriyasi, 1-qism: C4H10 va C5H12 (sahifaga bo'linishi uchun alohida blok)."""
-    yy = para(pg, y + 11, '<span class="t">Izomeriya – zanjir ko‘rinishida:</span> bo‘g‘inlar soni bir xil, ulanish tartibi har xil; shoxlanish ortgani sari t<sub>qay</sub> pasayadi.')
+    yy = para(pg, y + 11, '<span class="t">Izomeriya – zanjir ko‘rinishida:</span> bo‘g‘inlar soni bir xil, ulanish tartibi har xil; tarmoqlanish ortgani sari t<sub>qay</sub> pasayadi.')
     P, S, T, Q = _P, _S, _T, _Q
     BR = 'CH_3'
     xl, xr = 94.0, 322.0
@@ -526,9 +526,7 @@ def fig_izomer_b(pg, y):
     r = y + 44
     _izocell(pg, xr, r, '2,2-dimetilbutan', '49,7 °C', [P, Q, S, P], [(1, 1, BR, 'p'), (1, -1, BR, 'p')])
     _izocell(pg, xr, r + 88, '2,3-dimetilbutan', '58,0 °C', [P, T, T, P], [(1, 1, BR, 'p'), (2, 1, BR, 'p')])
-    yb = max(c + 120 + 24, r + 88 + 24) + 8
-    yb = para(pg, yb + 6, '<span style="color:#4d99a3"><b>Ko‘k-yashil</b></span> – CH<sub>3</sub>, <span style="color:#7b0d2a"><b>bordo</b></span> – CH<sub>2</sub>, <span style="color:#db8738"><b>to‘q sariq</b></span> – CH (shox chiqqan joy), <span style="color:#243a5f"><b>ko‘k</b></span> – C (4 ta shox).', bullet=False, size=9.6, align='left')
-    return para(pg, yb + 14, '<span class="t">Xulosa:</span> shoxlangan zanjir ixchamroq, molekulalararo tortishish kamayadi – t<sub>qay</sub> pasayadi: 68,7 &gt; 63,3 &gt; 60,3 &gt; 58,0 &gt; 49,7 °C (C<sub>6</sub>H<sub>14</sub>).') + 4
+    return max(c + 120 + 24, r + 88 + 24) + 6
 
 
 # ---------------------------------------------------------------- radikal izomerlari (sharcha ko'rinishi)
@@ -652,7 +650,7 @@ def _ratcell(pg, x, y, n, title, cen, arms, rname, iupac, yo=128.0, co=66.0):
 
 
 def fig_ratsional(pg, y):
-    yy = para(pg, y + 11, '<span class="t">Sharcha ko‘rinishi:</span> eng ko‘p shoxlangan uglerod – <b>markaziy C (metan)</b>; unga bog‘langan radikallar alifbo tartibida o‘qiladi: <b>radikallar + metan</b>.')
+    yy = para(pg, y + 11, '<span class="t">Sharcha ko‘rinishi:</span> eng ko‘p tarmoqlangan uglerod – <b>markaziy C (metan)</b>; unga bog‘langan radikallar alifbo tartibida o‘qiladi: <b>radikallar + metan</b>.')
     xl, xr = 182.0, 412.0
     t = yy + 12
     b1 = _ratcell(pg, xl, t, 1, 'Izobutan', 'CH', [(-1, 0, ['CH_3'], 'metil', 'up'), (1, 0, ['CH_3'], 'metil', 'up'),
@@ -660,7 +658,12 @@ def fig_ratsional(pg, y):
     _ratcell(pg, xr, t, 2, 'Neopentan', 'C', [(0, -1, ['CH_3'], 'metil', 'up'), (-1, 0, ['CH_3'], 'metil', 'up'),
                                               (1, 0, ['CH_3'], 'metil', 'up'), (0, 1, ['CH_3'], 'metil', 'down')],
              'tetrametilmetan', '2,2-dimetilpropan', yo=118.0)
-    t2 = b1 + 14
+    return b1 + 4
+
+
+def fig_ratsional_b(pg, y):
+    xl, xr = 182.0, 412.0
+    t2 = y + 10
     b3 = _ratcell(pg, xl, t2, 3, 'Izopentan', 'CH', [(-1, 0, ['CH_3'], 'metil', 'up'), (1, 0, ['CH_3'], 'metil', 'up'),
                                                      (0, 1, ['CH_2', 'CH_3'], 'etil', 'down')], 'etildimetilmetan', '2-metilbutan', yo=122.0, co=44.0)
     _ratcell(pg, xr, t2, 4, '3-Metilpentan', 'CH', [(-1, 0, ['CH_2', 'CH_3'], 'etil', 'up'), (1, 0, ['CH_2', 'CH_3'], 'etil', 'up'),
