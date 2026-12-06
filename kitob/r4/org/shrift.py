@@ -64,32 +64,12 @@ def render(p):
 
 
 # matndagi aniq xatolar: Bertolle -> Bertlo (Marcellin Berthelot, 1856)
-FIXW = {'Bertolle': 'M. Bertlo', 'doira': 'ramka'}   # doira: Sikloalkanlar 45-bet (qizil ramka)
+FIXW = {'Bertolle': 'M. Bertlo', 'doira': 'ramka', 'gultojbarg': 'gultojibarg'}   # doira: Sikloalkanlar 45-bet (qizil ramka)
 
 
 def convert(page, log=None, dst=None):
     spans = []
     blocks = page.get_text('rawdict', flags=fitz.TEXT_CLIP | fitz.TEXT_PRESERVE_WHITESPACE)['blocks']
-    # qo'sh/uch bog' (=, ≡): manbada bir x da 2 pt oraliqda ustma-ust qo'yilgan "–" lar.
-    # Shrift almashtirilganda bitta chiziqqa aylanib qolmasligi uchun chiziq sifatida chiziladi.
-    dsh = [(c, s) for b in blocks for l in b.get('lines', []) if l['dir'] == (1.0, 0.0)
-           for s in l['spans'] for c in s['chars'] if c['c'] in '–—' and not s['font'].startswith('CMSY')]
-    for c, s in dsh:
-        grp = [d for d, _ in dsh if abs(d['origin'][0] - c['origin'][0]) < 0.3 and abs(d['origin'][1] - c['origin'][1]) < 4.5]
-        if len(grp) < 2 or not (55 < c['origin'][1] < 783): continue
-        k = s['color']; col = ((k >> 16) / 255, ((k >> 8) & 255) / 255, (k & 255) / 255)
-        ya = c['origin'][1] - 0.27 * s['size']; xa, xb = c['bbox'][0] + 0.05, c['bbox'][2] - 0.1
-        sh = (dst or page).new_shape(); sh.draw_line(fitz.Point(xa, ya), fitz.Point(xb, ya))
-        sh.finish(color=col, width=0.04 * s['size']); sh.commit()
-        c['bond'] = True
-    for c, s in dsh:
-        if c.get('bond'): c['c'] = ' '
-    for b in blocks:
-        for l in b.get('lines', []):
-            if l['dir'] != (1.0, 0.0): continue
-            for s in l['spans']:
-                s['text'] = ''.join(ch['c'] for ch in s['chars'])
-                if s['text'].strip() and 55 < s['origin'][1] < 783: spans.append(s)   # kolontitullar o'zgarmaydi
     # har bir belgining chizilish tartibi (seqno): joy + belgi bo'yicha eng kechki nusxa
     SQ = {}
     for t in page.get_texttrace():
@@ -99,7 +79,6 @@ def convert(page, log=None, dst=None):
     def seq(s):
         v = sorted(SQ.get((c['c'], round(c['origin'][0]), round(c['origin'][1])), -1) for c in s['chars'] if c['c'].strip())
         return v[len(v) // 2] if v else -1
-    for s in spans: s['seq'] = seq(s)
     # matnni keyinroq yopgan bo'yalgan shakllar (kesish/clip hisobga olingan)
     occ = []
     stack = {}
@@ -117,6 +96,31 @@ def convert(page, log=None, dst=None):
             e = fitz.Rect(r) & sc
             if e.is_empty or e.get_area() > 0.5 * PR.get_area(): continue
             occ.append((x['seqno'], e))
+    def _hid(c):   # yopilgan (ko'rinmaydigan) belgi qo'sh bog' hisoblanmaydi
+        q0 = SQ.get((c['c'], round(c['origin'][0]), round(c['origin'][1])), -1)
+        r = fitz.Rect(c['bbox']); A = r.get_area() or 1
+        return any(q > q0 and (r & e).get_area() > 0.7 * A for q, e in occ)
+    # qo'sh/uch bog' (=, ≡): manbada bir x da 2 pt oraliqda ustma-ust qo'yilgan "–" lar.
+    # Shrift almashtirilganda bitta chiziqqa aylanib qolmasligi uchun chiziq sifatida chiziladi.
+    dsh = [(c, s) for b in blocks for l in b.get('lines', []) if l['dir'] == (1.0, 0.0)
+           for s in l['spans'] for c in s['chars'] if c['c'] in '–—' and not s['font'].startswith('CMSY') and not _hid(c)]
+    for c, s in dsh:
+        grp = [d for d, _ in dsh if abs(d['origin'][0] - c['origin'][0]) < 0.3 and abs(d['origin'][1] - c['origin'][1]) < 4.5]
+        if len(grp) < 2 or not (55 < c['origin'][1] < 783): continue
+        k = s['color']; col = ((k >> 16) / 255, ((k >> 8) & 255) / 255, (k & 255) / 255)
+        ya = c['origin'][1] - 0.27 * s['size']; xa, xb = c['bbox'][0] + 0.05, c['bbox'][2] - 0.1
+        sh = (dst or page).new_shape(); sh.draw_line(fitz.Point(xa, ya), fitz.Point(xb, ya))
+        sh.finish(color=col, width=0.04 * s['size']); sh.commit()
+        c['bond'] = True
+    for c, s in dsh:
+        if c.get('bond'): c['c'] = ' '
+    for b in blocks:
+        for l in b.get('lines', []):
+            if l['dir'] != (1.0, 0.0): continue
+            for s in l['spans']:
+                s['text'] = ''.join(ch['c'] for ch in s['chars'])
+                if s['text'].strip() and 55 < s['origin'][1] < 783: spans.append(s)   # kolontitullar o'zgarmaydi
+    for s in spans: s['seq'] = seq(s)
     def hidden(s):
         r = fitz.Rect(s['bbox']); A = r.get_area() or 1
         for q, e in occ:
