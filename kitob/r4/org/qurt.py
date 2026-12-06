@@ -625,7 +625,7 @@ def _ratcell(pg, x, y, n, title, cen, arms, rname, iupac, yo=128.0, co=66.0):
         for (px, py) in pts:
             bond(pg, prev, (px, py), pr, R); prev = (px, py); pr = R
         for (px, py), lb in zip(pts, labs):
-            atom(pg, px, py, lb, 'p' if lb == 'CH_3' else 't', R, 6.4)
+            atom(pg, px, py, lb, 'p' if (lb == 'CH_3' or len(labs) > 1) else 't', R, 6.4)   # radikal (etil) bir rangda
         ex, ey = pts[-1]
         # radikal nomi va strelka
         if side == 'up':
