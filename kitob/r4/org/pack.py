@@ -131,6 +131,8 @@ def build_strip(pages, ops=None):
         y = y0
         for a, b, blk in sorted((ops or {}).get(pno, []), key=lambda c: c[0]):
             st.add(doc, pno, y, min(a, y1))
+            if blk == 'keep':   # manba oralig'ining o'zi bo'linmasin
+                st.add(doc, pno, a, b, True); y = max(y, b); continue
             if blk:
                 bd, bp, by0, by1, kind = blk
                 keep = kind.endswith('k') and kind != 'k'

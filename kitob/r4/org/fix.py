@@ -81,6 +81,7 @@ def qurt(pg, y):
     return c0 + 2 * P + R + 1
 
 
+op(1, 186.0, 186.0, newblock(lambda pg, y: y + 8.0, 'inner', pad=0))   # bo'linish uchun oraliq
 op(1, 186.0, 186.0, newblock(Q.fig_gomolog_z, 'innerk', pad=2))   # zanjir ko'rinishi (oldingi qurtcha o'rniga)
 
 # A8 (15-bet) valent orbitallar
@@ -92,7 +93,6 @@ text(p, 78.8, 741.8, 'orbitallar soni', 'r', BODY)
 # A7 (17-bet) izomeriya ta'rifi — yangi blok bilan almashtiriladi
 def izo_par(pg, y):
     return para(pg, y + 11, '<span class="t">Izomerlar</span> – molekulyar formulasi bir xil, lekin atomlarning bog‘lanish tartibi (tuzilishi) har xil bo‘lgan moddalar. Alkanlarda tuzilish izomeriyasining faqat bitta turi – <b>uglerod skeleti (zanjir) izomeriyasi</b> bo‘ladi: zanjir tarmoqlanmagan yoki tarmoqlangan. C<sub>7</sub>H<sub>16</sub> dan boshlab <b>optik (fazoviy) izomerlar</b> ham uchraydi.') + 4
-op(4, 474.5, 513.5, newblock(izo_par, 'inner', pad=0))
 
 # A9 (21-bet) izobutan/izopentan izohlari
 p = ed[8]
@@ -194,8 +194,7 @@ text(p, 290.7, 581.95, 'sovutib og‘riqsizlantiruvchi purkagich', 'r', BODY)
 p = ed[4]
 cover(p, (50.3, 395.0, 545.0, 437.0))
 band(p, 397.0, '2.2-§ Alkanlar izomeriyasi')
-TIT = [(4, 457.5, 469.7, 223.1, 1, 'C_4H_{10}: butan va izobutan'),
-       (5, 89.7, 100.7, 179.5, 2, 'Pentan izomerlari'),
+TIT = [(5, 89.7, 100.7, 179.5, 2, 'Pentan izomerlari'),
        (5, 321.7, 334.3, 259.5, 3, 'Izomerlar soni: C_4H_{10} → C_{12}H_{26}'),
        (5, 486.9, 499.5, 261.1, 4, 'C_3H_7 – 2 ta radikal (propandan)'),
        (6, 88.6, 101.2, 333.6, 5, 'C_4H_9 – 4 ta radikal (n-butan va izobutandan)'),
@@ -251,7 +250,6 @@ cover(p, (540.9, 103.0, 543.0, 231.5))
 white(p, fitz.Rect(FX1 - 0.7, 100.0, FX1, 234.0), fill=TEAL)
 
 # C21 (13-bet) 1-kartadagi ortiqcha bo'sh joy
-op(0, 155.0, 166.0)
 
 # ---------------------------------------------------------------- D. yangi kartalar
 # D1 fizik xossalar
@@ -317,17 +315,45 @@ op(27, 599.0, 599.0, newblock(neft))
 
 # ---------------------------------------------------------------- E. qurtcha chizmalar (muallif namunalari)
 def _nitro(pg, y): return Q.fig_nitro_izo(pg, Q.fig_nitro(pg, y) + 2)
-for pno, yy, fn in ((4, 679.0, Q.fig_izomer_z), (8, 706.0, Q.fig_alkil), (11, 129.0, Q.fig_turlar),
+for pno, yy, fn in ((8, 706.0, Q.fig_alkil), (11, 129.0, Q.fig_turlar),
                     (13, 634.0, Q.fig_iupak), (20, 250.0, Q.fig_kolbe), (20, 613.0, Q.fig_vyurs),
                     (23, 206.0, Q.fig_xlor), (25, 116.0, _nitro)):
     op(pno, yy, yy, newblock(fn, 'innerk', pad=2))
+
+# ---------------------------------------------------------------- F. soddalashtirish (muallif so'rovi)
+# 13-bet: "Formulani yasash tartibi", "Teskari masala", "Formula tuzish: 2 ta misol" olib tashlanadi;
+# umumiy formula kartasi to'liq kenglikda
+def umumiy(pg, y):
+    yy = para(pg, y + 22, '<span class="t">Alkanlar</span> — to‘yingan uglevodorodlar (parafinlar); molekulasida faqat oddiy σ bog‘lar bor.')
+    clip = fitz.Rect(62.0, 214.5, 288.6, 302.0)
+    t = yy + 6
+    pg.show_pdf_page(fitz.Rect(297.6 - clip.width / 2, t, 297.6 + clip.width / 2, t + clip.height), ed, 0, clip=clip)
+    return t + clip.height + 6
+op(0, 146.0, 507.5, newblock(umumiy, 'closed', pad=4))
+# 16-bet: "Formulalar bo'yicha 2 ta misol"; 17-bet: "Tekshirish" va jadval
+op(3, 223.5, 377.5)
+op(4, 221.0, 374.5)
+# 17-bet: butan/izobutan kartasi o'rniga zanjir izomeriyasi
+op(4, 452.0, 679.0, newblock(Q.fig_izo_head, 'innerk', pad=2))
+# radikal izomerlari: jadvallar o'rniga sharcha ko'rinishi
+for pno, a, b, fn in ((5, 536.0, 616.0, Q.fig_rad3), (6, 104.0, 272.0, Q.fig_rad4),
+                      (6, 320.0, 486.5, Q.fig_rad5a), (6, 534.0, 734.5, Q.fig_rad5b)):
+    op(pno, a, b, newblock(fn, 'innerk', pad=2))
+# pentan izomerlari: qutilardan oldin toza bo'linish oralig'i
+op(5, 133.0, 133.0, newblock(lambda pg, y: y + 4.0, 'inner', pad=0))
+# karta raqamlari: 3..9 -> 2..8
+for pno, org_y, n in ((0, 542.43, 2), (1, 95.62, 3), (1, 229.97, 4), (1, 484.22, 5),
+                      (2, 95.6, 6), (2, 229.59, 7), (2, 430.56, 8)):
+    p = ed[pno]; c = fitz.Point(74.95, org_y - 3.55)
+    sh = p.new_shape(); sh.draw_circle(c, 9.6); sh.finish(fill=MAROON, color=None); sh.commit()
+    s_ = str(n); w = tlen(s_, 'b', 10.96); text(p, c.x - w / 2, org_y, s_, 'b', 10.96, (1, 1, 1))
 
 # ---------------------------------------------------------------- taxlash
 ed = fitz.open('pdf', ed.tobytes())   # overlaylarni muhrlash
 import os
 if os.environ.get('DUMP'): ed.save(os.environ['DUMP']); NEW.save(os.environ['DUMP'] + '.new.pdf'); raise SystemExit
 NEWD = fitz.open('pdf', NEW.tobytes())
-ops = {k: [(a, b, (NEWD, blk[1], blk[2], blk[3], blk[4]) if blk else None) for a, b, blk in v] for k, v in OPS.items()}
+ops = {k: [(a, b, blk if blk == 'keep' else (NEWD, blk[1], blk[2], blk[3], blk[4]) if blk else None) for a, b, blk in v] for k, v in OPS.items()}
 st = build_strip([(ed, i) for i in range(len(ed))], ops)
 import pack as PK; PK.DEBUG = True
 if len(sys.argv) > 2:

@@ -519,3 +519,71 @@ def fig_izomer_z(pg, y):
     yb = max(yl, yr)
     yb = para(pg, yb + 6, '<span style="color:#4d99a3"><b>Ko‘k-yashil</b></span> – CH<sub>3</sub>, <span style="color:#7b0d2a"><b>bordo</b></span> – CH<sub>2</sub>, <span style="color:#db8738"><b>to‘q sariq</b></span> – CH (shox chiqqan joy), <span style="color:#243a5f"><b>ko‘k</b></span> – C (4 ta shox).', bullet=False, size=9.6, align='left')
     return para(pg, yb + 14, '<span class="t">Xulosa:</span> shoxlangan zanjir ixchamroq, molekulalararo tortishish kamayadi – t<sub>qay</sub> pasayadi: 68,7 &gt; 63,3 &gt; 60,3 &gt; 58,0 &gt; 49,7 °C (C<sub>6</sub>H<sub>14</sub>).') + 4
+
+
+# ---------------------------------------------------------------- radikal izomerlari (sharcha ko'rinishi)
+_KD = {'CH_3': 'p', 'CH_2': 's', 'CH': 't', 'C': 'q'}
+
+
+def _rad(pg, x, cy, it, R=8.6, ST=22.0):
+    lb, br, val, iu, tar, tur = it
+    xs = [x + k * ST for k in range(len(lb))]
+    for a, b in zip(xs, xs[1:]): bond(pg, (a, cy), (b, cy), R)
+    for i, d in br:
+        bond(pg, (xs[i], cy), (xs[i], cy - d * 24), R); atom(pg, xs[i], cy - d * 24, 'CH_3', 'p', R)
+    for xx, s in zip(xs, lb): atom(pg, xx, cy, s, _KD[s], R)
+    if val is None:
+        stub(pg, xs[-1], cy, 11, R); xe = xs[-1] + R + 17
+    else:
+        line(pg, xs[val], cy + R + 1.5, xs[val], cy + R + 10, MAROON, 1.2, '[2.2 1.8] 0'); xe = xs[-1] + R + 9
+    text(pg, xe, cy - 1.5, iu, 'b', 9.8)
+    text(pg, xe + tlen(iu, 'b', 9.8) + 5, cy - 1.5, tur, 'b', 9.8, MAROON)
+    text(pg, xe, cy + 10.5, ('tarixiy: ' + tar) if tar else 'tarixiy nomi yo‘q', 'r', 8.8, GRAY)
+
+
+def _ext(it, R=8.6):
+    lb, br, val, *_ = it
+    up = R + 24 if any(d > 0 for _, d in br) else R
+    dn = R + 24 if any(d < 0 for _, d in br) else (R + 10 if val is not None else R)
+    return up, max(dn, 14.0)
+
+
+def fig_radikal(pg, y, items, note=False):
+    yy = y + 4
+    if note:
+        yy = lead(pg, y + 11, 'Sharcha ko‘rinishi:', 'punktir – erkin valentlik (radikalning “uzilgan” bog‘i); 1°, 2°, 3° – radikal turi.') + 2
+    rows = [items[k:k + 2] for k in range(0, len(items), 2)]
+    top = yy
+    for row in rows:
+        up = max(_ext(it)[0] for it in row); dn = max(_ext(it)[1] for it in row)
+        cy = top + (up if note else max(up, 8.6 + 7)) + 4
+        for it, x in zip(row, (84.0, 322.0)): _rad(pg, x, cy, it)
+        top = cy + dn + 6
+    return top
+
+
+RAD3 = [(['CH_3', 'CH_2', 'CH_2'], [], None, 'propil', 'n-propil', '1°'),
+        (['CH_3', 'CH', 'CH_3'], [], 1, '1-metiletil', 'izopropil', '2°')]
+RAD4 = [(['CH_3', 'CH_2', 'CH_2', 'CH_2'], [], None, 'butil', 'n-butil', '1°'),
+        (['CH_3', 'CH', 'CH_2'], [(1, 1)], None, '2-metilpropil', 'izobutil', '1°'),
+        (['CH_3', 'CH_2', 'CH', 'CH_3'], [], 2, '1-metilpropil', 'ikkilamchi butil', '2°'),
+        (['CH_3', 'C', 'CH_3'], [(1, 1)], 1, '1,1-dimetiletil', 'uchlamchi butil', '3°')]
+RAD5A = [(['CH_3', 'CH_2', 'CH_2', 'CH_2', 'CH_2'], [], None, 'pentil', 'n-pentil', '1°'),
+         (['CH_3', 'CH', 'CH_2', 'CH_2', 'CH_3'], [], 1, '1-metilbutil', None, '2°'),
+         (['CH_3', 'CH_2', 'CH', 'CH_2', 'CH_3'], [], 2, '1-etilpropil', None, '2°'),
+         (['CH_3', 'C', 'CH_2'], [(1, 1), (1, -1)], None, '2,2-dimetilpropil', 'neopentil', '1°')]
+RAD5B = [(['CH_3', 'CH', 'CH_2', 'CH_2'], [(1, 1)], None, '3-metilbutil', 'izopentil', '1°'),
+         (['CH_3', 'CH_2', 'CH', 'CH_2'], [(2, 1)], None, '2-metilbutil', None, '1°'),
+         (['CH_3', 'CH_2', 'C', 'CH_3'], [(2, 1)], 2, '1,1-dimetilpropil', 'uchlamchi pentil', '3°'),
+         (['CH_3', 'CH', 'CH', 'CH_3'], [(1, 1)], 2, '1,2-dimetilpropil', None, '2°')]
+
+
+def fig_rad3(pg, y): return fig_radikal(pg, y, RAD3, note=True)
+def fig_rad4(pg, y): return fig_radikal(pg, y, RAD4)
+def fig_rad5a(pg, y): return fig_radikal(pg, y, RAD5A)
+def fig_rad5b(pg, y): return fig_radikal(pg, y, RAD5B)
+
+
+def fig_izo_head(pg, y):
+    pill(pg, y + 2, 1, 'Zanjir izomeriyasi: C_4H_{10} – C_6H_{14}', h=18.0)
+    return fig_izomer_z(pg, y + 22)
