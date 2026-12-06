@@ -199,8 +199,8 @@ def draw(page, b):
     r = b['r']; xl, xr = b['xl'], b['xr']
     t, bo = b['top'], b['bot']
     # sahifada uzilgan karta ham yopiq ko'rinsin: ochiq uchiga chiziq
-    if t is None: t = b['ya'] + 0.5
-    if bo is None: bo = b['yb'] - 0.5
+    if t is None: t = max(b['ya'] - 3.5, Y0 + 3)
+    if bo is None: bo = min(b['yb'] + 3.5, Y1 - 3)
     if t is not None and bo is not None and bo - t < 2 * r + 1:
         print('ramka: tashlab ketildi', page.number, round(t, 1), round(bo, 1)); return
     k = 0.5523 * r
@@ -251,7 +251,21 @@ def run(src, dst, verbose=False):
             for xl in set(b['xls']):
                 for xr in set(b['xrs']):
                     erase(page, a, dict(b, xl=xl, xr=xr))
-        for b in merge(bs):
+        mb = merge(bs)
+        mains = [b for b in mb if abs(b['xl'] - 51) < 2 and b['xr'] > 538]
+        sh = page.new_shape()
+        for b in mains:                      # vektor qoldiqlar (osti rang to'rtburchagi) — yonlari va chetlari oq bilan
+            t_ = b['top'] if b['top'] is not None else b['ya']
+            bo_ = b['bot'] if b['bot'] is not None else b['yb']
+            up = min([t_ - (o['bot'] if o['bot'] is not None else o['yb']) for o in mains if o is not b and (o['bot'] or o['yb']) <= t_ + 1] + [24]) / 2
+            dn = min([(o['top'] if o['top'] is not None else o['ya']) - bo_ for o in mains if o is not b and (o['top'] or o['ya']) >= bo_ - 1] + [24]) / 2
+            ya, yb = max(Y0, t_ - min(up, 11)), min(Y1, bo_ + min(dn, 11))
+            sh.draw_rect(fitz.Rect(b['xl'] - 2.2, ya, b['xl'] + 1.6, yb))
+            sh.draw_rect(fitz.Rect(b['xr'] - 2.8, ya, b['xr'] + 2.2, yb))
+            sh.draw_rect(fitz.Rect(b['xl'], t_ - 2.0, b['xr'], t_ + 1.0))
+            sh.draw_rect(fitz.Rect(b['xl'], bo_ - 1.0, b['xr'], bo_ + 2.0))
+        sh.finish(color=None, fill=(1, 1, 1)); sh.commit()
+        for b in mb:
             draw(page, b)
         if verbose:
             print(n, [(round(b['xl'], 1), round(b['xr'], 1), b['top'] and round(b['top'], 1), b['bot'] and round(b['bot'], 1), round(b['r'], 1)) for b in bs])
