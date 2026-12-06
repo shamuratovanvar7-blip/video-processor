@@ -186,7 +186,7 @@ def fig_nitro(pg, y):
 
 
 def fig_nitro_izo(pg, y):
-    yy = para(pg, y + 11, '<span class="t">Izo va uchlamchi holatlar.</span> Almashinish tezligi: <b>3° &gt; 2° &gt; 1°</b> – eng oson <i>uchlamchi</i> uglerodning H atomi almashadi.')
+    yy = para(pg, y + 11, '<span class="t">Ikkilamchi va uchlamchi holatlar.</span> Almashinish tezligi: <b>3° &gt; 2° &gt; 1°</b> – eng oson <i>uchlamchi</i> uglerodning H atomi almashadi.')
     R, D = 8.8, 23.0
     # 1-qator: izobutan -> 2-metil-2-nitropropan
     cy = yy + 36

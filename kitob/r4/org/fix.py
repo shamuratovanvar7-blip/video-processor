@@ -387,6 +387,34 @@ for pno, (x0, y0) in ((1, (173.0, 266.4)), (16, (106.8, 234.8))):
             sh.finish(color=col, width=w, dashes=ds, closePath=False); sh.commit()
         break
 
+# punktir yorliqlar (umumiy, termik, R–R′, "2 ta – di-", kon gazi ...): chegarasi #00CCFF
+import numpy as _np
+for pno in range(len(orig)):
+    seen = set(); pm = None
+    for dr in orig[pno].get_drawings():
+        c = dr.get('color'); ds = dr.get('dashes') or ''
+        if not c or abs(c[0] - 0.08) > 0.02 or abs(c[1] - 0.63) > 0.02 or ds in ('', '[] 0') or '.99628' in ds: continue
+        if dr.get('fill') is None or not any(it[0] == 'c' for it in dr['items']): continue
+        r = dr['rect']; k = tuple(round(v, 1) for v in r)
+        if k in seen or r.y0 < 60 or r.y1 > 785 or r.width < 12: continue
+        seen.add(k)
+        if pm is None:
+            pm = ed[pno].get_pixmap(matrix=fitz.Matrix(3, 3))
+            A = _np.frombuffer(pm.samples, _np.uint8).reshape(pm.height, pm.width, pm.n)[:, :, :3].astype(int)
+        y = int(round(r.y0 * 3)); x0, x1 = int((r.x0 + 5) * 3), int((r.x1 - 5) * 3)
+        row = A[max(0, y - 1):y + 2, x0:x1]
+        tl = ((row[:, :, 1] - row[:, :, 0] > 40) & (row[:, :, 0] < 150)).any(0).mean()
+        ya, yb = int((r.y0 + 4) * 3), int((r.y1 - 4) * 3)
+        def colv(x):
+            col = A[ya:yb, max(0, int(round(x * 3)) - 1):int(round(x * 3)) + 2]
+            return ((col[:, :, 1] - col[:, :, 0] > 40) & (col[:, :, 0] < 150)).any(1).mean() if col.size else 0
+        if tl < 0.2 or colv(r.x0) < 0.2 or colv(r.x1) < 0.2: continue      # ko'rinmaydi (yopilgan yoki boshqa sahifadan)
+        sh = ed[pno].new_shape()
+        for it in dr['items']:
+            if it[0] == 'l': sh.draw_line(it[1], it[2])
+            elif it[0] == 'c': sh.draw_bezier(*it[1:5])
+        sh.finish(color=(0.0, 0.8, 1.0), width=dr['width'] + 0.3, dashes=ds, closePath=False); sh.commit()
+
 # ---------------------------------------------------------------- taxlash
 ed = fitz.open('pdf', ed.tobytes())   # overlaylarni muhrlash
 import os
