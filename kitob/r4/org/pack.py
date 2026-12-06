@@ -156,9 +156,11 @@ def pack(st, H=BOT - TOP, minfill=0.72):
     ends = [i for i in range(1, N) if T[i] == 'w' and T[i - 1] != 'w']
     pages = []
     s = 0
+    pe = 0
     while s < N:
         while s < N and T[s] == 'w': s += 1
         if s >= N: break
+        if T[s] not in 'sv': s = max(pe, s - int(1.0 * Z))   # karta yuqori chizig'i kesilmasin
         # ochiq boshlanish: yon chiziqlarni qisqartirish
         if T[s] in 'sv':
             j = s
@@ -225,7 +227,7 @@ def pack(st, H=BOT - TOP, minfill=0.72):
             while k > s and T[k - 1] == 's': k -= 1
             e = min(e, k + int(PAD * Z))
         pages.append((s / Z, e / Z))
-        s = best
+        pe = e; s = best
     return pages
 
 

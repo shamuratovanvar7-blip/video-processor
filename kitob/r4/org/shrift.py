@@ -64,7 +64,7 @@ def render(p):
 
 
 # matndagi aniq xatolar: Bertolle -> Bertlo (Marcellin Berthelot, 1856)
-FIXW = {'Bertolle': 'Bertlo'}
+FIXW = {'Bertolle': 'M. Bertlo'}
 
 
 def convert(page, log=None, dst=None):
@@ -244,7 +244,7 @@ def convert(page, log=None, dst=None):
                 wsx = min(1.18, max(0.85, ww0 / ww1)) if ww1 > 0 and ww0 > 0 else 1.0
                 if any(k in wt for k in FIXW):
                     for k, v in FIXW.items(): wt = wt.replace(k, v)
-                    wsx = 1.0
+                    ww1 = f.text_length(wt, fontsize=size); wsx = min(1.0, max(0.9, ww0 / ww1)) if ww1 > 0 else 1.0
                 if len(wt) <= 2: wsx = min(1.12, max(0.92, wsx)); wx += (ww0 - ww1 * wsx) / 2
                 page.insert_text(fitz.Point(wx, y), wt, fontsize=size, fontname=name, fontfile=ffile,
                                  color=col, morph=(fitz.Point(wx, y), fitz.Matrix(wsx, 1)))
@@ -252,7 +252,7 @@ def convert(page, log=None, dst=None):
             continue
         if any(k in txt for k in FIXW):
             for k, v in FIXW.items(): txt = txt.replace(k, v)
-            sx = 1.0
+            w1 = f.text_length(txt, fontsize=size); sx = min(1.0, max(0.9, w0 / w1)) if w1 > 0 else 1.0
         page.insert_text(fitz.Point(x0, y), txt, fontsize=size, fontname=name, fontfile=ffile,
                          color=col, morph=(fitz.Point(x0, y), fitz.Matrix(sx, 1)))
     return len(spans), len(keep)

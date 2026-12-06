@@ -142,7 +142,8 @@ def erase(page, a, b):
     bb = dict(b);
     m = _mask_local(sub.shape[:2], bb, i0, j0, 1.3)
     nonwhite = sub.min(2) < 250
-    teal = (np.abs(sub - TEAL).sum(2) < 260) & (sub[:, :, 1] > sub[:, :, 0] + 15)
+    teal = ((np.abs(sub - TEAL).sum(2) < 260) & (sub[:, :, 1] > sub[:, :, 0] + 15)) | \
+           ((sub[:, :, 1] > sub[:, :, 0] + 10) & (sub[:, :, 2] > sub[:, :, 0] + 10))   # och (anti-alias) cheti ham
     kill = m & nonwhite & teal
     sh = page.new_shape()
     for i in range(H):

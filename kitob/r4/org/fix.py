@@ -319,7 +319,7 @@ op(27, 599.0, 599.0, newblock(neft))
 # ---------------------------------------------------------------- E. qurtcha chizmalar (muallif namunalari)
 def _nitro(pg, y): return Q.fig_nitro_izo(pg, Q.fig_nitro(pg, y) + 2)
 for pno, yy, fn in ((11, 154.6, Q.fig_turlar),
-                    (13, 634.0, Q.fig_iupak), (20, 250.0, Q.fig_kolbe), (20, 250.0, lambda pg, y: y + 8.0), (20, 250.0, Q.fig_kolbe_b), (20, 613.0, Q.fig_vyurs),
+                    (13, 634.0, Q.fig_iupak), (20, 234.0, Q.fig_kolbe), (20, 234.0, lambda pg, y: y + 8.0), (20, 234.0, Q.fig_kolbe_b), (20, 596.5, Q.fig_vyurs),
                     (23, 206.0, Q.fig_xlor), (25, 116.0, _nitro)):
     op(pno, yy, yy, newblock(fn, 'inner' if fn.__name__ == '<lambda>' else 'innerk', pad=0 if fn.__name__ == '<lambda>' else 2))
 
@@ -360,6 +360,7 @@ op(10, 0.0, 263.0)
 op(10, 649.5, 800.0)
 op(11, 0.0, 137.0)
 def _rats(pg, y):
+    cover(pg, (48.0, y - 1, 56.0, y + 10)); cover(pg, (539.0, y - 1, 547.0, y + 10))   # blok yon chiziqlari burchakdan chiqmasin
     card(pg, y, y + 40, open_bot=True)
     pill(pg, y + 10, 3, 'Ratsional nomenklatura', h=18.0); return y + 32
 op(11, 146.8, 154.5, newblock(_rats, 'inner', pad=0))
