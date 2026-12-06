@@ -468,7 +468,12 @@ def fig_gomolog_z(pg, y):
         links(pg, 196.0, cy, g)
         mt = 'M_r = %d' % mr; rich(pg, 470.0 - rich_len(mt, 'r', 10.0), cy + 3.6, mt, 'r', 10.0)
         if i: rich(pg, 478.0, cy - P / 2 + 3.0, '+ CH_2 (+14)', 'b', 7.6, MAROON)
-    yl = c0 + 5 * P + 22
+    NM = ['Geptan', 'Oktan', 'Nonan', 'Dekan', 'Undekan', 'Dodekan', 'Tridekan', 'Tetradekan', 'Pentadekan',
+          'Geksadekan', 'Geptadekan', 'Oktadekan', 'Nonadekan', 'Eykozan']
+    def row(n): return [str(n), NM[n - 7], 'C_{%d}H_{%d}' % (n, 2 * n + 2), str(14 * n + 2)]
+    tb = table(pg, c0 + 5 * P + 16, ['n', 'Nomi', 'Formula', 'M_r'] * 2,
+               [row(n) + row(n + 7) for n in range(7, 14)], [0.6, 1.6, 1.4, 0.8] * 2)
+    yl = tb + 16
     return para(pg, yl, '<span style="color:#4d99a3"><b>Ko‘k-yashil</b></span> – zanjir uchlari (CH<sub>3</sub>), <span style="color:#7b0d2a"><b>bordo</b></span> – CH<sub>2</sub> bo‘g‘ini, <span style="color:#db8738"><b>to‘q sariq</b></span> – yangi qo‘shilgan bo‘g‘in.', bullet=False, size=9.6, align='left') + 2
 
 

@@ -174,6 +174,8 @@ def _mask_local(shape, b, i0, j0, tol):
 def draw(page, b):
     r = b['r']; xl, xr = b['xl'], b['xr']
     t, bo = b['top'], b['bot']
+    if t is not None and bo is not None and bo - t < 2 * r + 1:
+        print('ramka: tashlab ketildi', page.number, round(t, 1), round(bo, 1)); return
     k = 0.5523 * r
     sh = page.new_shape()
     P_ = fitz.Point
@@ -198,13 +200,13 @@ def draw(page, b):
 
 
 def merge(bs):
-    bs = sorted(bs, key=lambda b: (b['xl'], b['ya']))
+    bs = sorted(bs, key=lambda b: (round(b['xl']), b['ya']))
     out = []
     for b in bs:
         if out:
             o = out[-1]
             if abs(o['xl'] - b['xl']) < 3 and abs(o['xr'] - b['xr']) < 3 and o['bot'] is not None and b['top'] is not None \
-               and b['top'] - o['bot'] < 3:
+               and -1 <= b['top'] - o['bot'] < 3:
                 out[-1] = dict(o, bot=b['bot'], yb=b['yb']); continue
             if abs(o['xl'] - b['xl']) < 3 and abs(o['xr'] - b['xr']) < 3 and o['bot'] is None and b['top'] is None \
                and 0 <= b['ya'] - o['yb'] < 15:

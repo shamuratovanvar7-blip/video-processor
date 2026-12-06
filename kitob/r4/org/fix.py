@@ -194,19 +194,16 @@ text(p, 290.7, 581.95, 'sovutib og‘riqsizlantiruvchi purkagich', 'r', BODY)
 p = ed[4]
 cover(p, (50.3, 395.0, 545.0, 437.0))
 band(p, 397.0, '2.2-§ Alkanlar izomeriyasi')
-TIT = [(5, 89.7, 100.7, 179.5, 2, 'Pentan izomerlari'),
-       (5, 321.7, 334.3, 259.5, 3, 'Izomerlar soni: C_4H_{10} → C_{12}H_{26}'),
-       (5, 486.9, 499.5, 261.1, 4, 'C_3H_7 – 2 ta radikal (propandan)'),
-       (6, 88.6, 101.2, 333.6, 5, 'C_4H_9 – 4 ta radikal (n-butan va izobutandan)'),
-       (6, 304.6, 317.2, 353.1, 6, 'C_5H_{11} – 4 ta radikal (n-pentan va neopentandan)'),
-       (6, 518.8, 531.3, 279.9, 7, 'C_5H_{11} – 4 ta radikal (izopentandan)')]
+TIT = [(5, 321.7, 334.3, 259.5, 2, 'Izomerlar soni: C_4H_{10} → C_{12}H_{26}'),
+       (5, 486.9, 499.5, 261.1, 3, 'C_3H_7 – 2 ta radikal (propandan)'),
+       (6, 88.6, 101.2, 333.6, 4, 'C_4H_9 – 4 ta radikal (n-butan va izobutandan)')]
 for pno, t0, t1, x1, n, s in TIT:
     p = ed[pno]; c = (t0 + t1) / 2 + 0.3
     cover(p, (56.5, c - 9.0, x1 + 5.0, c + 8.2))
     pill(p, c - 9.0, n, s, h=18.0)
 
 # B11 nomenklatura kartalari raqamlari; B13 kimyoviy xossalar raqamlari
-for pno, org_y, n in ((10, 683.03, 4), (13, 96.19, 5), (13, 444.01, 6),
+for pno, org_y, n in ((13, 96.19, 4), (13, 444.01, 5),
                       (24, 284.41, 2), (24, 582.29, 3), (25, 160.02, 4), (25, 571.27, 5)):
     p = ed[pno]; c = fitz.Point(74.95, org_y - 3.55)
     sh = p.new_shape(); sh.draw_circle(c, 9.6); sh.finish(fill=MAROON, color=None); sh.commit()
@@ -315,7 +312,7 @@ op(27, 599.0, 599.0, newblock(neft))
 
 # ---------------------------------------------------------------- E. qurtcha chizmalar (muallif namunalari)
 def _nitro(pg, y): return Q.fig_nitro_izo(pg, Q.fig_nitro(pg, y) + 2)
-for pno, yy, fn in ((8, 706.0, Q.fig_alkil), (11, 129.0, Q.fig_turlar),
+for pno, yy, fn in ((11, 129.0, Q.fig_turlar),
                     (13, 634.0, Q.fig_iupak), (20, 250.0, Q.fig_kolbe), (20, 613.0, Q.fig_vyurs),
                     (23, 206.0, Q.fig_xlor), (25, 116.0, _nitro)):
     op(pno, yy, yy, newblock(fn, 'innerk', pad=2))
@@ -325,25 +322,43 @@ for pno, yy, fn in ((8, 706.0, Q.fig_alkil), (11, 129.0, Q.fig_turlar),
 # umumiy formula kartasi to'liq kenglikda
 def umumiy(pg, y):
     yy = para(pg, y + 22, '<span class="t">Alkanlar</span> — to‘yingan uglevodorodlar (parafinlar); molekulasida faqat oddiy σ bog‘lar bor.')
-    clip = fitz.Rect(62.0, 214.5, 288.6, 302.0)
-    t = yy + 6
-    pg.show_pdf_page(fitz.Rect(297.6 - clip.width / 2, t, 297.6 + clip.width / 2, t + clip.height), ed, 0, clip=clip)
-    return t + clip.height + 6
-op(0, 146.0, 507.5, newblock(umumiy, 'closed', pad=4))
+    # CnH2n+2: ichki ramka tashqi ramka rangida (#00CCFF)
+    fr = fitz.Rect(122.7, 221.1, 218.5, 252.3); t = yy + 8
+    dx = 297.6 - (fr.x0 + fr.x1) / 2; dy = t - fr.y0
+    inner = fitz.Rect(fr.x0 + 1.5, fr.y0 + 1.5, fr.x1 - 1.5, fr.y1 - 1.5)
+    pg.show_pdf_page(inner + (dx, dy, dx, dy), ed, 0, clip=inner)
+    rrect(pg, fr + (dx, dy, dx, dy), 5.0, color=(0.0, 0.8, 1.0), width=1.0, dashes='[1 2] 0')
+    c2 = fitz.Rect(62.0, 256.0, 288.6, 273.0); t2 = fr.y1 + dy + 4
+    pg.show_pdf_page(fitz.Rect(297.6 - c2.width / 2, t2, 297.6 + c2.width / 2, t2 + c2.height), ed, 0, clip=c2)
+    return t2 + c2.height + 4
+op(0, 146.0, 800.0, newblock(umumiy, 'closed', pad=4))   # + "Gomologik qator" kartasi olib tashlandi
 # 16-bet: "Formulalar bo'yicha 2 ta misol"; 17-bet: "Tekshirish" va jadval
 op(3, 223.5, 377.5)
 op(4, 221.0, 374.5)
 # 17-bet: butan/izobutan kartasi o'rniga zanjir izomeriyasi
 op(4, 452.0, 679.0, newblock(Q.fig_izo_head, 'innerk', pad=2))
 # radikal izomerlari: jadvallar o'rniga sharcha ko'rinishi
-for pno, a, b, fn in ((5, 536.0, 616.0, Q.fig_rad3), (6, 104.0, 272.0, Q.fig_rad4),
-                      (6, 320.0, 486.5, Q.fig_rad5a), (6, 534.0, 734.5, Q.fig_rad5b)):
+for pno, a, b, fn in ((5, 536.0, 616.0, Q.fig_rad3), (6, 104.0, 272.0, Q.fig_rad4)):
     op(pno, a, b, newblock(fn, 'innerk', pad=2))
-# pentan izomerlari: qutilardan oldin toza bo'linish oralig'i
-op(5, 133.0, 133.0, newblock(lambda pg, y: y + 4.0, 'inner', pad=0))
+# pentan izomerlari kartasi olib tashlandi; C5H11 radikal kartalari (6, 7) ham
+op(5, 0.0, 307.5)
+op(6, 281.5, 800.0)
+# nomenklatura: tarixiy nomlar jadvali, 2 ta misol, radikal jadvali, mono-galogenli hosilalar, ratsional jadval
+op(7, 299.0, 460.0)
+op(8, 0.0, 248.5)
+op(8, 314.0, 691.0)
+op(9, 606.0, 800.0)
+op(10, 0.0, 263.0)
+op(10, 649.5, 800.0)
+op(11, 0.0, 137.0)
+def _rats(pg, y):
+    pill(pg, y + 4, 3, 'Ratsional nomenklatura', h=18.0); return y + 26
+op(11, 149.0, 149.0, newblock(_rats, 'inner', pad=0))
+p = ed[8]; c = (265.0 + 277.5) / 2 + 0.3
+cover(p, (56.5, c - 10.6, 260.0, c + 9.6)); pill(p, c - 9.0, 2, 'Radikal nomenklatura', h=18.0)
 # karta raqamlari: 3..9 -> 2..8
-for pno, org_y, n in ((0, 542.43, 2), (1, 95.62, 3), (1, 229.97, 4), (1, 484.22, 5),
-                      (2, 95.6, 6), (2, 229.59, 7), (2, 430.56, 8)):
+for pno, org_y, n in ((1, 95.62, 2), (1, 229.97, 3), (1, 484.22, 4),
+                      (2, 95.6, 5), (2, 229.59, 6), (2, 430.56, 7)):
     p = ed[pno]; c = fitz.Point(74.95, org_y - 3.55)
     sh = p.new_shape(); sh.draw_circle(c, 9.6); sh.finish(fill=MAROON, color=None); sh.commit()
     s_ = str(n); w = tlen(s_, 'b', 10.96); text(p, c.x - w / 2, org_y, s_, 'b', 10.96, (1, 1, 1))
@@ -375,6 +390,7 @@ for k in range(N0, len(outd)):
     s_ = str(13 + k); w = tlen(s_, 'b', 13.0)
     p.insert_text(fitz.Point(cx - w / 2, 808.0), s_, fontname='pgnum', fontfile=FFILE['b'], fontsize=13.0, color=(0, 0, 0))
 outd.save(OUT, garbage=4, deflate=True)
+if os.environ.get('PRE'): outd.save(OUT + '.pre.pdf')
 # ramkalar: Kimyo 1-5 qismlari uslubi (punktir #00CCFF)
 import ramka
 ramka.run(OUT, OUT + '.tmp')
