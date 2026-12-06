@@ -312,7 +312,7 @@ op(27, 599.0, 599.0, newblock(neft))
 
 # ---------------------------------------------------------------- E. qurtcha chizmalar (muallif namunalari)
 def _nitro(pg, y): return Q.fig_nitro_izo(pg, Q.fig_nitro(pg, y) + 2)
-for pno, yy, fn in ((11, 129.0, Q.fig_turlar),
+for pno, yy, fn in ((11, 154.6, Q.fig_turlar),
                     (13, 634.0, Q.fig_iupak), (20, 250.0, Q.fig_kolbe), (20, 613.0, Q.fig_vyurs),
                     (23, 206.0, Q.fig_xlor), (25, 116.0, _nitro)):
     op(pno, yy, yy, newblock(fn, 'innerk', pad=2))
@@ -352,8 +352,10 @@ op(10, 0.0, 263.0)
 op(10, 649.5, 800.0)
 op(11, 0.0, 137.0)
 def _rats(pg, y):
-    pill(pg, y + 4, 3, 'Ratsional nomenklatura', h=18.0); return y + 26
-op(11, 149.0, 149.0, newblock(_rats, 'inner', pad=0))
+    card(pg, y, y + 40, open_bot=True)
+    pill(pg, y + 10, 3, 'Ratsional nomenklatura', h=18.0); return y + 32
+op(11, 146.8, 154.5, newblock(_rats, 'inner', pad=0))
+op(11, 226.0, 226.0, newblock(Q.fig_ratsional, 'innerk', pad=2))   # muallif namunasi: markaziy C + radikallar
 p = ed[8]; c = (265.0 + 277.5) / 2 + 0.3
 cover(p, (56.5, c - 10.6, 260.0, c + 9.6)); pill(p, c - 9.0, 2, 'Radikal nomenklatura', h=18.0)
 # karta raqamlari: 3..9 -> 2..8

@@ -592,3 +592,72 @@ def fig_rad5b(pg, y): return fig_radikal(pg, y, RAD5B)
 def fig_izo_head(pg, y):
     pill(pg, y + 2, 1, 'Zanjir izomeriyasi: C_4H_{10} – C_6H_{14}', h=18.0)
     return fig_izomer_z(pg, y + 22)
+
+
+# ---------------------------------------------------------------- ratsional nomenklatura: markaziy C (metan) + radikallar
+ORNG = (0.86, 0.53, 0.22)
+HALO = (1.0, 0.925, 0.85)
+
+
+def _arrow(pg, x0, y0, x1, y1, color=NAVY):
+    line(pg, x0, y0, x1, y1, color, 0.7)
+    L = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5; ux, uy = (x1 - x0) / L, (y1 - y0) / L
+    sh = pg.new_shape()
+    sh.draw_polyline([fitz.Point(x1 - 3.2 * ux + 1.8 * uy, y1 - 3.2 * uy - 1.8 * ux), fitz.Point(x1, y1),
+                      fitz.Point(x1 - 3.2 * ux - 1.8 * uy, y1 - 3.2 * uy + 1.8 * ux)])
+    sh.finish(color=color, width=0.7, closePath=False); sh.commit()
+
+
+def _ratcell(pg, x, y, n, title, cen, arms, rname, iupac, yo=128.0, co=66.0):
+    """arms: [(dx, dy, [labels...], radical_name, label_side)] — markazdan yo'nalish bo'yicha zanjir."""
+    R, Rc, D = 8.4, 11.0, 25.0
+    circ(pg, x - 98, y + 4.6, 6.2, MAROON, None)
+    ctext(pg, x - 98, y + 7.6, str(n), 'b', 8.4, (1, 1, 1))
+    text(pg, x - 88, y + 8.2, title, 'b', 10.4)
+    cx, cy = x, y + co
+    circ(pg, cx, cy, Rc + 5.5, HALO, ORNG, 0.7, '[1.6 1.3] 0')
+    for dx, dy, labs, nm, side in arms:
+        pts = [(cx + dx * D * (k + 1), cy + dy * D * (k + 1)) for k in range(len(labs))]
+        prev = (cx, cy); pr = Rc
+        for (px, py) in pts:
+            bond(pg, prev, (px, py), pr, R); prev = (px, py); pr = R
+        for (px, py), lb in zip(pts, labs):
+            atom(pg, px, py, lb, 'p' if lb == 'CH_3' else 't', R, 6.4)
+        ex, ey = pts[-1]
+        # radikal nomi va strelka
+        if side == 'up':
+            tx, ty = ex + (-9 if dx < 0 else 9 if dx > 0 else 0), ey - R - 17
+            ctext(pg, tx, ty, nm, 'b', 7.8, NAVY); _arrow(pg, tx, ty + 2.5, ex + (-2 if dx < 0 else 2 if dx > 0 else 0), ey - R - 1)
+        else:
+            w = tlen(nm, 'b', 7.8)
+            text(pg, ex - R - 20 - w, ey + 2.8, nm, 'b', 7.8, NAVY); _arrow(pg, ex - R - 17, ey, ex - R - 1.2, ey)
+    circ(pg, cx, cy, Rc, MAROON, NAVY, 0.6)
+    ctext(pg, cx, cy + 3.3, cen, 'b', 9.6, (1, 1, 1))
+    # markaziy C izohi
+    a = 0.70
+    line(pg, cx + (Rc + 5.5) * a, cy + (Rc + 5.5) * a, cx + 44, cy + 26, ORNG, 0.6)
+    text(pg, cx + 47, cy + 25, 'markaziy C', 'b', 7.6, ORNG)
+    text(pg, cx + 47, cy + 34, '(metan)', 'b', 7.6, ORNG)
+    yb = y + yo
+    ctext(pg, cx, yb, rname, 'r', 10.6)
+    s = 'IUPAK: ' + iupac; w = rich_len(s, 'b', 9.4) + 14
+    rrect(pg, fitz.Rect(cx - w / 2, yb + 5, cx + w / 2, yb + 20), 3.0, fill=BAND, color=(0.0, 0.8, 1.0), width=0.7, dashes='[2 1.6] 0')
+    ctext(pg, cx, yb + 15.6, s, 'b', 9.4)
+    return yb + 22
+
+
+def fig_ratsional(pg, y):
+    yy = para(pg, y + 11, '<span class="t">Sharcha ko‘rinishi:</span> eng ko‘p shoxlangan uglerod – <b>markaziy C (metan)</b>; unga bog‘langan radikallar alifbo tartibida o‘qiladi: <b>radikallar + metan</b>.')
+    xl, xr = 182.0, 412.0
+    t = yy + 12
+    b1 = _ratcell(pg, xl, t, 1, 'Izobutan', 'CH', [(-1, 0, ['CH_3'], 'metil', 'up'), (1, 0, ['CH_3'], 'metil', 'up'),
+                                                   (0, 1, ['CH_3'], 'metil', 'down')], 'trimetilmetan', '2-metilpropan', yo=118.0)
+    _ratcell(pg, xr, t, 2, 'Neopentan', 'C', [(0, -1, ['CH_3'], 'metil', 'up'), (-1, 0, ['CH_3'], 'metil', 'up'),
+                                              (1, 0, ['CH_3'], 'metil', 'up'), (0, 1, ['CH_3'], 'metil', 'down')],
+             'tetrametilmetan', '2,2-dimetilpropan', yo=118.0)
+    t2 = b1 + 14
+    b3 = _ratcell(pg, xl, t2, 3, 'Izopentan', 'CH', [(-1, 0, ['CH_3'], 'metil', 'up'), (1, 0, ['CH_3'], 'metil', 'up'),
+                                                     (0, 1, ['CH_2', 'CH_3'], 'etil', 'down')], 'dimetiletilmetan', '2-metilbutan', yo=122.0, co=44.0)
+    _ratcell(pg, xr, t2, 4, '3-Metilpentan', 'CH', [(-1, 0, ['CH_2', 'CH_3'], 'etil', 'up'), (1, 0, ['CH_2', 'CH_3'], 'etil', 'up'),
+                                                    (0, 1, ['CH_3'], 'metil', 'down')], 'dietilmetilmetan', '3-metilpentan', yo=122.0, co=44.0)
+    return b3 + 4
