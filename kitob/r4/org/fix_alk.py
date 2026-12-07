@@ -96,6 +96,14 @@ op(11, 515.0, 700.0, 'keep')
 op(17, 466.0, 610.0, 'keep')
 op(18, 650.0, 776.0, 'keep')
 
+# 61-bet: "Spirtlarning degidratlashga moyilligi" — ikki nusxa ustma-ust edi: qayta yozish
+p = ed[9]
+rmtext(p, (70.0, 502.5, 531.0, 515.8)); cover(p, (70.0, 502.5, 531.0, 515.6))
+TEALT_ = (0x13 / 255, 0x8f / 255, 0x94 / 255)
+x_ = text(p, 73.7, 512.5, 'Spirtlarning degidratlashga moyilligi: ', 'r', 11.46)
+x_ = text(p, x_, 512.5, 'uchlamchi > ikkilamchi > birlamchi', 'b', 11.46, TEALT_)
+text(p, x_ + 3.5, 512.5, '(barqaror', 'r', 11.46)
+
 # siljigan ramka yon chiziqlari (manbadagi xato): to'g'ri joyga (51.02 / 544.26) ko'chirish
 import numpy as _np
 def _fixsides(p):
@@ -154,6 +162,93 @@ for pno in range(len(orig)):
             if it[0] == 'l': sh.draw_line(it[1], it[2])
             elif it[0] == 'c': sh.draw_bezier(*it[1:5])
         sh.finish(color=(0.0, 0.8, 1.0), width=dr['width'] + 0.3, dashes=ds, closePath=False); sh.commit()
+
+def _erase_ring(p, A, T, R0, tol=1.4):
+    """R0 chegarasi atrofidagi (±tol) yashil piksellarni oq bilan bo'yash (matn/yorliq foniga tegmaydi)."""
+    Zp = 3
+    x0, y0, x1, y1 = int((R0.x0 - tol) * Zp), int((R0.y0 - tol) * Zp), int((R0.x1 + tol) * Zp) + 1, int((R0.y1 + tol) * Zp) + 1
+    x0 = max(0, x0); y0 = max(0, y0)
+    sub = T[y0:y1, x0:x1].copy()
+    ix0, iy0, ix1, iy1 = int((R0.x0 + tol) * Zp) - x0, int((R0.y0 + tol) * Zp) - y0, int((R0.x1 - tol) * Zp) - x0, int((R0.y1 - tol) * Zp) - y0
+    if ix1 > ix0 and iy1 > iy0: sub[iy0:iy1, ix0:ix1] = False
+    sh = p.new_shape(); n = 0
+    for i in range(sub.shape[0]):
+        row = _np.where(sub[i])[0]
+        if not len(row): continue
+        a = b = row[0]
+        for c in list(row[1:]) + [None]:
+            if c is not None and c == b + 1: b = c; continue
+            sh.draw_rect(fitz.Rect((x0 + a) / Zp, (y0 + i) / Zp, (x0 + b + 1) / Zp, (y0 + i + 1) / Zp)); n += 1
+            if c is not None: a = b = c
+    if n: sh.finish(color=None, fill=(1, 1, 1)); sh.commit()
+
+# ichki qutilar (qattiq yashil yoki uzun shtrixli yashil yumaloq ramkalar): vektor darajasida #00CCFF punktirga
+import ramka as _rk
+for pno in range(len(orig)):
+    seen = set(); pm = None; n_ = 0
+    for dr in orig[pno].get_drawings():
+        c = dr.get('color'); w = dr.get('width') or 0
+        if not c or not (c[1] > 0.5 and c[2] > 0.45 and c[0] < 0.3 and c[1] - c[0] > 0.35): continue
+        if not any(it[0] == 'c' for it in dr['items']) or not (0.4 <= w <= 1.8): continue
+        ds = dr.get('dashes') or ''
+        if '.99628' in ds: continue
+        r = dr['rect']
+        if r.width > 470 or r.width < 40 or r.height < 18 or r.y0 < 60 or r.y1 > 785: continue
+        k = tuple(round(v, 1) for v in r)
+        if k in seen: continue
+        seen.add(k)
+        if pm is None:
+            pm = ed[pno].get_pixmap(matrix=fitz.Matrix(3, 3))
+            A = _np.frombuffer(pm.samples, _np.uint8).reshape(pm.height, pm.width, pm.n)[:, :, :3].astype(int)
+        xa, xb = int((r.x0 + 12) * 3), int((r.x1 - 12) * 3); y_ = int(round(r.y0 * 3))
+        row = A[max(0, y_ - 2):y_ + 3, xa:xb]
+        if row.size == 0 or ((row[:, :, 1] - row[:, :, 0] > 40) & (row[:, :, 0] < 170)).any(0).mean() < (0.12 if ds not in ('', '[] 0') else 0.3): continue
+        T2 = ((A[:, :, 1] - A[:, :, 0] > 25) & (A[:, :, 0] < 200))
+        _erase_ring(ed[pno], A, T2, fitz.Rect(r.x0 + w / 2, r.y0 + w / 2, r.x1 - w / 2, r.y1 - w / 2), w / 2 + 1.0)
+        for col_, wd, dsh in ((_rk.NEWC, 0.75, _rk.DASH),):
+            sh = ed[pno].new_shape()
+            for it in dr['items']:
+                if it[0] == 'l': sh.draw_line(it[1], it[2])
+                elif it[0] == 'c': sh.draw_bezier(*it[1:5])
+                elif it[0] == 're': sh.draw_rect(it[1])
+            sh.finish(color=col_, width=wd, dashes=dsh, closePath=dr.get('closePath', False)); sh.commit()
+        n_ += 1
+    if n_: print('ichki quti', pno, n_)
+
+# ichki kartalar (yashil to'ldirilgan + 0.7pt ichkarida oq): chetini oq bilan o'chirib, #00CCFF punktir
+def _isteal(c): return c and c[1] > 0.5 and c[2] > 0.45 and c[0] < 0.3 and c[1] - c[0] > 0.35
+for pno in range(len(orig)):
+    drs = orig[pno].get_drawings(); seen = set(); pm = None; n_ = 0
+    whites = [d['rect'] for d in drs if d.get('fill') and min(d['fill']) > 0.99 and d.get('color') is None]
+    for dr in drs:
+        if dr.get('color') is not None or not _isteal(dr.get('fill')) or not any(it[0] == 'c' for it in dr['items']): continue
+        r = dr['rect']
+        if r.width > 470 or r.width < 40 or r.height < 18 or r.y0 < 58: continue
+        if not any(abs(w.x0 - r.x0 - 0.7) < 0.3 and abs(w.y0 - r.y0 - 0.7) < 0.3 and abs(r.x1 - w.x1 - 0.7) < 0.3 for w in whites): continue
+        k = tuple(round(v, 1) for v in r)
+        if k in seen: continue
+        seen.add(k)
+        if pm is None:
+            pm = ed[pno].get_pixmap(matrix=fitz.Matrix(3, 3))
+            A = _np.frombuffer(pm.samples, _np.uint8).reshape(pm.height, pm.width, pm.n)[:, :, :3].astype(int)
+        T = (A[:, :, 1] - A[:, :, 0] > 40) & (A[:, :, 0] < 170)
+        xa, xb = int((r.x0 + 12) * 3), int((r.x1 - 12) * 3)
+        y_ = int(round((r.y0 + 0.35) * 3))
+        if T[max(0, y_ - 2):y_ + 3, xa:xb].any(0).mean() < 0.3: continue      # ko'rinmaydi
+        # ko'rinadigan pastki chegara (kesilgan bo'lishi mumkin)
+        xl = int(round((r.x0 + 0.35) * 3)); colm = T[:, max(0, xl - 2):xl + 3].any(1)
+        ys = _np.where(colm[int(r.y0 * 3):int(min(r.y1, 790) * 3) + 2])[0]
+        yb = r.y0 + (ys[-1] + 1) / 3 if len(ys) else r.y1
+        yb = min(yb, r.y1)
+        R0 = fitz.Rect(r.x0 + 0.35, r.y0 + 0.35, r.x1 - 0.35, r.y1 - 0.35)
+        R1 = fitz.Rect(r.x0 + 0.35, r.y0 + 0.35, r.x1 - 0.35, min(r.y1, yb + 0.3) - 0.35)
+        rad = 7.0
+        if R1.height < 12: continue
+        _erase_ring(ed[pno], A, T | ((A[:, :, 1] - A[:, :, 0] > 12) & (A[:, :, 2] - A[:, :, 0] > 12) & (A.min(2) < 252) & (A[:, :, 0] > 150) & (A[:, :, 0] < 235)), R0, 1.3)
+        sh = ed[pno].new_shape(); sh.draw_rect(R1, radius=min(0.5, rad / min(R1.width, R1.height)))
+        sh.finish(color=_rk.NEWC, width=0.75, dashes=_rk.DASH); sh.commit()
+        n_ += 1
+    if n_: print('ichki karta', pno, n_)
 
 # ---------------------------------------------------------------- taxlash
 ed = fitz.open('pdf', ed.tobytes())   # overlaylarni muhrlash

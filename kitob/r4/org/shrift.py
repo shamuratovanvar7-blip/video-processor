@@ -132,6 +132,22 @@ def convert(page, log=None, dst=None):
         for q, e in occ:
             if q > s['seq'] and (r & e).get_area() > 0.7 * A: return True
         return False
+    # ko'tarilib qolgan bog' chizig'i ("CH3⁻ CH", "CH2=CH⁻,"): chap qo'shni asosiy chiziqqa tushiriladi
+    def _sh(s, dy):
+        o_ = s['origin']; s['origin'] = (o_[0], o_[1] + dy); b_ = s['bbox']; s['bbox'] = (b_[0], b_[1] + dy, b_[2], b_[3] + dy)
+        for c in s['chars']:
+            c['origin'] = (c['origin'][0], c['origin'][1] + dy); cb = c['bbox']; c['bbox'] = (cb[0], cb[1] + dy, cb[2], cb[3] + dy)
+    for s in spans:
+        if s['text'].strip() not in ('–', '−'): continue
+        x0, y = s['bbox'][0], s['origin'][1]
+        L = [t for t in spans if t is not s and -4 < x0 - t['bbox'][2] < 1.5 and 2.5 < t['origin'][1] - y < 7 and t['size'] > s['size'] - 0.5
+             and any(ch.isalpha() for ch in t['text'])]
+        L += [t for t in spans if t is not s and -4 < x0 - t['bbox'][2] < 1.5 and 0 < t['origin'][1] - y - 1.7 < 7 and t['text'].strip().isdigit()
+              and t['size'] < 11]   # oldidagi pastki indeks (CH3)
+        R = [t for t in spans if t is not s and -1 < t['bbox'][0] - s['bbox'][2] < 4 and abs(t['origin'][1] - y) < 1 and t['text'].strip()[:1].isdigit()]
+        if not L or R: continue
+        base = max(t['origin'][1] for t in L if any(ch.isalpha() for ch in t['text'])) if any(any(ch.isalpha() for ch in t['text']) for t in L) else L[0]['origin'][1] - 1.7
+        _sh(s, base - y)
     # qisman yopilgan yoki boshqa span bilan ustma-ust ko'p so'zli spanlar so'zlarga bo'linadi
     def partly(s):
         r = fitz.Rect(s['bbox']); A = r.get_area() or 1
@@ -271,6 +287,18 @@ def convert(page, log=None, dst=None):
                 page.insert_text(fitz.Point(wx, y), wt, fontsize=size, fontname=name, fontfile=ffile,
                                  color=col, morph=(fitz.Point(wx, y), fitz.Matrix(wsx, 1)))
                 k = m + 1
+            continue
+        if 2 < len(txt) <= 8 and ' ' not in txt and w1 > 0 and w0 > 0 and not (0.9 <= w0 / w1 <= 1.12) \
+           and not any(k in txt for k in FIXW):
+            # qisqa formula bo'lagi kengligi juda farq qiladi: har bir belgi o'z asl joyida (bo'shliq paydo bo'lmasin)
+            seg = ch[i0:i1 + 1]
+            for k, c in enumerate(seg):
+                cw0 = (seg[k + 1]['origin'][0] if k + 1 < len(seg) else (ch[i1 + 1]['origin'][0] if i1 + 1 < len(ch) else c['bbox'][2])) - c['origin'][0]
+                cw1 = f.text_length(c['c'], fontsize=size)
+                csx = min(1.1, max(0.9, cw0 / cw1)) if cw1 > 0 and cw0 > 0 else 1.0
+                cx = c['origin'][0] + (cw0 - cw1 * csx) / 2
+                page.insert_text(fitz.Point(cx, y), c['c'], fontsize=size, fontname=name, fontfile=ffile,
+                                 color=col, morph=(fitz.Point(cx, y), fitz.Matrix(csx, 1)))
             continue
         if any(k in txt for k in FIXW):
             for k, v in FIXW.items(): txt = txt.replace(k, v)
