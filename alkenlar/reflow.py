@@ -9,6 +9,7 @@ sys.path.insert(0, __import__('os').path.dirname(__file__))
 from yfilter import Filter
 
 SRC, SLJ, RDIR, MARKS, OUT = sys.argv[1:6]
+SECS, BLK = sys.argv[6:8]
 PH = 841.89
 TOP, BOT, GAP = 62.0, 768.0, 10.0
 FL, FR = 51.0, 543.75            # outer frame x (from left)
@@ -39,20 +40,29 @@ def el(p, i, ov=None):
     return dict(segs=[(p, y0, y1)], ov=ov or [], frame=is_frame(p, y0, y1),
                 title=(y1 - y0) < 45 and not is_frame(p, y0, y1))
 
+def H(k): return dict(segs=[], mk=('S', k), hgt=38.5, dx=51.0, ov=[], frame=False, title=True)
+B23 = dict(segs=[], mk=('B', 0), hgt=166.0, sc=1.2, x0=49.75, y0=69.5, ov=[], frame=True, title=False)
 seq = []
 for p in range(53, 60):
-    seq += [el(p, i) for i in range(len(sl[p]))]
+    for i in range(len(sl[p])):
+        if (p, i) == (53, 0): seq.append(H(2))
+        if (p, i) == (58, 1): seq.append(H(4))
+        seq.append(H(3) if (p, i) == (54, 1) else el(p, i))
 # --- pages 60..63: new order (alkanlardan -> spirtlardan -> Zaytsev), Misol cards removed
 e60c = dict(segs=[(60, 224.0, 342.5), (60, 437.0, 446.5)], ov=[], frame=True, title=False)
-seq += [el(60, 0), el(60, 1), e60c, el(60, 3),
+seq += [el(60, 0), H(5), e60c, H(6),
         el(62, 1, [(62, 460.5, '8')]), el(62, 2), el(63, 0),
         el(60, 4, [(60, 528.75, '9')]), el(60, 5), el(61, 0),
         el(61, 1, [(61, 411.5, '10')]), el(61, 2), el(62, 0),
         el(63, 1), el(63, 2)]
 for p in range(64, 75):
-    seq += [el(p, i) for i in range(len(sl[p]))]
+    for i in range(len(sl[p])):
+        if (p, i) == (71, 0): continue          # Misol 1-2 cards removed
+        if (p, i) == (66, 3): seq.append(H(8))
+        seq.append(H(7) if (p, i) == (66, 1) else el(p, i))
+seq += [H(9), B23]
 
-def h(e): return sum(b - a for _, a, b in e['segs'])
+def h(e): return e['hgt'] if 'mk' in e else sum(b - a for _, a, b in e['segs'])
 
 # --- pack
 pages = [[]]; cur = TOP
@@ -69,7 +79,9 @@ while queue:
     # try split (single-segment elements only)
     if len(e['segs']) == 1 and room > 60:
         p, y0, y1 = e['segs'][0]
-        c = [v for v in split_cands(p, y0, y1) if v - y0 <= room]
+        allc = split_cands(p, y0, y1)
+        # don't leave a lone title/caption (< 45 pt chunk) at the bottom of a page
+        c = [v for k_, v in enumerate(allc) if v - y0 <= room and v - (allc[k_-1] if k_ else y0) >= 45]
         if c:
             v = max(c)
             top = dict(e, segs=[(p, y0, v)], ov=[o for o in e['ov'] if o[1] < v])
@@ -92,6 +104,12 @@ mk = {}
 def mform(idx):
     if idx not in mk: mk[idx] = pdf.copy_foreign(pikepdf.Page(marks.pages[idx]).as_form_xobject())
     return mk[idx]
+secs = pikepdf.open(SECS); blk = pikepdf.open(BLK); xk = {}
+def xform(kind, idx):
+    if (kind, idx) not in xk:
+        d = secs if kind == 'S' else blk
+        xk[kind, idx] = pdf.copy_foreign(pikepdf.Page(d.pages[idx]).as_form_xobject())
+    return xk[kind, idx]
 def badge_idx(n): return n - 53
 CIRC = {'8': 28, '9': 29, '10': 30}
 
@@ -113,6 +131,13 @@ for k, items in enumerate(pages):
     ops.extend([([], Op('q')), ([Name('/HD')], Op('Do')), ([], Op('Q')), ([], Op('q')), ([Name('/FT')], Op('Do')), ([], Op('Q'))])
     for e, t, _, cutbottom in items:
         y = t
+        if 'mk' in e:
+            kind, idx = e['mk']; nm = f'M{kind}{idx}'; use(nm, xform(kind, idx))
+            if kind == 'S':
+                ops.extend([([], Op('q')), ([1, 0, 0, 1, e['dx'], PH - t - e['hgt']], Op('cm')), ([Name('/' + nm)], Op('Do')), ([], Op('Q'))])
+            else:   # full-page form: shift so its y0 lands at t
+                ops.extend([([], Op('q')), ([0, PH - t - e['hgt'], 595.28, e['hgt']], Op('re')), ([], Op('W')), ([], Op('n')),
+                            ([e['sc'], 0, 0, e['sc'], FL - e['sc'] * e['x0'], PH - t + 1 - e['sc'] * (PH - e['y0'])], Op('cm')), ([Name('/' + nm)], Op('Do')), ([], Op('Q'))])
         for (p, a, b) in e['segs']:
             nm = f'P{p}_{int(a*10)}'; use(nm, flt.form(forms[p], [1, 0, 0, 1, 0, 0], PH - b - 1, PH - a + 1))
             clipdraw(nm, y - 0.4, y + (b - a) + 0.4, y - a)
@@ -142,4 +167,4 @@ pdf.save(OUT)
 print('pages', len(pdf.pages), '(52 +', len(newpages), ')')
 for k, items in enumerate(pages):
     used = sum(h(e) for e, *_ in items) + GAP * (len(items) - 1)
-    print(53 + k, 'fill %.0f%%' % (100 * used / (BOT - TOP)), [(e['segs'][0][0], round(h(e))) for e, *_ in items])
+    print(53 + k, 'fill %.0f%%' % (100 * used / (BOT - TOP)), [(e['segs'][0][0] if e['segs'] else e['mk'], round(h(e))) for e, *_ in items])
