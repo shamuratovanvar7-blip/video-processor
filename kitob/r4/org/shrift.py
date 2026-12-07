@@ -64,7 +64,7 @@ def render(p):
 
 
 # matndagi aniq xatolar: Bertolle -> Bertlo (Marcellin Berthelot, 1856)
-FIXW = {'Bertolle': 'M. Bertlo', 'doira': 'ramka', 'gultojbarg': 'gultojibarg'}   # doira: Sikloalkanlar 45-bet (qizil ramka)
+FIXW = {'Bertolle': 'M. Bertlo', 'doira': 'ramka', 'gultojbarg': 'gultojibarg', 'halogen': 'galogen'}   # doira: Sikloalkanlar 45-bet (qizil ramka)
 
 
 def convert(page, log=None, dst=None):
