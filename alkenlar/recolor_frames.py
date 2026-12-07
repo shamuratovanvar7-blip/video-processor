@@ -14,22 +14,31 @@ changed=0
 def process(obj):
     global changed
     ins=list(pikepdf.parse_content_stream(obj))
-    out=[];stroke=None;pstart=None;curve=False;n=0
+    out=[];stroke=None;pstart=None;curve=False;n=0;pts=[]
     for a,o in ins:
         op=str(o)
         if op=='RG': stroke=a
         if op in PATHOPS:
             if pstart is None: pstart=len(out)
             if op in('c','v','y'): curve=True
+            try:
+                v=[float(x) for x in a]
+                if op=='re': pts+=[(v[0],v[1]),(v[0]+v[2],v[1]+v[3])]
+                else: pts+=list(zip(v[0::2],v[1::2]))
+            except Exception: pass
             out.append((a,o)); continue
         if op in PAINT and pstart is not None:
-            if stroke is not None and isteal(stroke) and not curve:
+            big=bool(pts) and (max(p[0] for p in pts)-min(p[0] for p in pts)>=20 or max(p[1] for p in pts)-min(p[1] for p in pts)>=20)
+            pts=[]
+            if stroke is not None and isteal(stroke) and curve and big:
+                del out[pstart:]; n+=1
+            elif stroke is not None and isteal(stroke) and not curve:
                 out.insert(pstart,([pikepdf.Object.parse(str(x).encode()) if False else x for x in CY],Operator('RG')))
                 out.append((a,o)); out.append((list(stroke),Operator('RG'))); n+=1
             else: out.append((a,o))
             pstart=None;curve=False; continue
         if op in CLEAR or op in('W','W*'):
-            if op in CLEAR: pstart=None;curve=False
+            if op in CLEAR: pstart=None;curve=False;pts=[]
             out.append((a,o)); continue
         out.append((a,o))
     if n:

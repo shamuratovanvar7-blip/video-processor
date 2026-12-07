@@ -1,0 +1,145 @@
+"""Reflow pages 53..74 of the Alkenlar PDF: reorder/excise blocks, pack without gaps.
+usage: reflow.py SRC.pdf slices.json r144_dir marks.pdf OUT.pdf"""
+import sys, json, glob
+import numpy as np
+from PIL import Image
+import pikepdf
+from pikepdf import Operator as Op, Name
+sys.path.insert(0, __import__('os').path.dirname(__file__))
+from yfilter import Filter
+
+SRC, SLJ, RDIR, MARKS, OUT = sys.argv[1:6]
+PH = 841.89
+TOP, BOT, GAP = 62.0, 768.0, 10.0
+FL, FR = 51.0, 543.75            # outer frame x (from left)
+K = 2                            # px per pt in r144 renders
+sl = {int(k): v for k, v in json.load(open(SLJ)).items()}
+imgs = {}
+def gray(p):
+    if p not in imgs:
+        imgs[p] = np.array(Image.open(f'{RDIR}/p-{p-51:02d}.png').convert('L')).astype(int)
+    return imgs[p]
+def inner_white(p):
+    a = gray(p)[:, int(57*K):int(537*K)]
+    return (a > 235).all(axis=1)
+def is_frame(p, y0, y1):
+    col = gray(p)[int(y0*K):int(y1*K), int((FL-1)*K):int((FL+1.5)*K)]
+    return (col < 235).any(axis=1).mean() > 0.3
+def split_cands(p, y0, y1):
+    w = inner_white(p); c = []; s = None
+    for y in range(int(y0*K), int(y1*K)):
+        if w[y] and s is None: s = y
+        if not w[y] and s is not None:
+            if y - s >= 2*K: c.append((s + y) / 2 / K)
+            s = None
+    return [v for v in c if v - y0 >= 75 and y1 - v >= 55]
+
+def el(p, i, ov=None):
+    y0, y1 = sl[p][i]
+    return dict(segs=[(p, y0, y1)], ov=ov or [], frame=is_frame(p, y0, y1),
+                title=(y1 - y0) < 45 and not is_frame(p, y0, y1))
+
+seq = []
+for p in range(53, 60):
+    seq += [el(p, i) for i in range(len(sl[p]))]
+# --- pages 60..63: new order (alkanlardan -> spirtlardan -> Zaytsev), Misol cards removed
+e60c = dict(segs=[(60, 224.0, 342.5), (60, 437.0, 446.5)], ov=[], frame=True, title=False)
+seq += [el(60, 0), el(60, 1), e60c, el(60, 3),
+        el(62, 1, [(62, 460.5, '8')]), el(62, 2), el(63, 0),
+        el(60, 4, [(60, 528.75, '9')]), el(60, 5), el(61, 0),
+        el(61, 1, [(61, 411.5, '10')]), el(61, 2), el(62, 0),
+        el(63, 1), el(63, 2)]
+for p in range(64, 75):
+    seq += [el(p, i) for i in range(len(sl[p]))]
+
+def h(e): return sum(b - a for _, a, b in e['segs'])
+
+# --- pack
+pages = [[]]; cur = TOP
+i = 0
+queue = list(seq)
+while queue:
+    e = queue.pop(0)
+    room = BOT - cur
+    if h(e) <= room:
+        # keep titles with something after them
+        if e['title'] and queue and room - h(e) - GAP < min(80, h(queue[0])):
+            pages.append([]); cur = TOP; queue.insert(0, e); continue
+        pages[-1].append((e, cur, False, False)); cur += h(e) + GAP; continue
+    # try split (single-segment elements only)
+    if len(e['segs']) == 1 and room > 60:
+        p, y0, y1 = e['segs'][0]
+        c = [v for v in split_cands(p, y0, y1) if v - y0 <= room]
+        if c:
+            v = max(c)
+            top = dict(e, segs=[(p, y0, v)], ov=[o for o in e['ov'] if o[1] < v])
+            rest = dict(e, segs=[(p, v, y1)], ov=[o for o in e['ov'] if o[1] >= v], cont=True)
+            pages[-1].append((top, cur, False, e['frame'])); 
+            pages.append([]); cur = TOP; queue.insert(0, rest); continue
+    pages.append([]); cur = TOP; queue.insert(0, e)
+
+# --- build pdf
+pdf = pikepdf.open(SRC)
+marks = pikepdf.open(MARKS)
+forms = {}
+def form(p):
+    if p not in forms:
+        forms[p] = pdf.copy_foreign(pikepdf.Page(pdf.pages[p-52]).as_form_xobject()) if False else pikepdf.Page(pdf.pages[p-52]).as_form_xobject()
+    return forms[p]
+for p in range(53, 75): form(p)
+flt = Filter(pdf)
+mk = {}
+def mform(idx):
+    if idx not in mk: mk[idx] = pdf.copy_foreign(pikepdf.Page(marks.pages[idx]).as_form_xobject())
+    return mk[idx]
+def badge_idx(n): return n - 53
+CIRC = {'8': 28, '9': 29, '10': 30}
+
+newpages = []
+for k, items in enumerate(pages):
+    num = 53 + k
+    srcp = 53 if num % 2 else 54
+    res = pikepdf.Dictionary(XObject=pikepdf.Dictionary())
+    ops = []
+    def use(name, f): res.XObject[Name('/' + name)] = f
+    def clipdraw(name, y_top_dst, y_bot_dst, dy):
+        # draw form `name` clipped to dst band [y_top_dst,y_bot_dst] (from top), shifted down by dy
+        ops.extend([([], Op('q')), ([0, PH - y_bot_dst, 595.28, y_bot_dst - y_top_dst], Op('re')), ([], Op('W')), ([], Op('n')),
+                    ([1, 0, 0, 1, 0, -dy], Op('cm')), ([Name('/' + name)], Op('Do')), ([], Op('Q'))])
+    sx = pdf.pages[srcp-52].Resources.XObject
+    hd = [v for v in sx.values() if float(v.BBox[1]) > 700][0]
+    ft = [v for v in sx.values() if float(v.BBox[1]) < 1][0]
+    use('HD', flt.form(hd, [1, 0, 0, 1, 0, 0], 786, PH)); use('FT', flt.form(ft, [1, 0, 0, 1, 0, 0], 0, 59))
+    ops.extend([([], Op('q')), ([Name('/HD')], Op('Do')), ([], Op('Q')), ([], Op('q')), ([Name('/FT')], Op('Do')), ([], Op('Q'))])
+    for e, t, _, cutbottom in items:
+        y = t
+        for (p, a, b) in e['segs']:
+            nm = f'P{p}_{int(a*10)}'; use(nm, flt.form(forms[p], [1, 0, 0, 1, 0, 0], PH - b - 1, PH - a + 1))
+            clipdraw(nm, y - 0.4, y + (b - a) + 0.4, y - a)
+            for (op_, oy, lab) in e['ov']:
+                if a <= oy <= b:
+                    cf = mform(CIRC[lab]); use('C' + lab, cf)
+                    cx, cy = 74.75, y + (oy - a)
+                    ops.extend([([], Op('q')), ([1, 0, 0, 1, cx - 9.965, PH - cy - 9.965], Op('cm')), ([Name('/C' + lab)], Op('Do')), ([], Op('Q'))])
+            y += b - a
+        # closing edges for split frames
+        dash = [([], Op('q')), ([0, 0.8, 1], Op('RG')), ([0.75], Op('w')), ([pikepdf.Array([3, 2]), 0], Op('d'))]
+        if cutbottom:
+            ops.extend(dash + [([FL, PH - y + 0.4], Op('m')), ([FR, PH - y + 0.4], Op('l')), ([], Op('S')), ([], Op('Q'))])
+        if e.get('cont') and e['frame']:
+            ops.extend(dash + [([FL, PH - t - 0.4], Op('m')), ([FR, PH - t - 0.4], Op('l')), ([], Op('S')), ([], Op('Q'))])
+    bf = mform(badge_idx(num)); use('BG', bf)
+    bx = 563.8 if num % 2 else 31.2
+    ops.extend([([], Op('q')), ([1, 0, 0, 1, bx - 17.935, PH - 803.2 - 17.935], Op('cm')), ([Name('/BG')], Op('Do')), ([], Op('Q'))])
+    page = pikepdf.Dictionary(Type=Name.Page, MediaBox=[0, 0, 595.28, PH], Resources=res,
+                              Contents=pdf.make_stream(pikepdf.unparse_content_stream(ops)))
+    newpages.append(pdf.make_indirect(page))
+n_old = len(pdf.pages)
+for np_ in newpages: pdf.pages.append(pikepdf.Page(np_))
+for _ in range(n_old - 1): del pdf.pages[1]
+pdf.remove_unreferenced_resources() if False else None
+pdf.save(OUT)
+print('pages', len(pdf.pages), '(52 +', len(newpages), ')')
+for k, items in enumerate(pages):
+    used = sum(h(e) for e, *_ in items) + GAP * (len(items) - 1)
+    print(53 + k, 'fill %.0f%%' % (100 * used / (BOT - TOP)), [(e['segs'][0][0], round(h(e))) for e, *_ in items])
