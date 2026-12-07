@@ -103,6 +103,8 @@ text(ed[11], 318.968, 653.413, 'Pd, t°', 'r', 10.96, (0x13 / 255, 0x8F / 255, 0
 op(11, 515.0, 700.0, 'keep')
 op(17, 466.0, 610.0, 'keep')
 op(18, 650.0, 776.0, 'keep')
+op(19, 255.0, 386.0, 'keep')
+op(23, 156.0, 240.0, 'keep')
 
 # 61-bet: "Spirtlarning degidratlashga moyilligi" — ikki nusxa ustma-ust edi: qayta yozish
 p = ed[9]

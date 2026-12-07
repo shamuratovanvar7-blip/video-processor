@@ -104,6 +104,6 @@ def apply(orig, ed, rmtext, cover):
                   if l['bbox'][1] > y0 + 8 and x0 < (l['bbox'][0] + l['bbox'][2]) / 2 < x1
                   and ''.join(s['text'] for s in l['spans']).strip().startswith(CAPS)]
             y1 = min(ys) - 1.5
-        reg = fitz.Rect(x0 + 2.5, y0, x1 - 2.5, y1)
+        reg = fitz.Rect(x0 + 2.5, y0 + 1.6, x1 - 2.5, y1)
         rmtext(ed[pno], reg); cover(ed[pno], reg)
         draw(ed[pno], reg, ch, bo, nu, br)
