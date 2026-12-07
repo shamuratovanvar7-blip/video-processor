@@ -1,5 +1,5 @@
 \documentclass[10.5pt]{article}
-\usepackage{neokimyo}\usepackage{array}
+\usepackage{neokimyo}
 \setcounter{page}{52}
 \begin{document}
 \chapbox{IV-bob. Alkenlar}
@@ -21,30 +21,42 @@
 \ytag{Alkenlar uchun formulalar ($n$ — uglerod atomlari soni)}
 \begin{ctab}{}{|p{3.8cm}:>{\color{band}\itshape}m{2.4cm}:X|}
 \bfseries Kattalik & \bfseries Formula & \bfseries Qanday topiladi \hrow
-$M_r$ & $14n$ & C: $12\cdot n$; H: $1\cdot 2n$\ $\Rightarrow$\ $12n+2n$\hrow
+$M_r$ & $14n$ & C: $12\cdot n$; H: $1\cdot 2n$ $\Rightarrow$ $12n+2n$\hrow
 Atomlar soni & $3n$ & C atomlari $n$ ta, H atomlari $2n$ ta: $n+2n$\hrow
 C–C (oddiy) bog‘lar & $n-2$ & $n$ ta C orasida $n-1$ aloqa; bittasi qo‘sh bog‘: $(n-1)-1$\hrow
 C=C (qo‘sh) bog‘lar & 1 & alkenda qo‘sh bog‘ bitta\hrow
-C–H bog‘lar soni & $2n$ & har bir H atomi bitta C–H bog‘ hosil qiladi\ $\Rightarrow$\ H soniga teng
+C–H bog‘lar soni & $2n$ & har bir H atomi bitta C–H bog‘ hosil qiladi $\Rightarrow$ H soniga teng
 \end{ctab}
 \begin{ctab}{}{|p{3.8cm}:>{\color{band}\itshape}m{2.4cm}:X|}
 \bfseries Kattalik & \bfseries Formula & \bfseries Qanday topiladi \hrow
 Jami $\sigma$-bog‘lar & $3n-1$ & C–C $(n-1)$ ta va C–H $2n$ ta\hrow
 Jami bog‘lar soni & $3n$ & $\sigma$ $(3n-1)$ va $\pi$ $(1)$ ning yig‘indisi\hrow
 $\pi$-bog‘lar soni & 1 & qo‘sh bog‘da bitta $\pi$\hrow
-s orbitallar soni & $2n$ & faqat H atomlarida s-orbital bor\ $\Rightarrow$\ H soni\hrow
+s orbitallar soni & $2n$ & faqat H atomlarida s-orbital bor $\Rightarrow$ H soni\hrow
 sp$^2$ gibrid C & 2 & faqat qo‘sh bog‘dagi 2 ta C\hrow
 sp$^3$ gibrid C & $n-2$ & qolgan C atomlari: $n-2$\hrow
 p, e, n soni & $22n$ & p = e = $8n$, n = $6n$: $8n+8n+6n$
 \end{ctab}
 \end{cb}
-\newpage
+
 \begin{cb}
-\blk{3}{Tuzilishi — sp$^2$ gibridlanish, $\sigma$ va $\pi$ bog‘}
+\blk{2}{Tuzilishi — sp$^2$ gibridlanish, $\sigma$ va $\pi$ bog‘}
 \tri Qo‘sh bog‘ hosil qilgan har bir uglerod atomi \kw{sp$^2$-gibridlangan}: bitta s va ikkita p orbital aralashib \textbf{3 ta sp$^2$ orbital} beradi, \textbf{1 ta p orbital} gibridlanmay qoladi.
 
 \tri $\boldsymbol{\sigma}$\kw{-bog‘} — sp$^2$ orbitallarning \textbf{o‘q bo‘ylab} qoplanishidan; $\boldsymbol{\pi}$\kw{-bog‘} — gibridlanmagan p orbitallarning \textbf{yon tomondan} qoplanishidan hosil bo‘ladi. Qo‘sh bog‘ = \textbf{1 $\sigma$ + 1 $\pi$}.
-\vspace{4pt}
+
+\tri Qo‘zg‘algan uglerodda \textbf{1 ta s va 2 ta p} orbital aralashib 3 ta bir xil sp$^2$ orbital hosil qiladi; ular bir tekislikda, \textbf{120°} burchak ostida yo‘nalgan. Qolgan \textbf{1 ta p orbital} tekislikka \textbf{perpendikulyar}.
+\ytag{Uglerodning sp$^2$-gibridlanishi}
+\begin{center}\begin{tikzpicture}[font=\scriptsize,x=1cm,y=1cm]
+\tikzset{ob/.style={draw=bordo,minimum size=.5cm,inner sep=0pt},ob2/.style={draw=band,dashed,minimum size=.5cm,inner sep=0pt,text=band}}
+\node[font=\bfseries\scriptsize,text=band] at (0.5,2.2){Asosiy holat};\node[font=\bfseries\scriptsize,text=band] at (4.2,2.2){Qo‘zg‘algan holat};\node[font=\bfseries\scriptsize,text=band] at (8.3,2.2){sp$^2$-gibridlangan holat};
+\foreach \x/\t in {0/{$\uparrow$},.55/{$\uparrow$},1.1/{}}\node[ob]at(\x-.1,1.2){\t};\node[ob]at(.0,.4){$\uparrow\downarrow$};\node at(.0,.0){2s};\node at(.55,.9){2p};
+\draw[->,bordo](1.6,.9)--(2.4,.9)node[midway,above,font=\tiny]{qo‘zg‘alish};
+\foreach \x in {3.3,3.85,4.4}\node[ob]at(\x,1.2){$\uparrow$};\node[ob]at(3.3,.4){$\uparrow$};
+\draw[->,bordo](5.2,.9)--(6.2,.9)node[midway,above,font=\tiny]{gibridlanish};
+\foreach \x in {7.2,7.75,8.3}\node[ob2]at(\x,.4){$\uparrow$};\node[ob2]at(8.9,1.2){$\uparrow$};
+\node at(7.75,.0){3 ta $\sigma$-bog‘ uchun};\node at(8.9,.85){2p};\node at(8.9,-.35){$\pi$-bog‘ uchun};
+\end{tikzpicture}\end{center}
 \begin{ctab}{}{|X:c:c|}
 \bfseries Xususiyat & \bfseries C–C (alkan) & \bfseries C=C (alken) \hrow
 Gibridlanish & sp$^3$ & sp$^2$\hrow
@@ -57,20 +69,444 @@ Faolligi & kam & yuqori — $\pi$-bog‘ oson uziladi
 \end{ctab}
 \begin{note}\tri $\pi$-bog‘ $\sigma$-bog‘dan \kw{zaifroq} (≈ 266 kJ/mol), shuning uchun alkenlar \textbf{birikish} reaksiyalariga oson kirishadi.\end{note}
 \end{cb}
-\newpage
+
+\begin{cb}
+\blk{3}{Struktura holatida: $\sigma$-bog‘lar va gibridlanish (1- va 2-vakil)}
+\begin{center}
+\begin{tikzpicture}[scale=1,font=\small]
+\tikzset{cc/.style={circle,draw=cyanframe,dashed,fill=cyan!8,inner sep=2pt,font=\bfseries\small},lb/.style={font=\bfseries\scriptsize,text=bordo}}
+% etilen
+\node[cc](a)at(0,0){C};\node[cc](b)at(1.8,0){C};
+\draw[double,double distance=1.6pt](a)--(b);
+\node[lb]at(.9,.45){$\sigma$: sp$^2$–sp$^2$};\node[lb]at(.9,-.4){$\pi$: p–p};
+\foreach \p/\x/\y/\l in {a/-.7/.8/H,a/-.7/-.8/H,b/2.5/.8/H,b/2.5/-.8/H}{\node(h\x\y\p)at(\x,\y){\l};}
+\draw(a)--(-.7,.8);\draw(a)--(-.7,-.8);\draw(b)--(2.5,.8);\draw(b)--(2.5,-.8);
+\node[lb]at(-1.1,.55){s–sp$^2$};\node[lb]at(-1.1,-.55){s–sp$^2$};\node[lb]at(3.0,.55){s–sp$^2$};\node[lb]at(3.0,-.55){s–sp$^2$};
+\node[text=band,font=\bfseries\small]at(.9,-1.5){eten (etilen) CH$_2$=CH$_2$};
+% propilen
+\begin{scope}[xshift=6.5cm]
+\node[cc](a)at(0,0){C};\node[cc](b)at(1.8,0){C};\node[cc](c)at(2.6,-1.2){C};
+\draw[double,double distance=1.6pt](a)--(b);\draw(b)--(c);
+\node[lb]at(.9,.45){$\sigma$: sp$^2$–sp$^2$};\node[lb]at(.9,-.4){$\pi$: p–p};\node[lb]at(2.4,-.55){sp$^2$–sp$^3$};
+\draw(a)--(-.7,.8);\draw(a)--(-.7,-.8);\draw(b)--(2.5,.8);
+\node at(-.7,.8){H};\node at(-.7,-.8){H};\node at(2.5,.8){H};
+\node[lb]at(-1.1,.55){s–sp$^2$};\node[lb]at(-1.1,-.55){s–sp$^2$};\node[lb]at(3.0,.55){s–sp$^2$};
+\draw(c)--(3.4,-1.2)node[right]{H};\draw(c)--(2.2,-2.0)node[below]{H};\draw(c)--(3.1,-2.0)node[below]{H};
+\node[text=band,font=\bfseries\small]at(1.3,-2.6){propen (propilen) CH$_2$=CH–CH$_3$};
+\end{scope}
+\end{tikzpicture}\end{center}
+\par\centering{\color{grayt}\small Qo‘sh bog‘dagi uglerodlar sp$^2$ (120°), metil guruhdagi uglerod sp$^3$ (109°28′). $\pi$-bog‘ tufayli C=C atrofida aylanish mumkin emas — shuning uchun sis–trans izomeriya yuzaga keladi.}
+\end{cb}
+
+\secbox{4.2-§ Nomenklaturasi va izomeriyasi}
+\begin{cb}
+\blk{1}{Nomenklatura}
+\ytag{1) Tarixiy nomlar}
+\tri Tarixiy nom alkan nomidagi \kw{-an} qo‘shimchasi o‘rniga \kw{-ilen} qo‘yib hosil qilinadi: \textbf{etilen, propilen, butilen, amilen, geksilen}. Izobutilen — \ce{(CH3)2C=CH2}.
+\ytag{2) Ratsional nomenklatura — etilen hosilasi sifatida}
+\tri Alken \kw{etilenning hosilasi} deb qaraladi: etilendagi \textbf{vodorod atomlari o‘rniga radikallar} kirgan. Nom: \kw{radikallar nomi + etilen}.
+
+\tri Radikallar \textbf{alfavit tartibida} yoziladi; bir xil radikallar soni \textbf{di-, tri-, tetra-} old qo‘shimchalari bilan ko‘rsatiladi: \textbf{dimetiletilen, trimetiletilen}.
+
+\tri Radikallar turli uglerodlarda bo‘lsa — \kw{simmetrik (sim-)}, bir uglerodda bo‘lsa — \kw{asimmetrik (asim-)} deyiladi.
+\end{cb}
+
 \begin{cb}
 \ytag{Ratsional nom: etilen hosilalari}\vspace{4pt}
-\tikzset{a/.style={rounded corners=5pt,inner xsep=3pt,inner ysep=1.5pt,font=\bfseries\fontsize{6}{7}\selectfont,line width=.7pt},
- m/.style={a,draw=band,text=band},d/.style={a,draw=orange,text=orange},p/.style={a,draw=bordo,text=bordo},
- nm/.style={font=\bfseries\fontsize{6}{7}\selectfont,text=bordo},
- db/.style={double=bordo,draw=white,double distance=1pt,line width=.4pt}}
-\newcommand{\iupak}[1]{\par\vspace{3pt}\tcbox[colback=lightcyan,colframe=cyanframe,boxrule=.6pt,arc=5pt,left=3pt,right=3pt,top=1pt,bottom=1pt]{\bfseries IUPAK: #1}}
-\newcommand{\cardrow}[3]{\begin{card}[width=.485\linewidth,equal height group=g]\centering
- \begin{tikzpicture}[scale=1.55,transform shape]#1\end{tikzpicture}\par\vspace{3pt}ratsional nom: \textbf{#2}\iupak{#3}\end{card}}
-\cardrow{\node[p](a)at(0,0){CH$_2$};\node[p](b)at(1,0){CH$_2$};\draw[db](a)--(b);\node[nm]at(0,.4){1};\node[nm]at(1,.4){2};}{etilen}{eten}\hfill
-\cardrow{\node[m](a)at(0,0){CH$_3$};\node[d](b)at(1,0){CH};\node[p](c)at(2,0){CH$_2$};\draw(a)--(b);\draw[db](b)--(c);\node[nm]at(0,.4){3};\node[nm]at(1,.4){2};\node[nm]at(2,.4){1};}{metiletilen}{propen}
-\par\vspace{6pt}
-\cardrow{\node[m](a)at(0,0){CH$_3$};\node[p](b)at(1,0){CH$_2$};\node[d](c)at(2,0){CH};\node[p](e)at(3,0){CH$_2$};\draw(a)--(b);\draw(b)--(c);\draw[db](c)--(e);\foreach\x/\t in{0/4,1/3,2/2,3/1}\node[nm]at(\x,.4){\t};}{etiletilen}{buten-1}\hfill
-\cardrow{\node[m](a)at(0,0){CH$_3$};\node[d](b)at(1,0){CH};\node[d](c)at(2,0){CH};\node[m](e)at(3,0){CH$_3$};\draw(a)--(b);\draw[db](b)--(c);\draw(c)--(e);\foreach\x/\t in{0/1,1/2,2/3,3/4}\node[nm]at(\x,.4){\t};}{sim-dimetiletilen}{buten-2}
+\cardc{\mchain{p/CH$_2$,p/CH$_2$}{db}{1,2}{}}{ratsional nom: \textbf{etilen}}{eten}\hfill
+\cardc{\mchain{m/CH$_3$,d/CH,p/CH$_2$}{s,db}{3,2,1}{}}{ratsional nom: \textbf{metiletilen}}{propen}\par\vspace{5pt}
+\cardc{\mchain{m/CH$_3$,p/CH$_2$,d/CH,p/CH$_2$}{s,s,db}{4,3,2,1}{}}{ratsional nom: \textbf{etiletilen}}{buten-1}\hfill
+\cardc{\mchain{m/CH$_3$,d/CH,d/CH,m/CH$_3$}{s,db,s}{1,2,3,4}{}}{ratsional nom: \textbf{sim-dimetiletilen}}{buten-2}\par\vspace{5pt}
+\cardc{\mchain{m/CH$_3$,d/C,p/CH$_2$}{s,db}{3,2,1}{2/m/CH$_3$//d}}{ratsional nom: \textbf{asim-dimetiletilen}}{2-metilpropen}\hfill
+\cardc{\mchain{m/CH$_3$,p/CH$_2$,p/CH$_2$,d/CH,p/CH$_2$}{s,s,s,db}{5,4,3,2,1}{}}{ratsional nom: \textbf{propiletilen}}{penten-1}\par\vspace{5pt}
+\cardc{\mchain{m/CH$_3$,d/CH,d/CH,p/CH$_2$,m/CH$_3$}{s,db,s,s}{1,2,3,4,5}{}}{ratsional nom: \textbf{sim-metiletiletilen}}{penten-2}\hfill
+\cardc{\mchain{m/CH$_3$,p/CH$_2$,d/C,p/CH$_2$}{s,s,db}{4,3,2,1}{3/m/CH$_3$//d}}{ratsional nom: \textbf{asim-metiletiletilen}}{2-metilbuten-1}\par\vspace{5pt}
+\cardc{\mchain{m/CH$_3$,d/CH,d/CH,p/CH$_2$}{s,s,db}{4,3,2,1}{2/m/CH$_3$//d}}{ratsional nom: \textbf{izopropiletilen}}{3-metilbuten-1}\hfill
+\cardc{\mchain{m/CH$_3$,d/C,d/CH,m/CH$_3$}{s,db,s}{1,2,3,4}{2/m/CH$_3$//d}}{ratsional nom: \textbf{trimetiletilen}}{2-metilbuten-2}\par\vspace{5pt}
+\cardc{\mchain{m/CH$_3$,d/C,d/C,m/CH$_3$}{s,db,s}{1,2,3,4}{2/m/CH$_3$//d,3/m/CH$_3$//u}}{ratsional nom: \textbf{tetrametiletilen}}{2,3-dimetilbuten-2}\hfill\mbox{}
+\end{cb}
+\begin{note}\tri Ratsional nom \textbf{tuzilishni tez ko‘rsatadi}, lekin murakkab alkenlar uchun noqulay; shuning uchun asosan \kw{IUPAC} nomenklaturasi qo‘llanadi. Radikallar alfavit tartibida: \textbf{metiletiletilen}.\end{note}
+
+\begin{cb}
+\ytag{3) Sistematik (IUPAC) nomenklatura — qoidalar}
+\tri \kw{Asosiy zanjir} — qo‘sh bog‘ni \textbf{o‘z ichiga olgan} eng uzun zanjir (qo‘sh bog‘ bo‘lmagan zanjir uzunroq bo‘lsa ham).
+
+\tri Alkan nomidagi \kw{-an} qo‘shimchasi \kw{-en} ga almashtiriladi: etan $\to$ \textbf{eten}, propan $\to$ \textbf{propen}, butan $\to$ \textbf{buten}.
+
+\tri Zanjir \kw{qo‘sh bog‘ga yaqin uchidan} raqamlanadi. Qo‘sh bog‘ ikki uglerod orasida bo‘lgani uchun \textbf{kichik raqam} nom oxirida ko‘rsatiladi.
+
+\tri \kw{Radikallar} (o‘rinbosarlar) alfavit tartibida, raqami bilan nom boshida yoziladi: \textbf{2-metilbuten-1}.
+\end{cb}
+
+\begin{cb}
+\ytag{Asosiy zanjir raqamlangan misollar}\vspace{4pt}
+\cardc{\mchain{p/CH$_2$,d/CH,p/CH$_2$,m/CH$_3$}{db,s,s}{1,2,3,4}{}}{qo‘sh bog‘ 1-uglerodda}{buten-1}\hfill
+\cardc{\mchain{m/CH$_3$,d/CH,d/CH,m/CH$_3$}{s,db,s}{1,2,3,4}{}}{qo‘sh bog‘ 2-uglerodda}{buten-2}\par\vspace{5pt}
+\cardc{\mchain{p/CH$_2$,d/C,m/CH$_3$}{db,s}{1,2,3}{2/m/CH$_3$//d}}{2-metil}{2-metilpropen}\hfill
+\cardc{\mchain{p/CH$_2$,d/CH,d/CH,m/CH$_3$}{db,s,s}{1,2,3,4}{3/m/CH$_3$//d}}{3-metil}{3-metilbuten-1}\par\vspace{5pt}
+\cardc{\mchain{m/CH$_3$,d/C,d/CH,m/CH$_3$}{s,db,s}{1,2,3,4}{2/m/CH$_3$//d}}{2-metil}{2-metilbuten-2}\hfill
+\cardc{\mchain{p/CH$_2$,d/C,p/CH$_2$,m/CH$_3$}{db,s,s}{1,2,3,4}{2/p/CH$_2$//d}}{2-etil (asosiy zanjir 4 ta C)}{2-etilbuten-1}\par\vspace{5pt}
+\cardc{\mchain{p/CH$_2$,d/CH,d/C,m/CH$_3$}{db,s,s}{1,2,3,4}{3/m/CH$_3$//d,3/m/CH$_3$//u}}{3-metil (2 ta)}{3,3-dimetilbuten-1}\hfill
+\cardc{\mchain{m/CH$_3$,d/C,d/C,m/CH$_3$}{s,db,s}{1,2,3,4}{2/m/CH$_3$//u,3/m/CH$_3$//d}}{2-metil, 3-metil}{2,3-dimetilbuten-2}\par\vspace{5pt}
+\cardc{\mchain{m/CH$_3$,d/C,d/CH,d/CH,m/CH$_3$}{s,db,s,s}{1,2,3,4,5}{2/m/CH$_3$//d,4/m/CH$_3$//d}}{2-metil, 4-metil}{2,4-dimetilpenten-2}\hfill
+\cardc{\mchain{m/CH$_3$,d/CH,d/CH,d/C,m/CH$_3$}{s,db,s,s}{1,2,3,4,5}{4/m/CH$_3$//d,4/m/CH$_3$//u}}{4-metil (2 ta)}{4,4-dimetilpenten-2}\par\vspace{5pt}
+\cardc{\mchain{p/CH$_2$,d/C,d/CH,p/CH$_2$,m/CH$_3$}{db,s,s,s}{1,2,3,4,5}{2/m/CH$_3$//u,3/p/CH$_2$//d}}{alfavit: etil, keyin metil}{3-etil-2-metilpenten-1}\hfill
+\cardc{\mchain{m/CH$_3$,d/CH,d/CH,d/CH,m/CH$_3$}{s,db,s,s}{1,2,3,4,5}{4/m/CH$_3$//d}}{raqamlash qo‘sh bog‘ga yaqin uchdan}{4-metilpenten-2}
+\end{cb}
+\begin{note}\tri Raqamlash \kw{qo‘sh bog‘ga eng yaqin uchdan} boshlanadi (4-metilpenten-2 da qo‘sh bog‘ 2-raqam, teskari tomondan esa 3-raqam bo‘lardi). Qo‘sh bog‘ ikkita raqamning \textbf{kichigi} bilan ko‘rsatiladi.\end{note}
+
+\begin{cb}
+\ytag{4) Alkenlarning radikallari}
+\begin{ctab}{}{|>{\color{band}\bfseries}c:c|}
+\color{black}Radikal & Formulasi \hrow
+vinil & \ce{CH2=CH-}\hrow
+allil & \ce{CH2=CH-CH2-}
+\end{ctab}
+\begin{note}\tri Radikal nomida \kw{-en} bo‘lgan guruhlar \kw{-enil} qo‘shimchasini oladi: \textbf{vinil} \ce{CH2=CH-}, \textbf{allil} \ce{CH2=CH-CH2-}. Masalan, vinilxlorid \ce{CH2=CH-Cl}, allilxlorid \ce{CH2=CH-CH2-Cl}. \textbf{-iliden} guruhlari qo‘sh bog‘ bilan bitta atomga ulanadi.\end{note}
+\end{cb}
+
+\begin{cb}
+\blk{2}{Izomeriya}
+\tri Alkenlar uchun \textbf{4 xil} izomeriya mavjud: \textbf{zanjir, qo‘sh bog‘ o‘rni, fazoviy (sis–trans)} va \textbf{sinflararo}.
+\ytag{1) Uglerod zanjiri izomeriyasi}
+\tri Uglerod skeleti \textbf{tarmoqlangan} yoki \textbf{tarmoqlanmagan} bo‘lishi mumkin. \ce{C4H8} da: \textbf{buten-1} va \textbf{2-metilpropen}.
+\rx{\hc{\ce{CH2=CH}}\ce{-CH2-CH3}&\ce{va}&\ce{(CH3)2C=CH2}}{\g{buten-1}&&\g{2-metilpropen}}
+\ytag{2) Qo‘sh bog‘ o‘rni izomeriyasi}
+\tri Uglerod zanjiri bir xil, qo‘sh bog‘ \textbf{turli o‘rinda}. \ce{C4H8}: \textbf{buten-1} va \textbf{buten-2}; \ce{C5H10}: \textbf{penten-1} va \textbf{penten-2}.
+\rx{\hc{\ce{CH2=CH}}\ce{-CH2-CH3}&\ce{va}&\ce{CH3-}\hc{\ce{CH=CH}}\ce{-CH3}}{\g{buten-1}&&\g{buten-2}}
+\rx{\hc{\ce{CH2=CH}}\ce{-CH2CH2CH3}&\ce{va}&\ce{CH3-}\hc{\ce{CH=CH}}\ce{-CH2CH3}}{\g{penten-1}&&\g{penten-2}}
+\end{cb}
+
+\begin{cb}
+\ytag{3) Fazoviy (geometrik) izomeriya — sis va trans}
+\tri $\pi$-bog‘ aylanishga yo‘l qo‘ymagani uchun, qo‘sh bog‘li \textbf{har bir uglerodda ikki xil o‘rinbosar} bo‘lsa, ular tekislikning \kw{bir tomonida (sis)} yoki \kw{qarama-qarshi tomonlarida (trans)} joylashadi.
+\begin{center}\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\tikzset{bd/.style={line width=.6pt}}
+\foreach \x/\l/\a/\b/\c/\d in {0/{sis-buten-2}/{CH$_3$}/{CH$_3$}/{H}/{H},4/{trans-buten-2}/{CH$_3$}/{H}/{H}/{CH$_3$}}{
+ \begin{scope}[xshift=\x cm]
+ \draw[double,double distance=1.4pt](-.45,0)--(.45,0);\draw[bd](-.45,0)--(-.95,.5)node[above]{\a};\draw[bd](.45,0)--(.95,.5)node[above]{\b};
+ \draw[bd](-.45,0)--(-.95,-.5)node[below]{\c};\draw[bd](.45,0)--(.95,-.5)node[below]{\d};
+ \node[font=\bfseries\small,text=grayt]at(0,-1.3){\l};\end{scope}}
+\begin{scope}[xshift=8cm]\draw[double,double distance=1.4pt](-.45,0)--(.45,0);
+ \foreach \sx/\sy/\t in {-1/1/H,1/1/H,-1/-1/H,1/-1/H}\draw[bd](.45*\sx,0)--(.95*\sx,.5*\sy)node[anchor=south]{\t};
+ \node[font=\bfseries\small,text=grayt]at(0,-1.3){eten (izomer yo‘q)};\end{scope}
+\end{tikzpicture}\end{center}
+\begin{note}\tri Sis–trans izomeriya \kw{faqat qo‘sh bog‘dagi ikkala uglerod} atomi \textbf{turli o‘rinbosarlar} tutganda bo‘ladi. \textbf{buten-1, etilen, 2-metilpropen} da u \textbf{yo‘q}.\end{note}
+\end{cb}
+
+\begin{cb}
+\ytag{Sis–trans izomeriya bor-yo‘qligini qanday aniqlash}
+\tri \kw{1-qadam:} qo‘sh bog‘dagi har bir uglerodga bog‘langan \textbf{ikkita o‘rinbosarni} yozing (H ham o‘rinbosar hisoblanadi).
+
+\tri \kw{2-qadam:} ikkala uglerodda ham o‘rinbosarlar \textbf{har xil} bo‘lsa — sis–trans izomeriya \textbf{bor}. Kamida bitta uglerodda ikkita \textbf{bir xil} o‘rinbosar bo‘lsa — \textbf{yo‘q}.
+\begin{ctab}{}{|l:c:c:c|}
+\bfseries Alken & \bfseries 1-uglerodda & \bfseries 2-uglerodda & \bfseries Sis–trans \hrow
+buten-1 & H, H & H, \ce{C2H5} & \textcolor{bordo}{\bfseries yo‘q}\hrow
+buten-2 & H, \ce{CH3} & H, \ce{CH3} & \textcolor{band}{\bfseries bor}\hrow
+2-metilpropen & \ce{CH3}, \ce{CH3} & H, H & \textcolor{bordo}{\bfseries yo‘q}\hrow
+penten-2 & H, \ce{CH3} & H, \ce{C2H5} & \textcolor{band}{\bfseries bor}\hrow
+2-metilbuten-2 & \ce{CH3}, \ce{CH3} & H, \ce{CH3} & \textcolor{bordo}{\bfseries yo‘q}\hrow
+3-metilpenten-2 & H, \ce{CH3} & \ce{CH3}, \ce{C2H5} & \textcolor{band}{\bfseries bor}
+\end{ctab}
+\ytag{Z va E izomerlar (Zusammen / Entgegen)}
+\tri Etilen molekulasida \kw{3 yoki 4 H} o‘rni \textbf{har xil radikallar} egallasa, sis–trans izomerlari o‘rniga \kw{Z} va \kw{E} izomerlari qo‘llaniladi.
+
+\tri \kw{E} — Entgegen — qarama-qarshi; \kw{Z} — Zusammen — birga.
+
+\tri \textbf{Molekulyar massasi katta} bo‘lgan radikallar \textbf{bir tomonda} bo‘lsa — \kw{Z} izomer, \textbf{har xil tomonda} bo‘lsa — \kw{E} izomer hisoblanadi.
+\begin{ctab}{}{|c:c:c:c:c:c|}
+\bfseries Radikal & \bfseries H & \bfseries \ce{CH3} & \bfseries \ce{C2H5} & \bfseries Cl & \bfseries Br \hrow
+\bfseries $M_r$ & 1 & 15 & 29 & 35,5 & 80
+\end{ctab}
+\begin{note}\tri 3-metilpenten-2 da uglerodlarning birida \ce{CH3} va \ce{C2H5}, ikkinchisida \ce{CH3} va H bor — \textbf{4 ta o‘rinbosar turlicha}; shuning uchun sis/trans emas, \kw{(Z)- va (E)-} qo‘llaniladi. Ikkala uglerodda bittadan bir xil radikal bo‘lsa (buten-2) \textbf{Z = sis, E = trans}.\end{note}
+\end{cb}
+
+\begin{cb}
+\ytag{4) Sinflararo izomeriya}
+\tri Alkenlar (\ce{CnH2n}) \kw{sikloalkanlar} bilan izomer. \ce{C4H8} formulaga mos jami \textbf{6 ta izomer}: 4 ta alken (sis- va trans-buten-2 bilan) va 2 ta sikloalkan.
+\begin{ctab}{}{|c:c:c:c|}
+\bfseries Formula & \bfseries Alken izomerlari (sis–trans bilan) & \bfseries Sikloalkan izomerlari & \bfseries Jami \hrow
+\ce{C4H8} & 4 & 2 & 6\hrow
+\ce{C5H10} & 6 & 5 & 11
+\end{ctab}
+\tri \ce{C5H10} alkenlari: penten-1, sis- va trans-penten-2, 2-metilbuten-1, 3-metilbuten-1, 2-metilbuten-2 (jami \textbf{6 ta}); sikloalkanlari \textbf{5 ta}.
+\end{cb}
+
+\secbox{4.3-§ Tabiatda tarqalishi}
+\begin{cb}
+\blk{1}{Tabiatda tarqalishi}
+\tri Alkenlar \kw{tabiiy gaz va neftda} deyarli \textbf{uchramaydi}; ular asosan neftni qayta ishlashda (\textbf{kreking, piroliz}) hosil bo‘ladi. Lekin etilen \textbf{tirik tabiatda} hosil bo‘ladi.
+
+\tri \kw{Etilen} — o‘simliklarning \textbf{o‘sish gormoni}: meva va sabzavotlar (banan, pomidor, olma) \textbf{pishishini tezlashtiradi}, barglarning to‘kilishi va urug‘ unishini boshqaradi.
+
+\tri Ayrim hasharotlar \kw{feromonlari} ham qo‘sh bog‘li uglevodorodlardan iborat; ular \textbf{sis-izomer} shaklida faol.
+\vspace{4pt}
+\begin{card}[width=.485\linewidth,halign=center]\tcbox[colback=bordo,colframe=bordo,arc=4pt,left=3pt,right=3pt,top=0pt,bottom=0pt,on line]{\color{white}\bfseries Misol 1} Pishirish\par\hc{yashil banan} +\par\hc{\ce{C2H4}} $\to$ \hc{sariq banan}\par etilen mevalarni tez pishiradi\end{card}\hfill
+\begin{card}[width=.485\linewidth,halign=center]\tcbox[colback=bordo,colframe=bordo,arc=4pt,left=3pt,right=3pt,top=0pt,bottom=0pt,on line]{\color{white}\bfseries Misol 2} Hasharot feromoni\par\hc{sis-alken} — faol\par\hc{trans-alken} — kam faol\par fazoviy shakl ahamiyatli\end{card}
+\end{cb}
+
+\secbox{4.4-§ Alkenlarning olinishi}
+\begin{cb}
+\blk{1}{Olinishi — spirtlardan (degidratlash)}
+\tri \kw{Spirtlarni degidratlash} — spirt molekulasidan \textbf{suv} ajratib olish. \textbf{–OH} guruhi va \kw{qo‘shni uglerod} atomidagi \textbf{vodorod} suv holida ketadi, shu uglerodlar orasida \textbf{qo‘sh bog‘} hosil bo‘ladi.
+
+\tri Sharoit: \kw{konsentrlangan \ce{H2SO4}} (yoki \ce{H3PO4}), \kw{$t>150\,°$C} (etanol uchun \textbf{170 °C}); yoki \kw{\ce{Al2O3}}, 350 °C.
+\rx{\hc{\ce{C_nH_{2n+1}OH}}&\ar{H2SO4, $t^\circ$}&\ce{C_nH_{2n}}&+&\hy{\ce{H2O}}&\um}{\g{spirt}&&\g{alken}&&\g{suv}&}
+\ytag{Misollar}
+\rx{\ce{CH2}\hy{\ce{H}}\ce{-CH2}\hy{\ce{OH}}&\ar{H2SO4, 170 °C}&\ce{CH2=CH2}&+&\hy{\ce{H2O}}}{\g{etanol (etil spirt)}&&\g{eten (etilen)}&&\g{suv}}
+\rx{\ce{CH3-CH}\hy{\ce{H}}\ce{-CH2}\hy{\ce{OH}}&\ar{H2SO4, $t^\circ$}&\ce{CH3-CH=CH2}&+&\hy{\ce{H2O}}}{\g{propanol-1}&&\g{propen}&&\g{suv}}
+\rx{\ce{CH3-CH}\hy{\ce{OH}}\ce{-CH2}\hy{\ce{H}}&\ar{H2SO4, $t^\circ$}&\ce{CH3-CH=CH2}&+&\hy{\ce{H2O}}}{\g{propanol-2}&&\g{propen}&&\g{suv}}
+\bn{propanol-1 va propanol-2 dan bir xil alken — propen}
+\begin{note}\tri \kw{Harorat qoidasi:} 140 °C dan \textbf{yuqori} bo‘lsa — \textbf{alken}, 140 °C dan \textbf{past} bo‘lsa — \textbf{oddiy efir} hosil bo‘ladi.\end{note}
+\ytag{Harorat va mahsulot}
+\rx{\ce{2CH3CH2-OH}&\ar{H2SO4, 140 °C}&\ce{CH3CH2-O-CH2CH3}&+&\ce{H2O}}{\g{etanol}&&\g{dietil efir}&&\g{suv}}
+\rx{\ce{2C_nH_{2n+1}OH}&\ar{H2SO4, 140 °C}&\ce{(C_nH_{2n+1})2O}&+&\ce{H2O}&\um}{\g{spirt}&&\g{oddiy efir}&&\g{suv}&}
+\bn{140 °C da — oddiy efir (alken emas), shuning uchun harorat 170 °C dan past bo‘lmasligi kerak}
+\tri Spirtlarning degidratlashga moyilligi: \kw{uchlamchi > ikkilamchi > birlamchi} (barqaror karbokation hosil bo‘lishi hisobiga).
+\end{cb}
+
+\begin{cb}
+\blk{2}{Zaytsev qoidasi}
+\tri \kw{Zaytsev qoidasi:} suv (yoki HX) ajralganda \textbf{vodorodi eng kam} bo‘lgan qo‘shni uglerod atomidan H ketadi. Natijada \kw{qo‘sh bog‘ ko‘p o‘rinbosarli} (barqaror) uglerodlar orasida hosil bo‘ladi.
+\vspace{4pt}\begin{center}\begin{tikzpicture}[font=\small]
+\tikzset{bx/.style={draw=cyanframe,dashed,rounded corners=5pt,minimum width=2.1cm,minimum height=1cm,align=center,inner sep=3pt},tl/.style={font=\scriptsize,text=orange!70!black}}
+\node[tl]at(0,1.2){qo‘shni uglerod};\node[tl]at(2.6,1.2){OH tutgan uglerod};\node[tl]at(5.2,1.2){qo‘shni uglerod};
+\node[bx](c1)at(0,0){\textbf{\ce{CH3}}\\[-1pt]\scriptsize C1 · 3 ta H};\node[bx](c2)at(2.6,0){\textbf{CH}\\[-1pt]\scriptsize C2 · OH bor};\node[bx](c3)at(5.2,0){\textbf{CH}\\[-1pt]\scriptsize C3 · 2 ta H (kam)};\node[bx](c4)at(7.8,0){\textbf{\ce{CH3}}\\[-1pt]\scriptsize C4 · qo‘shni emas};
+\draw(c1)--(c2)--(c3)--(c4);
+\node[circle,draw=bordo,inner sep=2pt,font=\bfseries](oh)at(2.6,-1.5){OH};\node[circle,draw=band,inner sep=3pt,font=\bfseries](h)at(5.2,-1.5){H};
+\draw(c2)--(oh);\draw(c3)--(h);\draw[->,orange,thick](oh)--(2.6,-2.3);\draw[->,band,thick](h)--(5.2,-2.3);
+\node[bx,draw=navy,text=navy,minimum width=4.6cm](w)at(3.9,-3){\textbf{\large H – OH}\\[-1pt]\scriptsize \ce{H2O} ajralib chiqadi};
+\node[bx,draw=green!50!black,text=green!40!black,minimum width=4.2cm](pr)at(0.3,-4.6){\textbf{\ce{CH3-CH=CH-CH3}}\\[-1pt]\scriptsize 2-buten · Zaytsev mahsuloti};
+\draw[->,green!50!black,thick](c1.south)--(0,-4.1);
+\end{tikzpicture}\end{center}
+\par\centering\textbf{H eng kam H li qo‘shni ugleroddan ketadi}
+\begin{note}\tri \kw{Qisqacha:} qo‘sh bog‘ ikki uglerod orasida hosil bo‘lganda, \textbf{ko‘proq alkil guruh} bog‘langan alken \kw{barqarorroq} — shuning uchun u \textbf{asosiy mahsulot}. Qoida galogenalkanlarning degidrogalogenlanishiga ham tegishli.\end{note}
+\end{cb}
+
+\begin{cb}
+\blk{3}{Olinishi — alkanlardan}
+\tri Alkanlardan alken olishning ikki usuli: \kw{degidrogenlash} (\ce{H2} ajratish) va \kw{kreking} (C–C uzish).
+\ytag{a) Degidrogenlash}
+\tri Katalizator (\kw{Ni, Pt, \ce{Cr2O3}}) ishtirokida \textbf{400–600 °C} da qo‘sh bog‘ni ikki uglerod atomidan \textbf{\ce{H2}} ajraladi, \textbf{uglerod soni o‘zgarmaydi}.
+\rx{\hc{\ce{C_nH_{2n+2}}}&\ar{Ni, $t^\circ$}&\ce{C_nH_{2n}}&+&\hy{\ce{H2}}&\um}{\g{alkan}&&\g{alken}&&\g{vodorod}&}
+\rx{\ce{CH2}\hy{\ce{H}}\ce{-CH2}\hy{\ce{H}}&\ar{Ni, $t^\circ$}&\ce{CH2=CH2}&+&\hy{\ce{H2}}}{\g{etan}&&\g{eten}&&\g{vodorod}}
+\rx{\ce{CH3-CH}\hy{\ce{H}}\ce{-CH2}\hy{\ce{H}}&\ar{Cr2O3, $t^\circ$}&\ce{CH3-CH=CH2}&+&\hy{\ce{H2}}}{\g{propan}&&\g{propen}&&\g{vodorod}}
+\rx{\ce{CH3-CH2-CH}\hy{\ce{H}}\ce{-CH2}\hy{\ce{H}}&\ar{Cr2O3, $t^\circ$}&\ce{CH2=CH-CH2-CH3}&+&\hy{\ce{H2}}}{\g{butan}&&\g{buten-1}&&\g{vodorod}}
+\bn{butandan buten-1 va buten-2 aralashmasi hosil bo‘ladi}
+\ytag{b) Kreking va piroliz}
+\tri \kw{Kreking} — neft qismlarini \textbf{450–700 °C} da parchalash: \textbf{C–C bog‘i uziladi}, bitta alkan va bitta alken hosil bo‘ladi.
+\rx{\hc{\ce{C_nH_{2n+2}}}&\ar{$t^\circ$}&\ce{C_mH_{2m+2}}&+&\ce{C_{n-m}H_{2(n-m)}}&\um[umumiy, $n>m$]}{\g{alkan}&&\g{alkan}&&\g{alken}&}
+\rx{\ce{C8H18}&\ar{$t^\circ$}&\ce{C4H10}&+&\ce{C4H8}}{\g{oktan}&&\g{butan}&&\g{buten}}
+\rx{\ce{C16H34}&\ar{$t^\circ$}&\ce{C8H18}&+&\ce{C8H16}}{\g{geksadekan}&&\g{oktan}&&\g{okten}}
+\rx{\ce{CH3-CH2-CH2-CH3}&\ar{$t^\circ$}&\ce{CH4}&+&\ce{CH3-CH=CH2}}{\g{butan}&&\g{metan}&&\g{propen}}
+\rx{\ce{CH3-CH2-CH2-CH3}&\ar{$t^\circ$}&\ce{C2H6}&+&\ce{CH2=CH2}}{\g{butan}&&\g{etan}&&\g{eten}}
+\bn{butan ikki yo‘l bilan parchalanadi}
+\tri \kw{Piroliz} (700–1000 °C) — kuchliroq parchalanish: asosan \textbf{etilen} va \textbf{propilen} olishning sanoat usuli.
+\end{cb}
+
+\begin{cb}
+\blk{4}{Olinishi — alkin yoki diendan}
+\tri \kw{Alkinlar} va \kw{dienlar} (\ce{C_nH_{2n-2}}) \textbf{1 mol \ce{H2}} ni biriktirib, alkenga (\ce{C_nH_{2n}}) aylanadi. Katalizator: \textbf{Pd, Pt, Ni}.
+\ytag{a) Alkinlardan}
+\rx{\hc{\ce{C_nH_{2n-2}}}&+&\hv{\ce{H2}}&\ar{Pd, $t^\circ$}&\ce{C_nH_{2n}}&\um}{\g{alkin}&&\g{vodorod}&&\g{alken}&}
+\rx{\hc{\ce{CH#CH}}&+&\hv{\ce{H2}}&\ar{Pd, $t^\circ$}&\ce{CH2=CH2}}{\g{etin (atsetilen)}&&\g{vodorod}&&\g{eten}}
+\rx{\hc{\ce{CH3-C#CH}}&+&\hv{\ce{H2}}&\ar{Pd, $t^\circ$}&\ce{CH3-CH=CH2}}{\g{propin}&&\g{vodorod}&&\g{propen}}
+\begin{note}\tri \kw{Diqqat:} \ce{H2} \textbf{ortiqcha} olinsa, reaksiya alkangacha davom etadi (\ce{CH#CH} $\to$ \ce{CH2=CH2} $\to$ \ce{CH3-CH3}). Shuning uchun \textbf{alkin : \ce{H2} = 1 : 1} olinadi.\end{note}
+\ytag{b) Dienlardan}
+\rx{\hc{\ce{C_nH_{2n-2}}}&+&\hv{\ce{H2}}&\ar{Ni, $t^\circ$}&\ce{C_nH_{2n}}&\um}{\g{alkadien}&&\g{vodorod}&&\g{alken}&}
+\rx{\hc{\ce{CH2=CH-CH=CH2}}&+&\hv{\ce{H2}}&\ar{Ni, $t^\circ$}&\ce{CH3-CH=CH-CH3}}{\g{butadien-1,3}&&\g{vodorod}&&\g{buten-2}}
+\bn{1,4-birikish — qo‘sh bog‘ o‘rta qismga o‘tadi}
+\rx{\hc{\ce{CH2=CH-CH=CH2}}&+&\hv{\ce{H2}}&\ar{Ni, $t^\circ$}&\ce{CH2=CH-CH2-CH3}}{\g{butadien-1,3}&&\g{vodorod}&&\g{buten-1}}
+\bn{1,2-birikish — bitta qo‘sh bog‘ saqlanadi}
+\begin{note}\tri Alkin va dienlarning umumiy formulasi bir xil — \kw{\ce{C_nH_{2n-2}}}: shuning uchun ular \textbf{sinflararo izomer}, ikkalasidan ham bitta \ce{H2} bilan \textbf{alken} olinadi.\end{note}
+\end{cb}
+
+\begin{cb}
+\blk{5}{Olinishi — monogalogenli alkandan}
+\tri \kw{Degidrogalogenlash} — monogalogenalkandan \textbf{HX} ajratish. Galogen va \textbf{qo‘shni uglerodning H} atomi \kw{ishqorning spirtdagi eritmasi} (KOH, spirtli) ta’sirida ketadi.
+\rx{\hc{\ce{C_nH_{2n+1}X}}&+&\hv{KOH}&\ar{spirt, $t^\circ$}&\ce{C_nH_{2n}}&+&\hy{KX}&+&\hy{\ce{H2O}}}{\g{monogalogenalkan}&&\g{ishqor}&&\g{alken}&&\g{tuz}&&\g{suv}}
+\ytag{Misollar}
+\rx{\ce{CH2}\hy{\ce{H}}\ce{-CH2}\hy{\ce{Cl}}&+&\hv{KOH}&\ar{spirt, $t^\circ$}&\ce{CH2=CH2}&+&\hy{KCl}&+&\hy{\ce{H2O}}}{\g{xloretan}&&\g{ishqor}&&\g{eten}&&\g{tuz}&&\g{suv}}
+\rx{\ce{CH3-CH}\hy{\ce{Br}}\ce{-CH2}\hy{\ce{H}}&+&\hv{KOH}&\ar{spirt, $t^\circ$}&\ce{CH3-CH=CH2}&+&\hy{KBr}&+&\hy{\ce{H2O}}}{\g{2-brompropan}&&\g{ishqor}&&\g{propen}&&\g{tuz}&&\g{suv}}
+\ytag{Zaytsev qoidasi bo‘yicha}
+\tri \textbf{Boshlang‘ich modda: 2-brombutan} \ce{CH3-CHBr-CH2-CH3}; reagent: spirtli KOH, $t^\circ$ (–HBr). Br tutgan uglerod: \textbf{C2}; unga qo‘shni uglerodlar: \textbf{C1 va C3}. H eng kam H li \textbf{C3} dan ketadi $\Rightarrow$ asosiy mahsulot \kw{buten-2} (\ce{CH3-CH=CH-CH3}).
+\ytag{Suvli va spirtli KOH — farq}
+\rx{\hc{\ce{CH3CH2-Br}}&+&\hv{KOH}&\ar{suv}&\ce{CH3CH2-OH}&+&KBr}{\g{brometan}&&\g{KOH}&&\g{etanol}&&\g{KBr}}
+\bn{suvli KOH — almashinish (spirt hosil bo‘ladi)}
+\rx{\ce{CH2}\hy{\ce{H}}\ce{-CH2}\hy{\ce{Br}}&+&\hv{KOH}&\ar{spirt}&\ce{CH2=CH2}&+&\hy{KBr}&+&\hy{\ce{H2O}}}{\g{brometan}&&\g{KOH}&&\g{eten}&&\g{KBr}&&\g{suv}}
+\bn{spirtli KOH — ajralish (alken hosil bo‘ladi)}
+\end{cb}
+
+\begin{cb}
+\blk{6}{Olinishi — digalogenli alkandan}
+\tri \kw{Degalogenlash} — qo‘shni (vitsinal) uglerodlarda joylashgan \textbf{ikkita galogen} atomini \kw{rux (Zn)} yoki \kw{magniy} bilan ajratish. Galogenlar \textbf{\ce{ZnX2}} tuzi holida ketadi, uglerodlar orasida \textbf{qo‘sh bog‘} paydo bo‘ladi.
+\rx{\hy{X}\ce{CH2-CH2}\hy{X}&+&\hv{Zn}&\ar{$t^\circ$}&\ce{CH2=CH2}&+&\hy{\ce{ZnX2}}&\um}{\g{1,2-digalogenalkan}&&\g{rux}&&\g{alken}&&\g{rux galogenid}&}
+\rx{\hc{\ce{C_nH_{2n}X2}}&+&\hv{Zn}&\ar{$t^\circ$}&\ce{C_nH_{2n}}&+&\hy{\ce{ZnX2}}&\um}{\g{digalogenalkan}&&\g{rux}&&\g{alken}&&\g{rux galogenid}&}
+\ytag{Misollar}
+\rx{\hy{Br}\ce{CH2-CH2}\hy{Br}&+&\hv{Zn}&\ar{$t^\circ$}&\ce{CH2=CH2}&+&\hy{\ce{ZnBr2}}}{\g{1,2-dibrometan}&&\g{rux}&&\g{eten}&&\g{rux bromid}}
+\rx{\hy{Cl}\ce{CH2-CH}\hy{Cl}\ce{-CH3}&+&\hv{Zn}&\ar{$t^\circ$}&\ce{CH2=CH-CH3}&+&\hy{\ce{ZnCl2}}}{\g{1,2-dixlorpropan}&&\g{rux}&&\g{propen}&&\g{rux xlorid}}
+\rx{\ce{CH3-CH}\hy{Br}\ce{-CH}\hy{Br}\ce{-CH3}&+&\hv{Zn}&\ar{$t^\circ$}&\ce{CH3-CH=CH-CH3}&+&\hy{\ce{ZnBr2}}}{\g{2,3-dibrombutan}&&\g{rux}&&\g{buten-2}&&\g{rux bromid}}
+\rx{\hy{Br}\ce{CH2-CH}\hy{Br}\ce{-CH2-CH3}&+&\hv{Zn}&\ar{$t^\circ$}&\ce{CH2=CH-CH2-CH3}&+&\hy{\ce{ZnBr2}}}{\g{1,2-dibrombutan}&&\g{rux}&&\g{buten-1}&&\g{rux bromid}}
+\begin{note}\tri Ramkadagi \textbf{ikki galogen} rux bilan birga \textbf{\ce{ZnX2}} bo‘lib ajraladi; ular bog‘langan \textbf{ikki C atomi} orasida \textbf{yangi $\pi$-bog‘} hosil bo‘ladi. Galogenlar \textbf{1,3-holatda} bo‘lsa, Zn halqa yopadi — \kw{siklopropan} (Gustavson usuli).\end{note}
+\end{cb}
+
+\secbox{4.5-§ Fizik xossalari}
+\begin{cb}
+\blk{1}{Fizik xossalari}
+\tri \kw{C$_2$–C$_4$} alkenlar — \textbf{gaz}; \kw{C$_5$–C$_{17}$} — \textbf{suyuqlik}; \kw{C$_{18}$} va undan yuqorilari — \textbf{qattiq} moddalar. Hammasi \textbf{rangsiz}.
+
+\tri Alkenlar \kw{suvda deyarli erimaydi} (etilen va propilen oz miqdorda eriydi), \kw{organik erituvchilarda} (efir, benzin, spirt) yaxshi eriydi. Suyuq alkenlar \textbf{suvdan yengil} (zichligi 1 g/cm$^3$ dan kam).
+
+\tri Uglerod soni ortishi bilan \kw{suyuqlanish} va \kw{qaynash} haroratlari, zichlik \textbf{ortadi}. \textbf{Tarmoqlangan} izomerlarning qaynash harorati \textbf{pastroq}.
+\end{cb}
+
+\begin{cb}
+\blk{2}{Kimyoviy xossalari — gidrogenlash}
+Alkenlar $\pi$-bog‘ning oson uzilishi hisobiga birikish reaksiyalariga kirishadi. Qo‘sh bog‘ oddiy bog‘ga aylanadi, hosil bo‘ladigan modda — to‘yingan birikma.
+\ytag{Gidrogenlash — vodorod birikishi. Katalizator: Ni (yoki Pt, Pd), qizdirish.}
+\rx{\hc{\ce{C_nH_{2n}}}&+&\hv{\ce{H2}}&\ar{Ni, $t^\circ$}&\ce{C_nH_{2n+2}}&\um}{\g{alken}&&\g{vodorod}&&\g{alkan}&}
+\rx{\ce{CH2=CH2}&+&\ce{H2}&\ar{Ni, $t^\circ$}&\ce{CH3-CH3}}{\g{eten}&&\g{vodorod}&&\g{etan}}
+\rx{\ce{CH3-CH=CH2}&+&\ce{H2}&\ar{Ni, $t^\circ$}&\ce{CH3-CH2-CH3}}{\g{propen}&&\g{vodorod}&&\g{propan}}
+\rx{\ce{CH3-CH2-CH=CH2}&+&\ce{H2}&\ar{Ni, $t^\circ$}&\ce{CH3-CH2-CH2-CH3}}{\g{buten-1}&&\g{vodorod}&&\g{butan}}
+\end{cb}
+
+\begin{cb}
+\blk{3}{Galogenlash}
+Galogenlash — \ce{Cl2} yoki \ce{Br2} birikishi. Reaksiya oddiy sharoitda boradi, mahsulot — 1,2-digalogenalkan. Galogenlar qo‘sh bog‘ning ikkala uglerodiga birikadi. Bromli suv bilan reaksiya alkenlar uchun sifat reaksiyasi.
+\rx{\hc{\ce{C_nH_{2n}}}&+&\hv{\ce{X2}}&\ar{$t=20\,°$C}&\ce{X-C_nH_{2n}-X}&\um}{\g{alken}&&\g{galogen}&&\g{digalogenalkan}&}
+\rx{\ce{CH2=CH2}&+&\ce{Br2}&\ar{20 °C}&\ce{CH2Br-CH2Br}}{\g{eten}&&\g{brom}&&\g{1,2-dibrometan}}
+\rx{\ce{CH2=CH2}&+&\ce{Cl2}&\ar{20 °C}&\ce{CH2Cl-CH2Cl}}{\g{eten}&&\g{xlor}&&\g{1,2-dixloretan}}
+\rx{\ce{CH3-CH=CH2}&+&\ce{Br2}&\ar{20 °C}&\ce{CH3-CHBr-CH2Br}}{\g{propen}&&\g{brom}&&\g{1,2-dibrompropan}}
+\rx{\ce{CH3-CH=CH-CH3}&+&\ce{Cl2}&\ar{20 °C}&\ce{CH3-CHCl-CHCl-CH3}}{\g{buten-2}&&\g{xlor}&&\g{2,3-dixlorbutan}}
+\end{cb}
+
+\begin{cb}
+\blk{4}{Vodorod galogenidning ta’siri}
+Vodorod galogenidlar (HCl, HBr, HI) birikib monogalogenalkan hosil qiladi. Faollik: HI > HBr > HCl.
+\rx{\hc{\ce{C_nH_{2n}}}&+&\hv{HX}&\ar{$t^\circ$}&\ce{C_nH_{2n+1}X}&\um}{\g{alken}&&\g{vodorod galogenid}&&\g{monogalogenalkan}&}
+\rx{\ce{CH2=CH2}&+&\ce{HCl}&\ar{$t^\circ$}&\ce{CH3-CH2Cl}}{\g{eten}&&\g{vodorod xlorid}&&\g{xloretan}}
+\ytag{Markovnikov qoidasi}
+Alkenlarga HX yoki \ce{H2O} birikkanda vodorod atomi vodorodi ko‘p bo‘lgan uglerodga, galogen yoki OH esa vodorodi kam bo‘lgan uglerodga birikadi.
+\rx{\ce{R-CH=CH2}&+&\hv{HX}&\ar{$t^\circ$}&\ce{R-CH(X)-CH3}}{\g{alken}&&\g{vodorod galogenid}&&\g{Markovnikov mahsuloti}}
+\rx{\ce{CH3-CH=CH2}&+&\ce{HBr}&\ar{$t^\circ$}&\ce{CH3-CHBr-CH3}}{\g{propen}&&\g{vodorod bromid}&&\g{2-brompropan}}
+\ytag{Peroksidlar ishtirokida (Xarash effekti)}
+\rx{\ce{CH3-CH=CH2}&+&\ce{HBr}&\ar{\ce{H2O2}}&\ce{CH2Br-CH2-CH3}}{\g{propen}&&\g{vodorod bromid}&&\g{1-brompropan}}
+Peroksid ishtirokida HBr Markovnikov qoidasiga teskari birikadi (faqat HBr).
+\end{cb}
+
+\begin{cb}
+\blk{5}{Suvning birikishi (gidratatsiya)}
+Gidratatsiya — suv birikishi. Katalizator: \ce{H3PO4} yoki \ce{H2SO4}; $t^\circ$ va bosim. Mahsulot — spirt.
+\rx{\hc{\ce{C_nH_{2n}}}&+&\hv{\ce{H2O}}&\ar{H3PO4, $t^\circ$, p}&\ce{C_nH_{2n+1}OH}&\um}{\g{alken}&&\g{suv}&&\g{spirt}&}
+\rx{\ce{CH2=CH2}&+&\ce{H2O}&\ar{H3PO4, $t^\circ$, p}&\ce{CH3-CH2OH}}{\g{eten}&&\g{suv}&&\g{etanol}}
+Etanolning sanoat usuli; faqat etilendan birlamchi spirt hosil bo‘ladi.
+\rx{\ce{CH3-CH=CH2}&+&\ce{H2O}&\ar{H+, $t^\circ$}&\ce{CH3-CH(OH)-CH3}}{\g{propen}&&\g{suv}&&\g{propanol-2}}
+\rx{\ce{CH3-CH2-CH=CH2}&+&\ce{H2O}&\ar{H+, $t^\circ$}&\ce{CH3-CH2-CH(OH)-CH3}}{\g{buten-1}&&\g{suv}&&\g{butanol-2}}
+\rx{\ce{(CH3)2C=CH2}&+&\ce{H2O}&\ar{H+, $t^\circ$}&\ce{(CH3)2C(OH)-CH3}}{\g{metilpropen}&&\g{suv}&&\g{2-metilpropanol-2}}
+Gidratatsiya degidratlashga teskari reaksiya: \ce{H2SO4} ishtirokida suv ajralsa — alken, suv birikkanda — spirt. Birikish Markovnikov qoidasi bo‘yicha boradi.
+\end{cb}
+
+\begin{cb}
+\blk{6}{Alkenlar uchun sifat reaksiyalari}
+Alkenlarni alkanlardan ajratib olish uchun ikkita sifat reaksiyasi qo‘llaniladi.
+\ytag{1) Bromli suvni rangsizlantirish}
+\begin{center}\begin{tikzpicture}[scale=.9]
+\draw[thick,navy](0,0)--(0,1.6)(.6,0)--(.6,1.6);\draw[thick,navy](0,0)arc(180:360:.3);\fill[orange!70](0,.05)rectangle(.6,.8);\draw[thick,navy](-.1,1.6)--(.7,1.6);
+\node at(1.8,.9){+ \hc{\ce{CH2=CH2}}};\draw[->](2.9,.9)--(4,.9);
+\draw[thick,navy](4.6,0)--(4.6,1.6)(5.2,0)--(5.2,1.6);\draw[thick,navy](4.6,0)arc(180:360:.3);\draw[thick,navy](4.5,1.6)--(5.3,1.6);
+\end{tikzpicture}\end{center}
+\rx{\hc{\ce{CH2=CH2}}&+&\hv{\ce{Br2}}&\ar{\ce{H2O}}&\hy{Br}\ce{CH2-CH2}\hy{Br}}{\g{eten}&&\g{bromli suv}&&\g{1,2-dibrometan}}
+\rx{\hc{\ce{C_nH_{2n}}}&+&\hv{\ce{Br2}}&\ar{\ce{H2O}}&\ce{C_nH_{2n}Br2}&\um}{\g{alken}&&\g{bromli suv}&&\g{digalogenalkan}&}
+\ytag{2) \ce{KMnO4} ning suvli eritmasi (Vagner reaksiyasi)}
+\begin{center}\begin{tikzpicture}[scale=.9]
+\draw[thick,navy](0,0)--(0,1.6)(.6,0)--(.6,1.6);\draw[thick,navy](0,0)arc(180:360:.3);\fill[violet!70](0,.05)rectangle(.6,.9);
+\node at(1.8,.9){+ \hc{\ce{CH2=CH2}}};\draw[->](2.9,.9)--(4,.9);
+\draw[thick,navy](4.6,0)--(4.6,1.6)(5.2,0)--(5.2,1.6);\draw[thick,navy](4.6,0)arc(180:360:.3);\fill[brown!70!black](4.75,-.28)ellipse(.12 and .06);
+\node[font=\scriptsize,text=band]at(.3,-.7){\ce{KMnO4} (binafsha)};\node[font=\scriptsize,text=band]at(4.9,-.7){\ce{MnO2} — qo‘ng‘ir cho‘kma};
+\end{tikzpicture}\end{center}
+\tri \ce{KMnO4} (binafsha) rang yo‘qoladi, \kw{qo‘ng‘ir cho‘kma \ce{MnO2}} tushadi.
+\ytag{Vagner reaksiyasi — tenglamalar}
+\rx{\hc{\ce{3C_nH_{2n}}}&+&\hv{\ce{2KMnO4}}&+&\hv{\ce{4H2O}}&\ar{20 °C}&\ce{3C_nH_{2n}(OH)2}&+&\ce{2MnO2 v}&+&\ce{2KOH}}{\g{alken}&&\g{permanganat}&&\g{suv}&&\g{glikol}&&&&\g{ishqor}}
+\um
+\rx{\ce{3CH2=CH2}&+&\ce{2KMnO4}&+&\ce{4H2O}&\ar{20 °C}&\ce{3CH2(}\hy{OH}\ce{)-CH2(}\hy{OH}\ce{)}&+&\ce{2MnO2 v}&+&\ce{2KOH}}{\g{eten}&&\g{permanganat}&&\g{suv}&&\g{etilenglikol}&&&&}
+\rx{\ce{3CH3-CH=CH2}&+&\ce{2KMnO4}&+&\ce{4H2O}&\ar{20 °C}&\ce{3CH3-CH(}\hy{OH}\ce{)-CH2(}\hy{OH}\ce{)}&+&\ce{2MnO2 v}&+&\ce{2KOH}}{\g{propen}&&\g{permanganat}&&\g{suv}&&\g{propandiol-1,2}&&&&}
+\begin{note}\tri \kw{Mol nisbati hamma alkenlar uchun bir xil:} 3 : 2 : 4 $\to$ 3 : 2 : 2 (alken : \ce{KMnO4} : \ce{H2O} $\to$ glikol : \ce{MnO2} : KOH). Ya’ni 3 mol alkenga 2 mol \ce{KMnO4} to‘g‘ri keladi.\end{note}
+\ytag{Elektron balans usuli — propen}
+\tri \kw{Propen} — qaytaruvchi (oksidlanadi), \kw{\ce{KMnO4}} — oksidlovchi (qaytariladi). Oksidlanish darajalari: \ce{CH3-C^{-1}H=C^{-2}H2} $\to$ \ce{CH3-C^{0}H(OH)-C^{-1}H2OH}; marganes: Mn$^{+7}\to$ Mn$^{+4}$.
+\begin{ctab}{}{|X:c|}
+\bfseries Yarim reaksiya & \bfseries Ko‘paytma \hrow
+C$^{-1}$ − 1ē $\to$ C$^{0}$;\ C$^{-2}$ − 1ē $\to$ C$^{-1}$ $\Rightarrow$ \textbf{−2ē} & × 3\hrow
+Mn$^{+7}$ + 3ē $\to$ Mn$^{+4}$ & × 2
+\end{ctab}
+\tri Berilgan va olingan elektronlar \textbf{6 ē = 6 ē}: propen oldiga \textbf{3}, \ce{KMnO4} oldiga \textbf{2}; qolgan koeffitsiyentlar (\ce{H2O} — 4, KOH — 2) atomlar balansidan topiladi.
+\rx{\hc{\ce{3C3H6}}&+&\hv{\ce{2KMnO4}}&+&\ce{4H2O}&\ar{20 °C}&\ce{3C3H8O2}&+&\ce{2MnO2 v}&+&\ce{2KOH}}{\g{propen}&&\g{permanganat}&&\g{suv}&&\g{propandiol}&&&&\g{ishqor}}
+\bn{tekshirish: H — 26 = 26, O — 12 = 12}
+\begin{note}\tri Alkanlar bu ikkala reagent bilan \kw{reaksiyaga kirishmaydi} — rang o‘zgarmaydi. Alkinlar va dienlar ham xuddi shunday natija beradi.\end{note}
+\vspace{4pt}
+\begin{card}[width=.485\linewidth,halign=center]\tcbox[colback=bordo,colframe=bordo,arc=4pt,left=3pt,right=3pt,top=0pt,bottom=0pt,on line]{\color{white}\bfseries Misol 1} Bromli suv rangsizlandi\par\hc{\ce{C_nH_{2n}}} yoki \hc{\ce{C_nH_{2n-2}}}\par to‘yinmagan uglevodorod\end{card}\hfill
+\begin{card}[width=.485\linewidth,halign=center]\tcbox[colback=bordo,colframe=bordo,arc=4pt,left=3pt,right=3pt,top=0pt,bottom=0pt,on line]{\color{white}\bfseries Misol 2} Bromli suv rangi o‘zgarmadi\par\hc{\ce{C_nH_{2n+2}}} yoki \hc{sikloalkan}\par to‘yingan uglevodorod\end{card}
+\end{cb}
+
+\begin{cb}
+\blk{7}{Oksidlanishi}
+\ytag{a) Yumshoq oksidlanish — \ce{KMnO4} (suvli, 20 °C)}
+\tri Faqat \kw{$\pi$-bog‘} uziladi, \kw{$\sigma$-bog‘} saqlanadi: qo‘sh bog‘li ikkala uglerodga \textbf{–OH} birikadi — \kw{ikki atomli spirt (glikol)}.
+\rx{\hc{\ce{C_nH_{2n}}}&+&\ce{[O]}&+&\hv{\ce{H2O}}&\ar{KMnO4}&\ce{C_nH_{2n}(OH)2}&\um}{\g{alken}&&\g{oksidlovchi}&&\g{suv}&&\g{glikol}&}
+\rx{\hc{\ce{CH2=CH2}}&+&\ce{[O]}&+&\hv{\ce{H2O}}&\ar{KMnO4}&\ce{CH2(}\hy{OH}\ce{)-CH2(}\hy{OH}\ce{)}}{\g{eten}&&\g{oksidlovchi}&&\g{suv}&&\g{etilenglikol}}
+\rx{\hc{\ce{CH3-CH=CH2}}&+&\ce{[O]}&+&\hv{\ce{H2O}}&\ar{KMnO4}&\ce{CH3-CH(}\hy{OH}\ce{)-CH2(}\hy{OH}\ce{)}}{\g{propen}&&\g{oksidlovchi}&&\g{suv}&&\g{propandiol-1,2}}
+\ytag{b) Qattiq oksidlanish — \ce{KMnO4} + \ce{H2SO4} (qizdirish)}
+\tri Qo‘sh bog‘ \textbf{to‘liq uziladi} ($\sigma$ ham, $\pi$ ham) va uglerod zanjiri \kw{ikkiga bo‘linadi}. Mahsulot qo‘sh bog‘ uchidagi atomlar soniga bog‘liq:
+\begin{ctab}{}{|c:c:c|}
+\bfseries Qo‘sh bog‘ uchi & \bfseries Mahsulot & \bfseries Sinfi \hrow
+\ce{CH2=} & \ce{CO2} + \ce{H2O} & karbonat angidrid\hrow
+\ce{R-CH=} & \ce{R-COOH} & karbon kislota\hrow
+\ce{R(R$'$)C=} & \ce{R-CO-R$'$} & keton
+\end{ctab}
+\tri Reagent — \kw{\ce{KMnO4} + \ce{H2SO4}} (yoki \ce{K2Cr2O7} + \ce{H2SO4}): oksidlovchi qo‘sh bog‘ turgan joydan molekulani \textbf{ikkita kichik bo‘lakka} uzadi, har bir bo‘lakning uchiga \textbf{=O} (keyin –OH) birikadi.
+\rx{\ce{R-CH=CH-R$'$}&\ar{KMnO4, H+}&\ce{R-COOH}&+&\ce{R$'$-COOH}&\um}{\g{alken}&&\g{kislota}&&\g{kislota}&}
+\rx{\ce{R2C=CH-R$'$}&\ar{KMnO4, H+}&\ce{R2C=O}&+&\ce{R$'$-COOH}&\um}{\g{alken}&&\g{keton}&&\g{kislota}&}
+\rx{\ce{CH3-CH}\hy{=}\ce{CH-CH3}&\ar{KMnO4, H+}&\ce{2CH3-COOH}}{\g{buten-2}&&\g{sirka kislota}}
+\bn{buten-2: ikkala uchi R–CH= $\to$ 2 ta kislota}
+\rx{\ce{CH3-CH}\hy{=}\ce{CH-CH2-CH3}&\ar{KMnO4, H+}&\ce{CH3-COOH}&+&\ce{CH3-CH2-COOH}}{\g{penten-2}&&\g{sirka kislota}&&\g{propion kislota}}
+\rx{\ce{CH3-CH2-CH}\hy{=}\ce{CH2}&\ar{KMnO4, H+}&\ce{CH3-CH2-COOH}&+&\ce{CO2}&+&\ce{H2O}}{\g{buten-1}&&\g{propion kislota}&&\g{karbonat angidrid}&&\g{suv}}
+\bn{buten-1: \ce{CH2=} uchi \ce{CO2} ga aylanadi}
+\rx{\ce{(CH3)2CH-CH}\hy{=}\ce{CH2}&\ar{KMnO4, H+}&\ce{(CH3)2CH-COOH}&+&\ce{CO2}&+&\ce{H2O}}{\g{3-metilbuten-1}&&\g{izomoy kislota}&&\g{karbonat angidrid}&&\g{suv}}
+\bn{tarmoq saqlanadi (izomoy kislota)}
+\rx{\ce{CH3-C(CH3)}\hy{=}\ce{CH-CH3}&\ar{KMnO4, H+}&\ce{CH3-CO-CH3}&+&\ce{CH3-COOH}}{\g{2-metilbuten-2}&&\g{aseton}&&\g{sirka kislota}}
+\bn{\ce{R2C=} $\to$ keton, \ce{R-CH=} $\to$ kislota}
+\rx{\ce{CH3-C(CH3)}\hy{=}\ce{CH2}&\ar{KMnO4, H+}&\ce{CH3-CO-CH3}&+&\ce{CO2}&+&\ce{H2O}}{\g{metilpropen}&&\g{aseton}&&\g{karbonat angidrid}&&\g{suv}}
+\rx{\ce{CH3-C(CH3)}\hy{=}\ce{C(CH3)-CH3}&\ar{KMnO4, H+}&\ce{2CH3-CO-CH3}}{\g{2,3-dimetilbuten-2}&&\g{aseton}}
+\bn{ikkala uchi \ce{R2C=} $\to$ 2 ta keton}
+\ytag{c) Katalitik oksidlanish — epoksidlar (Ag, 250 °C)}
+\tri Alkenlar \kw{kumush katalizatori} ishtirokida havo kislorodi bilan oksidlanganda $\pi$-bog‘ uzilib, uglerodlar orasiga \textbf{kislorod ko‘prigi} birikadi — \kw{epoksid} (uch a’zoli halqa) hosil bo‘ladi.
+\rx{\ce{2C_nH_{2n}}&+&\hv{\ce{O2}}&\ar{Ag, 250 °C}&\ce{2C_nH_{2n}O}&\um}{\g{alken}&&\g{kislorod}&&\g{epoksid}&}
+\rx{\hc{\ce{2CH2=CH2}}&+&\hv{\ce{O2}}&\ar{Ag, 250 °C}&2\,\epox{H$_2$}{H$_2$}}{\g{eten}&&\g{kislorod}&&\g{etilen oksid}}
+\rx{\hc{\ce{2CH3-CH=CH2}}&+&\hv{\ce{O2}}&\ar{Ag, 250 °C}&2\,\epox{CH$_3$}{H$_2$}}{\g{propen}&&\g{kislorod}&&\g{propilen oksid}}
+\end{cb}
+
+\begin{cb}
+\blk{8}{Yonishi}
+\tri Alkenlar kislorodda \kw{to‘liq yonib} karbonat angidrid va suv hosil qiladi. \textbf{Uglerod ulushi ko‘p} (86\%), shuning uchun alanga \textbf{yorqin va tutunli}.
+\rx{\hc{\ce{C_nH_{2n}}}&+&\hv{$\tfrac{3n}{2}$\ce{O2}}&\ar{$t^\circ$}&\ce{nCO2}&+&\ce{nH2O}&\um}{\g{alken}&&\g{kislorod}&&\g{karbonat angidrid}&&\g{suv}&}
+\rx{\hc{\ce{C2H4}}&+&\hv{\ce{3O2}}&\ar{$t^\circ$}&\ce{2CO2}&+&\ce{2H2O}}{\g{eten}&&\g{kislorod}&&\g{karbonat angidrid}&&\g{suv}}
+\rx{\hc{\ce{2C3H6}}&+&\hv{\ce{9O2}}&\ar{$t^\circ$}&\ce{6CO2}&+&\ce{6H2O}}{\g{propen}&&\g{kislorod}&&\g{karbonat angidrid}&&\g{suv}}
+\begin{note}\tri Etilen havo bilan \kw{portlovchi aralashma} hosil qiladi. Mahsulotlar nisbati: \kw{n(\ce{CO2}) : n(\ce{H2O}) = 1 : 1} — alkenlarga xos belgi.\end{note}
+\end{cb}
+
+\begin{cb}
+\blk{9}{Polimerlanishi}
+\tri \kw{Polimerlanish} — ko‘p sonli \textbf{monomer} molekulalarining \kw{$\pi$-bog‘lari uzilib} bir-biriga birikishi, natijada yirik molekula — \textbf{polimer} hosil bo‘ladi. \kw{n} — polimerlanish darajasi.
+\rx{\hc{\ce{nCH2=CH-R}}&\ar{$t^\circ$, p, kat.}&\ce{(-CH2-CH(R)-)_n}&\um}{\g{monomer}&&\g{polimer}&}
+\rx{\hc{\ce{nCH2=CH2}}&\ar{$t^\circ$, p, kat.}&\ce{(-CH2-CH2-)_n}}{\g{etilen (monomer)}&&\g{polietilen (polimer)}}
+\rx{\hc{\ce{nCH2=CH-CH3}}&\ar{$t^\circ$, p, kat.}&\ce{(-CH2-CH(CH3)-)_n}}{\g{propilen}&&\g{polipropilen}}
+\rx{\hc{\ce{nCH2=CH-Cl}}&\ar{$t^\circ$, p, kat.}&\ce{(-CH2-CHCl-)_n}}{\g{vinilxlorid}&&\g{polivinilxlorid (PVX)}}
+\rx{\hc{\ce{nCF2=CF2}}&\ar{$t^\circ$, p, kat.}&\ce{(-CF2-CF2-)_n}}{\g{tetraftoreten}&&\g{teflon}}
+\begin{note}\tri Polimer molekulasi monomer molekulalarining \kw{takrorlanuvchi bo‘laklari} (zvenolari)dan iborat: \textbf{\ce{-CH2-CH2-}} — polietilenning zvenosi. Polietilen — qadoqlash materiali, quvur va plyonka olishda; polipropilen — idish va tola; PVX — quvur, linoleum; teflon — qoplama.\end{note}
+\ytag{Polimerlanish darajasini ($n$) topish}
+\begin{center}\fbox{\parbox{3.2cm}{\centering $n=\dfrac{M_r(\text{polimer})}{M_r(\text{monomer})}$}}\end{center}
+Polimer molekulyar massasi \textbf{monomer massasining $n$ marta} ko‘pligiga teng: $M_r(\text{polimer})=n\cdot M_r(\text{monomer})$. Shuning uchun $n$ ni polimer massasini monomer massasiga bo‘lib topiladi.
+\vspace{4pt}
+\begin{card}[width=.485\linewidth]\textbf{Misol 1.} Polietilenning $M_r=56000$. Monomer — eten ($M_r=28$): $n=56000:28=\mathbf{2000}$.\end{card}\hfill
+\begin{card}[width=.485\linewidth]\textbf{Misol 2.} Polivinilxloridning $M_r=62500$. Monomer — \ce{CH2=CHCl} ($M_r=62{,}5$): $n=62500:62{,}5=\mathbf{1000}$.\end{card}
 \end{cb}
 \end{document}

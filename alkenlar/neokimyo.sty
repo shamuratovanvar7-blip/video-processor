@@ -47,22 +47,47 @@
   \else\node[circle,fill=ylw,draw=band,line width=1.2pt,minimum size=26pt,font=\bfseries\large] at (40pt,25pt){\thepage};\fi
  \end{tikzpicture}}
 % ---------- blocks ----------
-\newtcolorbox{cb}{enhanced,breakable,colback=white,boxrule=0pt,frame hidden,
+\newtcolorbox{cb}{before=\Needspace*{110pt},enhanced,breakable,colback=white,boxrule=0pt,frame hidden,
  left=15pt,right=15pt,top=9pt,bottom=9pt,before skip=8pt,after skip=8pt,
  borderline={0.6pt}{0pt}{cyanframe,dash pattern=on 3pt off 2pt},arc=6pt}
 \newtcolorbox{note}{enhanced,breakable,colback=notefill,boxrule=0pt,frame hidden,arc=7pt,left=14pt,right=14pt,top=7pt,bottom=7pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{card}[1][]{enhanced,colback=white,boxrule=0pt,frame hidden,arc=6pt,left=4pt,right=4pt,top=4pt,bottom=4pt,
  borderline={0.6pt}{0pt}{cyanframe,dash pattern=on 3pt off 2pt},nobeforeafter,#1}
 \newcommand{\chapbox}[1]{\begin{tcolorbox}[colback=lightcyan,colframe=lightcyan,arc=12pt,halign=center,top=3pt,bottom=3pt,before skip=0pt,after skip=10pt]{\fontsize{24}{28}\selectfont\bfseries #1}\end{tcolorbox}}
-\newcommand{\secbox}[1]{\begin{tcolorbox}[colback=lightcyan,colframe=lightcyan,arc=12pt,halign=center,top=1pt,bottom=1pt,before skip=8pt,after skip=10pt]{\fontsize{18}{22}\selectfont\bfseries #1}\end{tcolorbox}}
+\newcommand{\secbox}[1]{\Needspace*{130pt}\begin{tcolorbox}[colback=lightcyan,colframe=lightcyan,arc=12pt,halign=center,top=1pt,bottom=1pt,before skip=8pt,after skip=10pt]{\fontsize{18}{22}\selectfont\bfseries #1}\end{tcolorbox}}
 \newcommand{\blk}[2]{\par\noindent\begin{tikzpicture}[baseline=(c.base)]
  \node[fill=ylw,rounded corners=8pt,anchor=west,inner xsep=12pt,inner ysep=3pt,font=\bfseries\large] at (9pt,0){\hspace{4pt}#2};
  \node[circle,fill=bordo,text=white,inner sep=0pt,minimum size=15pt,font=\bfseries\small](c) at (0,0){#1};\end{tikzpicture}\par\vspace{2pt}}
-\newcommand{\ytag}[1]{\par\noindent\colorbox{ylw}{\strut\bfseries\small #1}\par\vspace{1pt}}
+\newcommand{\ytag}[1]{\par\nopagebreak\noindent\colorbox{ylw}{\strut\bfseries\small #1}\par\vspace{1pt}}
 \newcommand{\tri}{\tikz[baseline=0pt]\fill[navy](0,-.1ex)--(0,1.2ex)--(1.1ex,.55ex)--cycle;\,}
 \newcommand{\kw}[1]{\textcolor{band}{\bfseries #1}}
 \newcommand{\hl}[1]{\tcbox[on line,colback=ylw,boxrule=0pt,arc=1pt,left=1pt,right=1pt,top=0pt,bottom=0pt]{#1}}
 % tables: cyan solid outer frame, cyan dashed row rules
-\RequirePackage{environ}
+\RequirePackage{environ,needspace}
 \NewEnviron{ctab}[2]{\par\vspace{2pt}\begin{tcolorbox}[enhanced,colback=white,colframe=cyanframe,boxrule=0.7pt,sharp corners,boxsep=0pt,left=0pt,right=0pt,top=0pt,bottom=0pt,before skip=3pt,after skip=5pt]\renewcommand{\arraystretch}{1.25}\arrayrulecolor{cyanframe}\setlength{\dashlinedash}{1.5pt}\setlength{\dashlinegap}{1.5pt}\setlength{\arrayrulewidth}{.5pt}\small\begin{tabularx}{\linewidth}{#2}\rowcolor{lightcyan}\BODY\end{tabularx}\end{tcolorbox}}
 \newcommand{\hrow}{\\\hdashline}
+% ---------- chapter extras ----------
+\definecolor{lav}{HTML}{E6D9F2}
+\newcommand{\g}[1]{\textcolor{grayt}{\scriptsize #1}}
+\newcommand{\hc}[1]{\tcbox[on line,colback=lightcyan,boxrule=0pt,arc=3pt,left=2pt,right=2pt,top=0pt,bottom=0pt]{#1}}
+\newcommand{\hv}[1]{\tcbox[on line,colback=lav,boxrule=0pt,arc=3pt,left=2pt,right=2pt,top=0pt,bottom=0pt]{#1}}
+\newcommand{\hy}[1]{\tcbox[on line,enhanced,colback=ylw,frame hidden,borderline={.5pt}{0pt}{orange!70,dash pattern=on 1pt off 1pt},arc=1pt,left=1pt,right=1pt,top=0pt,bottom=0pt,boxsep=0pt]{#1}}
+\newcommand{\um}[1][umumiy]{\tcbox[on line,enhanced,colback=lightcyan!40,frame hidden,borderline={.6pt}{0pt}{cyanframe,dash pattern=on 2pt off 1.5pt},arc=4pt,left=3pt,right=3pt,top=0pt,bottom=0pt]{\bfseries\small #1}}
+\newcommand{\ar}[1]{\ce{->[\textcolor{band}{#1}]}}
+\newcommand{\rx}[2]{\par\vspace{3pt}\begin{center}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.05}\begin{tabular}{@{}*{11}{c}@{}}#1\\[-1pt]#2\end{tabular}\end{center}\vspace{-4pt}}
+\newcommand{\rxl}[2]{\par\vspace{3pt}\noindent\hfil\begin{tabular}{@{}*{11}{c}@{}}#1\\[-1pt]#2\end{tabular}\hfil\par\vspace{1pt}}
+\newcommand{\bn}[1]{\par\vspace{-2pt}{\color{grayt}\small #1}\par\vspace{3pt}}
+\tikzset{a/.style={rounded corners=5pt,inner xsep=3pt,inner ysep=1.5pt,font=\bfseries\fontsize{6.5}{7}\selectfont,line width=.7pt},
+ m/.style={a,draw=band,text=band},d/.style={a,draw=orange,text=orange},p/.style={a,draw=bordo,text=bordo},
+ nm/.style={font=\bfseries\fontsize{6.5}{7}\selectfont,text=bordo},
+ s/.style={black,line width=.5pt},db/.style={double=bordo,draw=white,double distance=1pt,line width=.4pt}}
+% chain: nodes "t/label,..." bonds "s,db,.." numbers "4,3,.." branches "idx/t/label/num/d|u,..."
+\newcommand{\mchain}[4]{\begin{tikzpicture}[scale=1.45,transform shape]
+ \foreach \t/\l [count=\i] in {#1} {\node[\t](n\i)at(\i,0){\l};}
+ \foreach \b [count=\i] in {#2} {\pgfmathtruncatemacro{\j}{\i+1}\draw[\b](n\i)--(n\j);}
+ \foreach \n [count=\i] in {#3} {\node[nm,anchor=south]at([yshift=1.5pt]n\i.north){\n};}
+ \foreach \i/\t/\l/\nn/\sd in {#4} {\ifx\sd u\node[\t](b\i)at(\i,.85){\l};\draw[s](n\i.north)--(b\i.south);\node[nm,anchor=east]at([xshift=-1pt]b\i.west){\nn};\else\node[\t](b\i)at(\i,-.85){\l};\draw[s](n\i.south)--(b\i.north);\node[nm,anchor=west]at([xshift=1pt]b\i.east){\nn};\fi}
+ \end{tikzpicture}}
+\newcommand{\iupak}[1]{\par\vspace{3pt}\tcbox[colback=lightcyan,colframe=cyanframe,boxrule=.6pt,arc=5pt,left=3pt,right=3pt,top=1pt,bottom=1pt]{\bfseries IUPAK: #1}}
+\newcommand{\cardc}[3]{\begin{card}[width=.485\linewidth,halign=center]#1\par\vspace{2pt}#2\iupak{#3}\end{card}}
+\newcommand{\epox}[2]{\begin{tikzpicture}[baseline=(c1.base),font=\small]\node[draw=cyanframe,circle,fill=ylw,inner sep=1pt](o)at(.6,.7){O};\node[draw=cyanframe,dashed,circle,fill=cyan!8,inner sep=1pt,font=\bfseries](c1)at(0,0){C};\node[draw=cyanframe,dashed,circle,fill=cyan!8,inner sep=1pt,font=\bfseries](c2)at(1.2,0){C};\draw(c1)--(o)--(c2);\draw(c1)--(c2);\node[anchor=east]at(-.2,0){#1};\node[anchor=west]at(1.4,0){#2};\end{tikzpicture}}
