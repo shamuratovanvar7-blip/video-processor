@@ -64,7 +64,7 @@ def render(p):
 
 
 # matndagi aniq xatolar: Bertolle -> Bertlo (Marcellin Berthelot, 1856)
-FIXW = {'Bertolle': 'M. Bertlo', 'doira': 'ramka', 'gultojbarg': 'gultojibarg', 'halogen': 'galogen'}   # doira: Sikloalkanlar 45-bet (qizil ramka)
+FIXW = {'Bertolle': 'M. Bertlo', 'doira': 'ramka', 'gultojbarg': 'gultojibarg', 'halogen': 'galogen', 'uglerodan': 'ugleroddan', "Boshlang'ich": 'Boshlang‘ich', "qo'shni": 'qo‘shni', "qo'sh": 'qo‘sh', "bog'": 'bog‘'}   # doira: Sikloalkanlar 45-bet (qizil ramka)
 
 
 def convert(page, log=None, dst=None):
@@ -120,7 +120,13 @@ def convert(page, log=None, dst=None):
             for s in l['spans']:
                 s['text'] = ''.join(ch['c'] for ch in s['chars'])
                 if s['text'].strip() and 55 < s['origin'][1] < 783: spans.append(s)   # kolontitullar o'zgarmaydi
-    for s in spans: s['seq'] = seq(s)
+    for s in spans:
+        s['seq'] = seq(s)
+        if s['text'].strip() == '′' and s['font'].startswith('CMSY'):   # TeX prime yuqoriga ko'tarilgan: zaxira shriftda asosiy chiziqqa tushirish
+            d = 0.44 * s['size']; o_ = s['origin']; s['origin'] = (o_[0] - 0.6, o_[1] + d)
+            b_ = s['bbox']; s['bbox'] = (b_[0] - 0.6, b_[1] + d, b_[2] - 0.6, b_[3] + d)
+            for c in s['chars']:
+                c['origin'] = (c['origin'][0] - 0.6, c['origin'][1] + d); cb = c['bbox']; c['bbox'] = (cb[0] - 0.6, cb[1] + d, cb[2] - 0.6, cb[3] + d)
     def hidden(s):
         r = fitz.Rect(s['bbox']); A = r.get_area() or 1
         for q, e in occ:
@@ -172,6 +178,18 @@ def convert(page, log=None, dst=None):
             inter = (ra & rb).get_area()
             if not (any(c.isalnum() for c in a['text']) or any(c.isalnum() for c in b['text'])): continue
             if abs(a['origin'][1] - b['origin'][1]) > 3: continue
+            if inter > 0.6 * min(ra.get_area(), rb.get_area()) and a['text'].strip() != b['text'].strip() \
+               and len(a['text'].strip()) != len(b['text'].strip()) and ('Bold' in a['font']) == ('Bold' in b['font']):
+                # uzun so'zning bir harfi ustidan boshqa harf yozilgan (masalan "cis" -> "sis"): almashtirish
+                L_, S_ = (a, b) if len(a['text'].strip()) > len(b['text'].strip()) else (b, a)
+                rs = fitz.Rect(S_['bbox'])
+                inner = [c for c in L_['chars'] if rs.x0 - 1 < (c['bbox'][0] + c['bbox'][2]) / 2 < rs.x1 + 1]
+                if inner and len(inner) == len([c for c in S_['chars'] if c['c'].strip()]):
+                    ch = [c for c in L_['chars'] if (c['bbox'][0] + c['bbox'][2]) / 2 <= rs.x0 - 1]
+                    ch += [c for c in S_['chars'] if c['c'].strip()]
+                    ch += [c for c in L_['chars'] if (c['bbox'][0] + c['bbox'][2]) / 2 >= rs.x1 + 1]
+                    L_['chars'] = ch; L_['text'] = ''.join(c['c'] for c in ch)
+                    drop.add(i if S_ is a else j); continue
             if inter > 0.6 * min(ra.get_area(), rb.get_area()):
                 # deyarli bir joyda ikki nusxa: bittasi qoladi (glifi siyohga yaxshiroq mosi, teng bo'lsa — keyin chizilgani)
                 sa, sb = gscore(page, a, D), gscore(page, b, D)

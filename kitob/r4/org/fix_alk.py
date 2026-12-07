@@ -40,6 +40,62 @@ FIRST = 52
 
 from olib import html as _html
 
+# ---------------------------------------------------------------- QA tuzatishlari (Alkenlar)
+def rmtext(p, r):
+    p.add_redact_annot(fitz.Rect(r)); p.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE,
+        graphics=fitz.PDF_REDACT_LINE_ART_NONE, text=fitz.PDF_REDACT_TEXT_REMOVE)
+def _fnt(f): return 'b' if 'Bold' in f else ('i' if 'Ital' in f else 'r')
+def reflow(pno, y0, y1, gx0, gx1, tf, keep=lambda s: False):
+    """[y0,y1] qatorni qayta joylash: grafika (matnsiz nusxa) va matn spanlari tf(x,y)->(x,y,k) bilan."""
+    g = fitz.open(); g.insert_pdf(ed, from_page=pno, to_page=pno)
+    g[0].add_redact_annot(fitz.Rect(0, y0, 595.28, y1)); g[0].apply_redactions(images=0, graphics=0, text=fitz.PDF_REDACT_TEXT_REMOVE)
+    sp = [s for b in orig[pno].get_text('rawdict')['blocks'] for l in b.get('lines', []) for s in l['spans']
+          if y0 < (s['bbox'][1] + s['bbox'][3]) / 2 < y1 and ''.join(c['c'] for c in s['chars']).strip()]
+    p = ed[pno]
+    rmtext(p, (gx0, y0, 595.0, y1)); cover(p, (gx0, y0, gx1, y1))
+    a = tf(gx0, y0); b = tf(gx1, y1)
+    p.show_pdf_page(fitz.Rect(a[0], a[1], b[0], b[1]), g, 0, clip=fitz.Rect(gx0, y0, gx1, y1), keep_proportion=False)
+    for s in sp:
+        c = s['color']; col = ((c >> 16 & 255) / 255, (c >> 8 & 255) / 255, (c & 255) / 255)
+        kp = keep(s) or ''.join(ch['c'] for ch in s['chars']).strip() == 'umumiy' and keep(dict(s, text='umumiy'))
+        fn = s['font']
+        ff = FFILE[_fnt(fn)]; nm = FNAME[_fnt(fn)]
+        for ch in s['chars']:
+            if not ch['c'].strip(): continue
+            if kp: x, y, k = ch['origin'][0], ch['origin'][1], 1.0
+            else: x, y, k = tf(*ch['origin'])
+            cc = {'₃': '3', '₂': '2'}.get(ch['c'], ch['c'])
+            p.insert_text(fitz.Point(x, y), cc, fontname=nm, fontfile=ff, fontsize=s['size'] * k, color=col)
+
+# 69-bet: Vagner umumiy tenglamasi — "umumiy" yorlig'i KOH ni yopgan edi: tenglama chapga suriladi
+reflow(19, 401.0, 447.0, 88.0, 479.6, lambda x, y: (x - 30.0, y, 1.0), keep=lambda s: s.get('text', '').strip() == 'umumiy')
+# propen / metilpropen tenglamalari ramkadan chiqib ketgan: kichraytirish
+for y0, y1 in ((492.5, 536.5), (537.0, 581.5)):
+    k_ = (535.0 - 62.0) / (576.5 - 62.0); yc = (y0 + y1) / 2
+    reflow(19, y0, y1, 62.0, 542.6, lambda x, y, k_=k_, yc=yc: (62.0 + (x - 62.0) * k_, yc + (y - yc) * k_, k_))
+
+# buten-2 + Cl2: ikkinchi Cl tushib qolgan (CH3–CHCl–CHCl–CH3)
+p = ed[16]
+cover(p, (477.6, 526.0, 530.0, 546.0)); rmtext(p, (478.0, 527.0, 530.0, 545.0))
+BLUE = (0x1b / 255, 0x7f / 255, 0xd6 / 255); NAVY_ = (0x14 / 255, 0x14 / 255, 0x6e / 255)
+x_ = text(p, 477.6, 540.7, 'Cl', 'r', 13.6, BLUE)
+x_ = text(p, x_ + 1.0, 540.7, '–', 'r', 13.6, NAVY_)
+x_ = text(p, x_ + 1.0, 540.7, 'CH', 'r', 13.6, NAVY_)
+text(p, x_, 543.5, '3', 'r', 9.5, NAVY_)
+
+# IUPAK nomi: etilen -> eten
+for x0_, f_, sz in ((186.2, 'r', 10.96), (186.6, 'b', 10.91)):
+    pass
+rmtext(ed[3], (186.0, 172.5, 217.5, 184.0))
+text(ed[3], 186.6, 182.2, 'eten', 'b', 10.91)
+
+# noto'g'ri joydagi jumla ("H ni C3 dan ... Zaytsev qoidasi") olib tashlanadi
+op(11, 638.0, 656.5)
+# sahifa oxirida yolg'iz qolgan sarlavhalar / izohlar: birga qolsin
+op(11, 515.0, 700.0, 'keep')
+op(17, 466.0, 610.0, 'keep')
+op(18, 650.0, 776.0, 'keep')
+
 # siljigan ramka yon chiziqlari (manbadagi xato): to'g'ri joyga (51.02 / 544.26) ko'chirish
 import numpy as _np
 def _fixsides(p):
