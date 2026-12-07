@@ -90,7 +90,15 @@ rmtext(ed[3], (186.0, 172.5, 217.5, 184.0))
 text(ed[3], 186.6, 182.2, 'eten', 'b', 10.91)
 
 # noto'g'ri joydagi jumla ("H ni C3 dan ... Zaytsev qoidasi") olib tashlanadi
-op(11, 638.0, 656.5)
+for _b in orig[11].get_text('rawdict')['blocks']:
+    for _l in _b.get('lines', []):
+        if ''.join(c['c'] for sp_ in _l['spans'] for c in sp_['chars']).startswith('H ni C'):
+            for sp_ in _l['spans']:
+                for c in sp_['chars']:
+                    _r = fitz.Rect(c['bbox']); _m = (_r.tl + _r.br) / 2
+                    ed[11].add_redact_annot(fitz.Rect(_m.x - 0.4, _m.y - 0.4, _m.x + 0.4, _m.y + 0.4))
+ed[11].apply_redactions(images=0, graphics=0, text=fitz.PDF_REDACT_TEXT_REMOVE)
+text(ed[11], 318.968, 653.413, 'Pd, t°', 'r', 10.96, (0x13 / 255, 0x8F / 255, 0x94 / 255))
 # sahifa oxirida yolg'iz qolgan sarlavhalar / izohlar: birga qolsin
 op(11, 515.0, 700.0, 'keep')
 op(17, 466.0, 610.0, 'keep')
@@ -204,6 +212,14 @@ for pno in range(len(orig)):
         row = A[max(0, y_ - 2):y_ + 3, xa:xb]
         if row.size == 0 or ((row[:, :, 1] - row[:, :, 0] > 40) & (row[:, :, 0] < 170)).any(0).mean() < (0.12 if ds not in ('', '[] 0') else 0.3): continue
         T2 = ((A[:, :, 1] - A[:, :, 0] > 25) & (A[:, :, 0] < 200))
+        _thr = 0.15 if ds not in ('', '[] 0') else 0.5
+        _ya, _yb = int((r.y0 + 10) * 3), int((min(r.y1, 790) - 10) * 3)
+        if _yb - _ya < 6: continue
+        _ok = True
+        for _x in (r.x0 + w / 2, r.x1 - w / 2):
+            _xi = int(round(_x * 3))
+            if T2[_ya:_yb, max(0, _xi - 2):_xi + 3].any(1).mean() < _thr: _ok = False
+        if not _ok: continue
         _erase_ring(ed[pno], A, T2, fitz.Rect(r.x0 + w / 2, r.y0 + w / 2, r.x1 - w / 2, r.y1 - w / 2), w / 2 + 1.0)
         for col_, wd, dsh in ((_rk.NEWC, 0.75, _rk.DASH),):
             sh = ed[pno].new_shape()
@@ -240,6 +256,9 @@ for pno in range(len(orig)):
         ys = _np.where(colm[int(r.y0 * 3):int(min(r.y1, 790) * 3) + 2])[0]
         yb = r.y0 + (ys[-1] + 1) / 3 if len(ys) else r.y1
         yb = min(yb, r.y1)
+        _ya, _yb = int((r.y0 + 8) * 3), int((yb - 8) * 3)
+        if _yb - _ya < 6: continue
+        if any(T[_ya:_yb, max(0, int(round(_x * 3)) - 2):int(round(_x * 3)) + 3].any(1).mean() < 0.6 for _x in (r.x0 + 0.35, r.x1 - 0.35)): continue
         R0 = fitz.Rect(r.x0 + 0.35, r.y0 + 0.35, r.x1 - 0.35, r.y1 - 0.35)
         R1 = fitz.Rect(r.x0 + 0.35, r.y0 + 0.35, r.x1 - 0.35, min(r.y1, yb + 0.3) - 0.35)
         rad = 7.0
