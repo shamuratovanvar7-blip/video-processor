@@ -1,0 +1,68 @@
+\ProvidesPackage{neokimyo}
+\RequirePackage{xcolor}
+\definecolor{band}{HTML}{15A0A3}
+\definecolor{cyanframe}{HTML}{00CCFF}
+\definecolor{lightcyan}{HTML}{B4E8E8}
+\definecolor{notefill}{HTML}{DFF2F2}
+\definecolor{bordo}{HTML}{7B0D2A}
+\definecolor{orange}{HTML}{DE852E}
+\definecolor{ylw}{HTML}{FFFF66}
+\definecolor{navy}{HTML}{1A1A6E}
+\definecolor{grayt}{HTML}{8A8A8A}
+\RequirePackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\RequirePackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\RequirePackage[a4paper,left=50pt,right=51pt,top=70pt,bottom=75pt]{geometry}
+\RequirePackage{tikz,tcolorbox,array,colortbl,arydshln,tabularx,eso-pic,microtype,calc}
+\RequirePackage[version=4]{mhchem}
+\tcbuselibrary{skins,breakable}
+\usetikzlibrary{calc,positioning}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\pagestyle{empty}
+\newcommand{\chapnum}{4}\newcommand{\chapname}{Alkenlar}
+% ---------- header/footer ----------
+\newcommand{\bandhdr}[1]{%
+ \begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)}]
+  \fill[band] (0,-29.5pt) rectangle (17pt,-47.5pt);
+  \fill[band] (578pt,-29.5pt) rectangle (595.28pt,-47.5pt);
+  \fill[band,rounded corners=9pt] (31pt,-29.5pt) rectangle (564pt,-47.5pt);
+  #1
+ \end{tikzpicture}}
+\newcommand{\capsule}[2]{\node[fill=ylw,draw=band,rounded corners=7pt,inner xsep=6pt,inner ysep=2pt,font=\bfseries\large,#1] {\tikz[baseline=(n.base)]\node[circle,fill=band,text=white,inner sep=1pt,minimum size=11pt,font=\bfseries\scriptsize](n){\chapnum}; \chapname};}
+\newcommand{\spaced}[1]{{\fontsize{8pt}{8pt}\selectfont\bfseries\addfontfeature{LetterSpace=40}#1}}
+\AddToShipoutPictureBG{%
+ \ifodd\value{page}
+  \bandhdr{\node[white,anchor=west] at (46pt,-38.5pt){\spaced{N E O K I M Y O}};
+   \node[fill=ylw,draw=band,rounded corners=7pt,inner xsep=6pt,inner ysep=2pt,font=\bfseries\large,anchor=east] at (557pt,-38.5pt){\tikz[baseline=(n.base)]\node[circle,fill=band,text=white,inner sep=1pt,minimum size=11pt,font=\bfseries\scriptsize](n){\chapnum}; \chapname};}
+ \else
+  \bandhdr{\node[fill=ylw,draw=band,rounded corners=7pt,inner xsep=6pt,inner ysep=2pt,font=\bfseries\large,anchor=west] at (29pt,-38.5pt){\tikz[baseline=(n.base)]\node[circle,fill=band,text=white,inner sep=1pt,minimum size=11pt,font=\bfseries\scriptsize](n){\chapnum}; \chapname};
+   \node[white,anchor=east] at (545pt,-38.5pt){\spaced{N E O K I M Y O}};}
+ \fi
+ \begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)}]
+  \fill[band] (0,16pt) rectangle (17pt,34pt);\fill[band] (578pt,16pt) rectangle (595.28pt,34pt);
+  \fill[band,rounded corners=9pt] (31pt,16pt) rectangle (564pt,34pt);
+  \node[white] at (297pt,25pt){\spaced{S\,H\,A\,M\,U\,R\,A\,T\,O\,V\hspace{8pt}A\,N\,V\,A\,R\hspace{8pt}\textcolor{ylw}{$\bullet$}\hspace{8pt}O\,R\,G\,A\,N\,I\,K\hspace{8pt}K\,I\,M\,Y\,O}};
+  \ifodd\value{page}\node[circle,fill=ylw,draw=band,line width=1.2pt,minimum size=26pt,font=\bfseries\large] at (555pt,25pt){\thepage};
+  \else\node[circle,fill=ylw,draw=band,line width=1.2pt,minimum size=26pt,font=\bfseries\large] at (40pt,25pt){\thepage};\fi
+ \end{tikzpicture}}
+% ---------- blocks ----------
+\newtcolorbox{cb}{enhanced,breakable,colback=white,boxrule=0pt,frame hidden,
+ left=15pt,right=15pt,top=9pt,bottom=9pt,before skip=8pt,after skip=8pt,
+ borderline={0.6pt}{0pt}{cyanframe,dash pattern=on 3pt off 2pt},arc=6pt}
+\newtcolorbox{note}{enhanced,breakable,colback=notefill,boxrule=0pt,frame hidden,arc=7pt,left=14pt,right=14pt,top=7pt,bottom=7pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{card}[1][]{enhanced,colback=white,boxrule=0pt,frame hidden,arc=6pt,left=4pt,right=4pt,top=4pt,bottom=4pt,
+ borderline={0.6pt}{0pt}{cyanframe,dash pattern=on 3pt off 2pt},nobeforeafter,#1}
+\newcommand{\chapbox}[1]{\begin{tcolorbox}[colback=lightcyan,colframe=lightcyan,arc=12pt,halign=center,top=3pt,bottom=3pt,before skip=0pt,after skip=10pt]{\fontsize{24}{28}\selectfont\bfseries #1}\end{tcolorbox}}
+\newcommand{\secbox}[1]{\begin{tcolorbox}[colback=lightcyan,colframe=lightcyan,arc=12pt,halign=center,top=1pt,bottom=1pt,before skip=8pt,after skip=10pt]{\fontsize{18}{22}\selectfont\bfseries #1}\end{tcolorbox}}
+\newcommand{\blk}[2]{\par\noindent\begin{tikzpicture}[baseline=(c.base)]
+ \node[fill=ylw,rounded corners=8pt,anchor=west,inner xsep=12pt,inner ysep=3pt,font=\bfseries\large] at (9pt,0){\hspace{4pt}#2};
+ \node[circle,fill=bordo,text=white,inner sep=0pt,minimum size=15pt,font=\bfseries\small](c) at (0,0){#1};\end{tikzpicture}\par\vspace{2pt}}
+\newcommand{\ytag}[1]{\par\noindent\colorbox{ylw}{\strut\bfseries\small #1}\par\vspace{1pt}}
+\newcommand{\tri}{\tikz[baseline=0pt]\fill[navy](0,-.1ex)--(0,1.2ex)--(1.1ex,.55ex)--cycle;\,}
+\newcommand{\kw}[1]{\textcolor{band}{\bfseries #1}}
+\newcommand{\hl}[1]{\tcbox[on line,colback=ylw,boxrule=0pt,arc=1pt,left=1pt,right=1pt,top=0pt,bottom=0pt]{#1}}
+% tables: cyan solid outer frame, cyan dashed row rules
+\RequirePackage{environ}
+\NewEnviron{ctab}[2]{\par\vspace{2pt}\begin{tcolorbox}[enhanced,colback=white,colframe=cyanframe,boxrule=0.7pt,sharp corners,boxsep=0pt,left=0pt,right=0pt,top=0pt,bottom=0pt,before skip=3pt,after skip=5pt]\renewcommand{\arraystretch}{1.25}\arrayrulecolor{cyanframe}\setlength{\dashlinedash}{1.5pt}\setlength{\dashlinegap}{1.5pt}\setlength{\arrayrulewidth}{.5pt}\small\begin{tabularx}{\linewidth}{#2}\rowcolor{lightcyan}\BODY\end{tabularx}\end{tcolorbox}}
+\newcommand{\hrow}{\\\hdashline}
