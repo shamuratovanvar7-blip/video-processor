@@ -131,6 +131,11 @@ for pno, word, y in ((4, 'bo‘ladi:', 140.14), (6, 'olinadi:', 250.08)):
 # 1,1-/1,2-/1,3-dimetilsiklobutan kartalari qatori bo'linmasin
 op(3, 66.0, 171.0, 'keep')
 
+# Gustavson reaksiyalari: qisqa formulali takror ro'yxat olib tashlanadi, faqat tuzilish formulali (rasmdagidek) qoladi
+op(4, 145.0, 450.0)
+rmtext(ed[4], (66.3, 455.5, 470.0, 465.5)); cover(ed[4], (66.0, 454.5, 470.0, 467.0))
+text(ed[4], 66.784, 463.868, 'Reaksiyalar tuzilish formulalari bilan (qizil ramka – ajraladigan atomlar):', 'r', 10.9589)
+
 # siljigan ramka yon chiziqlari (manbadagi xato): to'g'ri joyga (51.02 / 544.26) ko'chirish
 import numpy as _np
 def _fixsides(p):
