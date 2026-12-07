@@ -190,6 +190,9 @@ def _erase_ring(p, A, T, R0, tol=1.4):
             if c is not None: a = b = c
     if n: sh.finish(color=None, fill=(1, 1, 1)); sh.commit()
 
+import halqa as _hq
+_hq.apply(orig, ed, rmtext, cover)
+
 # ichki qutilar (qattiq yashil yoki uzun shtrixli yashil yumaloq ramkalar): vektor darajasida #00CCFF punktirga
 import ramka as _rk
 for pno in range(len(orig)):
