@@ -1,0 +1,62 @@
+import pikepdf,sys
+from pikepdf import Operator
+SRC='/root/.claude/uploads/151220f8-44cb-5bc6-9a7b-65372a71d60c/3d2480fc-Organik_kimyo_Alkenlar_Termes5.pdf'
+DST=sys.argv[1]
+pdf=pikepdf.open(SRC)
+TEAL=(0.082,0.627,0.639); CY=[0.0,0.8,1.0]
+def isteal(a):
+    try: return all(abs(float(x)-t)<0.002 for x,t in zip(a,TEAL))
+    except: return False
+PATHOPS={'m','l','re','c','v','y','h'}
+PAINT={'S','s'}
+CLEAR={'f','F','f*','B','B*','b','b*','n'}
+changed=0
+def process(obj):
+    global changed
+    ins=list(pikepdf.parse_content_stream(obj))
+    out=[];stroke=None;pstart=None;curve=False;n=0
+    for a,o in ins:
+        op=str(o)
+        if op=='RG': stroke=a
+        if op in PATHOPS:
+            if pstart is None: pstart=len(out)
+            if op in('c','v','y'): curve=True
+            out.append((a,o)); continue
+        if op in PAINT and pstart is not None:
+            if stroke is not None and isteal(stroke) and not curve:
+                out.insert(pstart,([pikepdf.Object.parse(str(x).encode()) if False else x for x in CY],Operator('RG')))
+                out.append((a,o)); out.append((list(stroke),Operator('RG'))); n+=1
+            else: out.append((a,o))
+            pstart=None;curve=False; continue
+        if op in CLEAR or op in('W','W*'):
+            if op in CLEAR: pstart=None;curve=False
+            out.append((a,o)); continue
+        out.append((a,o))
+    if n:
+        changed+=n
+        data=pikepdf.unparse_content_stream(out)
+        return data
+    return None
+seen=set()
+def walk(obj,res):
+    data=process(obj)
+    if data is not None:
+        if isinstance(obj,pikepdf.Stream) or True:
+            pass
+    return data
+for pg in pdf.pages:
+    stack=[(pg,pg.Resources,True)]
+    while stack:
+        obj,res,ispage=stack.pop()
+        data=process(obj)
+        if data is not None:
+            if ispage: pg.Contents=pdf.make_stream(data)
+            else: obj.write(data)
+        # recurse
+        ins=pikepdf.parse_content_stream(obj) if data is None else pikepdf.parse_content_stream(pikepdf.Stream(pdf,data))
+        for a,o in ins:
+            if str(o)=='Do':
+                x=res.XObject[str(a[0])]
+                if x.objgen in seen or x.get('/Subtype')!='/Form': continue
+                seen.add(x.objgen); stack.append((x,x.get('/Resources',res),False))
+pdf.save(DST); print('recolored strokes',changed)
