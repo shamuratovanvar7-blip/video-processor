@@ -77,6 +77,8 @@ seq += [el(60, 0), H(5), e60c, H(6),
 for p in range(64, 75):
     for i in range(len(sl[p])):
         if (p, i) == (71, 0): continue          # Misol 1-2 cards removed
+        if (p, i) == (70, 0):                   # Vagner test-tube picture removed
+            seq.append(dict(segs=[(70, 62.0, 92.0), (70, 183.5, sl[70][0][1])], ov=[], frame=True, title=False)); continue
         if (p, i) == (66, 3): seq.append(H(8))
         seq.append(H(7) if (p, i) == (66, 1) else el(p, i))
 seq += [H(9), B23]
@@ -96,19 +98,21 @@ while queue:
             pages.append([]); cur = TOP; queue.insert(0, e); continue
         pages[-1].append((e, cur, False, False)); cur += h(e) + GAP; continue
     # try split (single-segment elements only)
-    if len(e['segs']) == 1 and room > 60:
-        p, y0, y1 = e['segs'][0]
+    pre = e['segs'][:-1]; off = sum(b - a for _, a, b in pre)
+    if room - off > 60:
+        p, y0, y1 = e['segs'][-1]; r2 = room - off
         allc = split_cands(p, y0, y1)
         # don't leave a lone title/caption (< 45 pt chunk) at the bottom of a page
-        c = [v for k_, v in enumerate(allc) if v - y0 <= room and v - (allc[k_-1] if k_ else y0) >= 45]
-        cl = [v for v in split_cands_loose(p, y0, y1) if v - y0 <= room]
+        c = [v for k_, v in enumerate(allc) if v - y0 <= r2 and v - (allc[k_-1] if k_ else y0) >= 45]
+        cl = [v for v in split_cands_loose(p, y0, y1) if v - y0 <= r2]
         if cl and (not c or max(cl) > max(c) + 40):
             c = cl
         if c:
             v = max(c)
-            top = dict(e, segs=[(p, y0, v)], ov=[o for o in e['ov'] if o[1] < v])
-            rest = dict(e, segs=[(p, v, y1)], ov=[o for o in e['ov'] if o[1] >= v], cont=True)
-            pages[-1].append((top, cur, False, e['frame'])); 
+            later = lambda o: o[0] == p and o[1] >= v
+            top = dict(e, segs=pre + [(p, y0, v)], ov=[o for o in e['ov'] if not later(o)])
+            rest = dict(e, segs=[(p, v, y1)], ov=[o for o in e['ov'] if later(o)], cont=True)
+            pages[-1].append((top, cur, False, e['frame']))
             pages.append([]); cur = TOP; queue.insert(0, rest); continue
     pages.append([]); cur = TOP; queue.insert(0, e)
 
