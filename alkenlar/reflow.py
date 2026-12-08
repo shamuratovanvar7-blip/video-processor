@@ -77,6 +77,8 @@ seq += [el(60, 0), H(5), e60c, H(6),
 for p in range(64, 75):
     for i in range(len(sl[p])):
         if (p, i) == (71, 0): continue          # Misol 1-2 cards removed
+        if (p, i) == (69, 2):                   # bromine-water test-tube picture removed
+            seq.append(dict(segs=[(69, 553.0, 557.0), (69, 636.0, sl[69][2][1])], ov=[], frame=True, title=False)); continue
         if (p, i) == (70, 0):                   # Vagner test-tube picture removed
             seq.append(dict(segs=[(70, 62.0, 92.0), (70, 183.5, sl[70][0][1])], ov=[], frame=True, title=False)); continue
         if (p, i) == (66, 3): seq.append(H(8))
