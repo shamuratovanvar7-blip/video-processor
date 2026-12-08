@@ -80,7 +80,9 @@ for p in range(64, 75):
         if (p, i) == (69, 2):                   # bromine-water test-tube picture removed
             seq.append(dict(segs=[(69, 553.0, 557.0), (69, 636.0, sl[69][2][1])], ov=[], frame=True, title=False)); continue
         if (p, i) == (70, 0):                   # Vagner test-tube picture removed
-            seq.append(dict(segs=[(70, 62.0, 92.0), (70, 183.5, sl[70][0][1])], ov=[], frame=True, title=False)); continue
+            # ...and the electron-balance frame is joined with the next one ("qolgan | koeffitsiyentlar")
+            seq.append(dict(segs=[(70, 62.0, 88.0), (70, 183.5, 575.0), (70, 600.0, sl[70][1][1])], ov=[], frame=True, title=False)); continue
+        if (p, i) == (70, 1): continue
         if (p, i) == (66, 3): seq.append(H(8))
         seq.append(H(7) if (p, i) == (66, 1) else el(p, i))
 seq += [H(9), B23]
