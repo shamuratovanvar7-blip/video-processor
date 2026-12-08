@@ -5,7 +5,8 @@ SRC=sys.argv[2] if len(sys.argv)>2 else '/root/.claude/uploads/151220f8-44cb-5bc
 DST=sys.argv[1]
 pdf=pikepdf.open(SRC)
 TEAL=(0.082,0.627,0.639); CY=[0.0,0.8,1.0]
-MINLEN=int(sys.argv[3]) if len(sys.argv)>3 else 0   # 20: leave short teal strokes (chemical bonds) alone
+MINLEN=int(sys.argv[3]) if len(sys.argv)>3 else 0
+DASHCURVE=len(sys.argv)>4 and sys.argv[4]=='dash'   # 20: leave short teal strokes (chemical bonds) alone
 def isteal(a):
     try: return all(abs(float(x)-t)<0.002 for x,t in zip(a,TEAL))
     except: return False
@@ -39,7 +40,11 @@ def process(obj):
             tiny=bool(pts) and lw<0.45   # thin table rules / dashes (bonds are thicker)
             pts=[]
             if stroke is not None and isteal(stroke) and curve and big:
-                del out[pstart:]; n+=1
+                if DASHCURVE:   # the only frame here: make it dashed cyan instead of removing it
+                    out[pstart:pstart]=[([],Operator('q')),(CY,Operator('RG')),([0.6],Operator('w')),([pikepdf.Array([3,2]),0],Operator('d'))]
+                    out.append((a,o)); out.append(([],Operator('Q'))); n+=1
+                else:
+                    del out[pstart:]; n+=1
             elif stroke is not None and isteal(stroke) and not curve and (big or tiny or hasre or MINLEN == 0):
                 out.insert(pstart,([pikepdf.Object.parse(str(x).encode()) if False else x for x in CY],Operator('RG')))
                 out.append((a,o)); out.append((list(stroke),Operator('RG'))); n+=1
