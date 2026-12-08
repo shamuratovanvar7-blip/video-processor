@@ -1,9 +1,10 @@
 # Recolor tcolorbox frames (teal filled rounded outlines) to the outer-frame cyan #00CCFF.
 # Header/footer bands (height < 22 pt) and small items are left as they are.
-# usage: recolor_boxes.py IN.pdf OUT.pdf
+# usage: recolor_boxes.py IN.pdf OUT.pdf [dashed]
 import sys, pikepdf
 from pikepdf import Operator as Op
 src, dst = sys.argv[1:3]
+DASHED = len(sys.argv) > 3 and sys.argv[3] == 'dashed'
 TEAL = (0.082, 0.627, 0.639); CY = [0, 0.8, 1]
 PATH = {'m', 'l', 're', 'c', 'v', 'y', 'h'}
 def isteal(a):
@@ -31,7 +32,12 @@ def process(obj):
             if fill is not None and isteal(fill) and curve and pts:
                 w = max(p[0] for p in pts) - min(p[0] for p in pts); h = max(p[1] for p in pts) - min(p[1] for p in pts)
                 if w >= 40 and h >= 22:
-                    out.insert(ps, (CY, Op('rg'))); out.append((a, o)); out.append((fill, Op('rg'))); k += 1
+                    if DASHED:   # Alkenlar style: dashed cyan outline instead of a solid ring
+                        out[ps:ps] = [([], Op('q')), (CY, Op('RG')), ([0.6], Op('w')), ([pikepdf.Array([3, 2]), 0], Op('d'))]
+                        out.append(([], Op('S'))); out.append(([], Op('Q')))
+                    else:
+                        out.insert(ps, (CY, Op('rg'))); out.append((a, o)); out.append((fill, Op('rg')))
+                    k += 1
                     ps = None; curve = False; pts = []; continue
         if s in ('f', 'f*', 'F', 'S', 's', 'B', 'B*', 'b', 'b*', 'n'):
             ps = None; curve = False; pts = []
