@@ -34,6 +34,19 @@ def split_cands(p, y0, y1):
             if y - s >= 2*K: c.append((s + y) / 2 / K)
             s = None
     return [v for v in c if v - y0 >= 75 and y1 - v >= 55]
+cimgs = {}
+def is_heading(p, a, b, lim=32):
+    # chunk is a yellow-capsule sub-heading (must not end a page)
+    if b - a > lim: return False
+    if p not in cimgs:
+        cimgs[p] = np.array(Image.open(f'{RDIR}/../c72/p-{p-51:02d}.png').convert('RGB')).astype(int)
+    c = cimgs[p][int(a):int(b)+1, 57:537]
+    yel = (c[..., 0] > 235) & (c[..., 1] > 235) & (c[..., 2] < 200)
+    return yel.sum(axis=1).max(initial=0) > 40
+def has_black(p, a, b):
+    # a full text line (dark pixels spread over most of the width), not a short caption
+    g = gray(p)[int(a*K):int(b*K), int(57*K):int(537*K)] < 150
+    return g.any(axis=0).mean() > 0.15
 def split_cands_loose(p, y0, y1):
     # rows that are almost white (only thin vertical table rules cross them): table-row boundaries
     a = gray(p)[:, int(57*K):int(537*K)]
@@ -107,7 +120,8 @@ while queue:
         p, y0, y1 = e['segs'][-1]; r2 = room - off
         allc = split_cands(p, y0, y1)
         # don't leave a lone title/caption (< 45 pt chunk) at the bottom of a page
-        c = [v for k_, v in enumerate(allc) if v - y0 <= r2 and v - (allc[k_-1] if k_ else y0) >= 30]
+        c = [v for k_, v in enumerate(allc) if v - y0 <= r2 and not is_heading(p, allc[k_-1] if k_ else y0, v)
+             and not (k_ >= 2 and v - allc[k_-1] < 20 and not has_black(p, allc[k_-1], v) and v - allc[k_-2] <= 50 and is_heading(p, allc[k_-2], v, 50))]
         strict_all = [y0] + split_cands(p, y0, y1) if False else [y0] + [v for v in allc]
         # loose (table-row) cuts: keep at least ~2 table rows above the cut
         cl = [v for v in split_cands_loose(p, y0, y1) if v - y0 <= r2 and v - max(u for u in strict_all if u < v) >= 45]
