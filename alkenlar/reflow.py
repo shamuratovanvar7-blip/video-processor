@@ -34,6 +34,23 @@ def split_cands(p, y0, y1):
             if y - s >= 2*K: c.append((s + y) / 2 / K)
             s = None
     return [v for v in c if v - y0 >= 75 and y1 - v >= 55]
+def split_cands_loose(p, y0, y1):
+    # rows that are almost white (only thin vertical table rules cross them): table-row boundaries
+    a = gray(p)[:, int(57*K):int(537*K)]
+    w = (a < 200).mean(axis=1) < 0.03
+    c = []; s = None
+    for y in range(int(y0*K), int(y1*K)):
+        if w[y] and s is None: s = y
+        if not w[y] and s is not None:
+            if y - s >= 3 and table_rule_near(a, (s + y) // 2): c.append((s + y) / 2 / K)
+            s = None
+    return [v for v in c if v - y0 >= 75 and y1 - v >= 55]
+def table_rule_near(a, y):
+    # a table row boundary: a wide light (cyan dashed) horizontal rule within +-5 pt
+    for yy in range(max(0, y - 5*K), min(len(a), y + 5*K + 1)):
+        r = a[yy]
+        if (r < 235).mean() > 0.4 and (r < 120).mean() < 0.02: return True
+    return False
 
 def el(p, i, ov=None):
     y0, y1 = sl[p][i]
@@ -84,6 +101,9 @@ while queue:
         allc = split_cands(p, y0, y1)
         # don't leave a lone title/caption (< 45 pt chunk) at the bottom of a page
         c = [v for k_, v in enumerate(allc) if v - y0 <= room and v - (allc[k_-1] if k_ else y0) >= 45]
+        cl = [v for v in split_cands_loose(p, y0, y1) if v - y0 <= room]
+        if cl and (not c or max(cl) > max(c) + 40):
+            c = cl
         if c:
             v = max(c)
             top = dict(e, segs=[(p, y0, v)], ov=[o for o in e['ov'] if o[1] < v])
