@@ -3,6 +3,6 @@
 \usepackage{tikz}
 \definecolor{band}{HTML}{15A0A3}\definecolor{bordo}{RGB}{123,13,42}
 \begin{document}
-\foreach \n in {53,...,80}{\begin{tikzpicture}\path[use as bounding box](-18pt,-18pt)rectangle(18pt,18pt);\draw[fill={rgb,1:red,1;green,1;blue,.4},draw=band,line width=1.5pt](0,0)circle(17.25pt);\node[font=\fontsize{14}{14}\selectfont\bfseries]at(0,0){\n};\end{tikzpicture}}
+\foreach \n in {52,...,80}{\begin{tikzpicture}\path[use as bounding box](-18pt,-18pt)rectangle(18pt,18pt);\draw[fill={rgb,1:red,1;green,1;blue,.4},draw=band,line width=1.5pt](0,0)circle(17.25pt);\node[font=\fontsize{14}{14}\selectfont\bfseries]at(0,0){\n};\end{tikzpicture}}
 \foreach \n in {8,9,10}{\begin{tikzpicture}[x=1pt,y=1pt]\path[use as bounding box](-10,-10)rectangle(10,10);\fill[bordo](0,0)circle(9.4pt);\node[text=white,font=\fontsize{10}{10}\selectfont\bfseries]at(0,0){\n};\end{tikzpicture}}
 \end{document}

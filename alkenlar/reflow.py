@@ -41,10 +41,12 @@ def el(p, i, ov=None):
                 title=(y1 - y0) < 45 and not is_frame(p, y0, y1))
 
 def H(k): return dict(segs=[], mk=('S', k), hgt=38.5, dx=51.0, ov=[], frame=False, title=True)
+DEF = dict(segs=[], mk=('D', 0), hgt=80.0, sc=1.2, x0=49.75, y0=69.5, ov=[], frame=True, title=False)
 B23 = dict(segs=[], mk=('B', 0), hgt=166.0, sc=1.2, x0=49.75, y0=69.5, ov=[], frame=True, title=False)
 seq = []
-for p in range(53, 60):
+for p in range(52, 60):
     for i in range(len(sl[p])):
+        if (p, i) == (52, 1): seq += [H(1), DEF]; continue
         if (p, i) == (53, 0): seq.append(H(2))
         if (p, i) == (58, 1): seq.append(H(4))
         seq.append(H(3) if (p, i) == (54, 1) else el(p, i))
@@ -98,24 +100,24 @@ def form(p):
     if p not in forms:
         forms[p] = pdf.copy_foreign(pikepdf.Page(pdf.pages[p-52]).as_form_xobject()) if False else pikepdf.Page(pdf.pages[p-52]).as_form_xobject()
     return forms[p]
-for p in range(53, 75): form(p)
+for p in range(52, 75): form(p)
 flt = Filter(pdf)
 mk = {}
 def mform(idx):
     if idx not in mk: mk[idx] = pdf.copy_foreign(pikepdf.Page(marks.pages[idx]).as_form_xobject())
     return mk[idx]
-secs = pikepdf.open(SECS); blk = pikepdf.open(BLK); xk = {}
+dfb = pikepdf.open(__import__('os').path.join(__import__('os').path.dirname(__file__) or '.', 'def1.pdf')); secs = pikepdf.open(SECS); blk = pikepdf.open(BLK); xk = {}
 def xform(kind, idx):
     if (kind, idx) not in xk:
-        d = secs if kind == 'S' else blk
+        d = secs if kind == 'S' else blk if kind == 'B' else dfb
         xk[kind, idx] = pdf.copy_foreign(pikepdf.Page(d.pages[idx]).as_form_xobject())
     return xk[kind, idx]
-def badge_idx(n): return n - 53
-CIRC = {'8': 28, '9': 29, '10': 30}
+def badge_idx(n): return n - 52
+CIRC = {'8': 29, '9': 30, '10': 31}
 
 newpages = []
 for k, items in enumerate(pages):
-    num = 53 + k
+    num = 52 + k
     srcp = 53 if num % 2 else 54
     res = pikepdf.Dictionary(XObject=pikepdf.Dictionary())
     ops = []
@@ -161,10 +163,10 @@ for k, items in enumerate(pages):
     newpages.append(pdf.make_indirect(page))
 n_old = len(pdf.pages)
 for np_ in newpages: pdf.pages.append(pikepdf.Page(np_))
-for _ in range(n_old - 1): del pdf.pages[1]
+for _ in range(n_old): del pdf.pages[0]
 pdf.remove_unreferenced_resources() if False else None
 pdf.save(OUT)
 print('pages', len(pdf.pages), '(52 +', len(newpages), ')')
 for k, items in enumerate(pages):
     used = sum(h(e) for e, *_ in items) + GAP * (len(items) - 1)
-    print(53 + k, 'fill %.0f%%' % (100 * used / (BOT - TOP)), [(e['segs'][0][0] if e['segs'] else e['mk'], round(h(e))) for e, *_ in items])
+    print(52 + k, 'fill %.0f%%' % (100 * used / (BOT - TOP)), [(e['segs'][0][0] if e['segs'] else e['mk'], round(h(e))) for e, *_ in items])
