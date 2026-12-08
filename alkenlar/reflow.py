@@ -80,8 +80,8 @@ for p in range(64, 75):
         if (p, i) == (69, 2):                   # bromine-water test-tube picture removed
             seq.append(dict(segs=[(69, 553.0, 557.0), (69, 636.0, sl[69][2][1])], ov=[], frame=True, title=False)); continue
         if (p, i) == (70, 0):                   # Vagner test-tube picture removed
-            # ...and the electron-balance frame is joined with the next one ("qolgan | koeffitsiyentlar")
-            seq.append(dict(segs=[(70, 62.0, 88.0), (70, 183.5, 575.0), (70, 600.0, sl[70][1][1])], ov=[], frame=True, title=False)); continue
+            # ...and the electron-balance part (+ its continuation frame) removed
+            seq.append(dict(segs=[(70, 62.0, 88.0), (70, 183.5, 452.0), (70, 728.0, sl[70][1][1])], ov=[], frame=True, title=False)); continue
         if (p, i) == (70, 1): continue
         if (p, i) == (66, 3): seq.append(H(8))
         seq.append(H(7) if (p, i) == (66, 1) else el(p, i))
@@ -107,8 +107,10 @@ while queue:
         p, y0, y1 = e['segs'][-1]; r2 = room - off
         allc = split_cands(p, y0, y1)
         # don't leave a lone title/caption (< 45 pt chunk) at the bottom of a page
-        c = [v for k_, v in enumerate(allc) if v - y0 <= r2 and v - (allc[k_-1] if k_ else y0) >= 45]
-        cl = [v for v in split_cands_loose(p, y0, y1) if v - y0 <= r2]
+        c = [v for k_, v in enumerate(allc) if v - y0 <= r2 and v - (allc[k_-1] if k_ else y0) >= 30]
+        strict_all = [y0] + split_cands(p, y0, y1) if False else [y0] + [v for v in allc]
+        # loose (table-row) cuts: keep at least ~2 table rows above the cut
+        cl = [v for v in split_cands_loose(p, y0, y1) if v - y0 <= r2 and v - max(u for u in strict_all if u < v) >= 45]
         if cl and (not c or max(cl) > max(c) + 40):
             c = cl
         if c:
