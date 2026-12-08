@@ -1,9 +1,11 @@
 import pikepdf,sys
 from pikepdf import Operator
-SRC='/root/.claude/uploads/151220f8-44cb-5bc6-9a7b-65372a71d60c/3d2480fc-Organik_kimyo_Alkenlar_Termes5.pdf'
+# usage: recolor_frames.py OUT.pdf [SRC.pdf]
+SRC=sys.argv[2] if len(sys.argv)>2 else '/root/.claude/uploads/151220f8-44cb-5bc6-9a7b-65372a71d60c/3d2480fc-Organik_kimyo_Alkenlar_Termes5.pdf'
 DST=sys.argv[1]
 pdf=pikepdf.open(SRC)
 TEAL=(0.082,0.627,0.639); CY=[0.0,0.8,1.0]
+MINLEN=int(sys.argv[3]) if len(sys.argv)>3 else 0   # 20: leave short teal strokes (chemical bonds) alone
 def isteal(a):
     try: return all(abs(float(x)-t)<0.002 for x,t in zip(a,TEAL))
     except: return False
@@ -14,13 +16,17 @@ changed=0
 def process(obj):
     global changed
     ins=list(pikepdf.parse_content_stream(obj))
-    out=[];stroke=None;pstart=None;curve=False;n=0;pts=[]
+    out=[];stroke=None;lw=1.0;pstart=None;curve=False;hasre=False;n=0;pts=[]
     for a,o in ins:
         op=str(o)
         if op=='RG': stroke=a
+        if op=='w':
+            try: lw=float(a[0])
+            except Exception: pass
         if op in PATHOPS:
             if pstart is None: pstart=len(out)
             if op in('c','v','y'): curve=True
+            if op=='re': hasre=True
             try:
                 v=[float(x) for x in a]
                 if op=='re': pts+=[(v[0],v[1]),(v[0]+v[2],v[1]+v[3])]
@@ -29,16 +35,18 @@ def process(obj):
             out.append((a,o)); continue
         if op in PAINT and pstart is not None:
             big=bool(pts) and (max(p[0] for p in pts)-min(p[0] for p in pts)>=20 or max(p[1] for p in pts)-min(p[1] for p in pts)>=20)
+            dim=max(max(p[0] for p in pts)-min(p[0] for p in pts),max(p[1] for p in pts)-min(p[1] for p in pts)) if pts else 0
+            tiny=bool(pts) and lw<0.45   # thin table rules / dashes (bonds are thicker)
             pts=[]
             if stroke is not None and isteal(stroke) and curve and big:
                 del out[pstart:]; n+=1
-            elif stroke is not None and isteal(stroke) and not curve:
+            elif stroke is not None and isteal(stroke) and not curve and (big or tiny or hasre or MINLEN == 0):
                 out.insert(pstart,([pikepdf.Object.parse(str(x).encode()) if False else x for x in CY],Operator('RG')))
                 out.append((a,o)); out.append((list(stroke),Operator('RG'))); n+=1
             else: out.append((a,o))
-            pstart=None;curve=False; continue
+            pstart=None;curve=False;hasre=False; continue
         if op in CLEAR or op in('W','W*'):
-            if op in CLEAR: pstart=None;curve=False;pts=[]
+            if op in CLEAR: pstart=None;curve=False;pts=[];hasre=False
             out.append((a,o)); continue
         out.append((a,o))
     if n:
