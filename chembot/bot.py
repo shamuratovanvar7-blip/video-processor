@@ -25,7 +25,7 @@ for _n in ("httpx", "httpcore"):
 ALLOWED = {int(x) for x in re.findall(r"\d+", os.getenv("ALLOWED_USERS", ""))}
 VOICE_ON = os.getenv("VOICE_ENABLED", "1") == "1"
 VOICE_FALLBACK = os.getenv("VOICE_FALLBACK", "sardor")  # asosiy ovoz xato bersa, shu ishlatiladi
-VOICE = os.getenv("VOICE", "sardor")  # sardor (erkak), madina (ayol), aisha yoki eleven
+VOICE = os.getenv("VOICE") or ("neuron" if os.getenv("NEURON_API_KEY") else "sardor")  # kalit bo'lsa NeuronAI, bo'lmasa Sardor (bepul)
 MAX_PER_HOUR = int(os.getenv("MAX_PER_HOUR", "10"))
 _hist = defaultdict(deque)
 _stat = {"requests": 0, "input": 0, "output": 0}
