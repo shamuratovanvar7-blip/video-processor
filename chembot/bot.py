@@ -125,7 +125,7 @@ async def _voice_letters2(update: Update, voice="madina"):
 
 
 async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
-    """ovoz [madina|sardor|aisha|eleven|muxlisa] [kirill] [xom] [matn]: ovoz namunasini yuboradi."""
+    """ovoz [madina|sardor|aisha|eleven|muxlisa|neuron] [kirill] [xom] [matn]: ovoz namunasini yuboradi."""
     if ALLOWED and update.effective_user.id not in ALLOWED:
         return
     args = list(ctx.args)
@@ -164,6 +164,9 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
                     audio = await asyncio.to_thread(tts.synth_sync, text, v, None, sc)
             elif v == "aisha":
                 raw_a = await asyncio.to_thread(tts.synth_aisha, tts.speak_clean(text))
+                audio = await asyncio.to_thread(tts.to_mp3, raw_a)
+            elif v == "neuron":
+                raw_a = await asyncio.to_thread(tts.synth_neuron, tts.speak_clean(text))
                 audio = await asyncio.to_thread(tts.to_mp3, raw_a)
             elif v == "eleven":
                 audio = await asyncio.to_thread(tts.synth_eleven, tts.speak_clean(text))
@@ -207,7 +210,7 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
         img = bytes(await f.download_as_bytearray())
     subject = None
     if mode == "auto" and not img:
-        mv = re.match(r"^\s*ovoz\b[\s:.,\-–—]*(madina|sardor|aisha|eleven|muxlisa)?\b[\s:.,\-–—]*(.*)$", text, re.I | re.S)
+        mv = re.match(r"^\s*ovoz\b[\s:.,\-–—]*(madina|sardor|aisha|eleven|muxlisa|neuron)?\b[\s:.,\-–—]*(.*)$", text, re.I | re.S)
         if mv and len(text) < 400:
             ctx.args = ([mv.group(1)] if mv.group(1) else []) + mv.group(2).split()
             await cmd_voice(update, ctx)

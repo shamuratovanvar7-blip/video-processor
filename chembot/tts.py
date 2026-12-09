@@ -10,6 +10,7 @@ import edge_tts
 import speech_prep
 
 VOICES = {
+    "neuron": "NeuronAI (API)",
     "muxlisa": "Muxlisa AI (API)",
     "eleven": "ElevenLabs (API)",
     "aisha": "Aisha AI (API)",
@@ -326,6 +327,56 @@ def synth_muxlisa(text, speaker=None, timeout=90):
         raise RuntimeError("Muxlisa: javobda audio topilmadi: " + str(j)[:200])
 
 
+# ---------------------------------------------------------------- NeuronAI (neuronai.uz)
+NEURON_URL = os.getenv("NEURON_URL", "https://my.neuronai.uz/api/v1/tts/synthesize")
+
+
+def synth_neuron(text, voice_id=None, timeout=90):
+    """POST /api/v1/tts/synthesize, Authorization: Bearer <kalit>, JSON {text, voice_id, language}; javob: WAV."""
+    import base64
+    import json as _json
+
+    import httpx
+
+    key = os.environ["NEURON_API_KEY"].strip()
+    body = {"text": text,
+            "voice_id": voice_id or os.getenv("NEURON_VOICE", "kamron"),
+            "language": os.getenv("NEURON_LANG", "uz")}
+    extra = os.getenv("NEURON_EXTRA", "").strip()
+    if extra:
+        body.update(_json.loads(extra))
+    with httpx.Client(timeout=timeout, follow_redirects=True) as c:
+        r = c.post(NEURON_URL, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"}, json=body)
+        if r.status_code == 429:
+            time.sleep(min(int(r.headers.get("Retry-After", "2") or 2), 10))
+            r = c.post(NEURON_URL, headers={"Authorization": "Bearer " + key}, json=body)
+        if r.status_code in (401, 403):
+            raise RuntimeError("NeuronAI: API kalit noto'g'ri yoki ruxsat yo'q: " + r.text[:150])
+        if r.status_code == 402:
+            raise RuntimeError("NeuronAI: hisobda mablag' (kredit) yetarli emas")
+        if r.status_code >= 400:
+            raise RuntimeError(f"NeuronAI xato {r.status_code}: {r.text[:250]}")
+        ct = r.headers.get("content-type", "")
+        if ct.startswith("audio") or r.content[:4] == b"RIFF" or "octet-stream" in ct:
+            return r.content
+        try:
+            j = r.json()
+        except Exception:  # noqa: BLE001
+            raise RuntimeError("NeuronAI: kutilmagan javob: " + r.text[:200])
+        if isinstance(j, dict):
+            for k in ("audio", "audio_base64", "data", "wav"):
+                if isinstance(j.get(k), str) and len(j[k]) > 200:
+                    return base64.b64decode(j[k])
+        url = _find_audio_url(j)
+        if url:
+            if url.startswith("/"):
+                url = "https://my.neuronai.uz" + url
+            a = c.get(url, headers={"Authorization": "Bearer " + key})
+            a.raise_for_status()
+            return a.content
+        raise RuntimeError("NeuronAI: javobda audio topilmadi: " + str(j)[:200])
+
+
 _CACHE = {}
 RATE = lambda: os.getenv("TTS_RATE", "-8%")      # sekinroq o'qish aniqroq talaffuz beradi
 PITCH = lambda: os.getenv("TTS_PITCH", "+0Hz")
@@ -354,6 +405,8 @@ def _synth_sync(text, voice="madina", rate=None, script=None):
         return synth_eleven(speak_clean(text))
     if voice == "muxlisa":
         return synth_muxlisa(speak_clean(text))
+    if voice == "neuron":
+        return synth_neuron(speak_clean(text))
     clean = speak_clean(text)
     if (os.getenv("TTS_O") or os.getenv("TTS_G")) and not (script or os.getenv("TTS_SCRIPT", "latin")).lower().startswith("cyr"):
         clean = respell_og(clean, os.getenv("TTS_O", ""), os.getenv("TTS_G", ""))
