@@ -140,6 +140,9 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     spk = None
     if voice == "muxlisa" and args and args[0] in ("0", "1"):
         spk = int(args.pop(0))
+    nid = None
+    if voice == "neuron" and args and args[0].lower().startswith("id="):
+        nid = args.pop(0)[3:].strip() or None   # ovoz neuron id=saodat matn
     if args and args[0].lower() == "harf":
         await _voice_letters(update, voice or "madina")
         return
@@ -166,8 +169,9 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
                 raw_a = await asyncio.to_thread(tts.synth_aisha, tts.speak_clean(text))
                 audio = await asyncio.to_thread(tts.to_mp3, raw_a)
             elif v == "neuron":
-                raw_a = await asyncio.to_thread(tts.synth_neuron, tts.speak_clean(text))
+                raw_a = await asyncio.to_thread(tts.synth_neuron, tts.speak_clean(text), nid)
                 audio = await asyncio.to_thread(tts.to_mp3, raw_a)
+                label += " [ovoz id: " + (nid or os.getenv("NEURON_VOICE", "kamron")) + "]"
             elif v == "eleven":
                 audio = await asyncio.to_thread(tts.synth_eleven, tts.speak_clean(text))
             else:
