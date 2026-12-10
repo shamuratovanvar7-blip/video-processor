@@ -167,6 +167,15 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     if args and args[0].lower() == "harf2":
         await _voice_letters2(update, voice or "madina")
         return
+    tmp = {}   # vaqtinchalik lug'at: so'z=talaffuz (faqat shu sinov uchun)
+    rest = []
+    for a in args:
+        if "=" in a and not a.startswith("=") and not a.endswith("="):
+            k, v = a.split("=", 1)
+            tmp[k.strip().lower()] = v.strip().replace("_", " ")
+        else:
+            rest.append(a)
+    args = rest
     text = " ".join(args).strip() or tts.SAMPLE
     if voice == "muxlisa" and spk is None:
         variants = [("muxlisa0", script, raw), ("muxlisa1", script, raw)]
@@ -175,6 +184,16 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     else:  # solishtirish: xom, yaxshilangan, kirilcha, erkak ovozi
         variants = [("madina", "latin", True), ("madina", "latin", False),
                     ("madina", "cyrillic", False), ("sardor", "latin", False)]
+    _old_pron = dict(tts.PRONUNCIATION)
+    tts.PRONUNCIATION.update(tmp)
+    try:
+        await _voice_variants(update, variants, text, nid, tmp)
+    finally:
+        tts.PRONUNCIATION.clear()
+        tts.PRONUNCIATION.update(_old_pron)
+
+
+async def _voice_variants(update, variants, text, nid, tmp):
     for v, sc, rw in variants:
         label = (f"muxlisa so'zlovchi {v[-1]}" if v.startswith("muxlisa") and v[-1] in "01" else f"{v}") + (" (xom matn)" if rw else " (yaxshilangan)") + (", kirill" if sc == "cyrillic" else "")
         try:
@@ -196,7 +215,9 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
                 sp = int(v[-1]) if v.startswith("muxlisa") and v[-1] in "01" else None
                 raw_a = await asyncio.to_thread(tts.synth_muxlisa, tts.speak_clean(text), sp)
                 audio = await asyncio.to_thread(tts.to_mp3, raw_a)
-            await update.message.reply_voice(audio, caption="Ovoz: " + label)
+            if tmp:
+                label += " [lug'at: " + ", ".join(f"{k}→{x}" for k, x in tmp.items()) + "]"
+            await update.message.reply_voice(audio, caption="Ovoz: " + label[:900])
         except Exception as e:  # noqa: BLE001
             log.exception("ovoz xatolik")
             await update.message.reply_text(f"Ovoz ({label}) olinmadi: {type(e).__name__}: {str(e)[:200]}")
