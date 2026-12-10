@@ -291,3 +291,37 @@ def normalize_apostrophes(text, mode="ascii"):
     """o', g', ma'lumot kabi so'zlardagi turli apostrof belgilarini bitta turga keltiradi."""
     ch = _APOS_MODES.get(mode, "'")
     return re.sub(r"(?<=[A-Za-z])[" + re.escape(_APOS_ALL) + r"](?=[A-Za-z]|\b)", ch, text)
+
+_SCHOOL_SYMBOLS = {"H", "Li", "Be", "B", "C", "N", "O", "F", "Na", "Mg", "Al", "Si", "P", "S", "Cl", "K", "Ca", "Ti",
+                   "Cr", "Mn", "Fe", "Ni", "Cu", "Zn", "Br", "Ag", "Sn", "I", "Ba", "Au", "Hg", "Pb", "Ne", "He", "Ar"}
+_LOWER_FORMULAS = {"hcl", "naoh", "koh", "nacl", "kcl", "cacl2", "mgcl2", "alcl3", "fecl3", "fecl2", "cuo", "cao", "mgo", "zno",
+                   "feo", "nh3", "co2", "so2", "so3", "h2o", "na2o", "k2o", "agno3"}
+
+
+def _parse_symbols(w, syms):
+    """w kichik harfli token: element belgilari ketma-ketligiga bo'linadimi (raqamlar/qavslar bilan)."""
+    if not w:
+        return []
+    if w[0].isdigit() or w[0] in "()":
+        r = _parse_symbols(w[1:], syms)
+        return None if r is None else [w[0]] + r
+    for n in (2, 1):
+        if w[:n].isalpha() and len(w[:n]) == n and w[:n].capitalize() in syms:
+            r = _parse_symbols(w[n:], syms)
+            if r is not None:
+                return [w[:n].capitalize()] + r
+    return None
+
+
+def fix_formula_case(text):
+    """Kichik harf bilan yozilgan formulalarni (na2co3, caco3, hcl) to'g'ri yozilishga keltiradi: Na2CO3."""
+    syms = _SCHOOL_SYMBOLS   # Co (kobalt) kiritilmagan: 'co3' -> CO3 (C+O), kobalt kam uchraydi
+
+    def fix(m):
+        w = m.group(0)
+        if w != w.lower() or not (any(c.isdigit() for c in w) or w in _LOWER_FORMULAS):
+            return w
+        parts = _parse_symbols(w, syms)
+        return "".join(parts) if parts else w
+
+    return re.sub(r"(?<![\w'’])[a-z][a-z0-9()]*(?![\w'’])", fix, text)

@@ -88,6 +88,7 @@ def speak_clean(text):
     t = t.replace("≈", " taxminan ").replace("%", " foiz ")
     t = re.sub(r"[*_`#\[\]{}<>|^~]", " ", t)
     t = re.sub(r"\s+", " ", t).strip()
+    t = speech_prep.fix_formula_case(t)    # na2co3 -> Na2CO3
     t = speech_prep.read_formulas(t)       # H2O, Fe2(SO4)3 -> so'z bilan
     t = speech_prep.numbers_to_words(t)    # 10 g, 0,2 mol -> so'z bilan
     t = re.sub(r"\s+", " ", t).strip()
