@@ -7,6 +7,24 @@ import tempfile
 import time
 from collections import defaultdict, deque
 
+
+def _fix_env():
+    """Railway'da nom yoki qiymat oxirida bo'sh joy/yangi qator, kichik harf yoki 'Variable' kabi xatolar bo'lsa ham ishlashi uchun."""
+    known = ("TELEGRAM_BOT_TOKEN", "ANTHROPIC_API_KEY", "ALLOWED_USERS", "NEURON_API_KEY", "NEURON_VOICE", "VOICE",
+             "NARRATION", "THEME", "VOICE_FALLBACK")
+    for k, v in list(os.environ.items()):
+        nk = k.strip().upper().replace("-", "_").replace(" ", "_")
+        if nk in known and (nk not in os.environ or not os.environ[nk].strip()):
+            os.environ[nk] = v.strip()
+    if not os.environ.get("TELEGRAM_BOT_TOKEN", "").strip():
+        for k, v in os.environ.items():  # TELEGRAM_TOKEN, BOT_TOKEN kabi nomlar
+            if "TELEGRAM" in k.upper() and "TOKEN" in k.upper() and v.strip():
+                os.environ["TELEGRAM_BOT_TOKEN"] = v.strip()
+                break
+
+
+_fix_env()
+
 from telegram import Update
 from telegram.constants import ChatAction
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
