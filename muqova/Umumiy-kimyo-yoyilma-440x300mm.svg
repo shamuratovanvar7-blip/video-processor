@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="440mm" height="300mm" viewBox="0 0 440 300">
 <rect width="440" height="300" fill="#F5F7F9"/>
 <rect x="0" y="0" width="210" height="300" fill="#F5F7F9"/>
-<rect x="0" y="0" width="210" height="2.5" fill="#0E1B3D"/><rect x="0" y="297.5" width="210" height="2.5" fill="#0E1B3D"/>
+<rect x="0" y="0" width="210" height="2.5" fill="#17327F"/><rect x="0" y="297.5" width="210" height="2.5" fill="#17327F"/>
 <rect x="230" y="0" width="210" height="2.5" fill="#17327F"/><rect x="230" y="297.5" width="210" height="2.5" fill="#17327F"/>
 <svg x="0" y="1.5" width="210" height="297" viewBox="0 0 595.28 841.89">
 <defs>
@@ -8418,7 +8418,7 @@
 <path fill-rule="evenodd" fill="rgb(96.076965%, 96.861267%, 97.253418%)" fill-opacity="1" d="M 0 841.328125 L 594.5625 841.328125 L 594.5625 0.40625 L 0 0.40625 Z M 0 841.328125 "/>
 </g>
 <g clip-path="url(#b_clip-1)">
-<path fill-rule="evenodd" fill="rgb(5.490112%, 10.588074%, 23.921204%)" fill-opacity="1" d="M 0 187.609375 L 594.5625 187.609375 L 594.5625 0.40625 L 0 0.40625 Z M 0 187.609375 "/>
+<path fill-rule="evenodd" fill="rgb(9.01947%, 19.607544%, 49.803162%)" fill-opacity="1" d="M 0 187.609375 L 594.5625 187.609375 L 594.5625 0.40625 L 0 0.40625 Z M 0 187.609375 "/>
 </g>
 <g clip-path="url(#b_clip-2)">
 <path fill="none" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(100%, 100%, 100%)" stroke-opacity="0.1" stroke-miterlimit="10" d="M 0 1108.000349 L 25.999333 1122.997958 L 51.998665 1108.000349 L 51.998665 1077.999915 L 25.999333 1063.002306 L 0 1077.999915 Z M 0 1108.000349 " transform="matrix(0.748817, 0, 0, -0.748817, 0, 841.326542)"/>
@@ -15462,7 +15462,7 @@
 <use xlink:href="#b_glyph-9-5" x="414.599169" y="734.245669"/>
 </g>
 <g clip-path="url(#b_clip-2695)">
-<path fill-rule="evenodd" fill="rgb(5.490112%, 10.588074%, 23.921204%)" fill-opacity="1" d="M 0 841.328125 L 594.5625 841.328125 L 594.5625 799.394531 L 0 799.394531 Z M 0 841.328125 "/>
+<path fill-rule="evenodd" fill="rgb(9.01947%, 19.607544%, 49.803162%)" fill-opacity="1" d="M 0 841.328125 L 594.5625 841.328125 L 594.5625 799.394531 L 0 799.394531 Z M 0 841.328125 "/>
 </g>
 <g fill="rgb(100%, 100%, 100%)" fill-opacity="1">
 <use xlink:href="#b_glyph-9-11" x="208.311985" y="826.470007"/>
