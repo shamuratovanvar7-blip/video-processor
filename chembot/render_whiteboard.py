@@ -525,6 +525,9 @@ def s_summary():
 
 
 def build_slides(data):
+    if str(data.get("wb_topic", "")).startswith("konf"):
+        import render_wb_config
+        return render_wb_config.build_slides(data)
     if str(data.get("wb_topic", "")).startswith("bog"):
         import render_wb_bond
         return render_wb_bond.build_slides(data)
