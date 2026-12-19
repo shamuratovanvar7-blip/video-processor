@@ -226,9 +226,7 @@ class WbSlide(CogSlide):
                 f = cur.copy()
                 f.paste(part, (0, 0), part)
                 py = y0 + (y1 - y0) * (0.5 + 0.38 * math.sin(j * 0.9))
-                fr = f.convert("RGBA")
-                hand_pen(fr, min(x, W - 40), int(py))
-                yield fr.convert("RGB")
+                yield f
             cur.paste(lay, (0, 0), lay)
             for _ in range(int(0.15 * fps)):
                 yield cur
