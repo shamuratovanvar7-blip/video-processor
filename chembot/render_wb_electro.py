@@ -147,13 +147,8 @@ class AnimSlide(WbSlide):
             fr = draw_cell(u)
             for lay, u0 in self.left:
                 if u >= u0:
-                    a = min((u - u0) / 0.04, 1.0)
-                    if a < 1:
-                        l2 = lay.copy()
-                        l2.putalpha(l2.getchannel("A").point(lambda v: int(v * a)))
-                        fr.paste(l2, (0, 0), l2)
-                    else:
-                        fr.paste(lay, (0, 0), lay)
+                    part = WB.write_layer(lay, min((u - u0) / 0.09, 1.0))
+                    fr.paste(part, (0, 0), part)
             yield fr.convert("RGB")
 
 

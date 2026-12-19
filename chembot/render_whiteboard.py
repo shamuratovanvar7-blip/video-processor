@@ -16,9 +16,9 @@ from render_cognito import Act, CogSlide
 HERE = os.path.dirname(os.path.abspath(__file__))
 _FD = "/usr/share/fonts/truetype/dejavu/"
 _FONTS = {
-    "title": os.path.join(HERE, "assets", "fonts", "PlaywriteHR-Bold.ttf"),
-    "sans": _FD + "DejaVuSans.ttf",
-    "sans_b": _FD + "DejaVuSans-Bold.ttf",
+    "title": os.path.join(HERE, "assets", "fonts", "Inter-ExtraBold.otf"),
+    "sans": os.path.join(HERE, "assets", "fonts", "Inter-Medium.otf"),
+    "sans_b": os.path.join(HERE, "assets", "fonts", "Inter-Bold.otf"),
 }
 _fc = {}
 
@@ -197,6 +197,66 @@ def hand_pen(img, x, y):
     d.polygon([P(-8, 8), P(0, 0), P(6, 10)], fill=PINK)
 
 
+
+_bands_cache = {}
+
+
+def _bands(lay):
+    """Qatlamdagi matn qatorlari (gorizontal bo'laklar): [(y0, y1, x0, x1)]."""
+    key = id(lay)
+    if key in _bands_cache:
+        return _bands_cache[key][1]
+    al = lay.getchannel("A").point(lambda v: 255 if v > 12 else 0)
+    w, h = al.size
+    rows = al.resize((1, h), Image.BOX)  # o'rtacha: >0 bo'lsa qator band
+    px = list(rows.getdata())
+    bands, y, gap = [], 0, 0
+    start = None
+    for y in range(h):
+        on = px[y] > 0
+        if on and start is None:
+            start = y
+        if on:
+            last = y
+            gap = 0
+        elif start is not None:
+            gap += 1
+            if gap > 8:
+                bands.append((start, last + 1))
+                start = None
+    if start is not None:
+        bands.append((start, last + 1))
+    out = []
+    for y0, y1 in bands:
+        bb = al.crop((0, y0, w, y1)).getbbox()
+        if bb:
+            out.append((y0, y1, bb[0], bb[2]))
+    _bands_cache[key] = (lay, out)
+    return out
+
+
+def write_layer(lay, p):
+    """Qatlamni qator-qator, harfma-harf yozilgandek ochadi (p: 0..1)."""
+    bands = _bands(lay)
+    res = Image.new("RGBA", lay.size, (0, 0, 0, 0))
+    if not bands:
+        return res
+    wts = [max(b[3] - b[2], 30) for b in bands]
+    tot = float(sum(wts))
+    pos = p * tot
+    for (y0, y1, x0, x1), wt in zip(bands, wts):
+        if pos <= 0:
+            break
+        q = min(pos / wt, 1.0)
+        pos -= wt
+        step = max((y1 - y0) * 0.55, 14)
+        wid = x1 - x0
+        x = x0 + (wid if q >= 1 else int(int(wid * q / step) * step))
+        if q > 0 and x > x0:
+            res.paste(lay.crop((0, y0, min(x + 2, lay.size[0]), y1)), (0, y0))
+    return res
+
+
 class WbSlide(CogSlide):
     """layers: [(RGBA qatlam, davomiylik)] ketma-ket chapdan o'ngga chizilib chiqadi."""
 
@@ -217,15 +277,10 @@ class WbSlide(CogSlide):
                 continue
             dur = max(self.reveal[k] if k < len(self.reveal) else a.dur, 0.2)
             n = max(int(round(dur * fps)), 2)
-            x0, y0, x1, y1 = bb
             for j in range(n):
-                t = (j + 1) / n
-                t = t * t * (3 - 2 * t)
-                x = int(x0 + (x1 - x0) * t) + 2
-                part = lay.crop((0, 0, min(x, W), H))
+                part = write_layer(lay, (j + 1) / n)
                 f = cur.copy()
                 f.paste(part, (0, 0), part)
-                py = y0 + (y1 - y0) * (0.5 + 0.38 * math.sin(j * 0.9))
                 yield f
             cur.paste(lay, (0, 0), lay)
             for _ in range(int(0.15 * fps)):
