@@ -41,7 +41,10 @@ def openpath(seg):
             else: out.append((v, Op(t)))
     return out
 def isteal(a):
-    try: return len(a) == 3 and all(abs(float(x) - t) < 0.002 for x, t in zip(a, TEAL))
+    # the book's teal in its several spellings (0.082/0.078/0.071/0.08 .627 .639, flowchart 0.122 .647 .577)
+    try:
+        r, g, b = [float(x) for x in a]
+        return 0.06 <= r <= 0.135 and 0.615 <= g <= 0.66 and 0.56 <= b <= 0.65
     except Exception: return False
 pdf = pikepdf.open(src); n = 0; seen = set()
 def process(obj):

@@ -11,6 +11,12 @@ TEAL = (0.082, 0.627, 0.639); CY = [0, 0.8, 1]
 def near(a, t): 
     try: return len(a) == 3 and all(abs(float(x) - y) < 0.003 for x, y in zip(a, t))
     except Exception: return False
+def isteal(a):
+    # the book's teal in its several spellings (0.082/0.078/0.071/0.08 .627 .639, flowchart 0.122 .647 .577)
+    try:
+        r, g, b = [float(x) for x in a]
+        return 0.06 <= r <= 0.135 and 0.615 <= g <= 0.66 and 0.56 <= b <= 0.65
+    except Exception: return False
 def mul(m, n):
     a, b, c, d, e, f = m; A, B, C, D, E, F = n
     return [a*A + b*C, a*B + b*D, c*A + d*C, c*B + d*D, e*A + f*C + E, e*B + f*D + F]
@@ -39,7 +45,7 @@ def process(obj, res, ctm):
                 pts += [(v[0], v[1]), (v[0]+v[2], v[1]+v[3])] if s == 're' else list(zip(v[0::2], v[1::2]))
             except Exception: pass
             out.append((a, o)); continue
-        if s in ('B', 'b', 'B*', 'b*') and ps is not None and pts and cur and sc is not None and near(sc, TEAL):
+        if s in ('B', 'b', 'B*', 'b*') and ps is not None and pts and cur and sc is not None and isteal(sc):
             W = max(p[0] for p in pts) - min(p[0] for p in pts); H = max(p[1] for p in pts) - min(p[1] for p in pts)
             yellow = fc is not None and near(fc, (1, 1, 0.4))
             cx = (max(p[0] for p in pts) + min(p[0] for p in pts)) / 2; cy = (max(p[1] for p in pts) + min(p[1] for p in pts)) / 2
@@ -56,7 +62,7 @@ def process(obj, res, ctm):
             xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
             if max(xs) - min(xs) < 0.5 and max(ys) - min(ys) >= 8:
                 x = ctm[0]*xs[0] + ctm[2]*ys[0] + ctm[4]
-                if abs(x - 51.02) < 1.5 or abs(x - 544.26) < 1.5:
+                if abs(x - 51.02) < 1.5 or abs(x - 544.26) < 1.5 or (0.45 <= w <= 0.8 and 60 < ctm[1]*xs[0] + ctm[3]*ys[0] + ctm[5] < 775 and (45 < x < 80 or 500 < x < 550)):
                     out[ps:ps] = [([], Op('q')), ([0.6], Op('w')), ([pikepdf.Array([3, 2]), 0], Op('d'))]
                     out.append((a, o)); out.append(([], Op('Q'))); ns += 1
                     ps = None; pts = []; cur = False; continue
