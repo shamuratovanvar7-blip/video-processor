@@ -133,10 +133,11 @@ def _formula_line(d, x, y, parts, size=38):
 class AnimSlide(WbSlide):
     """O'ng tomonda ionlar harakati; chap qatlamlar belgilangan paytda paydo bo'ladi."""
 
-    def __init__(self, left_layers, say, dur=16.0, hold=1.2):
+    def __init__(self, left_layers, say, dur=16.0, hold=1.2, draw=None):
         # left_layers: [(RGBA qatlam, u_boshlanish)]
         super().__init__([(new(), dur)], say=say, hold=hold)
         self.left = left_layers
+        self.draw = draw or draw_cell
 
     def frames(self):
         fps = R.FPS
@@ -144,7 +145,7 @@ class AnimSlide(WbSlide):
         n = int(D * fps)
         for j in range(n + int(self.hold * fps)):
             u = min(j / max(n - 1, 1), 1.0)
-            fr = draw_cell(u)
+            fr = self.draw(u)
             for lay, u0 in self.left:
                 if u >= u0:
                     part = WB.write_layer(lay, min((u - u0) / 0.09, 1.0))
