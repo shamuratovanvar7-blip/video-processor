@@ -139,6 +139,11 @@ def build(src,dst,cfg):
     def make(n):
         f=fitz.open();titul(f,cfg);ikkinchi(f,cfg,n);sozboshi(f,cfg);mundarija(f,cfg)
         if len(f)%2: f.new_page(width=W,height=H)
+        import renum
+        for i in range(1,len(f)):
+            pg=f[i]; odd=(i+1)%2==1
+            if i>=2: renum.header(pg,odd,'','')
+            renum.footer(pg,odd,i+1)
         return f
     f=make(0);f=make(len(f)+len(book))
     f.subset_fonts()
