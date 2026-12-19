@@ -54,7 +54,7 @@ def rich(d, x, y, s, size, color, kind="sans_b", draw=True):
     while i < len(s):
         ch = s[i]
         if ch in "^_":
-            m = re.match(r"[0-9+\-]+", s[i + 1:])
+            m = re.match(r"[0-9+\-−]+", s[i + 1:])
             run = m.group(0) if m else ""
             i += 1 + len(run)
             fs = F(kind, size * 0.62)
@@ -470,5 +470,8 @@ def s_summary():
 
 
 def build_slides(data):
+    if str(data.get("wb_topic", "")).startswith("elektro"):
+        import render_wb_electro
+        return render_wb_electro.build_slides(data)
     return [s_intro(), s_why(), s_hybrid("sp3"), s_example("sp3"), s_hybrid("sp2"), s_example("sp2"),
             s_hybrid("sp"), s_example("sp"), s_summary()]
