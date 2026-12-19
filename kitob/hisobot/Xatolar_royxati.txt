@@ -1,0 +1,1623 @@
+
+=== 1-kitob ===
+1. 4-bet, Raqamlash — Mundarija, II-bob ro‘yxati
+   Matn: 2.3-§ Amfoter oksidlar 72 / 2.5-§ Peroksidlar va superoksidlar 74
+   Muammo: 2.4-§ tushib qolgan: 2.3-§ dan keyin 2.5-§ keladi (kitob ichida ham pdf 82 da 2.5-§, 2.4-§ yo‘q).
+   Tuzatish: 2.5-§ → 2.4-§, 2.6-§ → 2.5-§ (mundarijada va kitob ichida, pdf 82 va 84)
+2. 6-bet, Raqamlash — Mundarija, VIII–XI boblar (pdf 6–7)
+   Matn: VIII-bob. Atom tuzilishi ... 204; 8.1-§ ... 204; ... 11.8-§ ... 280
+   Muammo: Mundarija raqamlari kitobdagi noto‘g‘ri raqamlarga mos, lekin haqiqiy ketma-ketlikka nisbatan 4 ta ortiq (VIII-bob aslida 200-sahifada, pdf 208). Sahifa raqamlari tuzatilsa, mundarija ham tuzatilishi kerak.
+   Tuzatish: VIII-bob 200, 8.1-§ 200, 8.2-§ 201, ... IX-bob 221, X-bob 244, XI-bob 258, 11.8-§ 276 (har birini 4 ga kamaytirish)
+3. 6-bet, Raqamlash — Mundarija, VIII-bob ro‘yxati
+   Matn: 8.12-§ Izoelektronlar 219 / 8.14-§ Kvant sonlar 220
+   Muammo: 8.13-§ tushib qolgan: 8.12-§ dan keyin 8.14-§ keladi (kitob ichida ham pdf 224 da 8.14-§).
+   Tuzatish: 8.14→8.13, 8.15→8.14, 8.16→8.15, 8.17→8.16, 8.18→8.17 (mundarijada va pdf 224–227 sarlavhalarida)
+4. 6-bet, Raqamlash — Mundarija, 8.17-§ qatori
+   Matn: Magnit kvant son (m)
+   Muammo: Mundarijadagi nom sarlavhaga mos emas: matnda (pdf 226) “Magnit kvant son (mₗ)”.
+   Tuzatish: Magnit kvant son (mₗ)
+5. 9-bet (1), Dizayn (ehtimol) — “Jismga misollar” ramkasi, 1-rasm
+   Matn: Piyola
+   Muammo: Rasmda shisha stakan tasvirlangan, yozuv esa “Piyola” — rasm va yozuv mos emas.
+   Tuzatish: Stakan (yoki rasmni piyolaga almashtirish)
+6. 10-bet (2), Dizayn (ehtimol) — “Atom tushunchasi” ramkasi, atom rasmidagi yozuv
+   Matn: proton va neytrondan tashkil topgan
+   Muammo: Atom orbitasi chizig‘i “topgan” so‘zi ustidan o‘tib, yozuv bilan ustma-ust tushgan.
+   Tuzatish: Yozuvni chapga/yuqoriga surish yoki rasmni pastga siljitish
+7. 13-bet (5), Dizayn — sahifa pastki qismi, 2- va 3-ramkalar ostida
+   Matn: (bo‘sh punktir ramka chizig‘i)
+   Muammo: Sahifa tagida mazmunsiz ramkaning faqat pastki punktir chizig‘i qolib ketgan (bo‘sh ramka).
+   Tuzatish: Ortiqcha bo‘sh ramka chizig‘ini olib tashlash
+8. 15-bet (7), Dizayn — sahifa pastki qismi, “5 Misollar” ramkasi ostida
+   Matn: (bo‘sh punktir ramka chizig‘i)
+   Muammo: Sahifa tagida mazmunsiz ramkaning pastki punktir chizig‘i qolib ketgan (bo‘sh ramka).
+   Tuzatish: Ortiqcha bo‘sh ramka chizig‘ini olib tashlash
+9. 19-bet (11), Dizayn (ehtimol) — sahifa sarlavhasi
+   Matn: Uglerod va fosforning allotropik modifikatsiyalari
+   Muammo: Sarlavhada uglerod ham aytilgan, lekin sahifada faqat fosfor modifikatsiyalari berilgan (uglerod 10-betda).
+   Tuzatish: Fosforning allotropik modifikatsiyalari
+10. 21-bet (13), Kimyo — Elementga misollar, 3-band, O atomi rasmi
+   Matn: O atomida 8 ta elektron bor.
+   Muammo: Rasmdagi atom modelida 11 ta elektron chizilgan (ichki qavatda 5, tashqi qavatda 6); kislorodda 8 ta elektron (2, 6) bo‘lishi kerak.
+   Tuzatish: Rasmni almashtirish: ichki qavatda 2 ta, tashqi qavatda 6 ta elektron.
+11. 21-bet (13), Kimyo — Elementga misollar, 1-band, B atomi rasmi
+   Matn: B yadro zaryadi +5 ga teng. (+5 rasm)
+   Muammo: Rasmdagi bor atomi modelida 6 ta elektron (ichki qavatda 3, tashqi qavatda 3) chizilgan; borda 5 ta elektron (2, 3) bo‘ladi.
+   Tuzatish: Rasmni almashtirish: ichki qavatda 2 ta, tashqi qavatda 3 ta elektron.
+12. 25-bet (17), Dizayn — sahifa pastida, 3-ramkadan keyin
+   Matn: (bo‘sh ramka chetining pastki qismi)
+   Muammo: Sahifa pastida ichi bo‘sh, faqat pastki cheti ko‘rinadigan ortiqcha uzuq ramka qolgan.
+   Tuzatish: Ortiqcha ramka bo‘lagini olib tashlash.
+13. 30-bet (22), Imlo (ehtimol) — 5-bo‘lim, oxirgi rasm yozuvi
+   Matn: Qisqich (shalang)
+   Muammo: “shalang” noto‘g‘ri yozilgan.
+   Tuzatish: Qisqich (shlang uchun)
+14. 32-bet (24), Kimyo (ehtimol) — 4-ramka, jadval, "Ajratish usuli" qatori
+   Matn: Sof modda — Kimyoviy usul bilan
+   Muammo: Sof modda aralashma emas, uni “ajratib” bo‘lmaydi; oddiy moddalar (O2, Fe, S) kimyoviy usulda ham parchalanmaydi. Faqat murakkab modda kimyoviy yo‘l bilan parchalanadi
+   Tuzatish: Sof modda: “Fizik usulda ajralmaydi (murakkab modda faqat kimyoviy usulda parchalanadi)”
+15. 33-bet (25), Dizayn (ehtimol) — 2-ramka, “Aralashma hosil bo‘lishi”, etil spirti doirasi
+   Matn: Etil spirti (molekulalar rasmi)
+   Muammo: Etil spirti molekulalari orasida yashil rangli begona atom chizilgan; etanolda (C, H, O) bunday atom yo‘q
+   Tuzatish: Yashil atomni olib tashlash
+16. 34-bet (26), Dizayn (ehtimol) — 3-ramka (Xromatografiya), Izoh, 2-qator
+   Matn: faza) va erituvchi (harakatlanuvchi faza) o‘rtasida
+   Muammo: Matn qatori o‘ng tomondagi stakan rasmi ustiga chiqib, unga tegib turibdi
+   Tuzatish: Matn kengligini qisqartirish yoki rasmni o‘ngga surish
+17. 35-bet (27), Dizayn — pastki ramka, o‘rtadagi izoh qutisi, 3-qator
+   Matn: to‘q sariq rangli aralashma
+   Muammo: Fon belgisi faqat “to‘q sa” qismini qoplagan (so‘z o‘rtasida uzilgan); qator quti chegarasiga tegib/chiqib turibdi
+   Tuzatish: Belgini “to‘q sariq” so‘zining hammasiga qo‘yish va matnni quti ichiga sig‘dirish
+18. 35-bet (27), Dizayn (ehtimol) — pastki ramka, aralashma tasviri (chapdan 3-chiziq)
+   Matn: to‘q sariq rangli aralashma
+   Muammo: Aralashma chizig‘i pushti rangda chizilgan, matnda esa “to‘q sariq” deyilgan — rasm va izoh mos emas
+   Tuzatish: Aralashma chizig‘ini to‘q sariq (qizil+sariq) rangda berish yoki izohni moslashtirish
+19. 37-bet (29), Dizayn (ehtimol) — sahifa pasti, kolontitul ustida
+   Matn: (bo‘sh punktir chiziq)
+   Muammo: Sahifa oxirida mazmunsiz bo‘sh ramka boshlanishi (punktir chiziq) qolib ketgan
+   Tuzatish: Bo‘sh ramka qoldig‘ini olib tashlash
+20. 40-bet (32), Dizayn — 2-ramka, o‘ng pastki ko‘k quti (Sublimatsiya/Desublimatsiya)
+   Matn: Desublimatsiya – gazning qattiq holatga to‘g‘ridan-to‘g‘ri o‘tishi.
+   Muammo: Quti grafikasi buzilgan: matn ostida chetlarida yashil-ko‘k vertikal bo‘laklar va ustma-ust tushgan ikkinchi quti qoldig‘i ko‘rinadi, pastki qism bo‘sh
+   Tuzatish: Qutini bitta yaxlit fon bilan qayta chizish, ortiqcha bo‘laklarni olib tashlash
+21. 41-bet (33), Dizayn (ehtimol) — sahifa pasti, kolontitul ustida
+   Matn: (bo‘sh punktir chiziq)
+   Muammo: Sahifa oxirida mazmunsiz bo‘sh ramka boshlanishi (punktir chiziq) qolib ketgan
+   Tuzatish: Bo‘sh ramka qoldig‘ini olib tashlash
+22. 44-bet (36), Kimyo (ehtimol) — 3-ramka, “Metall oksidlar (MeO)”
+   Matn: Metall oksidlar (MeO) ... Al2O3; FeO (jigarrang kukun rasmi)
+   Muammo: Sarlavhadagi umumiy formula MeO Al2O3 ga mos emas; FeO qora modda, rasmda jigarrang (Fe2O3 ga o‘xshash) kukun berilgan
+   Tuzatish: Sarlavhani “Metall oksidlar (MexOy)” deb yozish; FeO uchun qora kukun rasmini qo‘yish
+23. 47-bet (39), Imlo — Diqqat ramkasi, 1-qator
+   Matn: molekula yo‘q — formula formula birligi nisbatini ko‘rsatadi
+   Muammo: 'formula' so‘zi ikki marta takrorlangan
+   Tuzatish: molekula yo‘q — formula formula birliklari nisbatini ko‘rsatadi (yoki: «formula birligi nisbatini ko‘rsatadi»)
+24. 48-bet (40), Kimyo (ehtimol) — 3-ramka, Ma’lumot
+   Matn: Kimyoviy elementlarning lotincha nomlarini 1813-yilda Y. Berselius fanga kiritgan.
+   Muammo: Berselius lotincha nomlarni emas, lotincha nomlarga asoslangan kimyoviy belgilarni kiritgan
+   Tuzatish: Kimyoviy elementlarning lotincha nomlariga asoslangan belgilarini 1813-yilda Y. Berselius fanga kiritgan.
+25. 48-bet (40), Dizayn (ehtimol) — 3-ramka pastki qismi va betning pastki yarmi
+   Matn: Kimyoviy elementlarning lotincha nomlari jadvali
+   Muammo: Jadval sarlavhasi 40-betda yolg‘iz qolgan, jadvalning o‘zi 41-betda; 40-betning pastki yarmi bo‘sh
+   Tuzatish: Sarlavhani 41-betdagi jadval ustiga ko‘chirish
+26. 49-bet (41), Imlo — 4-ramka, sarlavha ostidagi gap va pastki gap
+   Matn: (NH4)3PO4 da 4 xil atom yoki 20 ta atom bor. / Na2SO4 da 3 xil atom yoki 7 ta atom bor.
+   Muammo: 'yoki' noto‘g‘ri bog‘lovchi: 4 xil atom va 20 ta atom bir vaqtda to‘g‘ri, muqobil emas
+   Tuzatish: ... 4 xil atom va jami 20 ta atom bor. / ... 3 xil atom va jami 7 ta atom bor.
+27. 50-bet (42), Kimyo (ehtimol) — Na2SO4 ramkasi, o‘ng ustun sarlavhasi
+   Matn: Molekula modeli
+   Muammo: Na2SO4 ionli modda, molekulasi yo‘q (39-betdagi 'Diqqat' bilan zid)
+   Tuzatish: Formula birligi modeli (tuzilishi)
+28. 51-bet (43), Dizayn (ehtimol) — III A ustuni, Sc
+   Matn: Sc (yashil rangda)
+   Muammo: Sc boshqa guruh (III B) elementi, valentligi o‘zgarmas, lekin izohdagi 'ko‘k' rangda emas — yashil rang izohda tushuntirilmagan
+   Tuzatish: Sc ni Ag, F, Cd, Zn, O kabi ko‘k rangda berish
+29. 51-bet (43), Dizayn — betning eng pastki qismi, 5-ramkadan keyin
+   Matn: (bo‘sh uzuq chiziqli ramka bo‘lagi)
+   Muammo: Bet tagida ichi bo‘sh ramka chizig‘i chiqib qolgan
+   Tuzatish: Bo‘sh ramka bo‘lagini olib tashlash
+30. 52-bet (44), Dizayn — Karbidlar ramkasi, CaC2 tasviri
+   Matn: C≡C ustidagi 'IV'
+   Muammo: Pastki 'IV' yozuvi uchlamchi bog‘ chiziqlari ustiga tushib qolgan
+   Tuzatish: 'IV' ni pastki C atomi yoniga, chiziqlardan chetga surish
+31. 54-bet (46), Imlo — 4-ramka sarlavhasi
+   Matn: O‘lchamlar taqqoslash
+   Muammo: Tushum kelishigi qo‘shimchasi tushib qolgan
+   Tuzatish: O‘lchamlarni taqqoslash
+32. 57-bet (49), Dizayn — 3-ramka, birinchi formula
+   Matn: Ar = A / 1,66 · 10−24
+   Muammo: Kasr chizig‘i maxrajdagi '−24' darajasini kesib o‘tgan
+   Tuzatish: Kasr chizig‘ini darajadan yuqoriroq qo‘yish yoki maxrajni pastga surish
+33. 57-bet (49), Dizayn — betning eng pastki qismi, 4-ramkadan keyin
+   Matn: (bo‘sh uzuq chiziqli ramka bo‘lagi)
+   Muammo: Bet tagida ichi bo‘sh ramka chizig‘i chiqib qolgan
+   Tuzatish: Bo‘sh ramka bo‘lagini olib tashlash
+34. 59-bet (51), Dizayn — betning eng pastki qismi, 8-ramkadan keyin
+   Matn: (bo‘sh uzuq chiziqli ramka bo‘lagi)
+   Muammo: Bet tagida ichi bo‘sh ramka chizig‘i chiqib qolgan (keyingi betdagi ramkaning yuqori qismi)
+   Tuzatish: Bo‘sh ramka bo‘lagini olib tashlash
+35. 60-bet (52), Dizayn — 1.22-§, 2-ramka ('Mol va Avogadro soni'), 1-qator
+   Matn: 1 mol — 0,012 kg uglerod-12 dagi atomlar soniga teng zarralar tutuvchi modda miqdori; n harfi bilan
+   Muammo: Matn qatori ramkaning o‘ng chegarasidan tashqariga chiqib ketgan
+   Tuzatish: Matn kengligini ramka ichiga moslash
+36. 60-bet (52), Raqamlash — 1.22-§, birinchi ramka
+   Matn: Nisbiy molekulyar massa — modda molekulasi massasining ...
+   Muammo: Birinchi ramkada '1' raqamli sarlavha yo‘q, keyingisi esa '2' bilan boshlanadi
+   Tuzatish: Birinchi ramkaga '1 Ta’rifi' sarlavhasini qo‘shish
+37. 60-bet (52), Dizayn (ehtimol) — 1.22-§ sarlavhasi osti va 2-ramka
+   Matn: 1.22-§ Nisbiy molekulyar massa / Mol, Avogadro soni va haqiqiy massa / 2 Mol va Avogadro soni
+   Muammo: Paragraf osti sarlavhasi va 2-ramka mazmuni (mol, Avogadro) mavzuga (Mr) mos emas; bu mavzu 1.24-§ da
+   Tuzatish: Osti sarlavhani 'Mr ni hisoblash' kabi o‘zgartirish, mol haqidagi ramkani tegishli § ga ko‘chirish
+38. 63-bet (55), Dizayn (ehtimol) — 3-ramka 'Avogadro soni va molyar hajm', sahifa oxiri
+   Matn: Avogadro sonining kattaligi
+   Muammo: Ramka faqat sarlavha bilan yopilgan, mazmuni (rasm) keyingi sahifadagi alohida ramkada — sarlavha sahifa oxirida yolg‘iz qolgan
+   Tuzatish: Sarlavhani rasm bilan bitta sahifaga (56-bet) ko‘chirish
+39. 64-bet (56), Kimyo (ehtimol) — 4-ramka, 'Zarralar soni va massa' uchburchagi
+   Matn: uchburchak: tepada N, pastda m va M
+   Muammo: Uchburchak qoidasiga ko‘ra N = m·M chiqadi, aslida N = m/M·NA; sxema chalg‘itadi (yonidagi formulalar to‘g‘ri)
+   Tuzatish: Uchburchakni olib tashlash yoki to‘g‘ri bog‘lanishni (N = m·NA / M) ko‘rsatish
+40. 65-bet (57), Kimyo (ehtimol) — Yuqori ramka, 'Hajm va massa' va 'Zarralar soni va hajm' uchburchaklari
+   Matn: V | m M ;  N | V Vm
+   Muammo: Uchburchak qoidasiga ko‘ra V = m·M va N = V·Vm chiqadi — noto‘g‘ri; aslida V = m/M·Vm, N = V/Vm·NA
+   Tuzatish: Uchburchaklarni olib tashlash yoki to‘g‘ri uchlik kattaliklar bilan almashtirish
+41. 66-bet (58), Dizayn — 3-ramka, ikkala daraxt sxemasi (Al2(SO4)3 va C6H12O6)
+   Matn: (chap vertikal chiziq — yuqori va pastki tarmoqlar)
+   Muammo: Vertikal chiziq qisqa: eng yuqori (2 mol Al / 6 mol C) va eng pastki (17 mol / 24 mol Jami) tarmoqlar vertikal chiziqqa ulanmagan, uzilib qolgan
+   Tuzatish: Vertikal chiziqni yuqori va pastki gorizontal tarmoqlargacha uzaytirish
+42. 66-bet (58), Dizayn (ehtimol) — 3-ramka oxiri
+   Matn: Atomlar sonini hisoblash (NA = 6,02·10^23)
+   Muammo: Sarlavha sahifa oxirida yolg‘iz qolgan, unga tegishli jadvallar keyingi sahifada
+   Tuzatish: Sarlavhani jadvallar bilan birga 59-betga ko‘chirish
+43. 68-bet (60), Dizayn (ehtimol) — 5-ramka oxiri
+   Matn: 3. 80 g Fe2(SO4)3 tarkibida (M = 400 g/mol)
+   Muammo: Sarlavha sahifa oxirida yolg‘iz qolgan, jadvali keyingi sahifada
+   Tuzatish: Sarlavhani jadval bilan birga 61-betga ko‘chirish
+44. 69-bet (61), Dizayn (ehtimol) — Sariq ta’rif ramkasi (1.25-§ ostida)
+   Matn: Kimyoviy reaksiya — moddalarning tarkibi va tuzilishi o‘zgarib, yangi moddalar hosil bo‘lish jarayonidir.
+   Muammo: Bir gapda turli shrift o‘lchamlari: 'Kimyoviy reaksiya' va 'yangi moddalar' kattaroq, qolgan qismi kichik
+   Tuzatish: Butun gapni bir xil shrift o‘lchamida berish
+45. 71-bet (63), Dizayn — Sahifa pastki qismi, 5-ramkadan keyin
+   Matn: (yolg‘iz punktir chiziq — ramka pastki chegarasi)
+   Muammo: Bo‘sh/ortiqcha ramka qoldig‘i: faqat pastki punktir chegara chizilgan, ichida matn yo‘q
+   Tuzatish: Ortiqcha ramka chizig‘ini olib tashlash
+46. 73-bet (65), Kimyo — 2-ramka 'Oksidlar nomlanishi', 2-qator (Fosfor + ... + oksid)
+   Matn: Fosfor + (IV) + oksid → P2O3 — fosfor (III) oksid
+   Muammo: Sxemadagi valentlik (IV) misoldagi P2O3 (III) ga mos emas; P2O3 da fosfor III valentli
+   Tuzatish: Fosfor + (III) + oksid → P2O3 — fosfor (III) oksid
+47. 74-bet (66), Kimyo — 4-ramka 'Tanish nomlar', 1-qator
+   Matn: SO2 – gaz; SiO2 – kvars
+   Muammo: 'gaz' — SO2 ning nomi emas, nom chala qolgan
+   Tuzatish: SO2 – oltingugurtli gaz (sulfit angidrid); SiO2 – kvars
+48. 74-bet (66), Imlo (ehtimol) — 4-ramka 'Tanish nomlar', 5-qator
+   Matn: As2O3 – margimush arsenit, asqald
+   Muammo: 'arsenit' — tuz nomi (As2O3 nomi emas); 'asqald' — noma’lum/xato so‘z
+   Tuzatish: As2O3 – margimush (oq mishyak), arsenit angidrid
+49. 75-bet (67), Kimyo — 7-ramka 'Asosli (qattiq) oksidlar', oxirgi doira
+   Matn: MnO qora
+   Muammo: MnO (marganes(II) oksid) yashil (kulrang-yashil) rangli, qora emas
+   Tuzatish: MnO — yashil
+50. 75-bet (67), Dizayn — Sahifa pastki qismi, 7-ramkadan keyin
+   Matn: (yolg‘iz punktir chiziq — ramka pastki chegarasi)
+   Muammo: Bo‘sh/ortiqcha ramka qoldig‘i: faqat pastki punktir chegara chizilgan, ichida matn yo‘q
+   Tuzatish: Ortiqcha ramka chizig‘ini olib tashlash
+51. 77-bet (69), Dizayn — 2-band ostidagi matn, 1-qator
+   Matn: 2Na + O  2 = Na2O2
+   Muammo: O2 dagi pastki indeks 2 O dan ajralib, bo'sh joy bilan siljib ketgan
+   Tuzatish: 2Na + O₂ = Na₂O₂
+52. 77-bet (69), Dizayn — 2-band ostidagi matn, 2-qator
+   Matn: Na 2O2 + 2Na = 2Na2O
+   Muammo: Na2O2 dagi indeks 2 Na dan ajralib qolgan
+   Tuzatish: Na₂O₂ + 2Na = 2Na₂O
+53. 77-bet (69), Imlo — 2-band matni va 5-band (Suv bilan taʼsirlashishi)
+   Matn: Baži ... tas̓ir ettirilganda; tas̓ir etganda; Suv bilan tas̓irlashishi; tas̓irlashganda; tas̓irlashmaydi
+   Muammo: tutuq belgisi (ʼ) harf ustiga tushib buzilgan (shrift glifi noto'g'ri)
+   Tuzatish: Baʼzi, taʼsir, taʼsirlashishi, taʼsirlashganda, taʼsirlashmaydi
+54. 78-bet (70), Imlo — 8-band matni, 2-qator
+   Matn: baži metallarning
+   Muammo: tutuq belgisi harf ustiga tushib buzilgan
+   Tuzatish: baʼzi metallarning
+55. 82-bet (74), Raqamlash — sahifa pastidagi sarlavha (va mundarija)
+   Matn: 2.5-§ Peroksidlar va superoksidlar
+   Muammo: 2.3-§ dan keyin 2.4-§ tushib qolgan, to'g'ridan-to'g'ri 2.5-§ keladi (mundarijada ham 2.3 → 2.5)
+   Tuzatish: 2.4-§ Peroksidlar va superoksidlar; keyingisi 2.5-§ Qo‘sh oksidlar (mundarijani ham tuzatish)
+56. 83-bet (75), Dizayn (ehtimol) — 1-band, 'Misollar' yashil plashkalari (ikkala ustun)
+   Matn: M isollar:
+   Muammo: so'z ichida ortiqcha bo'shliq — 'M isollar' bo'lib chiqqan
+   Tuzatish: Misollar:
+57. 85-bet (77), Imlo — 5-band, b) sarlavha
+   Matn: qoŝhib qizdirish orqali
+   Muammo: o‘ dagi belgi harf ustiga tushib buzilgan
+   Tuzatish: qo‘shib qizdirish orqali
+58. 85-bet (77), Dizayn — 5-band 'Olinishi' ramkasi
+   Matn: a) Metallardan olish
+   Muammo: ramka pastki chegarasi kesilgan, reaksiyalar ramkadan tashqarida katta bo'shliqdan keyin chiqqan
+   Tuzatish: ramkani reaksiyalarni o'z ichiga oladigan qilib yopish va bo'shliqni olib tashlash
+59. 86-bet (78), Imlo — 6-band 'Eslab qoling!' ramkasi, 1–3-qatorlar
+   Matn: Qoŝh oksidlar ...; yigindisi; mavjud boladi
+   Muammo: o‘/g‘ belgilari harf ustiga tushib buzilgan
+   Tuzatish: Qo‘sh oksidlar; yig‘indisi; mavjud bo‘ladi
+60. 88-bet (80), Dizayn (ehtimol) — 'Gidroksidlar nomlanishi' ramkasi pasti
+   Matn: CuOH — mis (I) gidroksid
+   Muammo: ramkaning pastki chizig'i kesilib qolgan (burchaklar bor, chiziq yo'q)
+   Tuzatish: ramkani to'liq yopish
+61. 89-bet (81), Imlo — Asoslarning trivial nomlari, NaOH ostida
+   Matn: Oỷuvchi natriy
+   Muammo: o‘ belgisi y harfi ustiga tushib buzilgan (yonidagi 'O‘yuvchi kaliy' to'g'ri)
+   Tuzatish: O‘yuvchi natriy
+62. 89-bet (81), Dizayn (ehtimol) — '2 Asoslar' ramkasi pasti
+   Matn: Fe(OH)3 Temir (III) gidroksid
+   Muammo: ramkaning pastki chizig'i kesilib qolgan
+   Tuzatish: ramkani to'liq yopish
+63. 91-bet (83), Raqamlash — 3.2-§ ichidagi raqamlangan bloklar (90-bet: 1; 91-bet: 2 va 4)
+   Matn: 2 Asos qoldig‘i … 4 Umumiy formula va hosil bo‘lishi
+   Muammo: Blok raqamlashida 3 tushib qolgan: 1, 2, 4, 5, 6, 7
+   Tuzatish: Ketma-ket raqamlash: 3 Umumiy formula…, 4 Asos qoldiqlarining zaryadi, 5 Ikki valentli…, 6 Uch valentli…
+64. 91-bet (83), Kimyo (ehtimol) — 2-blok 'Asos qoldig‘i' va 4-blok 'Umumiy formula'
+   Matn: Asos qoldiqlari faqat 2 yoki 3 valentli metall gidroksidlarida bo‘ladi … (n = 1, 2, 3)
+   Muammo: 90-betda Pb(OH)4 (IV valentli) keltirilgan; 4 valentli metall gidroksidlari ham asos qoldig‘i hosil qiladi, n faqat 1–3 emas
+   Tuzatish: Asos qoldiqlari 2 va undan ortiq valentli metall gidroksidlarida bo‘ladi … (n = 1, 2, 3, 4)
+65. 92-bet (84), Imlo — 7-blok jadvali, oxirgi qator, 'Nomi' ustuni
+   Matn: alyuminiy gidroksid qoldig'i
+   Muammo: o‘/g‘ belgisi (ʻ) o‘rniga oddiy apostrof (') ishlatilgan, qolgan qatorlardan farq qiladi
+   Tuzatish: alyuminiy gidroksid qoldig‘i
+66. 93-bet (85), Kimyo (ehtimol) — 4-blok sarlavhasi
+   Matn: Kuchsiz asos (suyuq holatda, odatiy sharoitda)
+   Muammo: Blokda 'Gaz holatida → NH3' ham bor; sarlavhadagi 'suyuq holatda' unga mos emas
+   Tuzatish: Kuchsiz asos (ammiak va uning eritmasi)
+67. 95-bet (87), Dizayn — 1-blok 'Indikatorlarning muhitga munosabati' jadvali
+   Matn: Metilzarg‘aldoq – Pushti; Fenolftalein – Pushti
+   Muammo: 'Pushti' yozilgan kataklar pushti emas, ko‘kimtir-yashil (teal) rangga bo‘yalgan — indikator rangi jadvalida rang ma’noni chalg‘itadi (Lakmus 'Qizil' esa qizil rangda)
+   Tuzatish: 'Pushti' kataklarini pushti rangga bo‘yash (yoki rang fonini olib tashlash)
+68. 96-bet (88), Kimyo (ehtimol) — 7-blok, 1-tenglama izohi
+   Matn: 2NaOH (sovuq) + G2 = NaGO + NaG + H2O (G – galogen: Cl, Br, I)
+   Muammo: Yod sovuqda ham gipoyodit emas, yodat hosil qiladi; 89-betdagi jadvalda I2 uchun faqat KIO3 berilgan — qarama-qarshilik
+   Tuzatish: (G – galogen: Cl, Br)
+69. 97-bet (89), Dizayn — 3.6-§ ramkasi, sahifa oxiri
+   Matn: KOH – kaliy gidroksid (kaustik kaliy)
+   Muammo: Sarlavha sahifa oxirida yolg‘iz qolgan, uning mazmuni keyingi sahifadagi alohida ramkada boshlanadi (sarlavha matndan uzilgan)
+   Tuzatish: KOH sarlavhasini 90-betdagi KOH ramkasi tepasiga ko‘chirish
+70. 97-bet (89), Kimyo (ehtimol) — 9-blok 'Eslab qoling!', 2-band
+   Matn: Asos + kislota va Asos + kislotali oksid reaksiyalari neytrallanish reaksiyalaridir
+   Muammo: Neytrallanish – faqat asos + kislota reaksiyasi; asos + kislotali oksid neytrallanish deyilmaydi
+   Tuzatish: Asos + kislota reaksiyasi neytrallanish reaksiyasidir
+71. 98-bet (90), Dizayn (ehtimol) — 1-blok 'Asoslarning kuchi', pastki qator
+   Matn: E – eruvchan  K – kam eruvchan  Em – erimaydigan
+   Muammo: Shartli belgilar berilgan, lekin ular ishlatiladigan eruvchanlik jadvali yo‘q (yetim legenda)
+   Tuzatish: Legendani olib tashlash yoki tegishli jadvalni qo‘shish
+72. 99-bet (91), Imlo — pastki 6 ta sxema (Zn, Al, Be, Cr, Fe, Pb gidroksidlari)
+   Matn: qotishma
+   Muammo: 'Qotishma' – metall qotishmasi (alloy) degani; bu yerda ishqor bilan suyuqlantirish nazarda tutilgan
+   Tuzatish: suyuqlanma (suyuqlantirilganda)
+73. 99-bet (91), Dizayn (ehtimol) — K+[Al(OH)4]− sxemasi, strelkalar
+   Matn: ligand
+   Muammo: 'ligand' strelkasi (OH) ga emas, ']−' zaryadiga qarab turibdi; strelkalar formulaga yetmaydi; izoh qatorlari ('tashqi sfera' / 'kationi') orasida katta bo‘shliq
+   Tuzatish: 'ligand' strelkasini (OH)4 ga, 'kompleks hosil qiluvchi' strelkasini Al ga yo‘naltirish, izoh qatorlarini yaqinlashtirish
+74. 100-bet (92), Dizayn (ehtimol) — 5-blok jadval sarlavhasi (101-betdagi davomida ham)
+   Matn: Xlorning oksidlanish darajasi
+   Muammo: Sarlavha matni ustunga sig‘may, katak chegaralariga tegib turibdi
+   Tuzatish: Sarlavhani ikki qatorga bo‘lish ('Xlorning oksidlanish / darajasi')
+75. 101-bet (93), Kimyo (ehtimol) — 7-blok, 'Oksidlar' ramkasi
+   Matn: Kislotali oksidlar (CO2, SO2, SO3, P2O5, SiO2) … kislotalar bilan reaksiyaga kirishmaydi
+   Muammo: SiO2 ftorid kislota bilan reaksiyaga kirishadi (SiO2 + 4HF → SiF4 + 2H2O)
+   Tuzatish: … kislotalar bilan reaksiyaga kirishmaydi (SiO2 + HF bundan mustasno)
+76. 102-bet (94), Raqamlash — sahifa boshidagi blok sarlavhasi
+   Matn: 7 Kislotalar nomlari jadvali
+   Muammo: 7-raqam takrorlangan: 93-betda ham '7 Kislotalar bilan ta’sirlashmaydigan moddalar' bor
+   Tuzatish: 8 Kislotalar nomlari jadvali
+77. 102-bet (94), Dizayn (ehtimol) — jadval, 2-qator
+   Matn: Gipoxlorit kislota
+   Muammo: 'Gipoxlorit' boshqa nomlardan farqli ravishda ko‘k emas, yashil rangda va boshqa harf oralig‘ida
+   Tuzatish: Boshqa nomlar kabi ko‘k rangda berish
+78. 103-bet (95), Kimyo — 3-blok 'Kislotalik kuchiga ko‘ra', Kuchsiz kislotalar ustuni
+   Matn: HClO, HClO2, HF, H2S, H2SO3, HNO2, HPO3, …
+   Muammo: HPO3 kuchsiz deb berilgan, lekin shu sahifadagi qoidaga ko‘ra Oy − Hx = 3 − 1 = 2 ≥ 2 → kuchli; HPO3 (metafosfat kislota) aslida kuchli kislota
+   Tuzatish: HPO3 ni Kuchli kislotalar ustuniga o‘tkazish
+79. 104-bet (96), Dizayn (ehtimol) — Ikkinchi ramka (HE, H2E, HEO ... jadvali) va undan oldingi bo‘sh joy
+   Matn: HE / H2E / HEO / HEO2 ... (sarlavhasiz ramka)
+   Muammo: Ikkinchi ramkada sarlavha (raqamli belgi) yo‘q, oldida katta bo‘sh joy qolgan; sahifa pastida bo‘sh punktir chiziq qoldig‘i bor
+   Tuzatish: Ramkaga sarlavha qo‘yish va bo‘sh joy/ortiqcha punktirni olib tashlash
+80. 106-bet (98), Kimyo (ehtimol) — Yuqoridagi jadval (97-betdagi 'Boshqa bir valentli qoldiqlar' davomi)
+   Matn: H2MnO4 | MnO4²⁻ | manganat | II
+   Muammo: Ikki valentli manganat qoldig‘i 'Boshqa bir valentli qoldiqlar' jadvali davomiga kiritilgan
+   Tuzatish: H2MnO4/MnO4²⁻ qatorini ikki valentli qoldiqlar qatoriga o‘tkazish yoki jadvalga alohida sarlavha berish
+81. 108-bet (100), Dizayn — 8-blok (H3PO4 – fosfat kislota), 1-qator
+   Matn: H2P O4⁻ | I | digidrofosfat (birlamchi fosfat)
+   Muammo: 'I' valentlik belgisi o‘z ramkasidan chiqib, ramka bo‘sh qolgan va keyingi ramka ustiga surilgan; formulada ortiqcha bo‘shliq ('H2P O4')
+   Tuzatish: 'I' ni o‘z ramkasi ichiga joylash (II/III qatorlaridagidek), formulani 'H2PO4⁻' qilib yozish
+82. 108-bet (100), Dizayn (ehtimol) — SO3 + H2O modeli ostidagi shartli belgilar
+   Matn: ● H● O● S
+   Muammo: Rangli nuqtalar o‘zidan oldingi harfga yopishib qolgan: H ko‘k, O sariq bo‘lib ko‘rinadi, aslida H – qora, O – ko‘k, S – sariq
+   Tuzatish: Har bir nuqtani o‘z harfi oldiga oraliq bilan qo‘yish: ● H   ● O   ● S
+83. 111-bet (103), Dizayn (ehtimol) — 3-bo‘lim (Metallarning aktivlik qatori), 'Li' katagi ustida
+   Matn: (kichik qoramtir yoy belgisi)
+   Muammo: Li katagi ustida ortiqcha kichik grafik bo‘lak (kesilgan doira qoldig‘i) ko‘rinadi
+   Tuzatish: Ortiqcha grafik bo‘lakni o‘chirish
+84. 117-bet (109), Dizayn (ehtimol) — Kislotali yomg‘irlar rasmi, o‘ngdagi katta kulrang bulut
+   Matn: (rasm)
+   Muammo: Katta kulrang bulutning yuqori qismi kesilib qolgan (tepasi tekis qirqilgan); yomg‘ir chiziqlari o‘rtasida oq tasma bor
+   Tuzatish: Rasmni to‘liq (kesilmagan) holda qayta joylash
+85. 120-bet (112), Imlo — 5-band 'Aralash tuzlar', Cl− katagi
+   Matn: Kislota qoldig′i
+   Muammo: o'rniga g‘ belgisi o'rnida ′ (prime) ishlatilgan; qo'shni katakda to'g'ri 'qoldig‘i'
+   Tuzatish: Kislota qoldig‘i
+86. 120-bet (112), Dizayn — 5-band 'Aralash tuzlar', OCl− katagi
+   Matn: Kislota qoldig‘i
+   Muammo: 'qoldig‘i' so'zi bir joyga ikki marta bosilgan (ustma-ust takror), shuning uchun qo'shni kataklardagidan qalinroq ko'rinadi
+   Tuzatish: Takror matn qatlamini olib tashlash
+87. 121-bet (113), Kimyo (ehtimol) — 7-band, 'Kislota qoldiqlari (valentligi)' ro'yxati, oxirgi qator
+   Matn: OH – I
+   Muammo: OH (gidroksid guruh) kislota qoldig'i emas
+   Tuzatish: OH ni bu ro'yxatdan olib tashlash yoki alohida 'gidroksid guruh – I' deb ko'rsatish
+88. 122-bet (114), Kimyo (ehtimol) — 12-misol
+   Matn: Fe2(CO3)3 — temir(III) karbonat
+   Muammo: Temir(III) karbonat mavjud emas (suvli eritmada to'liq gidrolizlanadi); misol sifatida noto'g'ri
+   Tuzatish: Boshqa juftlik bilan almashtirish, masalan Fe (III) va SO4 (II) → Fe2(SO4)3 yoki Al (III) va NO3 (I) → Al(NO3)3
+89. 122-bet (114), Dizayn (ehtimol) — sahifa oxiri
+   Matn: 5.2-§ Tuz olish usullari
+   Muammo: Paragraf sarlavhasi sahifa oxirida yolg'iz qolgan, mazmuni keyingi sahifadan boshlanadi; boshqa paragraflardagi kichik izoh qatori ham yo'q
+   Tuzatish: Sarlavhani keyingi sahifa boshiga ko'chirish
+90. 124-bet (116), Dizayn (ehtimol) — chap chekka, 'Tajriba va reaksiyalar' ostida va matn ustida
+   Matn: kichik nuqtalar
+   Muammo: Chap chekkada keraksiz mayda nuqtalar (grafik qoldiq) bor
+   Tuzatish: Olib tashlash
+91. 125-bet (117), Dizayn — 10-band, metallar faollik qatori ostidagi strelka
+   Matn: ← faollik kamayadi →
+   Muammo: Ikki tomonga strelka: faollik faqat chapdan o'ngga kamayadi, chapga strelka ma'noni chalkashtiradi
+   Tuzatish: faollik kamayadi →
+92. 125-bet (117), Dizayn (ehtimol) — 10-band sarlavhasi ostida, chap tomonda (faollik qatori ustida)
+   Matn: kichik ortiqcha yoysimon chiziq
+   Muammo: Faollik qatori ustida chap chekkada keraksiz kichik grafik qoldiq ko'rinadi
+   Tuzatish: Ortiqcha belgini olib tashlash
+93. 128-bet (120), Kimyo — 5-band jadvali, H2CO3 va H2S qatorlari
+   Matn: Al(HCO3)3, Fe(HCO3)3, Al(HS)3, Fe(HS)3
+   Muammo: Bu tuzlar mavjud emas: suvda to'liq gidrolizlanadi (Fe3+ esa HS− ni oksidlaydi); 'asosiy nordon tuzlar' qatorida berilishi noto'g'ri
+   Tuzatish: Ularni olib tashlash yoki mavjud tuzlar bilan almashtirish (masalan, KHCO3, NH4HCO3, NaHS, Ba(HS)2)
+94. 128-bet (120), Dizayn — 6-band, 'To'liq bo'lmagan neytrallanish' ramkasi va undan keyingi qator
+   Matn: To'liq bo'lmagan neytrallanish / to'liq bo'lmagan neytrallanish:
+   Muammo: Bir xil sarlavha ketma-ket ikki marta takrorlangan
+   Tuzatish: Ikkinchi qator 'to'liq bo'lmagan neytrallanish:' ni olib tashlash
+95. 130-bet (122), Kimyo — 9-band, o'ng ustun, 1- va 2-tenglama
+   Matn: 2NaHS (kam) + H2SO4 → Na2SO4 + 2H2S; NaHS + H2SO4 (kam) → NaHSO4 + H2S
+   Muammo: Miqdor belgilari teskari: 2:1 nisbatda kislota kam (NaHS emas), 1:1 nisbatda (NaHSO4 hosil bo'lganda) kislota ortiqcha bo'ladi. Bundan tashqari, 9-band sarlavhasi 'o'rta tuz olish', lekin NaHSO4 nordon tuz
+   Tuzatish: 2NaHS + H2SO4 (kam) → Na2SO4 + 2H2S; NaHS + H2SO4 (ortiqcha) → NaHSO4 + H2S
+96. 131-bet (123), Dizayn — 'Fosfat kislota va uning natriyli tuzlari' sxemasi, 4 ta katak
+   Matn: H3PO4, NaH2PO4, Na2HPO4, Na3PO4
+   Muammo: Indeks raqamlari to'g'ri tushirilmagan: raqamdan keyingi harflar (PO4, HPO4) pastga siljigan, formulalarning tayanch chizig'i buzilgan
+   Tuzatish: Formulalarni to'g'ri subscript bilan qayta terish: H₃PO₄, NaH₂PO₄, Na₂HPO₄, Na₃PO₄
+97. 134-bet (126), Kimyo — 2-band, umumiy formula izohi
+   Matn: Bu yerda: Me – metall (yoki ammoniy)
+   Muammo: 125-betda 'Asosli tuzlar bir valentli metall (yoki ammoniy) gidroksidlaridan hosil bo'lmaydi' deyilgan — ammoniy asosli tuz hosil qilmaydi, o'zaro zid
+   Tuzatish: Bu yerda: Me – metall
+98. 135-bet (127), Dizayn — 'Cu(OH)2 ga HCl ta'sir ettirilganda' ramkasi ustida
+   Matn: (ramka ustidagi ortiqcha punktir chiziq)
+   Muammo: Ramka tepasida undan alohida, chap chetdan boshlanib o'ngda kesilgan ortiqcha gorizontal punktir chiziq bor (ikkilangan chegara)
+   Tuzatish: Ortiqcha chiziqni olib tashlash
+99. 135-bet (127), Dizayn (ehtimol) — 5-band 'Turli moddalarning o'zaro ta'siri', sahifa pastki yarmi
+   Matn: Moddalar o‘zaro ta’sirlashib tuz, suv, kislota, asos yoki gaz hosil qiladi
+   Muammo: 5-band ramkasi faqat sarlavha bilan qolgan (pastki chegarasi uzuq), jadvali keyingi sahifaga o'tib ketgan, sahifaning yarmi bo'sh
+   Tuzatish: Sarlavhani jadval bilan bir sahifaga (128-bet) ko'chirish
+100. 138-bet (130), Imlo — 2-ramka, 1-qator
+   Matn: orasidagi bog′ kation
+   Muammo: g‘ belgisi noto'g'ri (to'g'ri apostrof ' / prime ishlatilgan, boshqa shrift bilan)
+   Tuzatish: orasidagi bog‘ kation
+101. 138-bet (130), Dizayn (ehtimol) — sahifa tepasi, 5.6-§ sarlavhasi ustida
+   Matn: (vulqon rasmi)
+   Muammo: 'Kimyoviy vulqon' (129-bet, ammoniy dixromat) rasmi keyingi sahifaga, 5.6-§ Kristallogidratlar sarlavhasi ustiga tushib qolgan
+   Tuzatish: Rasmni 129-betdagi 3-band yoniga qo'yish
+102. 139-bet (131), Raqamlash — sahifa boshi, ramka raqami
+   Matn: 3 Kristallogidratlar bo‘yicha hisoblashda nimalarni bilish kerak
+   Muammo: 5.6-§ da '3' raqami takrorlangan (oldingi sahifada 3 — Kristallogidratlarning nomlanishi)
+   Tuzatish: 4 Kristallogidratlar bo‘yicha hisoblashda nimalarni bilish kerak
+103. 140-bet (132), Raqamlash — 3-band (Metallarning nitratlari), pastki qism
+   Matn: 5) Muhim istisnolar:
+   Muammo: Bu bandda 1)–4) punktlar yo'q, birdan '5)' keladi
+   Tuzatish: Muhim istisnolar: (raqamsiz) yoki to'g'ri tartib raqami
+104. 140-bet (132), Kimyo (ehtimol) — 3-band, nitratlar tenglamalari, o'ng ustun 1-qator
+   Matn: Ca(NO3)2 → Ca(NO2)2 + O2
+   Muammo: Sxemaga ko'ra Ca (Li, Mg–Cu oralig'i) nitrati MeO + NO2 + O2 ga parchalanadi; pastda 2Ca(NO3)2 → 2CaO + 4NO2 + O2 ham berilgan — o'zaro zid
+   Tuzatish: Bu tenglamani olib tashlash yoki KNO3 → KNO2 misoli bilan almashtirish (2KNO3 → 2KNO2 + O2)
+105. 140-bet (132), Dizayn — Nitratlar sxemasi, pastki strelka
+   Matn: Ag, Hg
+   Muammo: Egri strelka chizig'i 'Ag, Hg' yozuvi ustidan o'tib, matnni bosib turibdi
+   Tuzatish: Yozuvni chiziqdan yuqoriroqqa surish
+106. 141-bet (133), Kimyo — 7-band (Xloratlar va perxloratlar), 3) punkt
+   Matn: Perxloratlar qizdirilganda xlorid va kislorodga parchalanadi:
+   Muammo: Ikki nuqtadan keyin reaksiya tenglamasi yo'q — ramka tushib qolgan
+   Tuzatish: KClO4 →(t) KCl + 2O2 tenglamasini qo'shish
+107. 143-bet (135), Kimyo (ehtimol) — Oksidlar jadvali, Fe3O4 qatori
+   Matn: temir oksidi (okalina)
+   Muammo: 'temir oksidi' trivial nom emas; Fe3O4 ning trivial nomi magnetit (temir kuyindisi)
+   Tuzatish: magnetit, temir kuyindisi (okalina)
+108. 144-bet (136), Imlo (ehtimol) — Tuzlar jadvali, KClO3 qatori
+   Matn: bertolle tuzi
+   Muammo: 133-betda 'bertolet tuzi' deb yozilgan — bir xil emas
+   Tuzatish: Ikkala joyda bir xil: bertolet tuzi
+109. 144-bet (136), Kimyo (ehtimol) — Tuzlar jadvali, Ca3(PO4)2 qatori
+   Matn: Ca3(PO4)2 ... apatit
+   Muammo: Apatit — Ca5(PO4)3(F,Cl,OH); Ca3(PO4)2 ning trivial nomi odatda fosforit
+   Tuzatish: fosforit (apatit tarkibida)
+110. 145-bet (137), Dizayn — 4- va 5-ramkalar (Misol 1, Misol 2) pasti
+   Matn: 36 g = 36 g / 100 = 56 + 44 g
+   Muammo: Ramkalarning pastki chegarasi kesilib qolgan (pastki punktir chiziq chizilmagan, ramka footerga tegib uziladi)
+   Tuzatish: Ramkalarni to'liq ko'rinadigan qilib, pastki chegarasini chizish
+111. 146-bet (138), Dizayn — 10-ramka (Pishirish jarayoni), pastki chegara
+   Matn: m(xamir) = m(non) + m(CO2) + m(H2O)
+   Muammo: Ramka pastki chegarasi chizilmagan, yon chiziqlar footer ustida ochiq qolgan; keyingi sahifada davomi yo‘q
+   Tuzatish: Ramka pastki chegarasini tiklash
+112. 147-bet (139), Dizayn — 13-ramka rasmi (CaCO3 parchalanishi)
+   Matn: CaCO3 / 10 g; CO2 / 4,4 g
+   Muammo: Rasmdagi yozuvlar ustma-ust: «10 g» «CaCO» harflariga tegib/ustiga tushgan; «CO2» va «CaCO3» orqasida o‘chirilmagan xira eski yozuv (ghost) ko‘rinadi
+   Tuzatish: Rasm yozuvlarini qayta joylashtirish, «10 g»ni formuladan pastroqqa tushirish, eski xira yozuvlarni tozalash
+113. 148-bet (140), Dizayn (ehtimol) — sahifa pastida, footer ustida
+   Matn: (havorang uzuq chiziq bo‘laklari)
+   Muammo: Footer ustida bo‘sh ramka qoldig‘i: kichik havorang burchak/chiziq bo‘laklari ko‘rinib turibdi; xuddi shu holat 147, 150, 152, 153, 154, 157, 158, 159-betlarda ham bor
+   Tuzatish: Qolib ketgan ramka qoldiqlarini olib tashlash
+114. 149-bet (141), Dizayn — 20-ramka (Tekshirish), pastki chegara
+   Matn: Boshlang‘ich: 4 + 16 = 20 g. Oxirida: 18 + 2 = 20 g ✓ (massa saqlanadi).
+   Muammo: Ramka pastki chegarasi yo‘q, ramka footerga tegib qolgan; keyingi sahifada davomi yo‘q
+   Tuzatish: Ramkani to‘liq yopish
+115. 150-bet (142), Raqamlash (ehtimol) — 6.2-§ birinchi ramka (ta’rif)
+   Matn: Har qanday kimyoviy birikma doimo o‘zgarmas massa nisbatda ...
+   Muammo: Birinchi ramkada raqam/sarlavha nishoni yo‘q, keyingi ramka darhol «2» bilan boshlanadi (6.3-§da 1-ramka raqamlangan). Xuddi shunday 6.4-§ (PDF 157-bet) birinchi ramkasi ham raqamsiz, keyingisi «2»
+   Tuzatish: Birinchi ramkaga «1 Ta’rif» kabi nishon qo‘yish
+116. 151-bet (143), Dizayn — 6-ramka (Grafik ko‘rinishi), pastki chegara
+   Matn: 6 Grafik ko‘rinishi
+   Muammo: Tashqi ramkaning pastki chegarasi chizilmagan, yon chiziqlar ochiq qolgan; keyingi sahifada davomi yo‘q
+   Tuzatish: Ramka pastki chegarasini tiklash
+117. 152-bet (144), Raqamlash — 6.2-§, ramkalar raqami
+   Matn: 7 Kim ta’riflagan? → 9 Daltonidlar va bertollidlar
+   Muammo: Ramka raqamlashida 8 tushib qolgan (7 dan keyin 9 keladi)
+   Tuzatish: 9 → 8, 10 → 9, 11 → 10, 12 → 11 (yoki 8-ramka qo‘shilsin)
+118. 152-bet (144), Kimyo (ehtimol) — 10-ramka (Qonunning hozirgi ta’rifi), o‘ng blok «Nomolekular tuzilishli»
+   Matn: Atomli, ionli va metall panjarali birikmalarning tarkibi o‘zgarmas bo‘lmaydi va olinish sharoitiga bog‘liq bo‘ladi.
+   Muammo: Haddan tashqari umumlashtirilgan, noto‘g‘ri da’vo: ko‘p ionli/atomli birikmalar (NaCl, SiO2 va b.) tarkibi doimiy. Nomolekular birikmalar tarkibi faqat o‘zgaruvchan BO‘LISHI MUMKIN
+   Tuzatish: Atomli, ionli va metall panjarali birikmalarning tarkibi o‘zgaruvchan bo‘lishi mumkin va olinish sharoitiga bog‘liq bo‘lishi mumkin.
+119. 153-bet (145), Dizayn — 2-ramka (Hisoblash algoritmi), pastki chegara
+   Matn: 2 Hisoblash algoritmi
+   Muammo: Ramkaning pastki chegarasi chizilmagan (yon chiziqlar ochiq qolgan), davomi keyingi sahifada yo‘q
+   Tuzatish: Ramka pastki chegarasini tiklash
+120. 158-bet (150), Dizayn (ehtimol) — 3- va 4-ramkalar chap cheti
+   Matn: 3 Asosiy usullar / 4 1-misol: ikki valentli metall
+   Muammo: Ramkalar gorizontal surilgan: 2(davomi), 3, 4-ramkalar chapdan ~22 pt ichkarida, 5-ramka esa odatiy chetda — bitta sahifada chetlari mos emas (PDF 157-betdagi 2-ramka va 159-betdagi 8-ramkada ham shunday)
+   Tuzatish: Barcha ramkalarni bir xil chap/o‘ng chetga tekislash
+121. 159-bet (151), Dizayn — 8-ramka (5-misol: zichlik va tarkib bo‘yicha), oxirgi qator
+   Matn: M = 22 · 2 = 44. C : H = 81,8/12 : 18,2/1 = 6,82 : 18,2 = 1 : 2,67 = 3 : 8.
+   Muammo: Ramka sahifa oxirida kesilgan: kasrlar maxraji («12», «1») ramkaning pastki chizig‘iga tegib turibdi, ostida yana ikkinchi chiziq/burchak qoldig‘i bor
+   Tuzatish: Ramka balandligini oshirish yoki oxirgi qatorni keyingi sahifaga ko‘chirish
+122. 160-bet (152), Dizayn (ehtimol) — sahifa pastki qismi, kolontitul ustida (160–173-betlarning barchasida)
+   Matn: ` ‘ ` (mayda ko‘k chiziqchalar)
+   Muammo: Futer ustida ramka chizig‘ining kesilgan qoldiqlari (mayda ko‘k belgilar) ko‘rinib turibdi
+   Tuzatish: Bu qoldiq chiziqlarni olib tashlash
+123. 161-bet (153), Raqamlash (ehtimol) — 6.5-§, birinchi ramka (ta’rif)
+   Matn: Agar ikki kimyoviy element bir necha xil birikma hosil qilsa...
+   Muammo: Birinchi ramkada '1' raqamli belgi yo‘q, keyingi ramkalar esa 2 dan boshlanadi (6.6 va 6.7-§ larda 1-ramka raqamlangan)
+   Tuzatish: Ta’rif ramkasiga '1 Ta’rifi' belgisini qo‘shish
+124. 164-bet (156), Kimyo — 5-ramka (Ekvivalent reaksiyaga bog‘liq), oxirgi qator
+   Matn: H2SO4 + NaOH → NaHSO4, E = 98;  H2SO4 + 2NaOH → Na2SO4, E = 49.
+   Muammo: Ikkala tenglamada ham suv tushib qolgan, tenglamalar tenglashtirilmagan (H va O soni mos emas)
+   Tuzatish: H2SO4 + NaOH → NaHSO4 + H2O, E = 98;  H2SO4 + 2NaOH → Na2SO4 + 2H2O, E = 49.
+125. 165-bet (157), Raqamlash — 6.7-§, sahifa boshidagi ramka raqami
+   Matn: 5 Oddiy moddalarning ekvivalentini topish
+   Muammo: 6.7-§ da 5-raqam ikki marta: 156-betda '5 Ekvivalent reaksiyaga bog‘liq', 157-betda yana '5'. Keyingi ramkalar raqami ham siljigan
+   Tuzatish: 157-betdagi ramkani 6 deb, keyingilarini 7, 8, ... 14 deb qayta raqamlash (yoki 156-betdagi ramkani boshqacha belgilash)
+126. 165-bet (157), Dizayn — 'Hajmiy ekvivalentni topish', chapdagi formula
+   Matn: EV = 22,4 / (n · V)
+   Muammo: V indeksi pastki indeks emas, E bilan bir qatorda kichik harf bo‘lib turibdi (yonidagi izoh va misollarda E_V shaklida)
+   Tuzatish: E_V = 22,4 / (n · V), bunda V pastki indeks
+127. 165-bet (157), Dizayn (ehtimol) — 6-ramka oxiri, sahifa pastida
+   Matn: Formula
+   Muammo: 'Formula' sarlavhasi sahifa oxirida yolg‘iz qolgan, formulaning o‘zi keyingi sahifada (158-bet)
+   Tuzatish: 'Formula' sarlavhasini formula bilan birga keyingi sahifaga o‘tkazish
+128. 166-bet (158), Dizayn — 'Ba’zi oksidlarning ekvivalentlari', 8 ta katak
+   Matn: E^(E2O) = M/(2·1) ... E^(EO4) = M/(1·8)
+   Muammo: Oksid formulasi pastki indeks o‘rniga yuqori indeks (daraja) sifatida terilgan
+   Tuzatish: E(E2O), E(EO) ... qavsdagi formulani pastki indeksda yoki asosiy qatorda yozish
+129. 167-bet (159), Dizayn (ehtimol) — 8-ramka oxiri, alohida ramka
+   Matn: HBr, HI, H2S, H3PO4, H2SiO3, H4P2O7, HClO, HClO2
+   Muammo: Topshiriq ro‘yxati 8-ramkadan uzilib, alohida ramkaga tushib qolgan (boshqa topshiriqlarda ro‘yxat ramka ichida)
+   Tuzatish: Ro‘yxatni 8-ramka ichiga, 'Topshiriq' qatori ostiga ko‘chirish
+130. 169-bet (161), Kimyo (ehtimol) — 'Ko‘proq misollar' jadvali ostidagi 1-band
+   Matn: O‘rta tuzlarda metallning umumiy valentligi kislota qoldig‘ining zaryadiga teng.
+   Muammo: Bitta qoldiq zaryadiga emas, barcha qoldiqlar zaryadlari yig‘indisiga teng (masalan Al2(SO4)3: 2·3 = 6, SO4 zaryadi esa 2)
+   Tuzatish: O‘rta tuzlarda metallning umumiy valentligi (n·V) kislota qoldiqlari zaryadlarining yig‘indisiga teng.
+131. 170-bet (162), Kimyo — 10-ramka davomi, jadval ostidagi 2-band (hamda 161-betdagi 'Boshqa ko‘rinishi')
+   Matn: Asosli tuz ekvivalenti = metall ekv. + kislota qoldig‘i ekv. + OH ekv.
+   Muammo: Bu formula yuqoridagi E = M/(n·V) natijalariga zid: Cu(OH)Cl uchun 32 + 35,5 + 17 = 84,5, jadvalda esa 58; Al(OH)2Cl uchun 9 + 35,5 + 17 = 61,5, jadvalda 32,17
+   Tuzatish: 'Boshqa ko‘rinishi' formulasini va bu bandni olib tashlash yoki to‘g‘ri munosabat bilan almashtirish; usul bitta va o‘zaro mos bo‘lishi kerak (standart bo‘yicha asosli tuz ekvivalenti reaksiyaga bog‘liq; odatda M ni kislota qoldiqlari zaryadlari yig‘indisiga bo‘linadi, masalan Cu(OH)Cl uchun 116,5)
+132. 170-bet (162), Kimyo — 11-ramka (Nordon tuzlar), pastki izoh
+   Matn: nH – kislota qoldig‘i tarkibidagi almashmagan vodorod atomlari soni.
+   Muammo: E(qoldiq) = Mq/nH da nH almashingan H soni (qoldiq zaryadi) bo‘lishi kerak. Aks holda NaH2PO4: 23 + 97/2 = 71,5 (jadvalda 120), CaHPO4: 20 + 96/1 = 116 (jadvalda 68) chiqadi
+   Tuzatish: nH – kislota qoldig‘ining zaryadi (kislotadan almashingan vodorod atomlari soni)
+133. 170-bet (162), Kimyo (ehtimol) — Misollar va 'Ko‘proq misollar' jadvali, Cu(OH)Cl va Cu(OH)NO3 qatorlari
+   Matn: Cu(OH)Cl M = 116 ... 58; Cu(OH)NO3 142,5 ... 71,25
+   Muammo: Kitobda Cu = 64 olingan (161-bet: CuSO4 = 160). Unda M(Cu(OH)Cl) = 116,5, M(Cu(OH)NO3) = 143 bo‘ladi
+   Tuzatish: Cu(OH)Cl: M = 116,5, E = 58,25; Cu(OH)NO3: M = 143, E = 71,5
+134. 172-bet (164), Kimyo (ehtimol) — 12-ramka, 'Elementni aniqlaymiz' (173-betda Cr uchun ham shunday)
+   Matn: Uning odatiy valentligi +3.
+   Muammo: Valentlik ishorasiz bo‘ladi; +3 bu oksidlanish darajasi
+   Tuzatish: Uning odatiy valentligi III (oksidlanish darajasi +3).
+135. 176-bet (168), Dizayn (ehtimol) — sahifa pastki qismi, kolontitul ustida (y≈780 pt)
+   Matn: ` ʼ  ˎ  ʼ (mayda ko‘k chiziq bo‘laklari)
+   Muammo: Yashirilgan ramkalarning burchak qoldiqlari kolontitul ustidan chiqib turibdi
+   Tuzatish: Qoldiq ramka elementlarini o‘chirish
+136. 180-bet (172), Kimyo — 3-ramka 'Asosiy xulosa', matn va jadval 'Mol = hajm' qatori
+   Matn: (T, P bir xil: 1 mol ↔ 1 L) ... 1 mol = 1 L | 3 mol = 3 L | 2 mol = 2 L
+   Muammo: 1 mol gaz 1 L emas (n.sh. da 22,4 L); mol va litrni tenglashtirish noto‘g‘ri, faqat hajmiy nisbat mol nisbatiga teng
+   Tuzatish: 1 mol ↔ 22,4 L (yoki '1 hajm : 3 hajm : 2 hajm'); jadvalda: 1 mol → 1 hajm, 3 mol → 3 hajm, 2 mol → 2 hajm
+137. 182-bet (174), Kimyo (ehtimol) — 3-ramka 'Misollar', o‘ng yuqori izoh
+   Matn: (T, P = const) ... V = 22,4 L
+   Muammo: V = 22,4 L qiymati faqat normal sharoitda to‘g‘ri; ixtiyoriy doimiy T, P da emas
+   Tuzatish: (n.sh.: 0 °C, 1 atm)
+138. 183-bet (175), Imlo — 5-ramka 'Nisbiy zichlik formulasi', 'Demak' qutisi
+   Matn: necha marta og’ir (yoki yengil)
+   Muammo: g‘ harfida noto‘g‘ri belgi (’ apostrof) ishlatilgan, kitobning qolgan joylarida ‘
+   Tuzatish: og‘ir
+139. 185-bet (177), Kimyo — 4-ramka 'Ulushdan nisbatga o‘tish', chap 'Ikki gaz uchun' qutisidagi misol
+   Matn: Misol: A = 20%, B = 30%, C = 50%  A : B : C = 20 : 30 : 50 = 2 : 3 : 5
+   Muammo: 'Ikki gaz uchun' bo‘limida uch gazli misol berilgan
+   Tuzatish: Misol: A = 20%, B = 80%  A : B = 20 : 80 = 1 : 4
+140. 186-bet (178), Dizayn — sahifa pastki qismi, kolontitul ustida
+   Matn: (bo‘sh joy va yolg‘iz punktir chiziq)
+   Muammo: Sahifa pastida bo‘sh ramkaning qoldig‘i — faqat yuqori punktir chiziq ko‘rinadi, ramka ichi bo‘sh
+   Tuzatish: Qoldiq chiziqni olib tashlash (yoki 5–6-ramkalarni shu joyga joylash)
+141. 186-bet (178), Dizayn (ehtimol) — 3-ramka 'Nisbiy zichlik (D)', izoh qutisi
+   Matn: Mo‘rt = 2 · DH2
+   Muammo: D indeksidagi H2 da '2' qo‘shimcha pastki indeks sifatida berilmagan
+   Tuzatish: M o‘rt = 2 · D(H₂)
+142. 187-bet (179), Raqamlash — ramka raqamlari (178-bet 1–4, 179-bet 7 dan boshlanadi)
+   Matn: 7 Ta’rif ... 8 Belgilanishlar
+   Muammo: 5- va 6-ramka raqamlari tushib qolgan (178-betda 4-ramkadan keyin 179-betda 7-ramka)
+   Tuzatish: 5 Ta’rif, 6 Belgilanishlar, 7 Mol berilganda, ... 11 Hajmiy ulush berilganda (yoki tushib qolgan 5–6-ramkalarni qo‘shish)
+143. 188-bet (180), Dizayn — 'Gazlar aralashmasida nisbat...' sarlavhasi ostidagi 1-ramka yuqori chizig'i
+   Matn: (sariq, sariq, ko'k sharchalar)
+   Muammo: Uchta bezak sharcha rasmi ramka orqasida qolib, faqat ustki qismi ko'rinib turibdi (kesilgan)
+   Tuzatish: Sharchalarni to'liq ko'rinadigan joyga qo'yish yoki olib tashlash
+144. 189-bet (181), Dizayn (ehtimol) — 1-ramka 'Qaldiroq gaz', formula bloki
+   Matn: Mo'rt = (2·2 + 1·32)/3 = 12 / g/mol
+   Muammo: '12' va 'g/mol' birligi alohida qatorlarga ajralib ketgan
+   Tuzatish: '= 12 g/mol' bir qatorda
+145. 190-bet (182), Kimyo — 3-ramka 'Sintez gazi'
+   Matn: CH4 + H2O → CO + 3H2 ... mol nisbati 1 : 2; CO 33,3%, H2 66,7%
+   Muammo: Tenglama bo'yicha CO : H2 = 1 : 3 (25% / 75%), matnda esa 1 : 2 deyilgan; tenglama va tarkib bir-biriga mos emas
+   Tuzatish: Tenglamani tarkibga moslash (masalan, metanol sintezi uchun CO + 2H2 aralashmasi deb izoh berish) yoki tenglamadan kelib chiqadigan 1 : 3 nisbatni ko'rsatish (CO 25%, H2 75%, M = (28+6)/4 = 8,5 g/mol)
+146. 190-bet (182), Dizayn — 4-ramka 'Generator gazi', pastki chegara
+   Matn: Generator gazi ramkasi
+   Muammo: Ramkaning pastki chizig'i kesilib qolgan (yon chiziqlar ochiq tugaydi)
+   Tuzatish: Ramkani to'liq yopish
+147. 191-bet (183), Dizayn — 1-ramka 'Asosiy ma'lumotlar', pastki chegara
+   Matn: Asosiy ma'lumotlar
+   Muammo: Ramkaning pastki chizig'i kesilib qolgan
+   Tuzatish: Ramkani to'liq yopish
+148. 192-bet (184), Raqamlash (ehtimol) — ramka raqamlari
+   Matn: 3 (1-misol) → 1 Tenglama va hajm o'zgarishi → 2 (2-misol) → 3 (3-misol)
+   Muammo: Ramka raqamlari ketma-ketligi buzilgan: 3 dan keyin yana 1 dan boshlanadi, sarlavhasiz yangi bo'lim (ozon hosil bo'lishi) boshlangan
+   Tuzatish: Ozon hosil bo'lishi qismiga alohida sarlavha qo'yish yoki raqamlarni ketma-ket davom ettirish (4, 5, 6, 7)
+149. 193-bet (185), Raqamlash — oxirgi ramka
+   Matn: 1 Tenglama va hajm o'zgarishi → 2 (4-misol) → 3 (5-misol) → 2 Hajm o'zgarishi sxemasi
+   Muammo: Ramka raqamlari oldingi betdagi 3 dan keyin yana 1 dan boshlanadi, oxirida 3 dan keyin yana 2 keladi
+   Tuzatish: Raqamlarni ketma-ket davom ettirish; kamida oxirgi ramka: '4 Hajm o'zgarishi sxemasi'
+150. 194-bet (186), Dizayn — 3-ramka, o'ngdagi rasm
+   Matn: Gaz + suv bug'i
+   Muammo: Yozuv ramka chegarasidan tashqariga chiqib ketgan (ramka chizig'i matn ustidan o'tadi)
+   Tuzatish: Yozuvni ramka ichiga siljitish yoki ikki qatorga bo'lish
+151. 194-bet (186), Dizayn — 3-ramka, o'ngdagi rasm
+   Matn: Suv
+   Muammo: 'Suv' yozuvi probirka chizig'i ustiga tushib, u bilan ustma-ust bo'lgan
+   Tuzatish: 'Suv' yozuvini idish ichida bo'sh joyga siljitish
+152. 194-bet (186), Dizayn — 4-ramka 'Nam gazlar aralashmasi', pastki chegara
+   Matn: Nam gazlar aralashmasi
+   Muammo: Ramkaning pastki chizig'i kesilgan, ramka sahifa pastidagi kolontitulga tegib turadi
+   Tuzatish: Ramkani to'liq yopish / balandligini kamaytirish
+153. 196-bet (188), Dizayn — 6- va 7-ramkalar pastki chegarasi
+   Matn: Muhim qiymatlar jadvali; Simobli barometr
+   Muammo: Ikkala ramkaning pastki chizig'i kesilib qolgan, kolontitulga yopishgan
+   Tuzatish: Ramkalarni to'liq yopish
+154. 197-bet (189), Dizayn — 2-ramka, sariq blok
+   Matn: 1 m3 = 1000 L = 1000 dm3 = 1 000 / 000 mL
+   Muammo: '1 000 000' soni ikki qatorga bo'linib ketgan
+   Tuzatish: Sonni bir qatorda qoldirish: '= 1 000 000 mL = 1 000 000 cm3' (bo'linmas bo'shliq)
+155. 198-bet (190), Dizayn (ehtimol) — Harorat ramkasi, chap va o'ng bloklar
+   Matn: muzlash nuqtasi 0 / °C; muzlash nuqtasi 273 / K
+   Muammo: Son va birlik turli qatorlarga ajralib ketgan
+   Tuzatish: '0 °C' va '273 K' ni bir qatorda saqlash (bo'linmas bo'shliq)
+156. 199-bet (191), Dizayn — 1-ramka 'Ta'rif', 1-qator
+   Matn: Harorat va modda miqdori o'zgarmas bo'lganda,
+   Muammo: 'bo'lganda,' so'zi ramka chegarasidan chiqib, ramka chizig'i ustiga tushgan
+   Tuzatish: Matn kengligini ramka ichiga moslash (qatorni bo'lish)
+157. 200-bet (192), Dizayn — 8-ramka '3-misol'
+   Matn: 3-misol ... Hajmi 5 L bo'lsa, bosimi qancha?
+   Muammo: Bitta misol ramkasi sahifa o'rtasida ikki qismga bo'linib ketgan: savol ramkasining pastki chizig'i yo'q, yechim alohida ramkada
+   Tuzatish: Savol va yechimni bitta yaxlit ramkaga birlashtirish
+158. 201-bet (193), Imlo — 2-ramka sarlavhasi
+   Matn: Jarayonni ko'rinishi (shar misolida)
+   Muammo: Qaratqich kelishigi noto'g'ri: 'Jarayonni'
+   Tuzatish: Jarayonning ko'rinishi (shar misolida)
+159. 201-bet (193), Dizayn — 2-ramka, shar rasmlari
+   Matn: V1 = 2 L ... V2 = 4 L
+   Muammo: Ikkala shar bir xil o'lchamda chizilgan, matnda esa hajm 2 marta ortgani aytilgan — rasm matnga zid
+   Tuzatish: T2 = 600 K dagi sharni kattaroq (hajmi 2 marta) chizish
+160. 201-bet (193), Kimyo (ehtimol) — 2-ramka, chap va o'ng bloklar
+   Matn: n = 100 ta molekula
+   Muammo: Yuqorida n — modda miqdori (mol) deb belgilangan, bu yerda n molekulalar soni sifatida ishlatilgan
+   Tuzatish: N = 100 ta molekula (yoki n = const)
+161. 203-bet (195), Dizayn — 8-ramka (2-misol), Yechilishi
+   Matn: = 2,5 / L
+   Muammo: Birlik “L” keyingi qatorga tushib, javobdan ajralib qolgan
+   Tuzatish: V2 = 5·200/400 = 2,5 L (bir qatorda)
+162. 204-bet (196), Dizayn — 1-ramka (Misol), Yechilishi
+   Matn: = 2 / atm
+   Muammo: Birlik “atm” keyingi qatorga tushib qolgan
+   Tuzatish: P2 = 1·600/300 = 2 atm (bir qatorda)
+163. 205-bet (197), Kimyo (ehtimol) — 3-ramka, yuqoridagi rasm (to‘rtta silindr)
+   Matn: Sharl qonuni (V = const, n = const)
+   Muammo: Rasmda porshen ko‘tarilib, gaz hajmi T1→T4 ortib boryapti; bu V = const (izoxorik) shartiga zid
+   Tuzatish: Hajmi bir xil (porshen bir balandlikda) idishlarni tasvirlash
+164. 206-bet (198), Kimyo — 7.14-§, 1-ramka, rasm ostidagi yozuv
+   Matn: T — isitish (K)
+   Muammo: T — harorat, “isitish” emas
+   Tuzatish: T — harorat (K)
+165. 208-bet (204), Raqamlash — sahifa raqami (pastki kolontitul), pdf 207→208 o‘tishi
+   Matn: 199 → 204
+   Muammo: Sahifa raqamlash 199 dan to‘g‘ridan-to‘g‘ri 204 ga sakraydi; 200–203 raqamlari yo‘q (pdf 207 = 199, pdf 208 = 204). Natijada VIII–XI boblar uchun barcha sahifa raqamlari va mundarija 4 taga ortiq.
+   Tuzatish: pdf 208 dan boshlab raqamlashni 200 dan davom ettirish (pdf sahifa − 8) va mundarijadagi VIII-bobdan (204→200) XI-bobgacha (11.8-§ 280→276) barcha raqamlarni 4 taga kamaytirish
+166. 208-bet (204), Raqamlash — sahifa pastidagi raqam
+   Matn: 204
+   Muammo: Oldingi sahifa (PDF 207) 199 raqamli; 200–203 raqamlar tushib qolgan, sahifa raqamlash uzilgan
+   Tuzatish: 200 (va keyingi sahifalarni ketma-ket qayta raqamlash, mundarijani ham moslash)
+167. 208-bet (204), Kimyo (ehtimol) — 2-ramka, Tomson qatori
+   Matn: J. Tomson (1897) «Puding bilan mayiz» modeli
+   Muammo: 1897 — elektron kashf etilgan yil; Tomson modeli 1903–1904-yillarda taklif qilingan
+   Tuzatish: J. Tomson (1904)
+168. 208-bet (204), Kimyo (ehtimol) — 2-ramka, Bor qatori
+   Matn: Elektronlar yadro atrofida ma’lum orbitallar bo‘yicha harakatlanadi.
+   Muammo: Bor modelida elektronlar statsionar orbitalar (aylana yo‘llar) bo‘yicha harakatlanadi; “orbital” kvant-mexanik tushuncha
+   Tuzatish: Elektronlar yadro atrofida ma’lum (statsionar) orbitalar bo‘yicha harakatlanadi.
+169. 210-bet (206), Imlo — 5-ramka (Bilasizmi?), rasm yonidagi kichik yorliq
+   Matn: (no’xat donasi kattaligida)
+   Muammo: o‘ harfida noto‘g‘ri belgi (’) ishlatilgan
+   Tuzatish: (no‘xat donasi kattaligida)
+170. 211-bet (207), Kimyo — 2-ramka, oxirgi band
+   Matn: Yadroda atomning barcha massasi yig‘ilgan.
+   Muammo: Massaning hammasi emas, deyarli hammasi (99,95 % dan ortig‘i, 204-betda ham shunday) yadroda
+   Tuzatish: Yadroda atomning deyarli barcha massasi yig‘ilgan.
+171. 213-bet (209), Dizayn (ehtimol) — 8.4-§, 1-ramka, element nomlari ostida
+   Matn: Z = 7 · 2, 5
+   Muammo: Z qiymati va elektron taqsimoti orasida ko‘paytirish nuqtasi (·) turibdi, ifoda noto‘g‘ri o‘qiladi (barcha 6 ta elementda)
+   Tuzatish: Z = 7: 2, 5 (shu kabi O, F, Ne, Na, Mg uchun)
+172. 214-bet (210), Dizayn — 1-ramka, o‘ngdagi izoh, 2-band
+   Matn: (A − / Z)
+   Muammo: “A − Z” ifodasi ikki qatorga bo‘linib ketgan
+   Tuzatish: (A − Z) bir qatorda
+173. 216-bet (212), Imlo (ehtimol) — 5-ramka, kirish matni, 2-gap
+   Matn: Protonlar va neytronlar soni element hamda moddaniki kabi bo‘ladi.
+   Muammo: Noto'g'ri so'z/ma'no: 'element hamda moddaniki' o'rinsiz
+   Tuzatish: Protonlar va neytronlar soni neytral atomniki kabi qoladi.
+174. 216-bet (212), Dizayn (ehtimol) — 5-ramka, chapdagi 'Kation H (+1)' bloki
+   Matn: Kation H (+1) (proton)
+   Muammo: Qo'shni bloklarda atom rasmi bor, kation blokining yuqori qismi bo'sh (proton rasmi yo'q)
+   Tuzatish: Blokga proton (yadro) rasmini qo'shish
+175. 218-bet (214), Kimyo (ehtimol) — 4-ramka jadval, 2- va 3-qatorlar
+   Matn: 50 % | 50 % | 32 % | 100 − 64 = 36 %;  45 % | 55 % | 32,5 % | 35 %
+   Muammo: Bir qatordagi yadro va atom ulushlari bir-biriga mos emas: yadroda p=n=50 % bo'lsa, atomda e=p=n≈33,3 % bo'ladi (32/36 emas); 45/55 uchun atomda e≈31,0 %, n≈37,9 % (32,5/35 emas)
+   Tuzatish: Qatorlarni mos qilish: 50 % | 50 % | 33,3 % | 33,3 %; yoki atom ustunlarini alohida misollar ekanini ko'rsatish (masalan, 47,1 % | 52,9 % | 32 % | 36 %)
+176. 219-bet (215), Kimyo — 4-ramka, 14C ostidagi yozuv
+   Matn: tabiatda: ~1·10⁻¹² %
+   Muammo: 14C ning tabiiy ulushi ~1·10⁻¹² (ulush, ya'ni 1 trillionda 1) ga teng; foizda bu ~1·10⁻¹⁰ %
+   Tuzatish: tabiatda: ~1·10⁻¹⁰ %
+177. 220-bet (216), Dizayn (ehtimol) — 5- va 6-ramka orasi hamda 8.9-§ sarlavhasidan keyin
+   Matn: 8.9-§ Elementning o‘rtacha atom massasi
+   Muammo: Ramkalar orasida katta bo'sh joylar; 8.9-§ sarlavhasi ostida ~4 sm bo'sh joy
+   Tuzatish: Bo'sh joylarni qisqartirish
+178. 223-bet (219), Kimyo — 2-ramka, o'ng sariq blok, 4-band
+   Matn: Kimyoviy xossalari o‘xshash, fizik xossalari (masalan, radius) farqlanadi.
+   Muammo: Izoelektron zarrachalar (Na⁺, Ne, F⁻, O²⁻) kimyoviy xossalari bo'yicha o'xshash emas — fakt jihatidan noto'g'ri
+   Tuzatish: Kimyoviy va fizik xossalari (masalan, radius) har xil bo'ladi.
+179. 223-bet (219), Kimyo (ehtimol) — 3-ramka jadval, 5-qator
+   Matn: Fe²⁺, Co³⁺, Ni⁴⁺, Cu⁵⁺
+   Muammo: Cu⁵⁺ ioni mavjud emas (Ni⁴⁺ ham erkin ion sifatida uchramaydi); real izoelektron qatorga misol sifatida noto'g'ri
+   Tuzatish: Real ionlar bilan almashtirish, masalan: Ar, K⁺, Ca²⁺, Sc³⁺, Ti⁴⁺ (18 e) yoki Fe²⁺, Co³⁺ (24 e) bilan cheklanish
+180. 224-bet (220), Raqamlash — sahifa boshidagi § sarlavhasi (mundarijada ham)
+   Matn: 8.14-§ Kvant sonlar
+   Muammo: 8.12-§ dan keyin 8.13-§ tushib qolgan; raqamlash 8.12 → 8.14 ga sakragan (mundarijada ham shunday)
+   Tuzatish: 8.13-§ Kvant sonlar, keyingilarini bittaga surish (8.14-§ Bosh kvant soni ... 8.17-§ Spin kvant son) va mundarijani moslash
+181. 226-bet (222), Dizayn — 4-ramka jadval, f qatori, oxirgi ustun
+   Matn: 14 e⁻
+   Muammo: '14 e⁻' boshqa qatorlardagidan kichik, yuqoriga ko'tarilgan va katakning o'ng chegarasiga tegib/chiqib turibdi
+   Tuzatish: '14 e⁻' ni boshqa qatorlar kabi bir xil o'lchamda, katak ichida tekislash
+182. 227-bet (223), Kimyo (ehtimol) — 3-ramka, p-orbitallar yorliqlari
+   Matn: px (ml = −1)  py (ml = 0)  pz (ml = +1)
+   Muammo: pz orbital ml = 0 ga mos keladi; px va py esa ml = ±1 kombinatsiyalari — px/py/pz ni −1/0/+1 ga bunday bog'lash noto'g'ri
+   Tuzatish: pz (ml = 0) deb ko'rsatish yoki p-orbitallarni ml bo'yicha nomlamaslik (faqat ml = −1, 0, +1 deb yozish)
+183. 229-bet (225), Dizayn (ehtimol) — 2-ramka, l qiymatlari yorliqlari
+   Matn: l=2 → d
+   Muammo: Boshqa yorliqlar (l=0, l=1, l=3) rangli fonda, 'l=2 → d' fonsiz qolgan
+   Tuzatish: 'l=2 → d' ga ham rangli fon berish
+184. 233-bet (229), Dizayn — 2-ramka (To‘rtta kvant soni), m_s katagi
+   Matn: +½ yoki −½ (↑ yoki ↓)
+   Muammo: ½ belgisi + va − ishoralari ustiga tushib qolgan (ustma-ust chiqqan), "↓)" alohida qatorga tushgan
+   Tuzatish: +½ yoki −½ (↑ yoki ↓) — ishora va kasr orasida joy qoldirilsin
+185. 234-bet (230), Dizayn (ehtimol) — 4-ramkadan keyin, sahifa pasti
+   Matn: (bo‘sh ramka bo‘lagi)
+   Muammo: Sahifa pastida bo‘sh ramkaning yuqori chegarasi bo‘lagi qolib ketgan (ramka keyingi sahifaga bo‘lingan)
+   Tuzatish: Bo‘sh ramka bo‘lagini olib tashlash
+186. 240-bet (236), Dizayn — 5-ramka (1–8 guruh elementlari), barcha 8 katakcha
+   Matn: umumiy: ns²np¹ (… ns²np⁶)
+   Muammo: Sariq (valent) orbital kataklari ikki marta, pastga siljib chizilgan (soya-dublikat) va "umumiy: ns²np…" qatori ustiga tushib, "i" nuqtasi va ns² darajasi (²) ko‘rinmay qolgan
+   Tuzatish: Orbital kataklarni bir marta chizish va "umumiy: ns²npˣ" qatorini pastga surish, darajalar to‘liq ko‘rinsin
+187. 240-bet (236), Dizayn — 5-ramka tashqi chegarasi, sahifa pastki qismi
+   Matn: (ramka pastki chizig‘i)
+   Muammo: Tashqi ramkaning pastki chegarasi kesilib qolgan, o‘ng pastki burchakda faqat chiziq bo‘lagi qolgan
+   Tuzatish: Ramka pastki chegarasini to‘liq chizish
+188. 242-bet (238), Dizayn — 10-ramka, Se va Cr qatorlari
+   Matn: …3s²3p⁶3d¹⁰   4s² 4p⁴ ; Cr: 3d⁵ 4s¹
+   Muammo: Darajalar turli shriftda: ⁶, ⁴, ⁵ va ¹⁰ dagi "⁰" boshqa shakl/o‘lchamda (o harfiga o‘xshaydi), ² va ¹ boshqacha
+   Tuzatish: Barcha darajalarni bir xil shrift/o‘lchamda yozish: 3s²3p⁶3d¹⁰ 4s²4p⁴; 3d⁵4s¹
+189. 242-bet (238), Dizayn (ehtimol) — sahifa pasti, o‘ng burchak
+   Matn: (chiziq bo‘lagi)
+   Muammo: 10-ramkadan keyin o‘ng pastki burchakda ortiqcha punktir chiziq bo‘lagi qolgan
+   Tuzatish: Ortiqcha chiziq bo‘lagini olib tashlash
+190. 243-bet (239), Imlo — 12-ramka (Muhim eslatmalar), 2-band
+   Matn: Gund qoidasi bo yicha hisoblang
+   Muammo: "bo‘yicha" so‘zida tutuq belgisi (‘) tushib qolgan
+   Tuzatish: Gund qoidasi bo‘yicha hisoblang
+191. 244-bet (240), Dizayn (ehtimol) — sahifa pasti, 'Kationlarning elektron tuzilishi' sarlavhasi atrofi
+   Matn: Kationlarning elektron tuzilishi
+   Muammo: Ramka chiziqlari uzilgan: faqat burchak bo'laklari va pastki chiziq ko'rinadi, ichida bo'sh joy; o'ng pastda adashgan chiziq bo'lagi
+   Tuzatish: Ramkani to'liq chizish yoki bo'laklarni olib tashlash
+192. 245-bet (241), Dizayn (ehtimol) — 5–8-ramkalar (241–242-betlar), orbital ustidagi yozuvlar 3p⁶, 4s⁰, 3s⁰, 3p⁰, 3p⁴, 3p⁵
+   Matn: 3p⁶  4s°
+   Muammo: Bu ko'rsatkichlar boshqa shriftda (Unicode ⁶/⁰): kichikroq va '0' kichik 'o' yoki daraja belgisiga o'xshaydi, 3s² bilan mos emas
+   Tuzatish: Barcha ko'rsatkichlarni bir xil shriftdagi yuqori indeks bilan yozish (3p⁶, 4s⁰)
+193. 246-bet (242), Kimyo — 8-ramka (Xlor), Cl+ qatori, o'ng diagramma
+   Matn: Cl+ [Ne] 3s2 3p4: ↑↓ ↑↓ □
+   Muammo: Hund qoidasi buzilgan: 3p4 da ikkita juft va bitta bo'sh orbital chizilgan
+   Tuzatish: 3p4: ↑↓ ↑ ↑ (ikkita toq elektron)
+194. 246-bet (242), Kimyo — 8-ramka (Xlor), Cl3+ qatori, o'ng diagramma
+   Matn: Cl3+ [Ne] 3s2 3p2: ↑↓ □ □
+   Muammo: Hund qoidasi buzilgan: 3p2 dagi ikki elektron bitta orbitalga juftlab chizilgan
+   Tuzatish: 3p2: ↑ ↑ □
+195. 249-bet (245), Kimyo (ehtimol) — 3-ramka jadvali, Cl qatori, 'Qo'zg'algan holatlar'
+   Matn: 3p4 3d1; 3p3 3d2; 3s1 3p3 3d3
+   Muammo: Birinchi ikki holatda 3s2 tushib qolgan (S qatorida yozilgan), formula to'liq emas
+   Tuzatish: 3s2 3p4 3d1; 3s2 3p3 3d2; 3s1 3p3 3d3
+196. 251-bet (247), Dizayn (ehtimol) — 8-ramka
+   Matn: Qo'zg'algan holat / Be, B, C atomlari
+   Muammo: Ramka deyarli bo'sh (faqat sarlavha va bir qator), so'ng 9-ramka xuddi shu mavzuni takrorlaydi; ular orasida katta bo'sh joy
+   Tuzatish: 8-ramkani olib tashlash yoki 9-ramka bilan birlashtirish
+197. 251-bet (247), Dizayn (ehtimol) — 9-ramka sarlavhasi va diagramma
+   Matn: Qo'zg'algan holat: Be, B, C
+   Muammo: Sarlavhada C bor, lekin diagrammada faqat Be va B ko'rsatilgan
+   Tuzatish: C → C* diagrammasini qo'shish yoki sarlavhadan C ni olib tashlash
+198. 252-bet (248), Kimyo (ehtimol) — 1-ramka, 1899-yil qatori
+   Matn: Ernest Rezerford (Angliya) nurlarni uch qismga ajratadi: α, β− va γ nurlar. α nurlar geliy atomining yadrosi ekanligini isbotladi.
+   Muammo: 1899-yilda Rezerford faqat α va β nurlarni ajratgan (γ ni 1900-yilda Villard topgan, keyingi qatorda shunday yozilgan); α = geliy yadrosi 1908–1909-yillarda isbotlangan; 'ajratadi' boshqa qatorlardagi o'tgan zamonga mos emas
+   Tuzatish: Rezerford nurlarni α va β turlarga ajratdi; keyinroq (1909) α nurlar geliy yadrosi ekanini isbotladi
+199. 252-bet (248), Kimyo (ehtimol) — 2-ramka, radioaktiv elementlarga misollar
+   Matn: Z = 84–109 (Po ... Mt)
+   Muammo: Z = 84 dan keyingi barcha elementlar (118 gacha) radioaktiv; 109 da to'xtatish noto'g'ri
+   Tuzatish: Z ≥ 84 (Po ... Og)
+200. 255-bet (251), Kimyo (ehtimol) — 1-ramka, sariq izoh
+   Matn: Ikkala jarayonda ham katta miqdorda energiya ajralib chiqadi
+   Muammo: Har qanday yadro reaksiyasida energiya ajralmaydi; ko'rsatilgan misol (N + α → O + p) energiya yutadi
+   Tuzatish: Ikkala jarayonda ham massa soni va zaryad saqlanadi; ko'pincha energiya ajralib chiqadi
+201. 259-bet (255), Kimyo — 3-ramka, Radioaktiv izotoplar katagi
+   Matn: Barcha izotoplari radioaktiv bo'lgan elementlar: Z = 43, 61 va 84–109.
+   Muammo: Hozir 118 tagacha element ma'lum; Z = 110–118 elementlarning ham barcha izotoplari radioaktiv
+   Tuzatish: Z = 43, 61 va 84–118
+202. 263-bet (259), Dizayn — 4-ramka (Zanjir yadro reaksiyasi), sxemadagi ikkinchi 'bo'linish' yozuvi
+   Matn: bo'linish
+   Muammo: Yozuv sxema chiziqlari ustiga tushib qolgan (chiziqlar matnni kesib o'tadi)
+   Tuzatish: Yozuvni chiziqlardan chetga (chaproqqa) surish
+203. 266-bet (262), Imlo — 2-ramka (Davriy qonunning ta'rifi), 1-qator
+   Matn: Oddiy jismlardan, shuningdek, elementlar birikmalarining shakli va xossalari
+   Muammo: 'jismlardan' noto'g'ri — gap ma'nosi buzilgan (Mendeleyev ta'rifi: oddiy jismlarning xossalari)
+   Tuzatish: Oddiy jismlarning xossalari, shuningdek, elementlar birikmalarining shakli va xossalari
+204. 266-bet (262), Dizayn — 2-ramka sarlavhasi
+   Matn: Davriy qonunning ta'rifi
+   Muammo: Sarlavha matni sariq fondan chiqib ketgan ('fi' harflari fon tashqarisida)
+   Tuzatish: Sariq fonni kengaytirish
+205. 267-bet (263), Kimyo (ehtimol) — 4-ramka (Shan Kurtua), silindr rasmi
+   Matn: He, Ne, Ar, Kr, Xe, Sc ... silindrdagi jadval
+   Muammo: 1862-yilgi jadval rasmida o'sha paytda kashf etilmagan inert gazlar (He, Ne, Ar, Kr, Xe) va skandiy (1879) ko'rsatilgan
+   Tuzatish: Rasmdan bu elementlarni olib tashlash yoki rasmni 'shartli tasvir' deb belgilash
+206. 267-bet (263), Kimyo (ehtimol) — 3-ramka, 1-band
+   Matn: 1814-yilda Berselius 46 ta element asosida davriy jadval tuzdi.
+   Muammo: Berselius davriy jadval emas, atom massalari jadvalini tuzgan
+   Tuzatish: 1814-yilda Berselius 46 ta elementning atom massalari jadvalini tuzdi.
+207. 268-bet (264), Kimyo — 2-ramka (Elementlarning toifalanishi) jadvali, Metallmas ustuni
+   Matn: SO2 ... Kislota ... H3AlO3; HAlO2; H2SO4
+   Muammo: SO2 kislotali oksidiga H2SO4 emas, H2SO3 mos keladi (H2SO4 — SO3 ga mos)
+   Tuzatish: SO2 → H2SO3 (yoki oksidni SO3 deb yozish)
+208. 268-bet (264), Imlo — 6-ramka (Mendeleyev davriy qonunini qanday tuzdi)
+   Matn: Be ni atom massasi 13,5 ... Be ni xossalari II guruh ... Be ni nisbiy atom massasi ... Fanda ma'lum elementlarni kamligi va Ar ni noto'g'riligi
+   Muammo: Qaratqich kelishigi o'rniga tushum kelishigi ishlatilgan (-ni o'rniga -ning)
+   Tuzatish: Be ning atom massasi ... Be ning xossalari ... Be ning nisbiy atom massasi ... elementlarning kamligi va Ar ning noto'g'riligi
+209. 268-bet (264), Imlo — 1-ramka (Tipik elementlar), oxirgi xatboshi
+   Matn: Masalan, rux va alyuminiy. Fizik xossalariga ko'ra rux, aluminiy metall
+   Muammo: Bitta xatboshida element nomi ikki xil yozilgan
+   Tuzatish: alyuminiy (bir xil yozish)
+210. 269-bet (265), Imlo — 4-ramka (Asosiy guruhlar) jadvali, VA qatori
+   Matn: Pinoktogenlar
+   Muammo: Termin noto'g'ri yozilgan
+   Tuzatish: Pniktogenlar
+211. 269-bet (265), Kimyo (ehtimol) — 4-ramka jadvali, VIIIA qatori
+   Matn: ...ns2np6 | He, Ne, Ar, Kr, Xe, Rn.
+   Muammo: He ning valent elektronlari 1s2 (np6 yo'q); istisno ko'rsatilmagan
+   Tuzatish: ...ns2np6 (He: 1s2)
+212. 271-bet (267), Imlo — 12-ramka (Davriy qonunning hozirgi ta'rifi)
+   Matn: Kimyoviy elementlarni va ular hosil qiluvchi oddiy hamda murakkab moddalarning xossalari
+   Muammo: Kelishik xatosi: qaratqich kelishigi kerak
+   Tuzatish: Kimyoviy elementlarning va ular hosil qiluvchi oddiy hamda murakkab moddalarning xossalari
+213. 271-bet (267), Imlo — 11-ramka (Mendeleyevning bashoratlari), 1-gap va jadvaldan keyingi gap
+   Matn: 3 ta elementni xossalarini oldindan aytib ... Yuqoridagi elementlarni taxminiy atom massalarini atom analoglaridan (elementni o'rab turgan elementlar) foydalangan.
+   Muammo: Kelishik xatolari va gap tugallanmagan (fe'l yetishmaydi)
+   Tuzatish: 3 ta elementning xossalarini oldindan aytib ... Yuqoridagi elementlarning taxminiy atom massalarini aniqlashda atom analoglaridan (elementni o'rab turgan elementlardan) foydalangan.
+214. 271-bet (267), Dizayn (ehtimol) — 12-ramka sarlavhasi
+   Matn: Davriy qonunning hozirgi ta'rifi
+   Muammo: Sarlavha matni sariq fonning eng chetiga tegib turibdi (oxirgi harf chegarada)
+   Tuzatish: Sariq fonni kengaytirish
+215. 275-bet (271), Kimyo (ehtimol) — 22-ramka 'Galogenlar guruhchasi', Yod qatori, 'Oksidi' ustuni
+   Matn: I2O5, I2O7
+   Muammo: I2O7 barqaror holda olinmagan (ma’lum yod oksidlari: I2O4, I2O5, I4O9)
+   Tuzatish: I2O5 (I2O7 olib tashlansin)
+216. 276-bet (272), Kimyo — 23-ramka 'Inert gazlar guruhchasi', Kripton qatori, 'Oksidi' ustuni
+   Matn: KrF2
+   Muammo: KrF2 — oksid emas, ftorid; 'Oksidi' ustuniga noto‘g‘ri yozilgan
+   Tuzatish: 'Oksidi' ustuniga '—' qo‘yilsin (KrF2 ni alohida 'ftorid' deb izohlash mumkin)
+217. 277-bet (273), Imlo — 11.3-§, ta'rif ramkasi
+   Matn: ma’lum intervaldan keyin xossalarni takrorlanishi
+   Muammo: Qaratqich kelishigi qo‘shimchasi noto‘g‘ri
+   Tuzatish: ma’lum intervaldan keyin xossalarning takrorlanishi
+218. 279-bet (275), Dizayn — 7-ramka 'Ion radiusi', doirachalardagi yozuvlar
+   Matn: Na+ ... Cl–
+   Muammo: Ion zaryadlari yuqori indeksda emas, oddiy qatorda yozilgan
+   Tuzatish: Na⁺ va Cl⁻ (zaryad yuqori indeksda)
+219. 282-bet (278), Kimyo — 1- va 2-diagramma (Poling shkalasi), 4-ramka 'Elektromanfiylik qatori'
+   Matn: F 4,1
+   Muammo: Poling shkalasida F ning elektromanfiyligi 4,0; 4,1 Allred–Rochow qiymati. 277-betda ham 'F = 4,0' deb yozilgan — ziddiyat
+   Tuzatish: F 4,0 (diagrammalarda va qatorda)
+
+=== 2-kitob ===
+1. 4-bet, Raqamlash — Mundarija, XII-bob ro‘yxati
+   Matn: 12.4-§ ... 292 / 12.6-§ Qo‘zg‘alish va valentlik ... 297
+   Muammo: 12.5-§ yo‘q: mundarijada ham, kitob matnida ham (pdf 19–24: 12.4-§ dan keyin darhol 12.6-§ keladi). § raqamlash tushib qolgan
+   Tuzatish: 12.6–12.10 ni 12.5–12.9 ga qayta raqamlash (matnda va mundarijada) yoki tushib qolgan 12.5-§ ni qo‘shish
+2. 9-bet (282), Dizayn — 1-ramka, energiya grafigi, chap yuqori
+   Matn: Energiya
+   Muammo: Egri chiziq (binafsha) “Energiya” yozuvining “E” harfi ustidan o‘tib ketgan
+   Tuzatish: “Energiya” yozuvini o‘qdan o‘ngroqqa/yuqoriga surish
+3. 9-bet (282), Imlo — 1- va 2-ramka (bog′ energiyasi, Ionli bog′, Kovalent bog′, Metall bog′, Bog′ hosil...)
+   Matn: bog′
+   Muammo: So‘z oxiridagi tutuq belgisi o‘rniga oddiy apostrof (′/') qo‘yilgan; kitobning qolgan joylarida ‘ (bog‘) ishlatilgan. Bu muammo pdf 10–13 da ham (bog′, s–s bog′, p–p bog′, qutbli kovalent bog′, oddiy bog′, Bog′ qutbsizligi...) va 12.4-§ sarlavhasida (Bog′ uzunligi) bor
+   Tuzatish: bog‘ (U+2018 belgisi bilan)
+4. 10-bet (283), Raqamlash — sahifadagi yagona raqamli ramka
+   Matn: 7  H2 — s–s bog′
+   Muammo: Oldingi betda 1, 2, 3-ramkalar; bu betda 4, 5, 6 tushib qolib, darhol 7-ramka keladi
+   Tuzatish: Ramkani 4 deb raqamlash (keyingi 8, 9 → 5, 6) yoki tushib qolgan 4–6-ramkalarni qo‘shish
+5. 10-bet (283), Dizayn — sarlavha va sahifaning pastki yarmi
+   Matn: Kovalent bog′ hosil bo‘lishi: H2, Cl2, HCl
+   Muammo: Sarlavhada H2, Cl2, HCl deyilgan, lekin bu betda faqat H2 bor; sahifaning pastki yarmi bo‘sh qolgan (Cl2 va HCl keyingi betga o‘tib ketgan)
+   Tuzatish: 8- va 9-ramkalarni (Cl2, HCl) shu betdagi bo‘sh joyga ko‘chirish
+6. 10-bet (283), Kimyo — Donor-akseptor mexanizmi sxemasi
+   Matn: BF3 + :F: → [BF4]⁻
+   Muammo: Ftorid ion zaryadsiz ko‘rsatilgan (F); donor F⁻ bo‘lishi kerak, aks holda o‘ng tomonda −1 zaryad paydo bo‘ladi
+   Tuzatish: BF3 + :F:⁻ → [BF4]⁻
+7. 13-bet (286), Kimyo — 5-ramka, CH4 qatori, struktur formula
+   Matn: H—C / —H / | / H
+   Muammo: CH4 ning struktur formulasida faqat 3 ta H ko‘rsatilgan, vertikal bog‘ C ostida emas, H ostida (H–H bog‘ga o‘xshaydi). NH3 qatorida ham “|” chizig‘i N ostida emas, ikkinchi H ostida
+   Tuzatish: CH4: C markazda, 4 ta H (yuqori, past, chap, o‘ng); NH3: H–N–H, N ostida | H
+8. 13-bet (286), Dizayn (ehtimol) — 6-ramka, chap rasm ostida
+   Matn: EM = 2,1 EM = 3,0
+   Muammo: Ikki yozuv bir-biriga yopishib qolgan va ichki ramkaning chap chegarasidan chiqib ketgan
+   Tuzatish: Yozuvlarni H va Cl doiralari ostiga, ramka ichida, oralig‘i bilan joylash
+9. 15-bet (288), Raqamlash (ehtimol) — 12.3-§ ramka raqamlari (288–291-betlar)
+   Matn: 12.3-§ … keyingi betda '2 Hosil bo‘lishi'
+   Muammo: 12.3-§ dagi ramkalar 2 dan boshlanadi, 1-ramka yo‘q (boshqa paragraflarda 1 dan boshlanadi).
+   Tuzatish: Ramkalarni 1 dan boshlab qayta raqamlash (2→1, 3→2, … 8→7) yoki 1-ramkani qo‘shish.
+10. 16-bet (289), Kimyo — 2-ramka (Hosil bo‘lishi), NH3 va H2O sxemalaridagi egri o‘qlar
+   Matn: Egri o‘q donordan akseptorga yo‘naladi.
+   Muammo: Rasmda egri o‘q H⁺ (akseptor)dan chiqib donor (N, O) tomonga yo‘nalgan — matnga va mexanizmga zid (elektron juft donordan akseptorga o‘tadi).
+   Tuzatish: O‘qni teskari qilish: N/O dagi bo‘linmagan juftdan H⁺ ning bo‘sh orbitaliga yo‘naltirish.
+11. 17-bet (290), Kimyo — 4-ramka, Fe²⁺ orbital diagrammasi, 3d kataklari
+   Matn: 3d [↑↓↑][↓↑↓][ ] [sariq][sariq]
+   Muammo: Uchta 3d elektron jufti faqat 2 ta katakka siqib chizilgan, 3-katak bo‘sh qolgan — 3d⁶ (past spin) 3 ta to‘la katak bo‘lishi kerak.
+   Tuzatish: 3d: [↑↓][↑↓][↑↓][ ][ ] — har bir juft alohida katakda, keyingi 2 ta katak bo‘sh (sariq).
+12. 17-bet (290), Dizayn (ehtimol) — 4-ramka, Fe²⁺ konfiguratsiyasi
+   Matn: Fe²⁺: 3d⁶ 4sᵒ 4pᵒ
+   Muammo: 4s va 4p darajasida nol o‘rniga yuqori indeksdagi 'o' harfi/daraja belgisi ishlatilgan (boshqa joyda 3s⁰3p⁰ to‘g‘ri yozilgan).
+   Tuzatish: Fe²⁺: 3d⁶ 4s⁰ 4p⁰
+13. 17-bet (290), Imlo — Sarlavhalar va matn (288–294-betlar), masalan 'Donor-akseptor bog′ misollari', 'Bog′ uzunligi'
+   Matn: bog′
+   Muammo: g‘ harfidagi tutuq belgisi o‘rniga shtrix (′ yoki ') ishlatilgan; boshqa joylarda to‘g‘ri 'bog‘' yozilgan — nomuvofiq.
+   Tuzatish: Barcha 'bog′/Bog'' → 'bog‘/Bog‘'.
+14. 18-bet (291), Dizayn — 7-ramka, [Al(OH)4]⁻ Lyuis formulasi o‘rtasi
+   Matn: OH : Al : OH=[OH— Al —OH]
+   Muammo: Birinchi kompleksning yopuvchi qavsi yo‘q, '=' belgisi ikkinchi formulaning ochuvchi qavsi ustiga tushib qolgan; [OH]⁻ ionlaridagi nuqtalar O harfi ustiga chiqib, qatorlar bir-biriga tegib turibdi.
+   Tuzatish: [… OH : Al : OH …]⁻ = [OH—Al—OH]⁻ — har ikki qavsni to‘liq ko‘rsatib, '=' ni ular orasiga bo‘sh joy bilan qo‘yish.
+15. 19-bet (292), Dizayn — 2-ramka ostidagi 1-band oxiri
+   Matn: H–F < H–Cl < H–Br < H–
+I
+   Muammo: 'H–I' formulasi ikki qatorga bo‘linib ketgan ('H–' bir qatorda, 'I' keyingisida).
+   Tuzatish: H–I ni bitta qatorda saqlash (bo‘linmas defis/bo‘sh joy).
+16. 21-bet (294), Raqamlash — 'Bog‘ mustahkamligi, qutbliligi va energiyasi' bo‘limi ramka raqamlari
+   Matn: 1 Bog' mustahkamligi … 3 Bog‘lanish energiyasi
+   Muammo: Ramka raqamlari 1 dan 3 ga sakraydi, 2-ramka yo‘q.
+   Tuzatish: '3 Bog‘lanish energiyasi' → '2 Bog‘lanish energiyasi' (yoki tushib qolgan 2-ramkani qo‘shish).
+17. 21-bet (294), Dizayn — 1-ramka (Bog' mustahkamligi), chap yarmi va pastki cheti
+   Matn: 1 Bog' mustahkamligi
+   Muammo: Ramkaning chap yarmi butunlay bo‘sh (rasm tushib qolgan), ramkaning pastki chegarasi chizilmagan — ramka ochiq qolgan.
+   Tuzatish: Chap tomonga mo‘ljallangan rasmni qo‘yish yoki matnni butun kenglikka yoyish; ramkaning pastki chegarasini tiklash.
+18. 21-bet (294), Dizayn — 3-ramka, 'uzilganda / hosil bo‘lganda' jadvali
+   Matn: H–H →
+2H·  |  2H· → H–
+H
+   Muammo: Tenglamalar katakchada ikki qatorga bo‘linib, 'H–H' formulasi uzilib ketgan.
+   Tuzatish: Ustunni kengaytirib 'H–H → 2H·' va '2H· → H–H' ni bir qatorda yozish.
+19. 24-bet (297), Raqamlash — Sarlavha 12.6-§ (va mundarija, 4-bet)
+   Matn: 12.6-§ Qo‘zg‘alish va valentlik
+   Muammo: 12.5-§ yo‘q: 12.4-§ dan keyin bevosita 12.6-§ keladi (mundarijada ham 12.5 tushib qolgan).
+   Tuzatish: 12.6→12.5, 12.7→12.6, ... 12.10→12.9 deb qayta raqamlash (yoki tushib qolgan 12.5-§ ni qo‘shish).
+20. 25-bet (298), Kimyo — VIA guruh, 1-qo‘zg‘algan holat (IV valentlik) kataklari
+   Matn: [↑↓][↑][↑][↑][ ][ ]  qo‘zg‘algan: 4 e⁻ → IV
+   Muammo: Diagrammada jami 5 ta elektron chizilgan (2+1+1+1); VIA da 6 ta valent elektron bo‘lishi kerak. np dagi bir elektron nd ga o‘tgani ko‘rsatilmagan.
+   Tuzatish: [↑↓] [↑][↑][↑] [↑][ ] — ns², np³, nd¹ (4 ta juftlashmagan e⁻).
+21. 26-bet (299), Dizayn — 3-ramka (ΔEM bo‘yicha), tashqi ramkaning pastki cheti
+   Matn: NaCl: 3,0 − 0,9 = 2,1; chegaralar taxminiy
+   Muammo: Tashqi punktir ramkaning pastki chegarasi chizilmagan — ramka ochiq qolgan.
+   Tuzatish: Tashqi ramkaning pastki chegarasini tiklash.
+22. 26-bet (299), Kimyo (ehtimol) — 2-ramka, 'metall + kislota qoldig‘i' qatori
+   Matn: metall + kislota qoldig‘i → NaOH, K2SO4, NH4Cl
+   Muammo: NH4Cl da metall yo‘q (NH4⁺ — ammoniy kationi); NaOH dagi OH⁻ ham kislota qoldig‘i emas.
+   Tuzatish: 'metall (yoki NH4⁺) + kislota qoldig‘i / OH⁻ → NaOH, K2SO4, NH4Cl' yoki NH4Cl ni alohida izoh bilan berish.
+23. 27-bet (300), Imlo (ehtimol) — yuqori rasm, strelka yorlig‘i
+   Matn: molekulalararo vodorod bog'lanish
+   Muammo: g‘ uchun to‘g‘ri tutuq (‘) emas, oddiy apostrof (') ishlatilgan
+   Tuzatish: molekulalararo vodorod bog‘lanish
+24. 28-bet (301), Raqamlash — 3-ramka sarlavhasi (Turlari)
+   Matn: 3 Turlari
+   Muammo: Ramka raqami takrorlangan: 'Qaysi moddalarda uchraydi' ham 3; keyingi betda 5 'Ta’siri' — 4 yo‘q
+   Tuzatish: 4 Turlari
+25. 29-bet (302), Dizayn — 12.9-§, 1-ramka, ta’rif matni, 1-qator oxiri
+   Matn: elektronlar
+   Muammo: 'elektronlar' so‘zining 'k' harfi tepasida ortiqcha belgi/sharpa matn bor
+   Tuzatish: Ortiqcha belgini olib tashlash: 'elektronlar'
+26. 30-bet (303), Imlo — Na2O2 va NaNO3 kataklari, 'ion bog′' yorliqlari (304-betdagi NH4Cl, Na2S2, CaC2, etilammoniy xlorid, Na2S2O3, K2C2O4 kataklarida ham)
+   Matn: ion bog′
+   Muammo: 'bog‘' da ‘ o‘rniga shtrix (′)
+   Tuzatish: ion bog‘
+27. 32-bet (305), Dizayn (ehtimol) — 2-ramka, 'Qoplanish turlari' qatori
+   Matn: pπ–pπ (p–p), pπ–dπ (p–d), dπ–dπ (d–d)
+   Muammo: π pastki indeks sifatida emas, oddiy qatorda yozilgan (rasmdagi p_π dan farqli)
+   Tuzatish: p_π–p_π, p_π–d_π, d_π–d_π (π pastki indeksda)
+28. 34-bet (315), Raqamlash — sahifa pastidagi bet raqami (pdf 33 → 34)
+   Matn: 306 → 315
+   Muammo: Bet raqamlari sakrab ketgan: pdf 33 = 306, pdf 34 = 315 (307–314 yo‘q). Mundarijadagi XIII-bob va undan keyingi raqamlar shu noto‘g‘ri raqamlashga tayangan. Bundan tashqari pdf 32 va 33 ikkalasida ham raqam chap tomonda
+   Tuzatish: Bet raqamlashni uzluksiz qilish (pdf 34 = 307 ...) va mundarijadagi barcha raqamlarni qayta hisoblash
+29. 34-bet (315), Raqamlash — sahifa raqami (pastki o‘ng)
+   Matn: 315
+   Muammo: Oldingi sahifa (PDF 33) 306 raqamli, bu sahifa 315 — 307–314 raqamlar tushib qolgan, raqamlash uzilgan
+   Tuzatish: Raqamlashni ketma-ket davom ettirish (307 dan) yoki tushib qolgan sahifalarni tiklash; mundarijani ham moslash
+30. 36-bet (317), Dizayn — 1-ramka, Be orbital katakchalari
+   Matn: s  p (katakchalar ustida)
+   Muammo: 's' yorlig‘i ↑↓ katak ustida emas, s va p kataklar oralig‘iga siljigan; 'p' ham uch p-katak o‘rtasida emas (asosiy va qo‘zg‘algan holatda). 319-betda (B) to‘g‘ri joylashgan
+   Tuzatish: 's' ni birinchi katak ustiga, 'p' ni uchta p-katak o‘rtasiga qo‘yish
+31. 37-bet (318), Imlo — 4-ramka, 2-band
+   Matn: 2 ta π-bog′ hosil
+   Muammo: ‘ o‘rniga shtrix (′) ishlatilgan
+   Tuzatish: 2 ta π-bog‘ hosil
+32. 37-bet (318), Kimyo (ehtimol) — 5-ramka, Vakillari
+   Matn: BaCl2
+   Muammo: BaCl2 ionli birikma, sp-gibridlanish vakili emas; ostidagi izoh ham faqat 'Be, Zn birikmalari' deydi
+   Tuzatish: BaCl2 ni olib tashlash (yoki boshqa Be/Zn birikmasi, masalan Be(CH3)2, bilan almashtirish)
+33. 39-bet (320), Kimyo (ehtimol) — 2-ramka, markaziy orbital rasmi
+   Matn: sp² / p_z rasmi
+   Muammo: Uchinchi sp² bo‘lagi p_z bilan bir xil yo‘nalishda (yuqoriga) chizilgan; sp² orbitallar p_z ga perpendikulyar tekislikda bo‘lishi kerak
+   Tuzatish: Uchala sp² bo‘lagini bir tekislikda (120°), p_z ni shu tekislikka perpendikulyar chizish
+34. 40-bet (321), Dizayn (ehtimol) — Etilen rasmi, 2-doira, yuqori o‘ng
+   Matn: pz
+   Muammo: 'pz' yozuvi H atomi doirasi ostida qolib, qisman yopilgan
+   Tuzatish: 'pz' yozuvini H doirasidan chapga surish
+35. 40-bet (321), Imlo — Etilen ramkasi ostidagi izoh
+   Matn: C2H4 (etilen) molekulasida beshta sigma bog′ va bitta pi bog′ bor
+   Muammo: 'bog‘' so‘zida ‘ o‘rniga ′ belgisi
+   Tuzatish: beshta sigma bog‘ va bitta pi bog‘ bor
+36. 41-bet (322), Imlo — 5-ramka, 1-band
+   Matn: Qo‘sh bog′ ning π-qismi
+   Muammo: 'bog‘' da ′ belgisi, va 'bog′ ning' ajralib qolgan
+   Tuzatish: Qo‘sh bog‘ning π-qismi
+37. 42-bet (323), Raqamlash — 13.4-§, ramkalar raqami (323–324-betlar)
+   Matn: 1 Uglerodning qo‘zg‘algan holati ... (keyingi betda) 4 Etan C2H6
+   Muammo: 13.4-§ da ramka raqamlari 1 dan to‘g‘ridan-to‘g‘ri 4 ga o‘tib ketgan (2 va 3 yo‘q); orbital rasmli ramka raqamsiz, 323-bet pastida katta bo‘sh joy qolgan — 'Energetik holatlar' bloklari tushib qolgan ko‘rinadi
+   Tuzatish: Raqamlarni ketma-ket qo‘yish (orbital rasmli ramkaga 2, keyingilarini 3, 4, 5, 6) yoki tushib qolgan bloklarni qaytarish
+38. 43-bet (324), Dizayn — 5-ramka jadval sarlavhasi, 4-ustun
+   Matn: Elektron juft
+   Muammo: Sarlavha matni katakka sig‘magan, 'juft' o‘ng chegara chizig‘iga tegib turibdi
+   Tuzatish: Ustunni kengaytirish yoki sarlavhani ikki qatorga bo‘lish (Elektron / juft)
+39. 43-bet (324), Dizayn (ehtimol) — 7-ramka, 2-qadam qutisi
+   Matn: Elektron juftlarni sanang
+   Muammo: Matn to‘q sariq quti chegarasiga tegib turibdi (quti ichiga sig‘magan)
+   Tuzatish: Quti kengligini oshirish yoki shriftni kichraytirish
+40. 43-bet (324), Dizayn (ehtimol) — 6-ramka 'Vakillari'
+   Matn: Tetraedr (4 ta σ-bog‘, elektron juft yo‘q)
+   Muammo: 6-ramkada faqat sarlavha bor, birorta modda yo‘q — ro‘yxat keyingi betda (325) alohida ramkada; ramka bo‘sh ko‘rinadi
+   Tuzatish: Ro‘yxatni sarlavha bilan bir sahifaga olish yoki sarlavhani 325-betga ko‘chirish
+41. 45-bet (326), Dizayn (ehtimol) — HCl (vodorod xlorid) yorliqlari, 3-yorliq
+   Matn: Cl da 3 ta elektron juft
+   Muammo: Matn yorliq foniga to‘liq sig‘magan, 'juft' fon chegarasiga chiqib turibdi
+   Tuzatish: Yorliq kengligini matnga moslash
+42. 45-bet (326), Imlo — HCl rasmi ostidagi izoh
+   Matn: HCl molekulasida bitta sigma bog′ bor
+   Muammo: 'bog‘' da noto‘g‘ri tutuq belgisi
+   Tuzatish: HCl molekulasida bitta sigma bog‘ bor
+43. 46-bet (327), Dizayn — SF4 (oltingugurt ftorid) yorliqlari, 3-yorliq
+   Matn: 1 ta elektron juft (ekvatorda)
+   Muammo: Matn yorliq fonidan chiqib ketgan ('(ekvatorda)' oxiri fon tashqarisida)
+   Tuzatish: Yorliq kengligini matnga moslash
+44. 46-bet (327), Imlo — 2-ramka 'Misol: butadien-1,2', o‘ngdagi 4 qator
+   Matn: 1 π-bog′ ⇒ sp2-gibridlanish ... π-bog′ yo‘q
+   Muammo: 'bog‘' da ′ belgisi (4 joyda)
+   Tuzatish: π-bog‘
+45. 48-bet (329), Dizayn — XeF4 (ksenon ftorid) yorliqlari, 3-yorliq
+   Matn: 2 ta elektron juft (o‘qda)
+   Muammo: Matn ko‘k yorliq foniga sig‘magan, oxiri fon chegarasidan tashqariga chiqib ketgan
+   Tuzatish: Yorliq kengligini matnga moslash
+46. 50-bet (331), Dizayn (ehtimol) — 1-ramka jadvali, sp2 qatori, 1- va 2-katak ikonkalari ustida
+   Matn: (ikonka ustidagi ingichka gorizontal chiziq)
+   Muammo: sp2 qatoridagi molekula ikonkalari ustida ortiqcha ingichka chiziq chiqib qolgan
+   Tuzatish: Ortiqcha chiziqlarni olib tashlash
+47. 51-bet (332), Imlo — 1-ramka, 1- va 2-band
+   Matn: P atomi: 4 ta σ-bog′ → sp3 ... 2 σ-bog′ + 2 yolg‘iz juft
+   Muammo: 'bog‘' da ′ belgisi
+   Tuzatish: σ-bog‘
+48. 53-bet (334), Dizayn — 2-ramka (Metilmetakrilat), sxemaning chap chekkasi va pastki CH3
+   Matn: H (chap yuqori va chap pastki), CH3 ostidagi H
+   Muammo: Chapdagi ikki H doirasining chap qismi va CH3 pastidagi H doirasi kesilib qolgan (rasm chegarasidan chiqib ketgan)
+   Tuzatish: Sxemani o‘ngga siljitish/kichraytirish, H doiralarini to‘liq ko‘rsatish
+49. 54-bet (335), Dizayn — 3-ramka (Etilen → polietilen), pastki formula qatori
+   Matn: →(–CH2–CH2–)n (6σ)
+   Muammo: Polimerlanish darajasi n pastki indeks emas, oddiy qatorda; strelkadan keyin bo‘sh joy yo‘q
+   Tuzatish: → (–CH₂–CH₂–)ₙ (6σ)
+50. 57-bet (338), Dizayn — 2-ramka, SF6 rasmi, chap F atomi (PCl5 yonida)
+   Matn: SF6 chap F doirasi
+   Muammo: SF6 ning chap F doirasi kesilib qolgan; PCl5 o‘ngidagi Cl yonida ortiqcha doira bo‘lagi ‘(’ ko‘rinadi
+   Tuzatish: SF6 rasmini siljitib, chap F doirasini to‘liq ko‘rsatish
+51. 59-bet (340), Dizayn (ehtimol) — 2-ramka, ‘Amorf modda’ rasmi
+   Matn: ustma-ust tushgan zarracha doiralari
+   Muammo: Bir nechta zarracha doiralari bir-birining ustiga tushgan (dublikatdek ko‘rinadi)
+   Tuzatish: Zarrachalarni tartibsiz, ammo ustma-ust tushmaydigan qilib joylash
+52. 60-bet (341), Dizayn — 4-ramka, ‘2) Molekulyar panjara (I2)’ qutisi, o‘ng ustun
+   Matn: tugunda → molekulalar
+   Muammo: ‘molekulalar’ va ‘kovalent bog‘’ so‘zlari qutining o‘ng chegarasiga tushib/chiqib ketgan
+   Tuzatish: Matnni kichraytirib yoki qutini kengaytirib, quti ichiga sig‘dirish
+53. 65-bet (346), Dizayn (ehtimol) — 2-ramka, o‘ng qism, ikkala o‘rtacha tezlik formulasi
+   Matn: v̄ = |C2 − C1| / (t2 − t1); v̄ = Δn/(V·Δt)
+   Muammo: O‘rtacha tezlik belgisidagi ustki chiziq v harfi ustida emas, chap tomonga siljigan
+   Tuzatish: Ustki chiziqni v ustiga to‘g‘ri joylash (v̄)
+54. 65-bet (346), Dizayn (ehtimol) — 1-ramka, o‘ng pastdagi qutich
+   Matn: reagentda ΔC < / 0 → “−”
+   Muammo: ‘ΔC < 0’ ifodasi ikki qatorga bo‘linib ketgan
+   Tuzatish: reagentda ΔC < 0 → “−” (bir qatorda; qutini kengaytirish)
+55. 66-bet (347), Dizayn (ehtimol) — yuqori ramka (1–3-misollar)
+   Matn: 
+   Muammo: Ramka yuqorisi va pastida katta bo‘sh joy, sarlavha yorlig‘i (masalan, «Misollar») yo‘q — boshqa ramkalardagidek raqamli sarlavha tushib qolgan ko‘rinadi
+   Tuzatish: Ramkaga sarlavha qo‘shish yoki bo‘sh joyni qisqartirish
+56. 67-bet (348), Imlo — 2-ramka (1-omil), matn va o'ng tomondagi ikki ramka
+   Matn: bog' turi; bog' mustahkamligi; bog' oson uziladi; bog' mustahkam
+   Muammo: g‘ harfidan keyin to‘g‘ri apostrof (') ishlatilgan, ‘ (o‘/g‘ belgisi) emas; xuddi shu sahifadagi «bog‘ni»da to‘g‘ri belgi bor
+   Tuzatish: bog‘ turi; bog‘ mustahkamligi; bog‘ oson uziladi; bog‘ mustahkam
+57. 68-bet (349), Imlo — yuqori ramka, 3-misol sarlavhasi
+   Matn: 3-misol: ion va kovalent bog'
+   Muammo: g‘ uchun to‘g‘ri apostrof (') ishlatilgan
+   Tuzatish: 3-misol: ion va kovalent bog‘
+58. 70-bet (351), Dizayn — 2-ramka (3-omil), porshen rasmi
+   Matn: p kichik — 7 ta molekula; p katta — 9 ta molekula
+   Muammo: Siqilganda molekulalar soni o‘zgarmasligi kerak, lekin rasmda 7 tadan 9 taga oshgan
+   Tuzatish: Ikkala idishda bir xil sondagi (masalan 7 yoki 9 ta) molekula chizilsin
+59. 70-bet (351), Dizayn (ehtimol) — 3-ramka, 1-band
+   Matn: teskari proporsional: p · / V = const
+   Muammo: «p · V = const» formulasi ikki qatorga bo‘linib ketgan (p · birinchi qatorda, V = const keyingisida)
+   Tuzatish: Formulani bitta qatorda berish: p · V = const
+60. 72-bet (353), Dizayn (ehtimol) — 14.5-§ sarlavhasi ostida
+   Matn: Reaksiya tezligiga ta’sir etuvchi omillar
+   Muammo: Kichik sarlavha boshqa §larda (14.2, 14.3, 14.4) firuza rangli plashkada, bu yerda oddiy mayda matn bo‘lib qolgan
+   Tuzatish: Boshqa §lardagidek plashka uslubida berish
+61. 73-bet (354), Dizayn (ehtimol) — 2-ramka, energiya diagrammasi legendasi
+   Matn: katalizatorsiz / katalizator bilan
+   Muammo: Legenda katakchalarida chiziq namunasi (qizil uzluksiz / yashil punktir) yo‘q — qaysi egri chiziq qaysi ekanligi ko‘rsatilmagan
+   Tuzatish: Legendaga qizil chiziq — katalizatorsiz, yashil punktir — katalizator bilan namunalarini qo‘shish
+62. 75-bet (356), Imlo (ehtimol) — 4-ramka, oxirgi ✓ band
+   Matn: Katalizator tanlab ta’sir qiladi: MnO2 H2O2 ni parchalaydi
+   Muammo: MnO₂ va H₂O₂ orasida ajratuvchi yo‘q — ikki formula yonma-yon qo‘shilib o‘qiladi
+   Tuzatish: Katalizator tanlab ta’sir qiladi: MnO₂ H₂O₂ ni parchalaydi → «masalan, MnO₂ — H₂O₂ ni parchalaydi»
+63. 76-bet (357), Dizayn (ehtimol) — 14.6-§ sarlavhasi ostida
+   Matn: Reaksiya tezligiga ta’sir etuvchi omillar
+   Muammo: Kichik sarlavha plashkasiz, oddiy mayda matn (14.2–14.4-§lardan farqli)
+   Tuzatish: Boshqa §lardagidek plashka uslubida berish
+64. 77-bet (358), Dizayn — 3-ramka, 1-misol, «kukun» probirkasi
+   Matn: kukun (probirka tagidagi nuqtalar)
+   Muammo: Kukun nuqtalari probirka tubidan tashqarida, pastda chizilgan
+   Tuzatish: Kukun zarralarini probirka ichiga, tubiga joylashtirish
+65. 79-bet (360), Dizayn (ehtimol) — 1-misol, Yechish, 1-formula
+   Matn: γ^((t2 − t1)/10)
+   Muammo: 't2' ning yuqori qismi oq yamoq bilan sal kesilgan, 'Goff' va 'qoidasiga' orasida qoldiq chiziqcha (eski 'Van t-Hoff' matni yopilgan joy)
+   Tuzatish: Oq yamoqni tuzatish
+66. 79-bet (360), Dizayn (ehtimol) — 'Vant-Goff qoidasi — masalalar yechish (1)' sarlavhasi (81-betdagi (2) sarlavhada ham)
+   Matn: qoidasi … yechish
+   Muammo: 'q' va 'y' harflarining pastki dumida qoldiq/uzilgan chiziq ko‘rinadi (eski 't-Hoff' sarlavhasi ustiga yozilgan)
+   Tuzatish: Eski sarlavha matnini butunlay o‘chirib, yangisini toza yozish
+67. 80-bet (361), Dizayn — 2-misol, Yechish, 1-formula (daraja ko‘rsatkichi)
+   Matn: 3^(60 − 30)/10
+   Muammo: '60 − 30' suratining yuqori qismi kesilgan ('60' → '6υ' bo‘lib ko‘rinadi): eski 'Van t-Hoff qoidasiga ko ra' matni ustiga qo‘yilgan oq yamoq daraja ko‘rsatkichini yopib qo‘ygan
+   Tuzatish: Oq yamoqni olib tashlash yoki kichraytirish (yoki eski matnni o‘chirish), daraja ko‘rsatkichi to‘liq ko‘rinsin: 3^((60 − 30)/10)
+68. 80-bet (361), Dizayn — 3-misol, Yechish, 'Vant-Goff qoidasiga ko‘ra' ostidagi formula
+   Matn: γ^(Δt°/10)
+   Muammo: Daraja ko‘rsatkichidagi 'Δt°' ning yuqori qismi kesilgan, 'Goff' va 'qoidasiga' orasida qoldiq chiziqcha bor (eski matn ustidagi oq yamoq)
+   Tuzatish: Oq yamoqni tuzatish, 'Δt°' to‘liq ko‘rinsin
+69. 81-bet (362), Dizayn — 4-misol va 5-misol, Yechish, 1-formula
+   Matn: γ^(Δt°/10); 32 = 2^(Δt°/10) / γ^((t2 − t1)/10)
+   Muammo: Daraja ko‘rsatkichlari ('Δt°', 't2 − t1') ning yuqori qismi 'Vant-Goff qoidasiga ko‘ra' qatori ostidagi oq yamoq bilan kesilgan; 'Goff' yonida qoldiq chiziqcha
+   Tuzatish: Oq yamoqni olib tashlash / eski 'Van t-Hoff' matnini o‘chirish
+70. 88-bet (369), Imlo (ehtimol) — 15.4-§ sarlavhasi va 1-ramka sarlavhasi
+   Matn: Le-Shatelye prinsipi / Le Shatelye prinsipi
+   Muammo: Bir sahifada ikki xil yozilgan (chiziqcha bilan va chiziqchasiz)
+   Tuzatish: Hamma joyda bir xil: Le-Shatelye prinsipi
+71. 89-bet (370), Imlo — 4-ramka 'Nima uchun siljiydi?', 3-katakcha sarlavhasi
+   Matn: Mahsulot ko'payadi
+   Muammo: o‘ harfi to‘g‘ri apostrof (') bilan yozilgan, boshqa joylarda ‘ ishlatilgan
+   Tuzatish: Mahsulot ko‘payadi
+72. 90-bet (371), Dizayn — 2-ramka (Issiqlik effekti bo‘yicha), Ekzotermik reaksiya diagrammasi
+   Matn: energiya katta
+   Muammo: To‘q sariq strelka 'energiya katta' yozuvi ustidan o‘tib, 'energiya' so‘zini kesib qo‘ygan
+   Tuzatish: Strelkani yozuvdan keyin boshlash yoki 'energiya katta' yozuvini chiziq tagidan chapga surish
+73. 90-bet (371), Kimyo (ehtimol) — 2-ramka, ekzotermik va endotermik ustunlar, 1-band
+   Matn: Issiqlik ajraladi: sistema isiydi. / Issiqlik yutiladi: sistema soviydi.
+   Muammo: Ekzotermik reaksiyada sistema issiqlik beradi va atrof-muhit isiydi (372-betda to‘g‘ri yozilgan: 'Atrof-muhit isiydi'); matnlar bir-biriga zid
+   Tuzatish: Issiqlik ajraladi: atrof-muhit isiydi. / Issiqlik yutiladi: atrof-muhit soviydi.
+74. 92-bet (373), Dizayn (ehtimol) — 2-ramka (3-omil), doirachalar ichidagi formulalar
+   Matn: N2, H2, H2, H2, NH3, NH3
+   Muammo: Doirachalardagi '2' va '3' indekslari pastki indeks sifatida tushirilmagan (asosiy qatorda turibdi)
+   Tuzatish: N₂, H₂, NH₃ ko‘rinishida pastki indeks qiling
+75. 95-bet (376), Dizayn (ehtimol) — Jadval, Konsentratsiya va Temperatura/Bosim qatorlaridagi ba’zi tenglamalar
+   Matn: N 2 ( g ) + 3 H 2 ( g ) ⇄ 2 N H 3 ( g )
+   Muammo: Ba’zi kataklarda tenglamalar boshqalaridan farqli keng harf oralig‘i bilan terilgan (shrift/terim nomuvofiq)
+   Tuzatish: Barcha tenglamalarni bir xil oddiy harf oralig‘ida tering
+76. 96-bet (377), Dizayn — 1-grafik, chap tomondagi yorliqlar
+   Matn: [N2] [O2]
+   Muammo: Yorliqlardagi pastki indeks '2' grafik chizig‘i ustiga tushib, u bilan ustma-ust chiqqan
+   Tuzatish: Yorliqlarni chiziqdan biroz yuqoriga ko‘taring
+77. 97-bet (378), Dizayn (ehtimol) — 2-grafik, chap tomondagi yorliqlar
+   Matn: [N2] [O2]
+   Muammo: Pastki indeks '2' grafik chizig‘iga tegib/ustiga tushib turibdi
+   Tuzatish: Yorliqlarni chiziqdan yuqoriroq joylashtiring
+78. 100-bet (381), Dizayn — 8-ramka (Grafiklar jamlanmasi) ostidagi Eslatma, 1-qator
+   Matn: Eslatma: temperatura o‘zgarganda konsentratsiya sakramaydi, konsentratsiya yoki bosim o‘zgarganda
+   Muammo: Eslatma matni ramkaning o‘ng chegarasidan tashqariga chiqib ketgan ('o‘zgarganda' so‘zi chiziq ustida)
+   Tuzatish: Matn kengligini ramka ichiga sig‘diring (qatorni oldinroq bo‘ling)
+79. 104-bet (385), Kimyo (ehtimol) — 5-ramka, 'Bosim o‘zgarmas (p = const)' bloki
+   Matn: Hajm ortadi, gazlar suyuladi
+   Muammo: 'suyuladi' suyuqlikka aylanish (suyultirish) ma’nosida tushunilishi mumkin; aslida gazlar siyraklashadi (konsentratsiya kamayadi)
+   Tuzatish: Hajm ortadi, gazlar siyraklashadi (konsentratsiyalar kamayadi)
+80. 106-bet (387), Dizayn — 3-ramka, '1. Panjara buziladi' rasmi
+   Matn: + −+ / −+ −
+   Muammo: Na+ ionlarining '+' belgilari doira markazida emas, chap qo'shni Cl− doirasi chegarasiga siljigan va '−' bilan ustma-ust tushgan
+   Tuzatish: '+' belgilarini Na+ doiralari markaziga joylash
+81. 107-bet (388), Dizayn (ehtimol) — 2-ramka, formula uchburchagi, o'ng pastki katak
+   Matn: m(eritma)
+   Muammo: 'm(eritma)' yozuvining qavsi uchburchak chizig'iga tegib/ustiga chiqib qolgan
+   Tuzatish: Yozuvni chapga surish yoki kichraytirish
+82. 108-bet (389), Dizayn (ehtimol) — 'Massa ulushini hisoblash usullari', 1-ramka, 3-qadam
+   Matn: ω = m(modda)/m(eritma) · 100%
+   Muammo: '·' kasrdan keyin qolib, '100%' keyingi qatorga tushgan — formula uzilgan
+   Tuzatish: ω = m(modda)/m(eritma) · 100% ni bir qatorda terish
+83. 112-bet (393), Imlo — 2-ramka (Hisoblash formulasi), o'ng tomon, m(krist.) izohi
+   Matn: massasiga to‘liq qo'shiladi)
+   Muammo: qo'shiladi so'zida to'g'ri apostrof (') ishlatilgan, boshqa joylarda ‘ belgisi
+   Tuzatish: massasiga to‘liq qo‘shiladi)
+84. 112-bet (393), Dizayn — 2-ramka, o'ng formula qutisi
+   Matn: ω = (m1ω1 + m(krist.) · M(tuz)/M(krist.)) / (m1 + m(krist.)) · 100%
+   Muammo: Formula buzilib terilgan: 'ω' va '=' ikki qatorga bo'lingan, '·' belgisi 100% dan ajralib yuqorida osilib qolgan
+   Tuzatish: Formulani bir qatorga sig'adigan qilib qayta terish (ω = … · 100%)
+85. 112-bet (393), Dizayn — 3-ramka (Hisoblash tartibi), 2-qadam sarlavhasi
+   Matn: 2. Kristalldagi tuz
+   Muammo: 'Kristalldagi' so'zi sariq yorliq chegarasidan chiqib ketgan (o'ng chetga toshgan)
+   Tuzatish: Yorliqni kengaytirish yoki shriftni kichraytirish
+86. 113-bet (394), Kimyo (ehtimol) — 2-ramka, Asosli oksidlar jadvali, Rb2O qatori
+   Matn: 186 → 102
+   Muammo: M(Rb2O) = 2·85,47 + 16 = 186,9 ≈ 187 g/mol; M(RbOH) = 102,5 (yaxlitlanganda 187 → 102,5/103). Rb = 85 olinsa ham boshqa qatorlar aniq yaxlitlangan
+   Tuzatish: 187 → 102,5 (yoki 187 → 103)
+87. 113-bet (394), Dizayn (ehtimol) — 2-ramka, o'ng ustun, izoh
+   Matn: * (CH3CO)2O — oksid emas, kislota angidridi
+   Muammo: Izohdagi '*' belgisi matnda (CH3CO)2O yonida qo'yilmagan — izoh hech narsaga bog'lanmagan
+   Tuzatish: '(CH3CO)2O*' deb yulduzcha qo'yish
+88. 114-bet (395), Dizayn — sahifa pastki qismi, Misollar ramkasidan keyin
+   Matn: (bo'sh joy va ortiqcha punktir chiziq)
+   Muammo: Misollar ramkasidan keyin sahifa pastida yolg'iz punktir chiziq (bo'sh/kesilgan ramka qoldig'i) qolgan
+   Tuzatish: Ortiqcha bo'sh ramkani olib tashlash
+89. 114-bet (395), Dizayn (ehtimol) — 3-ramka (Hisoblash tartibi), 4-qadam 'Massa ulushi'
+   Matn: ω = m(mahsulot)/m(eritma) · 100%
+   Muammo: Formula buzilgan: '·' kasrdan o'ngda yolg'iz qolgan, 100% alohida qatorga tushgan
+   Tuzatish: ω = m(mahsulot)/m(eritma) · 100% ni bir butun formula qilib terish
+90. 117-bet (398), Dizayn — 2-ramka, formula qatori
+   Matn: w (tuz) = M (tuz) / M (kristallogidrat) · 100 %
+   Muammo: Massa ulushi butun bobda ω bilan belgilangan, bu yerda lotincha 'w' ishlatilgan
+   Tuzatish: ω(tuz) = M(tuz) / M(kristallogidrat) · 100%
+91. 120-bet (401), Dizayn — 4-ramka (Cho'kma ajraladigan hol), natija qutisi
+   Matn: w(NaCl) = 4,2 %; w(Na2SO4) = 5,1 %
+   Muammo: Natija qutisining o'ng chekkasi tashqi punktir ramkadan chiqib ketgan (ramka chizig'ini kesib o'tadi)
+   Tuzatish: Natija qutisini toraytirish yoki chapga surish, tashqi ramka ichida qolsin
+92. 122-bet (403), Dizayn — sahifa pasti, footer ustida
+   Matn: (yolg'iz punktir chiziq — ramkaning pastki qirrasi)
+   Muammo: Bo'sh ramka qoldig'i: tepasi va ichi yo'q, faqat pastki punktir chiziq chizilgan
+   Tuzatish: Ortiqcha bo'sh ramka qoldig'ini olib tashlash
+93. 123-bet (404), Dizayn — sahifa pasti, '1 Umumiy qonun' ramkasidan keyin
+   Matn: (yolg'iz punktir chiziq — ramkaning pastki qirrasi)
+   Muammo: Bo'sh ramka qoldig'i: ramka tugagandan keyin yana alohida pastki punktir chiziq bor
+   Tuzatish: Ortiqcha bo'sh ramka qoldig'ini olib tashlash
+94. 124-bet (405), Dizayn — 3-ramka (Ikki eritmani aralashtirish), o'ng chekka, izoh qatorlari yonida
+   Matn: Suyultirilgan eritmalarda hajmlar taxminan qo'shiladi: V ≈ V1 + V2 (aniq hisobda V = m / ρ);
+   Muammo: Tashqi ramkaning o'ng chizig'i izoh matni qatorlari ro'parasida uzilib qolgan, pastki burchak alohida chizilgan (ramka yopilmagan)
+   Tuzatish: Ramkani izoh matnini to'liq o'z ichiga oladigan qilib qayta chizish
+95. 124-bet (405), Dizayn (ehtimol) — 2-ramka, 'keyin' (suyultirish) va 'boshida' (bug'latish) stakanlari
+   Matn: (erigan modda zarrachalari — doirachalar)
+   Muammo: Ikkita zarracha (doiracha) suyuqlik sathidan yuqorida, havoda chizilgan — erigan modda eritmadan tashqarida ko'rinadi
+   Tuzatish: Barcha doirachalarni ko'k suyuqlik sohasi ichiga tushirish
+96. 125-bet (406), Kimyo (ehtimol) — 2-ramka jadvali, 'Kislota' qatori, 'z nimaga teng' ustuni
+   Matn: H+ atomlari soni (reaksiyada)
+   Muammo: H+ — ion, atom emas; atama aralashtirilgan
+   Tuzatish: almashinadigan H atomlari (H+ ionlari) soni (reaksiyada)
+97. 126-bet (407), Dizayn (ehtimol) — C_N bo'limi 1-ramka, 'keyin' (suyultirish) va 'boshida' (bug'latish) stakanlari
+   Matn: (erigan modda zarrachalari — doirachalar)
+   Muammo: Xuddi 405-betdagidek: ikkita doiracha suyuqlik sathidan tashqarida chizilgan
+   Tuzatish: Doirachalarni suyuqlik ichiga tushirish
+98. 128-bet (409), Dizayn (ehtimol) — 1-ramka, o'ng yuqori formula qutisi
+   Matn: m = T · V
+   Muammo: Formula qutining yuqori qismiga yopishgan, quti pastki yarmi bo'sh (vertikal markazlanmagan)
+   Tuzatish: Formulani qutida vertikal markazlash yoki quti balandligini kamaytirish
+99. 128-bet (409), Dizayn (ehtimol) — 2-ramka, 'T va CM', 'T va CN', 'T va ω' ichki ramkalari chegarasi
+   Matn: (ichki punktir ramkalar)
+   Muammo: Ichki ramkalar orasida bo'shliq yo'q — chegaralari ustma-ust tushib, qo'sh punktir chiziq hosil bo'lgan
+   Tuzatish: Ichki ramkalar orasiga kichik oraliq qo'yish
+100. 129-bet (410), Dizayn (ehtimol) — 16.10-§, 1-ramka, 'to'yingan eritma' stakani
+   Matn: to'yingan eritma
+   Muammo: Bitta doiracha suyuqlik sathidan yuqorida, havoda chizilgan
+   Tuzatish: Doirachani suyuqlik ichiga tushirish
+101. 130-bet (411), Dizayn — 4-ramka, eruvchanlik grafigi, gaz yorlig'i
+   Matn: gaz (masalan, CO2)
+   Muammo: KNO3 egri chizig'i yorliqning oxirgi ')' belgisi ustidan o'tib, matnni kesib o'tadi
+   Tuzatish: Yorliqni chapga/yuqoriga surish, egri chiziq bilan ustma-ust tushmasin
+102. 130-bet (411), Kimyo (ehtimol) — 4-ramka, eruvchanlik grafigi, KNO3 egri chizig'i
+   Matn: KNO3
+   Muammo: KNO3 eruvchanligi yuqori haroratda keskin ortadi (0 °C da ~13 g, 100 °C da ~246 g); grafikda esa 60–100 °C da egri tekislanib to'yinib qolgan (S-shakl), NaCl dan atigi ~2,5 marta yuqori
+   Tuzatish: KNO3 egri chizig'ini harorat ortgan sari tobora tiklashib boradigan (botiq-yuqoriga) qilib chizish
+103. 131-bet (412), Dizayn (ehtimol) — 1-ramka, 'To‘yingan' va 'O‘ta to‘yingan' stakanlari rasmi
+   Matn: (erigan modda zarrachalari suyuqlik sathidan yuqorida)
+   Muammo: Erigan modda zarrachalarining bir qismi eritmadan tashqarida — suyuqlik sathidan yuqorida, havoda chizilgan
+   Tuzatish: Barcha zarrachalarni suyuqlik ichiga joylash (yoki suyuqlik sathini ko‘tarish)
+104. 135-bet (416), Dizayn — 1-, 2-ramkalardagi ▶ markerlar; 2-, 3-, 4-bandlar sarlavhalari
+   Matn: ▌ Hisobda erituvchining massasi olinadi...
+   Muammo: Yashil marker matn qatoridan alohida, bir qator yuqorida turibdi (136-betda 'N % li oleum' qatoridagi N harfiga tegib qolgan); raqamli doiracha sarlavha yorlig‘idan ajralib yuqorida qolgan (131–134-betlardagidan farqli). Xuddi shu muammo 136–140, 142-betlarda ham bor
+   Tuzatish: Marker va raqam doirachasini matn/sarlavha bilan bir qatorga joylash
+105. 137-bet (418), Kimyo — 3-ramka 'Oleumning hosil bo‘lishi va suyulishi', pastki qatordagi 2 ta tenglama
+   Matn: H2SO4·5SO3 + H2O → 2H2SO4·4SO3; H2SO4·5SO3 + 2H2O → 3H2SO4·3SO3
+   Muammo: Oddiy (standart) yozuvda koeffitsiyent butun formulaga tegishli: 2H2SO4·4SO3 = 2H2SO4 + 8SO3, 3H2SO4·3SO3 = 3H2SO4 + 9SO3 — S atomlari 6 ≠ 10 va 6 ≠ 12, tenglama tenglashmagan. Mahsulotning haqiqiy tarkibi 2H2SO4 + 4SO3 va 3H2SO4 + 3SO3
+   Tuzatish: H2SO4·5SO3 + H2O → 2(H2SO4·2SO3); H2SO4·5SO3 + 2H2O → 3(H2SO4·SO3)
+106. 137-bet (418), Raqamlash — pastki ramka
+   Matn: 1 To‘liq reaksiya (suv bilan)
+   Muammo: 16.12-§ ichida 1, 2, 3-bandlardan keyin hech qanday yangi kichik sarlavhasiz raqamlash yana 1 dan boshlangan (keyin 138-betda 2, 3)
+   Tuzatish: Raqamlashni davom ettirish: 4 To‘liq reaksiya (suv bilan), 5 Oleumning ishqor bilan reaksiyasi, 6 Noma’lum oleum... (yoki oldiga kichik sarlavha qo‘yish)
+107. 138-bet (419), Imlo — 3-ramka sarlavhasi
+   Matn: Noma’lum oleumni suv hamda ishqor bilan ta’siri
+   Muammo: Kelishik qo‘shimchasi noto‘g‘ri: 'oleumni ... ta’siri'
+   Tuzatish: Noma’lum oleumning suv hamda ishqor bilan ta’siri
+108. 138-bet (419), Dizayn — sahifa pastki qismi, kolontitul ustida
+   Matn: (bo‘sh ramka — faqat pastki uzuq chiziq)
+   Muammo: 3-ramkadan keyin bo‘sh ramka qoldig‘i (faqat pastki uzuq chiziq) chiqib qolgan; ramkalar orasida katta bo‘sh joy
+   Tuzatish: Ortiqcha bo‘sh ramkani olib tashlash
+109. 140-bet (421), Kimyo (ehtimol) — 4-ramka, jadval ostidagi izoh
+   Matn: Al va Ag kabi ko‘p valentli holatlarda koeffitsientlar reaksiya tenglamasidan olinadi
+   Muammo: Ag bir valentli; gap metallar valentligi har xil bo‘lgan (Cu–Ag, Al–Ag) holatlar haqida
+   Tuzatish: Metallar valentligi har xil bo‘lgan holatlarda (masalan, Cu→Ag, Al→Ag) koeffitsientlar reaksiya tenglamasidan olinadi
+110. 141-bet (421), Raqamlash — sahifa pastidagi bet raqami (pdf 140 va 141)
+   Matn: 421 / 421
+   Muammo: 421-bet ikki marta: pdf 140 ham, pdf 141 (XVII-bob boshi) ham 421 deb raqamlangan
+   Tuzatish: Raqamlashni tuzatish (pdf 141 = 422 va hokazo) va mundarijani yangilash
+111. 141-bet (421), Raqamlash — sahifa pastidagi raqam
+   Matn: 421
+   Muammo: Sahifa raqami takrorlangan: PDF 140-bet ham 421 deb raqamlangan (139-bet 420, 142-bet 422)
+   Tuzatish: PDF 140-bet 421, PDF 141-bet 422 bo‘lishi kerak, keyingi betlar raqamlarini va mundarijani mos ravishda tuzatish
+112. 141-bet (421), Dizayn — 2-ramka, 'Kuchli elektrolit' rasm ostidagi yorliq
+   Matn: ionlar ko‘p → lampa yorqin yonadi
+   Muammo: Yozuv yashil yorliq fonidan o‘ngga chiqib, ramka chegarasiga tegib qolgan
+   Tuzatish: Shriftni kichraytirish yoki yorliqni kengaytirish
+113. 142-bet (422), Dizayn (ehtimol) — 3-ramka va 17.2-§ 1-ramka o‘ng ustuni; ta’rif ramkasi
+   Matn: Suv molekulasi qutbli: O tomoni (–), H tomoni (+).
+   Muammo: Bir gap ichida ikki xil shrift/o‘lcham aralashgan (ayrim so‘zlar boshqa shriftda, kengaytirilgan harf oralig‘ida); 141, 143-betlarda ham uchraydi
+   Tuzatish: Matnni bitta shrift va o‘lchamda berish
+114. 143-bet (423), Dizayn — 2-ramka, 'Kation va anion' sarlavhasi ostidagi rasm
+   Matn: (sarlavha ostida yashil/sariq parcha va gorizontal chiziq)
+   Muammo: Rasm yuqorisida kesilgan sarlavha qoldiqlari (rangli parchalar va chiziq) ko‘rinib turibdi — rasm noto‘g‘ri qirqilgan
+   Tuzatish: Rasmni qayta qirqish, ortiqcha parchalarni olib tashlash
+115. 143-bet (423), Dizayn — 2-, 3- va 4-ramkalarning yuqori burchaklari
+   Matn: (ikki qavat uzuq chiziqli ramka)
+   Muammo: Ramka chegarasi ikki marta, bir-biridan siljigan holda chizilgan (yuqori chap va o‘ng burchaklarda ikkinchi chiziq ko‘rinadi)
+   Tuzatish: Ortiqcha ramka chizig‘ini olib tashlash
+116. 145-bet (425), Dizayn (ehtimol) — Paragraf sarlavhasi
+   Matn: 17.3-§ K islota, asos va
+   Muammo: Sarlavhada harflar orasida noto'g'ri bo'shliq bor ('K islota', 'lot a'); so'z bo'linib ketgandek o'qiladi
+   Tuzatish: 17.3-§ Kislota, asos va tuzlarning dissotsilanishi (harf oralig'ini tekislash)
+117. 145-bet (425), Dizayn (ehtimol) — 2-ramka (Bir negizli kislotalar), 'Kuchsiz: qaytar (⇌)' yorlig'i ostida
+   Matn: Kuchsiz: qaytar (⇌)
+   Muammo: Yorliq bilan kuchsiz kislotalar tenglamalari orasida katta bo'sh joy qolgan; shu joyda ramkaning chap va o'ng chegara chizig'i uzilgan
+   Tuzatish: Bo'sh joyni olib tashlab, HF, HClO, HClO₂, HNO₂, CH₃COOH tenglamalarini yorliqning darhol ostiga ko'tarish; ramka chegarasini yaxlit qilish
+118. 146-bet (426), Kimyo (ehtimol) — 4-ramka (Nega keyingi bosqich qiyinroq?), pastdagi izoh
+   Matn: Kuchsiz ko'p negizli kislotalarda (H₂CO₃, H₂S, H₃PO₄)
+   Muammo: H₃PO₄ shu sahifadagi 3-ramkada va 424-betda 'o'rta kuchli' deb berilgan, bu yerda esa 'kuchsiz' qatorida; bir-biriga zid
+   Tuzatish: Kuchsiz va o'rta kuchli ko'p negizli kislotalarda (H₂CO₃, H₂S, H₃PO₄)
+119. 152-bet (432), Dizayn (ehtimol) — 2-ramka (α ga ta'sir qiluvchi omillar), yuqori chap burchak
+   Matn: 2 α ga ta'sir qiluvchi omillar
+   Muammo: Ramkaning yuqori chap burchagi ikki marta chizilgan (ichma-ich ikkita punktir chiziq, 'arvoh' chegara)
+   Tuzatish: Ortiqcha ichki chegara chizig'ini olib tashlash
+120. 154-bet (434), Kimyo — 'Ostvald qonuni — xulosa' ramkasi, 'Qo'llanilishi' katakchasi
+   Matn: Kuchsiz kislota va asoslarda [H⁺] = √(K · C) topiladi, so'ng pH hisoblanadi.
+   Muammo: Kuchsiz asoslar uchun √(K·C) formula [H⁺] ni emas, [OH⁻] ni beradi (undan pOH, keyin pH topiladi)
+   Tuzatish: Kuchsiz kislotalarda [H⁺] = √(K·C), kuchsiz asoslarda [OH⁻] = √(K·C) topiladi, so'ng pH hisoblanadi.
+121. 156-bet (436), Imlo (ehtimol) — 3-ramka (pH nima uchun o'lchanadi?), 1, 2 va 4-bandlar
+   Matn: qon pH i (7,35–7,45); tuproq pH i; Ichimlik suvi pH i
+   Muammo: Qo'shimcha qisqartmadan probel bilan ajratib yozilgan
+   Tuzatish: qon pH-i; tuproq pH-i; ichimlik suvi pH-i (yoki 'qonning pH qiymati')
+122. 157-bet (437), Dizayn (ehtimol) — 2-ramka jadvali va 438-bet jadvali, daraja ko'rsatkichlari
+   Matn: 10-14, 10-13, 10-2 …
+   Muammo: Daraja ko'rsatkichida minus (−) o'rniga defis (-) ishlatilgan; matndagi 10⁻¹⁴ bilan mos emas
+   Tuzatish: 10⁻¹⁴, 10⁻¹³ … (haqiqiy minus belgisi bilan)
+123. 159-bet (439), Kimyo (ehtimol) — 6-ramka, jadval ostidagi izoh
+   Matn: ikkalasi ham pH = 7 dan qarama-qarshi tomonga siljiydi
+   Muammo: C kamayganda kislota pH i (1→2) ham, asos pH i (13→12) ham 7 ga yaqinlashadi; '7 dan qarama-qarshi tomonga' noto'g'ri/chalkash
+   Tuzatish: ikkalasi ham pH = 7 ga (neytral nuqtaga) yaqinlashadi
+124. 160-bet (440), Dizayn — 7-ramka (Ostvald qonuni), 'Misol' yorlig'i
+   Matn: Misol: CH3COOH, C = 0,1 mol/l, K = 1 · 10−5
+   Muammo: Yorliq ustiga ortiqcha moviy to'rtburchak tushgan: 'mol/l' dan '10−5' gacha binafsha chegara chizig'i yopilib, yorliq tepasidan chiqib turibdi (ust-ustiga tushgan element)
+   Tuzatish: Ortiqcha fon to'rtburchagini olib tashlash, yorliq chegarasini to'liq ko'rsatish
+125. 161-bet (441), Dizayn — 1-ramka (Umumiy qoida), o'ng quti sarlavhasi
+   Matn: pH KAMAYADI (kislotalilik kuchayadi)
+   Muammo: Sarlavha yorlig'i ichki quti chegarasidan o'ngga chiqib ketgan (quti ramkasini kesib o'tadi)
+   Tuzatish: Yorliqni qisqartirish yoki shriftni kichraytirib, quti ichiga sig'dirish
+126. 163-bet (443), Dizayn — 'pH hisoblash — xulosa jadvali', Formula/Misol ustunlari
+   Matn: [H+] = 10^(−pH); pH = −lg[H+]
+   Muammo: H+ dagi '+' yuqori indeks emas; daraja '10^(−pH)' kompyuter yozuvida (^ belgisi) berilgan, kitobning qolgan qismiga mos emas
+   Tuzatish: [H⁺] = 10⁻ᵖᴴ; pH = −lg[H⁺]
+127. 163-bet (443), Kimyo (ehtimol) — 3-ramka, Tuproq jadvali, 3-qator
+   Matn: Kuchsiz kislotali ≈ 5
+   Muammo: 'Kislotali 4–5' bilan bir xil qiymat; kuchsiz kislotali tuproq odatda pH 5–6 (neytral 6–8 umuman yo'q)
+   Tuzatish: Kuchsiz kislotali 5–6 (va 'Neytral 6–8' qatorini qo'shish)
+128. 165-bet (445), Kimyo (ehtimol) — 19.2-§, 1-ramka, 3-band
+   Matn: Beqaror kislotalarni tanish — H2CO3 …, H2SO3 …, NH4OH → H2O + NH3↑
+   Muammo: NH4OH kislota emas, asos; sarlavha faqat kislotalar deydi
+   Tuzatish: Beqaror kislota va asoslarni tanish
+129. 165-bet (445), Kimyo (ehtimol) — 19.2-§, 1-ramka, 4-band
+   Matn: Oksidlovchi kislotalar (HNO3, konsentrlangan H2SO4) sulfit va sulfidlar bilan ion almashinmaydi
+   Muammo: Konsentrlangan H2SO4 sulfitlar bilan almashinib SO2 beradi (laboratoriyada SO2 olish usuli: Na2SO3 + H2SO4(k) → Na2SO4 + SO2 + H2O); faqat sulfidlarni oksidlaydi
+   Tuzatish: HNO3 sulfit va sulfidlarni, konsentrlangan H2SO4 esa sulfidlarni oksidlaydi
+130. 174-bet (454), Dizayn — 1-ramka (Reaksiya bormaydi), shartli belgilar
+   Matn: Cl− — xlorid ioni / Mg2+ — magniy ioni
+   Muammo: Cl− va Mg2+ ionlari bir xil rangdagi (havorang) doiracha bilan berilgan — rasmda ularni farqlab bo‘lmaydi
+   Tuzatish: Mg2+ ioni uchun boshqa rang ishlatilsin
+131. 174-bet (454), Imlo (ehtimol) — 1-ramka, rasm ostidagi matn, 2-qator
+   Matn: cho‘kma, gaz ham, kuchsiz elektrolit ham hosil bo‘lmaydi
+   Muammo: birinchi a'zodan keyin «ham» tushib qolgan
+   Tuzatish: cho‘kma ham, gaz ham, kuchsiz elektrolit ham hosil bo‘lmaydi
+132. 175-bet (455), Kimyo (ehtimol) — 4-ramka (Gaz ajraladi), stakanlar rasmi
+   Matn: HCl eritmasi: 3 H+; Na2S eritmasi: 2 S2−; Aralashma: 3 H2S
+   Muammo: zarrachalar soni saqlanmagan: 3 ta H+ va 2 ta S2− dan 3 ta H2S hosil bo‘lishi mumkin emas (6 H+ va 3 S2− kerak)
+   Tuzatish: Masalan HCl stakaniga 4 ta H+ va 4 ta Cl−, aralashmaga 2 ta H2S qo‘yilsin
+133. 178-bet (458), Kimyo (ehtimol) — sariq izoh, amfoter gidroksidlar haqida
+   Matn: Mg, Fe, Cu gidroksidlari esa hech qachon bunday erimaydi
+   Muammo: «hech qachon» noto‘g‘ri: Cu(OH)2 va Fe(OH)3 konsentrlangan ishqorda qisman eriydi
+   Tuzatish: Mg, Fe, Cu gidroksidlari esa suyultirilgan ortiqcha ishqorda erimaydi
+134. 178-bet (458), Dizayn (ehtimol) — Cr3+ qatori, OH− reagenti, rang belgisi
+   Matn: (yorqin havorang-yashil, uzuq chiziqli doiracha) kulrang-yashil cho‘kma
+   Muammo: rang belgisi yorqin havorang-yashil va boshqalardan farqli uzuq chiziqli chegarali; matndagi «kulrang-yashil» bilan mos emas
+   Tuzatish: belgi kulrang-yashil rangga va oddiy chegaraga keltirilsin
+135. 179-bet (459), Dizayn (ehtimol) — Fe2+ qatori, CO3 2− reagenti, rang belgisi
+   Matn: (havorang-yashil doiracha) oq-yashil cho‘kma
+   Muammo: rang belgisi yorqin havorang-yashil, matnda esa oq-yashil cho‘kma; yuqoridagi Fe(OH)2 belgisi bilan ham mos emas
+   Tuzatish: belgi rangi och (oq-yashil) qilinsin
+136. 181-bet (461), Kimyo (ehtimol) — Cl2 qatori, KI reagenti, tenglama
+   Matn: 2I− + Cl2 → 2Cl− + I2↓
+   Muammo: KI eritmasida ajralgan yod cho‘kmaga tushmaydi (I3− holida eriydi, eritma qo‘ng‘ir bo‘ladi), ↓ belgisi noto‘g‘ri
+   Tuzatish: 2I− + Cl2 → 2Cl− + I2
+137. 181-bet (461), Kimyo (ehtimol) — O2 qatori, reagent
+   Matn: yonayotgan cho‘p — yonish kuchayadi (cho‘p alangalanadi)
+   Muammo: O2 cho‘g‘langan (o‘chayotgan) cho‘p bilan aniqlanadi; yonib turgan cho‘p «alangalanmaydi»
+   Tuzatish: cho‘g‘langan cho‘p — cho‘p qayta alangalanadi
+138. 182-bet (462), Dizayn (ehtimol) — § sarlavhasi
+   Matn: 20.5-§ Eritmalar va cho‘kmalar rangi
+   Muammo: sarlavhada «cho‘kmalar rangi» deyilgan, lekin sahifada cho‘kmalar rangi yo‘q — eritmalar rangi va gazlar xarakteristikasi berilgan (pastki yorliq bilan ham mos emas)
+   Tuzatish: 20.5-§ Eritmalar rangi va gazlar xarakteristikasi (yoki cho‘kmalar ranglari qo‘shilsin)
+139. 182-bet (462), Dizayn (ehtimol) — 2-ramka, Cl2 bulutchasi
+   Matn: Cl2 — zaharli gaz, sarg‘ish-yashil rang (bulut och havorang)
+   Muammo: bulut rangi och havorang, matnda sarg‘ish-yashil deyilgan
+   Tuzatish: bulut rangi sarg‘ish-yashil qilinsin
+140. 183-bet (463), Dizayn — 1-ramka, 'Oq' qatori
+   Matn: Fe3(PO4)2, PbBr2
+   Muammo: 'PbBr2' qatordagi boshqa formulalardan farqli shriftda (siyrak sarlavha shrifti) terilgan
+   Tuzatish: PbBr₂ ni qatordagi boshqa formulalar shriftida terish
+141. 184-bet (464), Dizayn (ehtimol) — 20.6-§ jadvali, H2S qatori 'Belgisi' ustuni va jadval pastki chap qismi
+   Matn: SO2 ... yuqori konsentratsiyada zaharli / H2S ... (bo'sh)
+   Muammo: H₂S uchun 'Belgisi' katakchasi alohida to'ldirilmagan (SO₂ katakchasi bilan birlashib qolgan); 'Element' ustunining pastki chegarasi yo'q, chap chiziq ochiq qolgan
+   Tuzatish: H₂S uchun alohida: 'juda zaharli'; jadval pastki chegarasini to'liq chizish
+142. 185-bet (465), Dizayn — 1- va 3-ramka matni, 2-ramka 3–4-qadamlar
+   Matn: noma’lum, belgisi, simmetrik, bitta sinfga, chiqarish, jadval (matritsa)
+   Muammo: Gap ichidagi ayrim so'zlar boshqa shrift (siyrak, sarlavha shrifti)da terilgan — tahrirdan keyin almashtirilgan so'zlar matndan ajralib turibdi
+   Tuzatish: Bu so'zlarni asosiy matn shriftida terish
+143. 185-bet (465), Imlo (ehtimol) — 2-ramka, 1-qadam
+   Matn: asos, oksid) va sondagi variantlarni ro‘yxat qiling
+   Muammo: 'sondagi variantlarni' — ma'nosiz birikma
+   Tuzatish: asos, oksid) va mumkin bo‘lgan variantlarni ro‘yxat qiling
+144. 186-bet (466), Imlo (ehtimol) — 2-ramka, 1-probirka kartasi
+   Matn: sariq (2-bilan) + oq (4- bilan)
+   Muammo: Bir xil birikma ikki xil yozilgan: '2-bilan' va '4- bilan'
+   Tuzatish: (2- bilan) yoki barchasini bir xil: (2-bilan), (4-bilan)
+145. 188-bet (468), Dizayn — 21.2-§ sxemasi, 'Kuchli asos'/'Kuchli kislota' bloklari ostida va 'Kuchsiz asos'/'Kuchsiz kislota' bloklari ustida
+   Matn: (bloklar orasida mayda chiziq/shtrix qoldiqlari)
+   Muammo: Eski sxemadan qolgan mayda chiziq bo'laklari (qora shtrixlar, qizil belgi, bloklar ustidagi kalta chiziqlar) ko'rinib turibdi
+   Tuzatish: Ortiqcha chiziq qoldiqlarini olib tashlash
+146. 191-bet (471), Dizayn (ehtimol) — yuqori ramka, izoh qatori; 4-ramka
+   Matn: bir asosli ... ko‘p asosli (H soni 2 va undan ko‘p)
+   Muammo: 'bir asosli', 'ko‘p asosli', 'H' so'zlari gap ichida boshqa shrift/o'lchamda terilgan
+   Tuzatish: Asosiy matn shriftida terish
+147. 193-bet (473), Dizayn — 2-ramka 'Omillar ta'siri — rasmda', pastki chegara
+   Matn: (ikki qavat pastki punktir chiziq)
+   Muammo: Ramkaning pastki chegarasi ikki marta chizilgan (biri ustma-ust siljigan holda)
+   Tuzatish: Ortiqcha chegarani olib tashlash
+148. 193-bet (473), Dizayn (ehtimol) — 1-ramka jadvali
+   Matn: kamaytirish, oshirish, ko‘tarish, pasaytirish, teskari, mos
+   Muammo: Jadval katakchalarida ayrim so'zlar boshqa (siyrak) shriftda terilgan
+   Tuzatish: Asosiy matn shriftida terish
+149. 194-bet (474), Dizayn — 2-ramka 'Mashq: reaksiyalarni davom ettiring', ramka chegarasi
+   Matn: (ramka chegarasida uzilish, ikki qavat chiziq)
+   Muammo: Ramka ikki bo'lakdan yig'ilgan: chap va o'ng punktir chegarada uzilish/tishchalar, pastki o'ng burchakda ikki qavat chiziq ko'rinadi
+   Tuzatish: Ramkani bitta uzluksiz chegara bilan chizish
+150. 195-bet (475), Kimyo — 4-ramka 'Tenglamalar', ko'k izoh bloki
+   Matn: Al3+, Cr3+, Fe3+ tuzlari kuchsiz kislota anionlari (CO3 2−, SO3 2−, S2−) tuzlari bilan aralashtirilganda to‘liq (qo‘sh) gidroliz sodir bo‘ladi
+   Muammo: Fe³⁺ ham uchala anion bilan qo'sh gidroliz beradi deyilgan; bu shu betdagi 3-ramkaga zid (u yerda Fe³⁺ faqat CO₃²⁻ bilan, S²⁻ va SO₃²⁻ bilan esa oksidlanish-qaytarilish ketadi deyilgan)
+   Tuzatish: Al³⁺, Cr³⁺ tuzlari CO₃²⁻, SO₃²⁻, S²⁻ tuzlari bilan (Fe³⁺ tuzlari esa faqat CO₃²⁻ bilan) aralashtirilganda to‘liq (qo‘sh) gidroliz sodir bo‘ladi
+151. 195-bet (475), Dizayn — 3-ramka 'Qaysi ionlar birga gidrolizlanadi?', o'ng ustundagi ion yorliqlari
+   Matn: CO3 2−, SO3 2−
+   Muammo: CO₃²⁻ va SO₃²⁻ yorliqlaridagi pastki indeks '3' pastdan qirqilgan (yarmi ko'rinmaydi)
+   Tuzatish: Yorliqlarni to'liq ko'rinadigan qilib joylashtirish: CO₃²⁻, SO₃²⁻
+152. 195-bet (475), Dizayn (ehtimol) — 3-ramka sxemasi, Al3+ → CO3 2− chizig'i
+   Matn: Al3+ ······ CO3 2−
+   Muammo: Al³⁺–CO₃²⁻ bog'lanishi boshqa Al³⁺ chiziqlaridan farqli ravishda nuqtali och-ko'k chiziq bilan chizilgan; legendada Al³⁺ uchun yaxlit yashil-ko'k chiziq
+   Tuzatish: Al³⁺–CO₃²⁻ chizig'ini ham boshqa Al³⁺ chiziqlari kabi yaxlit yashil-ko'k qilish
+153. 195-bet (475), Dizayn (ehtimol) — 4-ramka 'Tenglamalar', yuqori chegara
+   Matn: (ikki qavat yuqori punktir chiziq)
+   Muammo: Ramkaning yuqori chegarasi ikki marta chizilgan
+   Tuzatish: Ortiqcha chegarani olib tashlash
+154. 196-bet (476), Dizayn — 3-ramka, O.D. shkalasi
+   Matn: (0) (+1) sariq zona; 'musbat O.D.: elektron beradi' qavsi +2 dan boshlanadi
+   Muammo: +1 musbat O.D. bo‘lsa ham sariq 'oddiy moddalar O.D.=0' zonasiga kiritilgan, musbat qavsdan tashqarida qolgan
+   Tuzatish: Sariq rang faqat 0 da bo‘lsin; ko‘k chiziq va 'musbat O.D.' qavsi +1 dan +8 gacha cho‘zilsin
+155. 197-bet (477), Kimyo (ehtimol) — 22.2-§, 1-ramka 'Adashtirmang!'
+   Matn: Fe +2  × oksidlanish darajasi
+   Muammo: Fe⁺² oksidlanish darajasining to‘g‘ri yozilishi, lekin yonida '×' (noto‘g‘ri) belgisi turibdi — o‘quvchini chalg‘itadi
+   Tuzatish: '×' o‘rniga '✓' yoki neytral belgi qo‘yilsin (ikkalasi ham o‘z ma’nosida to‘g‘ri)
+156. 198-bet (478), Dizayn — 2-ramka, 'Vodorodning O.D.si' shkalasi
+   Matn: qizil chiziq 0 va −1 oralig‘ida
+   Muammo: Qizil vertikal chiziq 0 dan keyin uzilib, chapga siljigan (ikki bo‘lak bir chiziqda emas)
+   Tuzatish: Chiziq +1 dan −1 gacha bitta to‘g‘ri chiziq bo‘lsin
+157. 201-bet (481), Dizayn — sahifa pasti, kolontitul ustida
+   Matn: bo‘sh punktir ramka bo‘lagi
+   Muammo: Sahifa oxirida mazmunsiz bo‘sh ramka bo‘lagi (ramka chizig‘i) qolib ketgan
+   Tuzatish: Bo‘sh ramka bo‘lagini olib tashlash
+158. 202-bet (482), Kimyo — 22.6-§, 2-ramka 'Kremniyning O.D.si'
+   Matn: −4  SiH4 silan, eng past O.D.
+   Muammo: 478-betda (22.3-§ jadvali va vodorod shkalasi) SiH4 da H = −1 deyilgan; unda Si = +4 bo‘ladi. Bu yerda Si = −4 — kitob ichida qarama-qarshilik
+   Tuzatish: Bitta qoidaga keltirish: yoki 478-betda SiH4 ni H = −1 misollaridan olib tashlash, yoki bu yerda −4 uchun boshqa misol (Mg2Si, silitsidlar) berish
+159. 203-bet (483), Dizayn — sahifa pasti, kolontitul ustida
+   Matn: bo‘sh punktir ramka bo‘lagi
+   Muammo: Sahifa oxirida mazmunsiz bo‘sh ramka chizig‘i qolib ketgan
+   Tuzatish: Bo‘sh ramka bo‘lagini olib tashlash
+160. 204-bet (484), Dizayn (ehtimol) — 'Muhim eslatmalar', 2-band
+   Matn: Cr2O7^2− ; MnO4−
+   Muammo: Cr2O7 dagi '2' boshqa shriftda, to‘liq indeks holatida emas; MnO4− da zaryad indeks ustiga emas, yonma-yon yozilgan (boshqa ionlardan farqli)
+   Tuzatish: Cr₂O₇²⁻ va MnO₄⁻ ni boshqa formulalar kabi bir xil indeks/zaryad uslubida yozish
+161. 207-bet (487), Dizayn — '2 Oksidlanish va qaytarilish' va 23.2-§ '1 Oksidlovchi va qaytaruvchi nima?' ramkalari
+   Matn: ikki qavat punktir ramka
+   Muammo: Ramka ikki marta chizilgan: tashqi va ichki ramka bir-biri ustida siljib turibdi, yuqori/pastda bo‘sh chiziqlar hosil bo‘lgan
+   Tuzatish: Har bir blok uchun bitta ramka qoldirilsin
+162. 208-bet (488), Raqamlash (ehtimol) — 23.2-§ ichidagi blok raqamlari
+   Matn: 2 Eslab qoling! → 1 Faqat oksidlovchi... → 2 Faqat qaytaruvchi...
+   Muammo: Bir paragraf ichida blok raqamlari 1, 2, 1, 2 tarzida qaytadan boshlangan
+   Tuzatish: Ketma-ket raqamlash: 1 (487-bet), 2 Eslab qoling!, 3 Faqat oksidlovchi..., 4 Faqat qaytaruvchi...
+163. 210-bet (490), Raqamlash — pastki ramka sarlavhasi (23.3-§)
+   Matn: 1 Disproporsiya (o‘z-o‘zidan oksidlanish-qaytarilish)
+   Muammo: 23.3-§ ichida ramkalar 1 (Molekulalararo), 2 (Ichki molekulyar) dan keyin raqamlash yana 1 dan boshlangan (shu ramkaning o‘zida)
+   Tuzatish: 3 Disproporsiya (o‘z-o‘zidan oksidlanish-qaytarilish)
+164. 211-bet (491), Raqamlash — 2-ramka sarlavhasi
+   Matn: 2 Sinproporsiya
+   Muammo: Oldingi xatoning davomi: 23.3-§ dagi 4-ramka bo‘lishi kerak
+   Tuzatish: 4 Sinproporsiya
+165. 212-bet (492), Dizayn (ehtimol) — 1- va 2-ramkalar (Tezkor belgilar; Elektron balans usuli — algoritm) chegarasi
+   Matn: ikki qavat punktir ramka
+   Muammo: Ramka chegarasi ikki marta, bir-biridan surilib chizilgan (ichma-ich dublikat ramka); p210 dagi 2-ramka tepasida va p213 dagi 2-ramka o‘rtasida ham shunga o‘xshash ortiqcha chiziq bor
+   Tuzatish: Bitta ramka qoldiring, ortiqcha chegara chizig‘ini olib tashlang
+166. 214-bet (494), Raqamlash (ehtimol) — sahifa boshi, 1-ramka
+   Matn: 1 Ta’rif va formula
+   Muammo: 23.5-§ ramkalari (1–3) tugagandan keyin yangi mavzu (OQRda moddaning qisman ishtirok etish foizi) sarlavhasiz boshlanadi va raqamlash yana 1 dan ketadi — sarlavha tushib qolgan yoki raqamlash buzilgan
+   Tuzatish: Mavzuga alohida sarlavha qo‘ying yoki ramkalarni 4, 5, 6 deb raqamlang
+167. 221-bet (501), Dizayn (ehtimol) — 4-, 5-, 6-kichik ramkalar ustida; p220 o‘ng yuqori ramka ustida
+   Matn: ramkalar ustidagi ingichka kulrang gorizontal chiziqlar
+   Muammo: Sahifaga bo‘lingan ramka qoldig‘i — kichik ramkalar ustida ortiqcha chiziq qolgan; 5-ramka chap chegarasi ham ‘Ion tenglamasi’ oldida uzilgan
+   Tuzatish: Ortiqcha chiziqlarni olib tashlang, ramka chegarasini uzluksiz qiling
+168. 227-bet (507), Dizayn — 1-ramka (Permanganat), probirkalar tagligi
+   Matn: +2  +4  +6
+   Muammo: Oksidlanish darajalari (+2, +4, +6) shtativ tagligining chizig‘i ustiga tushgan — raqamlar chiziq bilan kesilib, o‘qilishi qiyin
+   Tuzatish: +2/+4/+6 yozuvlarini taglik chizig‘idan pastga (formulalar ustiga) ko‘chirish
+169. 228-bet (508), Dizayn — 2-ramka (Dixromat va xromat), probirkalar tagligi
+   Matn: +3  +3  +3
+   Muammo: +3 oksidlanish darajalari shtativ tagligi chizig‘i ustiga tushgan — chiziq raqamlarni kesib o‘tadi
+   Tuzatish: +3 yozuvlarini taglik chizig‘idan pastga ko‘chirish
+170. 232-bet (512), Dizayn (ehtimol) — 2-ramka, CuCl2 elektroliz rasmi, pastki o‘rta yozuv
+   Matn: Tok manbai
+   Muammo: "Tok manbai" yozuvi vanna ostiga (Katod va Anod orasiga) qo‘yilgan, tok manbai esa rasm tepasidagi DC qurilma — yorliq noto‘g‘ri joyda
+   Tuzatish: "Tok manbai" yozuvini tepadagi DC qurilma yoniga ko‘chirish yoki olib tashlash
+171. 232-bet (512), Imlo (ehtimol) — 2-ramka, 1-qator
+   Matn: Tok manbayining manfiy qutbi
+   Muammo: "manba" so‘zining egalik shakli "manbai", qaratqich shakli "manbaining"; xuddi shu sahifada "Tok manbai" deb yozilgan
+   Tuzatish: Tok manbaining manfiy qutbi
+172. 235-bet (515), Kimyo (ehtimol) — 2-blok, NaCl suyuqlanmasi, Katod kartochkasi
+   Matn: Na⁺ + ē⁻ → Na⁰
+   Muammo: Boshqa barcha kartochkalarda koeffitsiyent (×4, ×3) ko‘rsatilgan, NaCl katodida (×2) yo‘q; elektron balans ko‘rsatilmagan
+   Tuzatish: Na⁺ + ē⁻ → Na⁰ (×2)
+173. 241-bet (521), Dizayn — 5-blok, NaCl → NaOH o‘tish strelkasi
+   Matn: NaCl tugaydi, NaOH qoladi
+   Muammo: Ikki rasmni ajratuvchi vertikal kulrang chiziq strelka ichidagi matn ustidan o‘tib ketgan ("tugaydi", "qoladi" so‘zlarini kesadi)
+   Tuzatish: Ajratuvchi chiziqni strelka ostiga tushirish yoki strelka sohasida uzish
+174. 241-bet (521), Dizayn (ehtimol) — 5-blok ramkasining yuqori qismi
+   Matn: 5 Tuz to‘liq sarflangandan keyin
+   Muammo: Ramka tepasida ~30 pt bo‘sh joy va chap/o‘ng chetda boshqa ramka burchagining qoldiq izlari (ikki ramka ustma-ust)
+   Tuzatish: Ortiqcha ramka qoldig‘ini olib tashlash, sarlavhani ramka tepasiga ko‘tarish
+175. 242-bet (522), Dizayn — CuSO4 va AgNO3 o‘tish strelkalari
+   Matn: CuSO4 tugaydi, faqat H2SO4 qoladi / AgNO3 tugaydi, faqat HNO3 qoladi
+   Muammo: Vertikal ajratuvchi chiziq strelkalardagi matn ustidan o‘tgan ("tugaydi", "H2SO4", "HNO3" kesilgan)
+   Tuzatish: Ajratuvchi chiziqni strelka sohasida uzish yoki strelkani orqaga qo‘yish
+176. 245-bet (525), Dizayn — Eslatma ramkasi, oxirgi qator
+   Matn: (keyingi betdagi rasmlarni solishtiring)
+   Muammo: Solishtiriladigan rasmlar (inert anod va eruvchan anod) shu betning o‘zida, darhol pastda joylashgan, keyingi betda emas
+   Tuzatish: (quyidagi rasmlarni solishtiring)
+177. 245-bet (525), Dizayn — Oxirgi ramka (Ekvivalent massa), yuqori qism
+   Matn: Ekvivalent massa: E = Ar/z.
+   Muammo: Ramka ichida matn ustida o‘rtasi uzilgan ortiqcha gorizontal punktir chiziq (boshqa ramka qoldig‘i) ko‘rinib turibdi
+   Tuzatish: Ortiqcha chiziqni olib tashlash
+178. 245-bet (525), Dizayn (ehtimol) — 4-blok, o‘ng formula ramkasi
+   Matn: m(anod) / E(anod) = m(katod) / E(katod)
+   Muammo: Formula "/" belgisidan keyin ikkinchi qatorga bo‘linib ketgan
+   Tuzatish: Formulani bir qatorga sig‘dirish (shriftni kichraytirish yoki kasr ko‘rinishida yozish)
+179. 246-bet (526), Dizayn (ehtimol) — 7-blok rasmi, o‘ng katod yorlig‘i
+   Matn: cho‘kma m↑
+   Muammo: "m ↑" qatori "cho‘kma" ostiga siqilib, ular bir-biriga tegib turibdi (ustma-ust)
+   Tuzatish: Qatorlar orasini ochish: "Cu cho‘kma" / "m ↑"
+180. 247-bet (527), Dizayn — 3) AgNO3 eritmasi + Ag elektrodlar, eng pastki izoh ramkasi
+   Matn: Anod: Ag → Ag+ + e−. Katod: Ag+ + e− → Ag.
+   Muammo: Izoh ramkasi sahifa oxirida kesilgan: pastki chegarasi yo'q, davomi ('1 ekv Ag anodda erisa...') 528-betda alohida ramkada
+   Tuzatish: Izohni bitta butun ramkaga jamlash (ikkala gapni bir joyga qo'yish), ramka chegarasini yopish
+181. 252-bet (532), Dizayn — 11-bo'lim '1-masala', 3) va 4) qadamlar
+   Matn: 3) E(CuSO4) = M/(n·V) = 160/(1·2) = 80 ... | 4) t = m·F/(E·I) = ... = 38600 s
+   Muammo: Yechim ramkasi ikki ramkaga bo'linib ketgan: 3-qadam ramkasining pastki chegarasi, 4-qadam ramkasining yuqori chegarasi yo'q
+   Tuzatish: 1–4 qadamlarni bitta butun yechim ramkasiga joylashtirish
+182. 254-bet (534), Dizayn (ehtimol) — 5-bo'lim 'Tezkor usul: eritma massasining kamayishi'
+   Matn: Har 1 F (1 ekv) tok o'tganda eritma massasi quyidagicha kamayadi:
+   Muammo: Bo'lim matni ':' bilan tugaydi, lekin jadval keyingi betga (535) ko'chib ketgan; sahifaning uchdan bir qismi bo'sh qolgan
+   Tuzatish: Sarlavha va kirish matnini jadval bilan birga 535-betga ko'chirish yoki jadvalni shu betga sig'dirish
+183. 255-bet (535), Dizayn (ehtimol) — 24.9-§, 2-bo'lim 'Parallel ulanish'
+   Matn: ...uning qarshiligiga (o'tkazuvchanligiga) qarab taqsimlanadi:
+   Muammo: Kirish matni ':' bilan tugaydi, sxema esa keyingi betga (536) ko'chgan; sahifa pastida katta bo'sh joy qolgan
+   Tuzatish: Bo'lim sarlavhasi va matnni sxema bilan bir betga joylashtirish
+184. 256-bet (536), Dizayn — Parallel ulanish sxemasi ostidagi ramkalar
+   Matn: I = I1 + I2 + I3 + ...
+   Muammo: Formula ramkasi ikki ramka orasida bo'linib qolgan: 1-ramka pastida bo'sh, kesilgan ramka qismi, 2-ramkada esa formula ramkasining yuqori chizig'i yo'q
+   Tuzatish: Formula ramkasini bitta butun ramka qilib, sxema bilan bir ramkaga joylashtirish, bo'sh kesilgan ramka qismini olib tashlash
+185. 257-bet (537), Dizayn — 2-bo'lim 'Anodda: qaysi anion birinchi oksidlanadi?', 1- va 2-ramka
+   Matn: ...esa kislorodli anionlar bo'lgani uchun | umuman oksidlanmaydi:
+   Muammo: Bitta gap ikki alohida ramkaga bo'linib ketgan (matn ramka chegarasida uzilgan)
+   Tuzatish: Gapni bitta ramka ichida davom ettirish: '...kislorodli anionlar bo'lgani uchun umuman oksidlanmaydi:'
