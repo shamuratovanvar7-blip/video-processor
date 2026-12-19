@@ -51,7 +51,7 @@
     → «Molekula modeli» → «Formula birligi modeli»
 26. PDF 48-bet | TUZATILDI | Berselius lotincha nomlarni emas, lotincha nomlarga asoslangan kimyoviy belgilarni kiritgan
     → «lotincha nomlariga asoslangan belgilarini ... fanga kiritgan» deb tuzatildi, qatorlar soni o‘zgarmadi
-27. PDF 48-bet | QOLDIRILDI | Jadval sarlavhasi 40-betda yolg‘iz qolgan, jadvalning o‘zi 41-betda; 40-betning pastki yarmi bo‘sh
+27. PDF 48-bet | TUZATILDI (2-bosqich) | Jadval sarlavhasi 40-betda yolg‘iz qolgan, jadvalning o‘zi 41-betda; 40-betning pastki yarmi bo‘sh
     → Sarlavhani 41-betga ko‘chirish uchun jadvalni surish kerak (katta qayta joylash), 41-betda bo‘sh joy yo‘q
 28. PDF 51-bet | TUZATILDI | Sc boshqa guruh (III B) elementi, valentligi o‘zgarmas, lekin izohdagi 'ko‘k' rangda emas — yashil rang izohda tushuntirilmagan
     → Sc izohdagidek ko‘k rangga o‘tkazildi
@@ -91,11 +91,11 @@
     → Sahifa pastidagi ortiqcha punktir chiziq oq to‘rtburchak bilan yopildi.
 46. PDF 66-bet | TUZATILDI | Vertikal chiziq qisqa: eng yuqori (2 mol Al / 6 mol C) va eng pastki (17 mol / 24 mol Jami) tarmoqlar vertikal chiziqqa ulanmagan, uzilib qolgan
     → Ikkala daraxtda vertikal chiziq yuqori va pastki tarmoqlargacha uzaytirildi.
-47. PDF 63-bet | QOLDIRILDI | Ramka faqat sarlavha bilan yopilgan, mazmuni (rasm) keyingi sahifadagi alohida ramkada — sarlavha sahifa oxirida yolg‘iz qolgan
+47. PDF 63-bet | TUZATILDI (2-bosqich) | Ramka faqat sarlavha bilan yopilgan, mazmuni (rasm) keyingi sahifadagi alohida ramkada — sarlavha sahifa oxirida yolg‘iz qolgan
     → Sarlavhani keyingi sahifaga ko‘chirish katta qayta joylashtirishni talab qiladi.
-48. PDF 66-bet | QOLDIRILDI | Sarlavha sahifa oxirida yolg‘iz qolgan, unga tegishli jadvallar keyingi sahifada
+48. PDF 66-bet | TUZATILDI (2-bosqich) | Sarlavha sahifa oxirida yolg‘iz qolgan, unga tegishli jadvallar keyingi sahifada
     → Sarlavhani keyingi sahifaga ko‘chirish katta qayta joylashtirishni talab qiladi.
-49. PDF 68-bet | QOLDIRILDI | Sarlavha sahifa oxirida yolg‘iz qolgan, jadvali keyingi sahifada
+49. PDF 68-bet | TUZATILDI (2-bosqich) | Sarlavha sahifa oxirida yolg‘iz qolgan, jadvali keyingi sahifada
     → Sarlavhani keyingi sahifaga ko‘chirish katta qayta joylashtirishni talab qiladi.
 50. PDF 69-bet | TUZATILDI | Bir gapda turli shrift o‘lchamlari: 'Kimyoviy reaksiya' va 'yangi moddalar' kattaroq, qolgan qismi kichik
     → Ta’rif gapi butunlay bir xil shrift va o‘lchamda qayta yozildi.
@@ -135,7 +135,7 @@
     → Oddiy apostrof ‘ (U+2018) bilan almashtirildi: qoldig‘i
 68. PDF 103-bet | TUZATILDI | HPO3 kuchsiz deb berilgan, lekin shu sahifadagi qoidaga ko‘ra Oy − Hx = 3 − 1 = 2 ≥ 2 → kuchli; HPO3 (metafosfat kislota) aslida kuchli kislota
     → HPO3 Kuchli kislotalar ustuniga ko‘chirildi, Kuchsiz ustun qayta tekislandi
-69. PDF 97-bet | QOLDIRILDI | Sarlavha sahifa oxirida yolg‘iz qolgan, uning mazmuni keyingi sahifadagi alohida ramkada boshlanadi (sarlavha matndan uzilgan)
+69. PDF 97-bet | TUZATILDI (2-bosqich) | Sarlavha sahifa oxirida yolg‘iz qolgan, uning mazmuni keyingi sahifadagi alohida ramkada boshlanadi (sarlavha matndan uzilgan)
     → Sarlavhani boshqa sahifaga ko‘chirish katta qayta joylashtirishni talab qiladi (98-betda ramka tepasida joy yo‘q)
 70. PDF 91-bet | TUZATILDI | 90-betda Pb(OH)4 (IV valentli) keltirilgan; 4 valentli metall gidroksidlari ham asos qoldig‘i hosil qiladi, n faqat 1–3 emas
     → 'faqat 2 yoki 3 valentli' → '2 va undan ortiq valentli'; (n = 1, 2, 3, 4)
@@ -159,7 +159,7 @@
     → 1-qator qayta yozildi: 'H2PO4⁻' (bo‘shliqsiz), 'I' o‘z ramkasi ichida, nom matni o‘z ramkasida
 80. PDF 108-bet | TUZATILDI | Rangli nuqtalar o‘zidan oldingi harfga yopishib qolgan: H ko‘k, O sariq bo‘lib ko‘rinadi, aslida H – qora, O – ko‘k, S – sariq
     → Shartli belgilar qayta joylandi: ● H  ● O  ● S (har nuqta o‘z harfi oldida)
-81. PDF 117-bet | QOLDIRILDI | Katta kulrang bulutning yuqori qismi kesilib qolgan (tepasi tekis qirqilgan); yomg‘ir chiziqlari o‘rtasida oq tasma bor
+81. PDF 117-bet | TUZATILDI (2-bosqich) | Katta kulrang bulutning yuqori qismi kesilib qolgan (tepasi tekis qirqilgan); yomg‘ir chiziqlari o‘rtasida oq tasma bor
     → Bulut rastr rasmning o‘zida kesilgan; to‘liq rasm yo‘q, qayta chizish murakkab rasm talab qiladi
 82. PDF 106-bet | TUZATILDI | Ikki valentli manganat qoldig‘i 'Boshqa bir valentli qoldiqlar' jadvali davomiga kiritilgan
     → 97-bet (PDF 105) sarlavhasi 'Boshqa bir valentli qoldiqlar' → 'Boshqa kislota qoldiqlari'; jadvalda valentlik ustuni bor
@@ -187,7 +187,7 @@
     → Sxemadagi 4 katak formulalari, '2 H3PO4', '1 H3PO4' va stakan yorliqlari (KH2PO4) to‘g‘ri indeks bilan qayta terildi
 94. PDF 120-bet | TUZATILDI | 'qoldig‘i' so'zi bir joyga ikki marta bosilgan (ustma-ust takror), shuning uchun qo'shni kataklardagidan qalinroq ko'rinadi
     → OCl− katagidagi ustma-ust takror matn olib tashlanib, bitta 'qoldig‘i' qoldirildi
-95. PDF 122-bet | QOLDIRILDI | Paragraf sarlavhasi sahifa oxirida yolg'iz qolgan, mazmuni keyingi sahifadan boshlanadi; boshqa paragraflardagi kichik izoh qatori ham yo'q
+95. PDF 122-bet | TUZATILDI (2-bosqich) | Paragraf sarlavhasi sahifa oxirida yolg'iz qolgan, mazmuni keyingi sahifadan boshlanadi; boshqa paragraflardagi kichik izoh qatori ham yo'q
     → Sarlavhani keyingi sahifaga ko‘chirish katta qayta joylashtirishni talab qiladi
 96. PDF 124-bet | TUZATILDI | Chap chekkada keraksiz mayda nuqtalar (grafik qoldiq) bor
     → Rasm chetidagi ikki mayda nuqta yopildi
@@ -209,11 +209,11 @@
     → 126-bet: '(yoki ammoniy)' olib tashlandi
 105. PDF 135-bet | TUZATILDI | Ramka tepasida undan alohida, chap chetdan boshlanib o'ngda kesilgan ortiqcha gorizontal punktir chiziq bor (ikkilangan chegara)
     → 127-bet: ramka ustidagi ortiqcha punktir chiziq o'chirildi
-106. PDF 135-bet | QOLDIRILDI | 5-band ramkasi faqat sarlavha bilan qolgan (pastki chegarasi uzuq), jadvali keyingi sahifaga o'tib ketgan, sahifaning yarmi bo'sh
+106. PDF 135-bet | TUZATILDI (2-bosqich) | 5-band ramkasi faqat sarlavha bilan qolgan (pastki chegarasi uzuq), jadvali keyingi sahifaga o'tib ketgan, sahifaning yarmi bo'sh
     → Sarlavhani keyingi sahifaga ko'chirish — katta qayta joylash (reflow)
 107. PDF 140-bet | TUZATILDI | Egri strelka chizig'i 'Ag, Hg' yozuvi ustidan o'tib, matnni bosib turibdi
     → 132-bet: 'Ag, Hg' yozuvi strelkaning to'g'ri qismi ustiga surildi
-108. PDF 138-bet | QOLDIRILDI | 'Kimyoviy vulqon' (129-bet, ammoniy dixromat) rasmi keyingi sahifaga, 5.6-§ Kristallogidratlar sarlavhasi ustiga tushib qolgan
+108. PDF 138-bet | TUZATILDI (2-bosqich) | 'Kimyoviy vulqon' (129-bet, ammoniy dixromat) rasmi keyingi sahifaga, 5.6-§ Kristallogidratlar sarlavhasi ustiga tushib qolgan
     → Rasmni boshqa sahifaga ko'chirish — katta qayta joylash
 109. PDF 144-bet | TUZATILDI | Apatit — Ca5(PO4)3(F,Cl,OH); Ca3(PO4)2 ning trivial nomi odatda fosforit
     → 136-bet: Ca3(PO4)2 trivial nomi 'apatit' → 'fosforit'
@@ -235,9 +235,9 @@
     → 2-ramka (Hisoblash algoritmi) pastki chegarasi tiklandi
 118. PDF 159-bet | TUZATILDI | Ramka sahifa oxirida kesilgan: kasrlar maxraji («12», «1») ramkaning pastki chizig‘iga tegib turibdi, ostida yana ikkinchi chiziq/burchak qoldig‘i bor
     → Soxta pastki chiziq olib tashlandi, ramka pastroqda (y≈780) yumaloq burchak bilan yopildi; kasr maxrajlari endi chiziqqa tegmaydi, burchak qoldiqlari yo‘q
-119. PDF 150-bet | QOLDIRILDI | Birinchi ramkada raqam/sarlavha nishoni yo‘q, keyingi ramka darhol «2» bilan boshlanadi (6.3-§da 1-ramka raqamlangan). Xuddi shunday 6.4-§ (PDF 157-bet) birinch
+119. PDF 150-bet | TUZATILDI (2-bosqich) | Birinchi ramkada raqam/sarlavha nishoni yo‘q, keyingi ramka darhol «2» bilan boshlanadi (6.3-§da 1-ramka raqamlangan). Xuddi shunday 6.4-§ (PDF 157-bet) birinch
     → Birinchi ramkaga «1» sarlavha nishoni qo‘yish uchun ramka ichida joy yo‘q, qayta joylash (reflow) kerak bo‘ladi
-120. PDF 158-bet | QOLDIRILDI | Ramkalar gorizontal surilgan: 2(davomi), 3, 4-ramkalar chapdan ~22 pt ichkarida, 5-ramka esa odatiy chetda — bitta sahifada chetlari mos emas (PDF 157-betdagi 2
+120. PDF 158-bet | TUZATILDI (2-bosqich) | Ramkalar gorizontal surilgan: 2(davomi), 3, 4-ramkalar chapdan ~22 pt ichkarida, 5-ramka esa odatiy chetda — bitta sahifada chetlari mos emas (PDF 157-betdagi 2
     → Ramkalarni gorizontal tekislash butun ramka va mazmunini ko‘chirishni talab qiladi (katta reflow)
 121. PDF 148-bet | TUZATILDI | Footer ustida bo‘sh ramka qoldig‘i: kichik havorang burchak/chiziq bo‘laklari ko‘rinib turibdi; xuddi shu holat 147, 150, 152, 153, 154, 157, 158, 159-betlarda 
     → Footer ustidagi ramka qoldiqlari oq to‘rtburchak bilan yopildi: 147, 148, 150, 152, 153, 154, 157, 158-betlar; 159-betda ramka yopilishi bilan hal bo‘ldi
@@ -261,7 +261,7 @@
     → Ro‘yxat 8- (endi 9-) ramka ichiga, 'Topshiriq' ostiga ko‘chirildi; alohida ramka olib tashlandi, ramka pastki chizig‘i pastga surildi
 131. PDF 160-bet | TUZATILDI | Futer ustida ramka chizig‘ining kesilgan qoldiqlari (mayda ko‘k belgilar) ko‘rinib turibdi
     → 160–168 va 172-betlardagi mayda ko‘k qoldiqlar o‘chirildi; 169–171, 173-betlarda bu davom etayotgan ramkaning yon chiziqlari, tegilmadi
-132. PDF 165-bet | QOLDIRILDI | 'Formula' sarlavhasi sahifa oxirida yolg‘iz qolgan, formulaning o‘zi keyingi sahifada (158-bet)
+132. PDF 165-bet | TUZATILDI (2-bosqich) | 'Formula' sarlavhasi sahifa oxirida yolg‘iz qolgan, formulaning o‘zi keyingi sahifada (158-bet)
     → 'Formula' sarlavhasini formula bilan sahifalar orasida ko‘chirish katta qayta joylashtirishni talab qiladi (158-bet boshida joy yo‘q)
 133. PDF 169-bet | TUZATILDI | Bitta qoldiq zaryadiga emas, barcha qoldiqlar zaryadlari yig‘indisiga teng (masalan Al2(SO4)3: 2·3 = 6, SO4 zaryadi esa 2)
     → 'O‘rta tuzlarda metallning umumiy valentligi kislota qoldiqlari zaryadlari yig‘indisiga teng.'
@@ -325,7 +325,7 @@
     → Bet raqamlari va mundarija yangilandi (koordinator).
 163. PDF 206-bet | TUZATILDI | T — harorat, “isitish” emas
     → “T — isitish (K)” → “T — harorat (K)”
-164. PDF 205-bet | QOLDIRILDI | Rasmda porshen ko‘tarilib, gaz hajmi T1→T4 ortib boryapti; bu V = const (izoxorik) shartiga zid
+164. PDF 205-bet | TUZATILDI (2-bosqich) | Rasmda porshen ko‘tarilib, gaz hajmi T1→T4 ortib boryapti; bu V = const (izoxorik) shartiga zid
     → rasmni (silindrlar, porshen balandligi) qayta chizish kerak — murakkab rasm
 165. PDF 203-bet | TUZATILDI | Birlik “L” keyingi qatorga tushib, javobdan ajralib qolgan
     → “L” birligi “= 2,5” yoniga ko‘chirildi, bir qatorda
@@ -363,7 +363,7 @@
     → Kation blokiga vodorod atomidagi kabi proton (ko‘k doira, +) chizildi.
 182. PDF 229-bet | TUZATILDI | Boshqa yorliqlar (l=0, l=1, l=3) rangli fonda, 'l=2 → d' fonsiz qolgan
     → «l=2 → d» yorlig‘iga och sariq fon berildi (shakl boshqa yorliqlar bilan bir xil).
-183. PDF 220-bet | QOLDIRILDI | Ramkalar orasida katta bo'sh joylar; 8.9-§ sarlavhasi ostida ~4 sm bo'sh joy
+183. PDF 220-bet | TUZATILDI (2-bosqich) | Ramkalar orasida katta bo'sh joylar; 8.9-§ sarlavhasi ostida ~4 sm bo'sh joy
     → Bo‘sh joyni qisqartirish ramkalar va sarlavhani sahifa ichida ko‘chirishni talab qiladi (katta reflow).
 184. PDF 243-bet | TUZATILDI | "bo‘yicha" so‘zida tutuq belgisi (‘) tushib qolgan
     → "bo yicha" → "bo‘yicha hisoblang." qayta yozildi
@@ -421,7 +421,7 @@
     → Sariq fon kengaytirildi, sarlavha qayta yozildi
 211. PDF 271-bet | TUZATILDI | Sarlavha matni sariq fonning eng chetiga tegib turibdi (oxirgi harf chegarada)
     → Sariq fon kengaytirildi, sarlavha qayta yozildi
-212. PDF 267-bet | QOLDIRILDI | 1862-yilgi jadval rasmida o'sha paytda kashf etilmagan inert gazlar (He, Ne, Ar, Kr, Xe) va skandiy (1879) ko'rsatilgan
+212. PDF 267-bet | TUZATILDI (2-bosqich) | 1862-yilgi jadval rasmida o'sha paytda kashf etilmagan inert gazlar (He, Ne, Ar, Kr, Xe) va skandiy (1879) ko'rsatilgan
     → Silindr rasmini qayta chizish kerak — murakkab rasm, doiradan tashqari
 213. PDF 269-bet | TUZATILDI | He ning valent elektronlari 1s2 (np6 yo'q); istisno ko'rsatilmagan
     → '(He: 1s²)' istisnosi qo'shildi
@@ -446,7 +446,7 @@
     → pdf 9–13 dagi barcha ko‘rinadigan bog′ → bog‘ (21 joy); 12.4-§ sarlavhasi bu oraliqda emas
 4. PDF 10-bet | TUZATILDI | Oldingi betda 1, 2, 3-ramkalar; bu betda 4, 5, 6 tushib qolib, darhol 7-ramka keladi
     → Ramka raqamlari: pdf 10 da 7→4, pdf 11 da 8→5, 9→6
-5. PDF 10-bet | QOLDIRILDI | Sarlavhada H2, Cl2, HCl deyilgan, lekin bu betda faqat H2 bor; sahifaning pastki yarmi bo‘sh qolgan (Cl2 va HCl keyingi betga o‘tib ketgan)
+5. PDF 10-bet | TUZATILDI (2-bosqich) | Sarlavhada H2, Cl2, HCl deyilgan, lekin bu betda faqat H2 bor; sahifaning pastki yarmi bo‘sh qolgan (Cl2 va HCl keyingi betga o‘tib ketgan)
     → Cl2 va HCl ramkalarini boshqa betga ko‘chirish — katta qayta joylash, ko‘lamdan tashqari
 6. PDF 10-bet | TUZATILDI | Ftorid ion zaryadsiz ko‘rsatilgan (F); donor F⁻ bo‘lishi kerak, aks holda o‘ng tomonda −1 zaryad paydo bo‘ladi
     → Donor F ga − zaryad qo‘shildi: :F:⁻
@@ -502,7 +502,7 @@
     → pdf 27: rasm yorlig‘idagi ' → ‘ (bog‘lanish)
 32. PDF 37-bet | TUZATILDI | BaCl2 ionli birikma, sp-gibridlanish vakili emas; ostidagi izoh ham faqat 'Be, Zn birikmalari' deydi
     → pdf 37: BaCl2 (ionli, sp emas) → BeBr2 bilan almashtirildi
-33. PDF 39-bet | QOLDIRILDI | Uchinchi sp² bo‘lagi p_z bilan bir xil yo‘nalishda (yuqoriga) chizilgan; sp² orbitallar p_z ga perpendikulyar tekislikda bo‘lishi kerak
+33. PDF 39-bet | TUZATILDI (2-bosqich) | Uchinchi sp² bo‘lagi p_z bilan bir xil yo‘nalishda (yuqoriga) chizilgan; sp² orbitallar p_z ga perpendikulyar tekislikda bo‘lishi kerak
     → murakkab orbital rasmini qayta chizish kerak; perspektivada uchinchi sp² bo‘lagi orqaga yo‘nalgan bo‘lishi ham mumkin
 34. PDF 42-bet | TUZATILDI | 13.4-§ da ramka raqamlari 1 dan to‘g‘ridan-to‘g‘ri 4 ga o‘tib ketgan (2 va 3 yo‘q); orbital rasmli ramka raqamsiz, 323-bet pastida katta bo‘sh joy qolgan — 'Ene
     → 324-betdagi ramka raqamlari 4,5,6,7 → 2,3,4,5 ga o‘zgartirildi (endi 1,2,3,4,5 ketma-ket). Tushib qolgan bloklar qaytarilmadi
@@ -516,7 +516,7 @@
     → 'Elektron juft' sarlavhasi harf oralig‘i kichraytirilib katak markaziga joylandi, chegara tiklandi
 39. PDF 43-bet | TUZATILDI | Matn to‘q sariq quti chegarasiga tegib turibdi (quti ichiga sig‘magan)
     → 2-qadam qutisidagi matn shrifti 9.5→9 pt; quti chegarasi tiklandi
-40. PDF 43-bet | QOLDIRILDI | 6-ramkada faqat sarlavha bor, birorta modda yo‘q — ro‘yxat keyingi betda (325) alohida ramkada; ramka bo‘sh ko‘rinadi
+40. PDF 43-bet | TUZATILDI (2-bosqich) | 6-ramkada faqat sarlavha bor, birorta modda yo‘q — ro‘yxat keyingi betda (325) alohida ramkada; ramka bo‘sh ko‘rinadi
     → Ramka 325-betda davom etadi; ro‘yxatni sahifalar orasida ko‘chirish katta qayta joylash talab qiladi
 41. PDF 40-bet | TUZATILDI | 'pz' yozuvi H atomi doirasi ostida qolib, qisman yopilgan
     → 2-doiradagi 'pz' yozuvi 5 pt chapga surildi, H doirasiga tegmaydi
@@ -558,9 +558,9 @@
     → 354-bet: legenda ramkalari egri chiziq ranglarida berildi (katalizatorsiz — qizil, katalizator bilan — yashil)
 60. PDF 66-bet | TUZATILDI | Ramka yuqorisi va pastida katta bo‘sh joy, sarlavha yorlig‘i (masalan, «Misollar») yo‘q — boshqa ramkalardagidek raqamli sarlavha tushib qolgan ko‘rinadi
     → 347-bet: ramkaga «3 Misollar» yorlig‘i boshqa ramkalar uslubida qo‘shildi
-61. PDF 72-bet | QOLDIRILDI | Kichik sarlavha boshqa §larda (14.2, 14.3, 14.4) firuza rangli plashkada, bu yerda oddiy mayda matn bo‘lib qolgan
+61. PDF 72-bet | TUZATILDI (2-bosqich) | Kichik sarlavha boshqa §larda (14.2, 14.3, 14.4) firuza rangli plashkada, bu yerda oddiy mayda matn bo‘lib qolgan
     → 353-bet: plashka uchun joy yo‘q (sarlavha va ramka orasida ~30 pt), ramkalarni surish kerak
-62. PDF 76-bet | QOLDIRILDI | Kichik sarlavha plashkasiz, oddiy mayda matn (14.2–14.4-§lardan farqli)
+62. PDF 76-bet | TUZATILDI (2-bosqich) | Kichik sarlavha plashkasiz, oddiy mayda matn (14.2–14.4-§lardan farqli)
     → 357-bet: plashka uchun joy yo‘q (sarlavha va ramka orasida ~30 pt), ramkalarni surish kerak
 63. PDF 70-bet | TUZATILDI | «p · V = const» formulasi ikki qatorga bo‘linib ketgan (p · birinchi qatorda, V = const keyingisida)
     → 351-bet: «p · V = const» bitta qatorga (2-qatorga) ko‘chirildi
@@ -666,7 +666,7 @@
     → 140-bet izoh: 'Valentligi har xil metallarda (Cu→Ag, Al→Ag) koeffitsientlar tenglamadan olinadi'
 114. PDF 131-bet | TUZATILDI | Erigan modda zarrachalarining bir qismi eritmadan tashqarida — suyuqlik sathidan yuqorida, havoda chizilgan
     → 131-bet: suyuqlikdan yuqoridagi 5 ta zarracha eritma ichiga ko‘chirildi (kristall uchburchagi joyida qoldi)
-115. PDF 142-bet | QOLDIRILDI | Bir gap ichida ikki xil shrift/o‘lcham aralashgan (ayrim so‘zlar boshqa shriftda, kengaytirilgan harf oralig‘ida); 141, 143-betlarda ham uchraydi
+115. PDF 142-bet | TUZATILDI (2-bosqich) | Bir gap ichida ikki xil shrift/o‘lcham aralashgan (ayrim so‘zlar boshqa shriftda, kengaytirilgan harf oralig‘ida); 141, 143-betlarda ham uchraydi
     → 141–143-betlarda ~50 qatorni qayta terish kerak; asl STIX Two shrifti yo‘q, o‘rnini bosuvchi shrift bilan terish yana uchinchi shrift aralashmasini beradi; yashirin muqobil matn qatlamlari ham bor
 116. PDF 154-bet | TUZATILDI | Kuchsiz asoslar uchun √(K·C) formula [H⁺] ni emas, [OH⁻] ni beradi (undan pOH, keyin pH topiladi)
     → Kuchsiz kislotada [H⁺] = √(K·C), asosda [OH⁻] = √(K·C) topiladi, deb tuzatildi.
@@ -700,7 +700,7 @@
     → Mg2+ ioni belgisi (shartli belgi va stakanlardagi 6 ta doiracha) och yashil rangga o‘zgartirildi, chegarasi oddiy chiziq
 131. PDF 174-bet | TUZATILDI | birinchi a'zodan keyin «ham» tushib qolgan
     → «cho‘kma ham, gaz ham, ...» qilib tuzatildi
-132. PDF 175-bet | QOLDIRILDI | zarrachalar soni saqlanmagan: 3 ta H+ va 2 ta S2− dan 3 ta H2S hosil bo‘lishi mumkin emas (6 H+ va 3 S2− kerak)
+132. PDF 175-bet | TUZATILDI (2-bosqich) | zarrachalar soni saqlanmagan: 3 ta H+ va 2 ta S2− dan 3 ta H2S hosil bo‘lishi mumkin emas (6 H+ va 3 S2− kerak)
     → rasmdagi (rastr) zarrachalar sonini o‘zgartirish kerak — murakkab rasmni qayta chizish talab qilinadi
 133. PDF 178-bet | TUZATILDI | «hech qachon» noto‘g‘ri: Cu(OH)2 va Fe(OH)3 konsentrlangan ishqorda qisman eriydi
     → «hech qachon bunday» o‘rniga «suyultirilgan ishqorda erimaydi» yozildi
@@ -800,11 +800,43 @@
     → 527-bet: ikkala gap (Anod/Katod va '1 ekv Ag ... E(Ag)=108 g/ekv') bitta yopiq ramkaga jamlandi; 528-bet boshidagi ortiqcha ramka olib tashlandi
 181. PDF 252-bet | TUZATILDI | Yechim ramkasi ikki ramkaga bo'linib ketgan: 3-qadam ramkasining pastki chegarasi, 4-qadam ramkasining yuqori chegarasi yo'q
     → 532-bet: ikki tashqi ramka va 1–3 / 4-qadam ramkalari bitta butun ramkaga birlashtirildi (oraliq chegaralar olib tashlanib, yon chiziqlar ulandi)
-182. PDF 254-bet | QOLDIRILDI | Bo'lim matni ':' bilan tugaydi, lekin jadval keyingi betga (535) ko'chib ketgan; sahifaning uchdan bir qismi bo'sh qolgan
+182. PDF 254-bet | TUZATILDI (2-bosqich) | Bo'lim matni ':' bilan tugaydi, lekin jadval keyingi betga (535) ko'chib ketgan; sahifaning uchdan bir qismi bo'sh qolgan
     → Jadvalni 534-betga sig'dirish yoki matnni 535-betga ko'chirish katta qayta joylashtirishni talab qiladi (535-betda joy yo'q)
-183. PDF 255-bet | QOLDIRILDI | Kirish matni ':' bilan tugaydi, sxema esa keyingi betga (536) ko'chgan; sahifa pastida katta bo'sh joy qolgan
+183. PDF 255-bet | TUZATILDI (2-bosqich) | Kirish matni ':' bilan tugaydi, sxema esa keyingi betga (536) ko'chgan; sahifa pastida katta bo'sh joy qolgan
     → Sxemani 535-betga ko'chirish katta qayta joylashtirish (rasm sahifalar orasida ko'chadi); qamrovdan tashqarida
 184. PDF 256-bet | TUZATILDI | Formula ramkasi ikki ramka orasida bo'linib qolgan: 1-ramka pastida bo'sh, kesilgan ramka qismi, 2-ramkada esa formula ramkasining yuqori chizig'i yo'q
     → 536-bet: bo'sh kesilgan ramka qismi olib tashlandi, ikki tashqi ramka birlashtirildi, formula ramkasining yuqori chizig'i chizildi
 185. PDF 257-bet | TUZATILDI | Bitta gap ikki alohida ramkaga bo'linib ketgan (matn ramka chegarasida uzilgan)
     → 537-bet: ikki ramka birlashtirildi, 'umuman oksidlanmaydi:' gap davomi sifatida keyingi qatorga ko'chirildi
+
+
+=== 2-BOSQICH: ilgari qoldirilgan xatolar tuzatildi ===
+1-kitob, PDF 48-49-bet | FIXED | "Kimyoviy elementlarning lotincha nomlari jadvali" sarlavha paneli 40-betdagi 3-ramkadan olib tashlandi (ramka pastki cheti 27 pt yuqoriga tortildi) va 41-betda jadval ramkasining ichiga, jadval ustiga vektor ko‘rinishda ko‘chirildi; joy ochish uchun jadval va 4-ramka 27 pt pastga surildi (masshtab o‘zgarmadi). Sarlavha matni o‘zgarmadi.
+1-kitob, PDF 63-64-bet | FIXED | 3-ramka sarlavhasi (badge, 'Mol miqdori tasavvuri', 'Avogadro sonining kattaligi') 63-betdan olib tashlandi va 64-bet boshiga ko‘chirildi; rasm ramkasi bilan bitta ramkaga birlashtirildi, 4-ramka 16 pt pastga surildi. Sarlavha va raqam o‘zgarmadi.
+1-kitob, PDF 66-69-bet | FIXED | "Atomlar sonini hisoblash (NA = 6,02·10^23)" sarlavhasi 66-betdan olib tashlandi (ramka pastki cheti yuqoriga surildi) va 67-bet (59-b.) yuqorisiga, jadvallar ustiga ramka ichida ko‘chirildi; 67-betdagi barcha bloklar 28 pt pastga surildi, ramkalar qayta chizildi. Sarlavha matni o‘zgarmadi.
+1-kitob, PDF 66-69-bet | FIXED | "3. 80 g Fe2(SO4)3 tarkibida (M = 400 g/mol)" sarlavhasi 68-betdan olib tashlandi (ramka qisqartirildi) va 69-bet (61-b.) yuqorisiga jadval ustiga ko‘chirildi; jadval ~5% kichraytirildi, 1.25-§ sarlavhasi 14 pt, ta’rif bloki 8 pt pastga surildi, ramka qayta chizildi. Sarlavha/§ raqami o‘zgarmadi.
+1-kitob, PDF 97-98-bet | FIXED | KOH – kaliy gidroksid (kaustik kaliy) sarlavhasi 97-betdan olib tashlandi (ramka pastki cheti yuqoriga ko‘chirildi) va 98-betdagi KOH ramkasi tepasiga, umumiy ramka ichiga joylashtirildi; 98-bet bloklari pastga surildi (oraliqlar qisqartirildi), sarlavha matni o‘zgarmadi.
+1-kitob, PDF 117-bet | FIXED | Kesilgan kulrang bulut oq bilan yopilib, o‘rniga to‘liq (yumaloq tepali) vektor bulut chizildi (to‘q kulrang kontur, och kulrang ichi); yomg‘ir chiziqlaridagi oq tasma 34 ta vektor chiziq bilan to‘ldirildi, strelka yonidagi pushti dog‘ olib tashlandi
+1-kitob, PDF 122-123-bet | FIXED | “5.2-§ Tuz olish usullari” sarlavhasi 122-sahifa oxiridan olib tashlandi va 123-sahifa boshiga (vektor nusxa) ko‘chirildi; 123-sahifa matni 58 pt pastga surildi, masshtab o‘zgarmadi. Sarlavha matni va § raqami o‘zgarmagan.
+1-kitob, PDF 135-139-bet | FIXED | 5-band sarlavhasi (raqam, nom, izoh qatori) 127-betdan 128-bet tepasiga jadval ustiga ko'chirildi, ramka jadval ramkasi bilan tutashtirildi; 128-bet mazmuni 36 pt pastga surildi, 127-bet pastidagi uzuq ramka olib tashlandi
+1-kitob, PDF 135-139-bet | FIXED | 'Kimyoviy vulqon' rasmi 130-betdan 129-betdagi 3-band yoniga (o'ng tomonga) ko'chirildi, tenglama foni qisqartirildi; 130-betda rasm o'rni olib tashlanib 5.6-§ sarlavhasi va bandlar yuqoriga surildi (§ raqami o'zgarmadi)
+1-kitob, PDF 150-bet | FIXED | 6.2-§ birinchi ramkasiga «1 Ta’rif» nishoni (doira + sariq yorliq, 23-ramka uslubida) qo‘yildi; ramka 9 pt yuqoriga ko‘tarilib, pastga 24 pt kengaytirildi, ichki matn vektor holda 14 pt pastga surildi. Header/footer tegilmadi. (PDF 157-betdagi 6.4-§ ramkasi bu oraliqqa kirmaydi.)
+1-kitob, PDF 158-bet | FIXED | 2(davomi), 3- va 4-ramkalar mazmuni bilan birga 14,3 pt chapga vektor ko‘chirildi; endi barcha ramkalar 5-ramka bilan bir xil chap/o‘ng chetda (43,1–538,2 pt)
+1-kitob, PDF 165-166-bet | FIXED | 165-betdagi yolg‘iz 'Formula' yorlig‘i olib tashlandi, 7-ramka pastki chizig‘i matn ostiga ko‘tarildi; 166-bet boshida 7-ramka davomi 28 pt pastga surilib, 'Formula' yorlig‘i E(oksid) formulasi ustiga qo‘yildi; 8-ramka (+24 pt) va Formula ramkasi (+12 pt) pastga surildi, hammasi vektor ko‘rinishida. Sarlavha yoki § raqami o‘zgarmadi.
+1-kitob, PDF 205-bet | FIXED | 3-ramka rasmi (raster) tahrirlandi: 2-, 3-, 4-silindrlarda porshen ostidagi gaz qismi 1-silindrnikiga teng qilib qayta chizildi (bir xil hajm va bir xil zarrachalar soni, V = const, n = const). Porshen, toshlar va P chiziqlari joyida qoldi; isitgichlar yangi tubga ko‘tarildi, T tomonga tushuvchi punktir chiziqlar qayta chizildi. Rasm o‘sha o‘lchamda replace_image bilan almashtirildi.
+1-kitob, PDF 220-bet | FIXED | 6-ramka 55,5 pt yuqoriga, 8.9-§ sarlavhasi ham 55,5 pt yuqoriga, 1-ramka 128 pt yuqoriga vektor ko‘chirildi; ramkalar orasidagi oraliq ~16 pt, sarlavha ostida ~18 pt qoldi. Bo‘sh joy sahifa pastida. Sarlavha/§ raqami o‘zgarmadi.
+1-kitob, PDF 267-bet | FIXED | 4-ramkaga matnga 'Izoh' qo'shildi: silindrdagi jadval shartli tasvir, inert gazlar (He, Ne, Ar, Kr, Xe) va skandiy (Sc, 1879) 1862-yilda hali kashf etilmagani aytildi. Rasm o'zgarmadi.
+1-kitob, PDF 157-bet | FIXED | 6.4-§ 1-ramkasiga «1 Ta’rif» nishoni (to‘q qizil doira, oq 1, sariq yorliq; p150 uslubida) qo‘shildi; ramka ichidagi matn vektor holda 21,8 pt pastga surilib, ramka pastga kengaytirildi. 2-ramka (Umumiy algoritm) mazmuni bilan 14,4 pt chapga (43,0–538,0 pt, boshqa ramkalar cheti) va 25 pt pastga ko‘chirildi. Header/footer tegilmadi.
+1-kitob, PDF 159-bet | FIXED | 8-ramka (5-misol) mazmuni bilan birga 14,25 pt chapga vektor ko‘chirildi; endi barcha ramkalar bir xil chap/o‘ng chetda (42,75–538,25 pt)
+2-kitob, PDF 10-11-bet | FIXED | 5 (Cl2) va 6 (HCl) ramkalari 11-betdan 10-betdagi bo‘sh joyga vektor ko‘rinishda ko‘chirildi (butun bet ~94% masshtab, ramkalar ichidagi ortiqcha bo‘sh chiziqlar qisqartirildi); 11-betda 12.2-§ bloki bet boshiga ko‘tarildi, pastki qism bo‘sh qoldi. Sarlavha va § raqamlari o‘zgartirilmadi.
+2-kitob, PDF 39-bet | FIXED | 2-ramkadagi orbital rasmi vektor sifatida qayta chizildi: uchala sp² bo‘lagi perspektivadagi bitta tekislikda (punktirli ellips) 120° burchak ostida (o‘ngga, oldinga-chapga, orqaga-chapga), p_z esa shu tekislikka perpendikulyar (vertikal); hech bir sp² bo‘lagi p_z bilan bir yo‘nalishda emas. Eski rasm oq bilan yopildi, yashirin 'C' matni redaksiya bilan o‘chirildi, 'C' yorlig‘i STIX Bold bilan qayta yozildi; p_z va sp² yorliqlari o‘z joyida.
+2-kitob, PDF 43-44-bet | FIXED | Bo‘sh 'Vakillari' ramkasi (sarlavha + 'Tetraedr' yorlig‘i) 325-betga ko‘chirildi va ro‘yxat ramkasi bilan bitta ramkaga birlashtirildi; 324-betda 'Gibridlanish turini qanday aniqlaymiz?' ramkasi yuqoriga surildi. Tartib saqlanishi uchun ramka raqamlari almashtirildi: 'Gibridlanish turini...' 5→4, 'Vakillari' 4→5. 325-betdagi rasmlar bloklari pastga surildi (oraliqlar qisqartirildi, masshtab o‘zgarmadi).
+2-kitob, PDF 72-bet | FIXED | 353-bet: yuqoridagi ikki ramka va 14.5-§ sarlavhasi 12 pt yuqoriga surildi; "Reaksiya tezligiga ta’sir etuvchi omillar" kichik sarlavhasi 14.2–14.4-§lardagidek firuza plashkada qayta terildi (sarlavha matni o‘zgarmagan).
+2-kitob, PDF 76-bet | FIXED | 357-bet: 'Reaksiya tezligiga ta’sir etuvchi omillar' kichik sarlavhasi 14.4-§dagi plashka (vektor nusxa, 0.9 masshtab) ko‘rinishiga keltirildi; eski oddiy matn olib tashlandi, pastdagi ramkaning yuqori cheti 609→618 pt ga surildi (ichki mazmun joyida qoldi).
+2-kitob, PDF 141-143-bet | FIXED | 141–143-betlarda gap ichidagi ajratilgan so‘zlar (kengaytirilgan oraliqli soxta qalin) kitobning o‘z STIX Two Bold shriftida, oddiy oraliqda, xuddi shu o‘lchamda qayta terildi; oddiy qismlar asl harf joylashuvi bilan STIX Two Regularda qayta terildi (29 qator; ramka ichidagi markazlangan qatorlar qayta markazlandi). Eski matn redaksiya bilan o‘chirildi (yashirin dublikatlar ham). 143-bet jadvalidagi Na+, Ca2+... qatori boshqa shrift/oraliq/rangda edi — qo‘shni kataklar kabi qora STIX Two Regularda qayta terildi. Sarlavhalar, bosh/oyoq qismlar tegilmadi.
+2-kitob, PDF 175-bet | FIXED | Rasm qayta chizildi: HCl stakanida 4 ta H+ va 4 ta Cl−, aralashmada 4 ta Na+, 4 ta Cl− va 2 ta H2S (o‘rtadagi H2S olib tashlandi, strelka markazga surildi); Na2S stakani (4 Na+, 2 S2−) o‘zgarmadi — zarrachalar soni endi saqlanadi
+2-kitob, PDF 207-211-bet | FIXED | 23.2-§ blok raqamlari ketma-ket qilindi: 208-bet 1→3 (Faqat oksidlovchi...), 2→4 (Faqat qaytaruvchi...), 209-bet 3→5 (Ham oksidlovchi, ham qaytaruvchi...). 23.3-§ (210-bet Disproporsiya 3, 211-bet Sinproporsiya 4) tekshirildi, eski yashirin raqamlar (210, 211-betlar, shu jumladan 23.4-§ boshidagi yashirin "3") tozalandi; 23.4-§ 1 dan boshlanadi.
+2-kitob, PDF 254-256-bet | FIXED | 5-bo‘lim (Tezkor usul) sarlavhasi va kirish matni 254-betdan 535(255)-betga jadval ustiga ko‘chirildi va jadval ramkasi bilan bitta blokka birlashtirildi; 255-bet mazmuni pastga surildi. 254-bet pastida bo‘sh joy qoldi.
+2-kitob, PDF 254-256-bet | FIXED | 24.9-§ 2-bo‘lim (Parallel ulanish) sarlavhasi va kirish matni 255-betdan 536(256)-betga sxema ustiga ko‘chirildi va sxema ramkasi bilan birlashtirildi; 256-bet mazmuni 1,5% kichraytirildi. § raqamlari o‘zgarmadi.
+
+Mundarija: 1-kitob 5.2-§ Tuz olish usullari 122 → 123.
