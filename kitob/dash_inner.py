@@ -50,7 +50,7 @@ def process(obj, res, ctm):
             yellow = fc is not None and near(fc, (1, 1, 0.4))
             cx = (max(p[0] for p in pts) + min(p[0] for p in pts)) / 2; cy = (max(p[1] for p in pts) + min(p[1] for p in pts)) / 2
             py = ctm[1]*cx + ctm[3]*cy + ctm[5]
-            if W >= 15 and H >= 8 and abs(w - 0.797) > 0.05 and not (yellow and abs(w - 0.498) < 0.03) and 60 < py < 775:
+            if W >= 15 and H >= 8 and w < 1.2 and abs(w - 0.797) > 0.05 and not (yellow and abs(w - 0.498) < 0.03) and 60 < py < 775:
                 # fill as before, then stroke the same path dashed cyan
                 path = out[ps:]
                 out.append(([], Op('f*' if s in ('B*', 'b*') else 'f')))
