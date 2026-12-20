@@ -56,8 +56,10 @@ def header(pg,odd,num,name,nwid=None):
     pg.draw_rect(fitz.Rect(-5,17,W+5,50.3),color=None,fill=WHITE,width=0)
     bands(pg,odd,HY0,HY1)
     atom(pg,X(79.9,odd),34.9)
-    if odd: spaced(pg,96.0,191.0,base(29.1,40.6,11.5),'N E O K I M Y O',11.5,WHITE)
-    else:   spaced(pg,401.4,496.4,base(29.1,40.6,11.5),'N E O K I M Y O',11.5,WHITE)
+    T='N E O K I M Y O'; g=(95.0-sum(tw(k,11.5) for k in T))/(len(T)-1)
+    B='T U R O N'; bw=sum(tw(k,11.5) for k in B)+g*(len(B)-1)
+    if odd: spaced(pg,96.0,96.0+bw,base(29.1,40.6,11.5),B,11.5,WHITE)
+    else:   spaced(pg,496.4-bw,496.4,base(29.1,40.6,11.5),B,11.5,WHITE)
     if not name: return
     s=12.5; nw=nwid or tw(name,s); L=31.5+nw+13.4
     if odd: px1=552.4; px0=px1-L
