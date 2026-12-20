@@ -69,6 +69,59 @@ def pts_of(path):
     return P
 
 
+SETGROUP = {'RG': 'SC', 'G': 'SC', 'K': 'SC', 'rg': 'fc', 'g': 'fc', 'k': 'fc',
+            'w': 'w', 'd': 'd', 'J': 'J', 'j': 'j', 'M': 'M'}
+
+
+def tidy(ops):
+    """Drop state changes that no longer affect anything once hidden drawings are gone:
+    q..Q groups with nothing visible inside, setters right before Q, overwritten setters."""
+    out = []
+    stack = []          # (index of q in out, visible-so-far flag)
+    vis = False
+    inbt = False
+    pend = {}           # setter group -> index in out since last visible op
+    for a, o in ops:
+        op = str(o)
+        if inbt:
+            out.append((a, o))
+            if op == 'ET':
+                inbt = False
+            continue
+        if op == 'BT':
+            inbt = True; vis = True; pend = {}
+            out.append((a, o)); continue
+        if op == 'q':
+            stack.append((len(out), vis)); vis = False; pend = {}
+            out.append((a, o)); continue
+        if op == 'Q':
+            if stack:
+                start, pvis = stack.pop()
+                if not vis:
+                    del out[start:]
+                    vis = pvis; pend = {}
+                    continue
+                # trailing dead state before Q
+                while out and len(out) - 1 > start and (out[-1] is None or str(out[-1][1]) not in VISIBLE) and (out[-1] is None or str(out[-1][1]) not in ('Q', 'ET')):
+                    out.pop()
+                vis = True
+            out.append((a, o)); pend = {}
+            continue
+        if op in SETGROUP:
+            g = SETGROUP[op]
+            if g in pend:
+                out[pend[g]] = None
+            pend[g] = len(out)
+            out.append((a, o)); continue
+        if op in VISIBLE:
+            vis = True; pend = {}
+        out.append((a, o))
+    return [x for x in out if x is not None]
+
+
+VISIBLE = PAINT | {'Do', 'sh', 'BI', 'EI', 'INLINE IMAGE', 'ET'}
+
+
 class Pruner:
     def __init__(self, pdf):
         self.pdf = pdf
@@ -230,7 +283,7 @@ class Pruner:
                     out.append((a, o))
                 continue
             out.append((a, o))
-        return out, newres
+        return tidy(out), newres
 
 
 def main():
