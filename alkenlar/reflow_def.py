@@ -71,7 +71,7 @@ def el(p, i, ov=None):
                 title=(y1 - y0) < 45 and not is_frame(p, y0, y1))
 
 def H(k): return dict(segs=[], mk=('S', k), hgt=38.5, dx=51.0, ov=[], frame=False, title=True)
-DEF = dict(segs=[], mk=('D', 0), hgt=80.0, sc=1.2, x0=49.75, y0=69.5, ov=[], frame=True, title=False)
+DEF = dict(segs=[], mk=('D', 0), hgt=148.0, sc=1.2, x0=49.75, y0=69.5, ov=[], frame=True, title=False)
 B23 = dict(segs=[], mk=('B', 0), hgt=166.0, sc=1.2, x0=49.75, y0=69.5, ov=[], frame=True, title=False)
 # whole chapter in its own order; the definition block (1) goes right after the 4.1-§ heading
 seq = []
@@ -130,7 +130,7 @@ mk = {}
 def mform(idx):
     if idx not in mk: mk[idx] = pdf.copy_foreign(pikepdf.Page(marks.pages[idx]).as_form_xobject())
     return mk[idx]
-dfb = pikepdf.open(__import__('os').path.join(__import__('os').path.dirname(__file__) or '.', 'def1.pdf')); secs = pikepdf.open(SECS); blk = pikepdf.open(BLK); xk = {}
+dfb = pikepdf.open(__import__('os').path.join(__import__('os').path.dirname(__file__) or '.', 'def2.pdf')); secs = pikepdf.open(SECS); blk = pikepdf.open(BLK); xk = {}
 def xform(kind, idx):
     if (kind, idx) not in xk:
         d = secs if kind == 'S' else blk if kind == 'B' else dfb
