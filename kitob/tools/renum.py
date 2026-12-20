@@ -17,7 +17,7 @@ def base(y0,y1,s):  # bbox -> baseline
 
 def put(pg,x,y,t,s,c,k=1.0):
     s=s*k
-    pg.insert_text((x,y),t,fontname='stx',fontfile=REG,fontsize=s,color=c)
+    pg.insert_text((x,y),t,fontname='nkx',fontfile=REG,fontsize=s,color=c)
 
 def spaced(pg,x0,x1,y,t,s,c):
     """harflarni x0..x1 oralig'iga teng tarqatib yozish"""
