@@ -80,15 +80,14 @@ def titul(doc,cfg):
     ctxt(p,293,cfg['kitob'],'b',17,NAVY)
     ctxt(p,335,'Uslubiy qo‘llanma','i',15,BLACK)
     art(p,W/2,520,135)
-    ctxt(p,770,'Toshkent – 2027','r',15,BLACK)
+    ctxt(p,770,'Urganch – 2027','r',15,BLACK)
 
 def ikkinchi(doc,cfg,npages):
     p=doc.new_page(width=W,height=H)
     x=70;y=80
-    for l in ('UO‘K 54(072)','KBK 24.1','Sh 26'): txt(p,x,y,l,'r',12);y+=15
-    y+=18;txt(p,x,y,'Shamuratov, A.','b',12);y+=15
+    txt(p,x,y,'Shamuratov, A.','b',12);y+=15
     a='Umumiy kimyo. '+cfg['kitob']
-    t2=' [Matn]: uslubiy qo‘llanma / A. Shamuratov. – Toshkent: muallif nashri, 2027. – %d b.'%npages
+    t2=' [Matn]: uslubiy qo‘llanma / A. Shamuratov. – Urganch: muallif nashri, 2027. – %d b.'%npages
     txt(p,x,y,a,'b',12);xx=x+tw(a,'b',12)+3
     ws=t2.split();cur=''
     while ws and tw((cur+' '+ws[0]).strip(),'r',12)<=W-70-xx: cur=(cur+' '+ws.pop(0)).strip()
@@ -138,7 +137,6 @@ def build(src,dst,cfg):
     book=fitz.open(src)
     def make(n):
         f=fitz.open();titul(f,cfg);ikkinchi(f,cfg,n);sozboshi(f,cfg);mundarija(f,cfg)
-        if len(f)%2: f.new_page(width=W,height=H)
         import renum
         for i in range(1,len(f)):
             pg=f[i]; odd=(i+1)%2==1
