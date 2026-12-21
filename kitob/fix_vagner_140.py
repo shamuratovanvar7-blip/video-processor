@@ -1,10 +1,12 @@
-"""Remove the '140 °C da — oddiy efir (alken emas)...' line and the second (MnO2) test tube
-of the Vagner figure.  usage: fix_vagner_140.py IN OUT"""
+"""Remove the '140 °C da — oddiy efir (alken emas)...' line, and replace the raster Vagner figure
+(KMnO4 tube + alkene -> MnO2 tube, whose 2nd tube was crooked) by the vector drawing
+alkenlar/vagnerfig.pdf.  usage: fix_vagner_140.py IN OUT"""
 import sys, zlib
 import pymupdf as fz
 
 src, dst = sys.argv[1:3]
 d = fz.open(src)
+VF = fz.open(__import__('os').path.join(__import__('os').path.dirname(__file__), '..', 'alkenlar', 'vagnerfig.pdf'))
 done = set()
 for p in d:
     lines = []
@@ -25,9 +27,7 @@ for p in d:
             pix = fz.Pixmap(d, x)
             ba = bytearray(pix.samples)
             W, H, n = pix.width, pix.height, pix.n
-            for y in range(8, H):
-                o = (y * W + 570) * n
-                ba[o:(y + 1) * W * n] = b'\xff' * ((W - 570) * n)
+            ba[:] = b'\xff' * len(ba)
             d.update_stream(x, zlib.compress(bytes(ba), 9), compress=False)
             d.xref_set_key(x, 'DecodeParms', 'null')
             d.xref_set_key(x, 'Filter', '/FlateDecode')
@@ -36,5 +36,6 @@ for p in d:
             p.add_redact_annot(fz.Rect(b.x0 + b.width * 570 / 1250, b.y0 + 3, b.x1, b.y1 + 1), fill=False)
             p.apply_redactions(images=fz.PDF_REDACT_IMAGE_NONE, text=fz.PDF_REDACT_TEXT_NONE,
                                graphics=1)
+            p.show_pdf_page(b, VF, 0, keep_proportion=False, overlay=True)
             print('tube removed, image xref', x, 'p', p.number + 1)
 d.save(dst, garbage=3, deflate=True)

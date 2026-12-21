@@ -1,0 +1,43 @@
+% Vagner reaksiyasi: KMnO4 (binafsha) + alken -> MnO2 (qo'ng'ir cho'kma). Vector replacement for the
+% old raster picture (1250x287 px image, 394.6 x 90.6 pt on the page).
+\documentclass[border=0pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{band}{HTML}{15A0A3}
+\definecolor{lightcyan}{HTML}{CDEEF2}
+\definecolor{purp}{HTML}{8E4FC9}
+\definecolor{purpd}{HTML}{6E2FB0}
+\definecolor{brn}{HTML}{8B5A2B}
+\definecolor{glass}{HTML}{5B6072}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\useasboundingbox (0,0) rectangle (394.6,90.6);
+% test tube: centre x #1, liquid top y #2, liquid colour #3, precipitate 0/1
+\newcommand{\tube}[4]{%
+ \fill[#3] (#1-9.5,#2) -- (#1-9.5,32) arc (180:360:9.5) -- (#1+9.5,#2) -- cycle;
+ \ifnum#4=1
+  \fill[brn] (#1-9.5,29.5) arc (180:360:9.5) -- cycle;
+  \fill[brn] (#1,29.5) ellipse (9.5 and 2.6);
+  \fill[brn] (#1-4,35.5) circle (1.3); \fill[brn] (#1+1.5,37.5) circle (1.1); \fill[brn] (#1+5,34.8) circle (1.2);
+ \fi
+ \draw[glass,line width=1.6pt] (#1-9.5,80) -- (#1-9.5,32) arc (180:360:9.5) -- (#1+9.5,80);
+ \draw[glass,line width=2pt,line cap=round] (#1-13.5,81) -- (#1+13.5,81);}
+\tube{52}{57.5}{purp}{0}
+\fill[purpd] (52-9.5,56.5) rectangle (52+9.5,58.5);
+\tube{306}{60}{lightcyan!70}{1}
+% captions
+\draw[band!45,line width=.6pt] (12,12.5) -- (92,12.5);
+\node[text=band,font=\bfseries\footnotesize] at (52,5) {KMnO$_\mathbf{4}$ (binafsha)};
+\draw[band!45,line width=.6pt] (248,12.5) -- (364,12.5);
+\node[text=band,font=\bfseries\footnotesize] at (306,5) {MnO$_\mathbf{2}$ — qo‘ng‘ir cho‘kma};
+% + alkene
+\node[text=black!45,font=\large] at (105,42.5) {+};
+\node[fill=lightcyan,rounded corners=4pt,inner xsep=5pt,inner ysep=4pt,font=\normalsize] at (145,50.5) {CH$_2$=CH$_2$};
+\draw[band!45,line width=.6pt] (133,37.5) -- (157,37.5);
+\node[text=band,font=\bfseries\footnotesize] at (145,30.5) {alken};
+% arrow
+\draw[black!80,line width=.7pt,-{Stealth[length=6pt]}] (185,43) -- (237,43);
+\end{tikzpicture}
+\end{document}
