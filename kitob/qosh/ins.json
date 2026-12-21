@@ -1,0 +1,162 @@
+[
+{
+"page": 3,
+"y": "end",
+"fig": "/home/user/video-processor/kitob/qosh/kirish.pdf",
+"idx": 4
+},
+{
+"page": 3,
+"y": "end",
+"fig": "/home/user/video-processor/kitob/qosh/kirish.pdf",
+"idx": 5
+},
+{
+"page": 4,
+"y": 321.5,
+"fig": "/home/user/video-processor/kitob/qosh/kirish.pdf",
+"idx": 3
+},
+{
+"page": 6,
+"y": 479.5,
+"fig": "/home/user/video-processor/kitob/qosh/kirish.pdf",
+"idx": 0
+},
+{
+"page": 6,
+"y": 479.5,
+"fig": "/home/user/video-processor/kitob/qosh/kirish.pdf",
+"idx": 1
+},
+{
+"page": 7,
+"y": 772.0,
+"fig": "/home/user/video-processor/kitob/qosh/kirish.pdf",
+"idx": 6
+},
+{
+"page": 44,
+"y": 587.0,
+"fig": "/home/user/video-processor/kitob/qosh/siklo.pdf",
+"idx": 3
+},
+{
+"page": 55,
+"y": 413.5,
+"fig": "/home/user/video-processor/kitob/qosh/alken.pdf",
+"idx": 1
+},
+{
+"page": 66,
+"y": 652.0,
+"fig": "/home/user/video-processor/kitob/qosh/alken.pdf",
+"idx": 2
+},
+{
+"page": 69,
+"y": 326.0,
+"fig": "/home/user/video-processor/kitob/qosh/alken.pdf",
+"idx": 4
+},
+{
+"page": 70,
+"y": 410.0,
+"fig": "/home/user/video-processor/kitob/qosh/alken.pdf",
+"idx": 5
+},
+{
+"page": 71,
+"y": 710.5,
+"fig": "/home/user/video-processor/kitob/qosh/alken.pdf",
+"idx": 6
+},
+{
+"page": 71,
+"y": 710.5,
+"fig": "/home/user/video-processor/kitob/qosh/alken.pdf",
+"idx": 7
+},
+{
+"page": 101,
+"y": 365.5,
+"fig": "/home/user/video-processor/kitob/qosh/aren.pdf",
+"idx": 2
+},
+{
+"page": 104,
+"y": 369.2,
+"fig": "/home/user/video-processor/kitob/qosh/aren.pdf",
+"idx": 1
+},
+{
+"page": 130,
+"y": 738.5,
+"fig": "/home/user/video-processor/kitob/qosh/spirt.pdf",
+"idx": 0
+},
+{
+"page": 135,
+"y": 757.5,
+"fig": "/home/user/video-processor/kitob/qosh/spirt.pdf",
+"idx": 1
+},
+{
+"page": 135,
+"y": 220.5,
+"fig": "/home/user/video-processor/kitob/qosh/spirt.pdf",
+"idx": 2
+},
+{
+"page": 140,
+"y": 588.0,
+"fig": "/home/user/video-processor/kitob/qosh/spirt.pdf",
+"idx": 3
+},
+{
+"page": 143,
+"y": "end",
+"fig": "/home/user/video-processor/kitob/qosh/kopatom.pdf",
+"idx": 0
+},
+{
+"page": 143,
+"y": "end",
+"fig": "/home/user/video-processor/kitob/qosh/kopatom.pdf",
+"idx": 1
+},
+{
+"page": 143,
+"y": "end",
+"fig": "/home/user/video-processor/kitob/qosh/kopatom.pdf",
+"idx": 2
+},
+{
+"page": 7,
+"del": [
+478,
+702
+]
+},
+{
+"page": 44,
+"del": [
+372,
+589
+]
+},
+{
+"page": 66,
+"del": [
+449,
+537
+]
+},
+{
+"page": 71,
+"del": [
+429,
+608
+]
+}
+]

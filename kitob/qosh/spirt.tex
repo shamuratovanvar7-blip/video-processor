@@ -133,30 +133,14 @@
  \foreach \i in {1,2,3} {\dn{r\i}{o\i}{R}{0pt}}
  \node[text=band,font=\Large\bfseries] (lab) at ([yshift=70pt]$(d1)!.5!(d2)$) {vodorod bog‘lar};
  \foreach \i in {0,1,2,3} {\draw[tdot] ([yshift=-4pt]lab.south) ++({(\i-1.5)*34},0) -- ([yshift=8pt]d\i.north);}
-\end{tikzpicture}\par\vspace{6pt}
-\raggedright\tri Bir molekulaning \textcolor{ored}{H (δ+)} atomi ikkinchi molekulaning \textcolor{mblue}{O (δ−)} atomi bilan tortishadi: O–H$\,\cdots\,$O. Shu sababli spirtlarning qaynash harorati mos uglevodorodlar va oddiy efirlarnikidan ancha yuqori.
+\end{tikzpicture}
 \end{cb}
 \end{minipage}
 \newpage
 %==================================================================== 3
 \noindent\begin{minipage}{410.8bp}
 \begin{cb}
-\ftitle{Spirtlarning olinishi: aldegidlarni qaytarish va murakkab efirlarni gidrolizlash}
-\sub{Aldegidlarni vodorod bilan qaytarish}
-\hspace*{6pt}\begin{tikzpicture}
- \start{s}{0,0}\ch{a1}{H$_3$C–}\ch{a2}{C}
- \node[t,anchor=south](ao) at ([xshift=6pt,yshift=8pt]a2.north) {O};
- \draw[bd] ([xshift=-.4pt,yshift=.6pt]a2.north) -- ([xshift=2pt,yshift=-.2pt]ao.south west);\draw[bd] ([xshift=2.4pt,yshift=.6pt]a2.north) -- ([xshift=4.8pt,yshift=-.2pt]ao.south west);
- \node[text=cred,font=\scriptsize\bfseries] at ([xshift=-1pt,yshift=4pt]$(a2.north)!.5!(ao.south west)$) {×};
- \dn{ah}{a2}{H}{0pt}
- \node[text=band,anchor=west,font=\small] at ([xshift=3pt]ah.east) {aldegid};
- \after{a2}{34pt}{a2}\ch{pl}{+\hspace*{5pt}}\ch{hh}{H–H}\hlf{hc}{(hh)}
- \draw[tdot] ([xshift=3pt,yshift=2pt]hh.north) to[out=110,in=10] ([xshift=1.5pt]ao.east);
- \draw[tdot] ([xshift=-3pt,yshift=2pt]hh.north) to[out=125,in=20] ([xshift=2pt,yshift=1pt]a2.north east);
- \rar{r}{56pt}{Ni, t°}{}\ch{p}{H$_3$C–CH$_2$–OH}
- \capy[-30]{a1.east}{etanal (sirka aldegidi)}\capy[-30]{hh}{vodorod}\capy[-30]{p}{etanol}
-\end{tikzpicture}
-\raggedright
+\ftitle{Spirtlarning olinishi: murakkab efirlarni gidrolizlash}
 \sub{Murakkab efirlarning qaytar kislotali gidrolizi}
 \hspace*{6pt}\begin{tikzpicture}
  \start{s}{0,0}\ester{e}
@@ -184,19 +168,7 @@
 %==================================================================== 4
 \noindent\begin{minipage}{410.8bp}
 \begin{cb}
-\ftitle{Spirtlarning kislotalar bilan reaksiyalari}
-\sub{Karbon kislotalar bilan — eterifikatsiya (murakkab efir hosil bo‘ladi)}
-\hspace*{6pt}\begin{tikzpicture}
- \start{s}{0,0}\ch{m1}{H$_3$C–O}\ch{mb}{–}\ch{m2}{H}\hlf{hc}{(m1)}\cut{$(mb.center)+(0,0)$}
- \ch{pl}{\hspace*{5pt}+\hspace*{5pt}}\ch{a0}{H$_3$C–}\ch{a1}{C}\up{ao}{a1}{O}{0pt}{1}\ch{ab}{–}\ch{a2}{OH}\hlf{hp}{(a0)(a1)(ao)}\cut{$(ab.center)+(0,0)$}
- \rar{r}{58pt}{H$_2$SO$_4$, t°}{}
- \ch{p0}{H$_3$C–}\ch{p1}{C}\up{po}{p1}{O}{0pt}{1}\ch{p2}{–O–CH$_3$}\hlf{hp}{(p0)(p1)(po)}\hlf{hc}{(p2)}\ch{pw}{\hspace*{5pt}+ H$_2$O}
- \node[anchor=south west,font=\small\bfseries] at ([xshift=4pt,yshift=1pt]po.north east) {\textcolor{band}{metil}\textcolor{cred}{atsetat}};
- \draw[tdot] ([xshift=2pt,yshift=-3pt]m1.south west) .. controls +(0,-28) and +(-60,-26) .. ([yshift=-3pt]p2.south);
- \node[capg,anchor=north west,font=\footnotesize] at ([xshift=9pt,yshift=-4pt]m1.south west) {metanol};\capu[4pt]{a1.south}{sirka kislota}
-\end{tikzpicture}
-\raggedright
-\sub{Nitrat kislota bilan — nitrat efiri}
+\ftitle{Spirtlarning nitrat kislota bilan reaksiyasi — nitrat efiri}
 \hspace*{6pt}\begin{tikzpicture}
  \start{s}{0,0}\ch{m1}{H$_3$C–O}\ch{mb}{–}\ch{m2}{H}\hlf{hc}{(m1)}\cut{mb.center}
  \ch{pl}{\hspace*{5pt}+\hspace*{5pt}}\ch{a1}{HO}\ch{ab}{–}\ch{a2}{NO$_2$}\hlf{hp}{(a2)}\cut{ab.center}
@@ -204,17 +176,6 @@
  \ch{p1}{H$_3$C–O}\ch{p2}{–NO$_2$}\hlf{hc}{(p1)}\hlf{hp}{(p2)}\ch{pw}{\hspace*{5pt}+ H$_2$O}
  \capu[4pt]{m1.south}{metanol}\capu[4pt]{$(a1.south)!.5!(a2.south)$}{nitrat kislota}
  \node[anchor=north,font=\small\bfseries] at ([yshift=-4pt]$(p1.south)!.5!(p2.south)$) {\textcolor{band}{metil}\textcolor{cred}{nitrat}};
-\end{tikzpicture}
-\raggedright
-\sub{Vodorod galogenidlar bilan — galogenalkan hosil bo‘ladi}
-\hspace*{6pt}\begin{tikzpicture}
- \start{s}{0,0}\ch{e1}{H$_3$C–}\ch{e2}{C}\ch{e3}{H$_2$–}\ch{e4}{OH}\hlf{hc}{(e4)}
- \ch{pl}{\hspace*{5pt}+\hspace*{5pt}}\ch{b1}{H}\ch{b2}{Br}\hlf{hp}{(b1)(b2)}
- \draw[rdot] ([yshift=2pt]b2.north) to[out=125,in=55] ([yshift=2pt]e2.north);
- \rar{r}{50pt}{H$^+$}{}
- \ch{p1}{H$_3$C–CH$_2$–}\ch{p2}{Br}\hlf{hp}{(p2)}\ch{pp}{\hspace*{5pt}+\hspace*{5pt}}\ch{pw}{H$_2$O}\hlf{hc}{(pw)}
- \capu[4pt]{$(e1.south)!.5!(e4.south)$}{etanol}\capu[4pt]{$(b1.south)!.5!(b2.south)$}{vodorod bromid}
- \capu[4pt]{$(p1.south)!.5!(p2.south)$}{brometan}\capu[4pt]{pw.south}{suv}
 \end{tikzpicture}
 \end{cb}
 \end{minipage}

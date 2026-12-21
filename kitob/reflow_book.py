@@ -125,19 +125,22 @@ def fig_el(d):
         d['hgt'] = round((rows.max() + 1.5 - 69.5) * 1.2, 1)
     return dict(fig=(f, d['idx']), hgt=d['hgt'], frame=True, title=False, segs=[])
 
-ins_by_page = {}
-for d in INS: ins_by_page.setdefault(d['page'], []).append(d)
+ins_by_page = {}; del_by_page = {}
+for d in INS:
+    if 'del' in d: del_by_page.setdefault(d['page'], []).append(tuple(d['del']))
+    else: ins_by_page.setdefault(d['page'], []).append(d)
 
 # ---------------- build element sequence per chapter
 chapters = []   # list of (chapter index, kind, payload)
 for ci, (a, b) in enumerate(CHAP):
     pages_here = range(a, b + 1)
-    if not any(p in ins_by_page for p in pages_here):
+    if not any(p in ins_by_page or p in del_by_page for p in pages_here):
         chapters.append((ci, 'copy', list(pages_here))); continue
     seq = []
     for p in pages_here:
         sl = slices(p)
         ins = sorted(ins_by_page.get(p, []), key=lambda d: 1e9 if d['y'] == 'end' else d['y'])
+        dels = sorted(del_by_page.get(p, []))
         for (y0, y1) in sl:
             while ins and ins[0]['y'] != 'end' and ins[0]['y'] <= y0 + 3:
                 seq.append(fig_el(ins.pop(0)))
@@ -145,21 +148,48 @@ for ci, (a, b) in enumerate(CHAP):
             while ins and ins[0]['y'] != 'end' and ins[0]['y'] < y1 - 3:
                 cuts.append(ins.pop(0))
             fr = is_frame(p, y0, y1)
-            bnd = [y0] + [d['y'] for d in cuts] + [y1]
-            for k in range(len(bnd) - 1):
-                hh = bnd[k+1] - bnd[k]
-                e = dict(segs=[(p, bnd[k], bnd[k+1])], frame=fr,
-                         title=hh < 45 and (not fr or is_heading(p, bnd[k], bnd[k+1], 45)))
-                if k < len(bnd) - 2: e['closebot'] = True
-                if k > 0: e['cont'] = True
-                seq.append(e)
-                if k < len(cuts): seq.append(fig_el(cuts[k]))
+            # kept intervals of the slice (deletions removed), then split at the insertion points;
+            # pieces separated only by a deletion stay one element (one frame, no closing edges)
+            keep = [[y0, y1]]
+            for d0, d1 in dels:
+                nk = []
+                for u0, u1 in keep:
+                    if d1 <= u0 or d0 >= u1: nk.append([u0, u1]); continue
+                    if d0 > u0: nk.append([u0, d0])
+                    if d1 < u1: nk.append([d1, u1])
+                keep = [k_ for k_ in nk if k_[1] - k_[0] > 0.5]
+            if dels and len(keep) > 1:   # a bare frame edge left by a deletion: dropped (the edge is redrawn)
+                keep = [k_ for k_ in keep if k_[1] - k_[0] >= 12 or (k_[0] > y0 and k_[1] < y1)]
+            if not keep:
+                for d in cuts: seq.append(fig_el(d))
+                continue
+            groups = [[]]   # list of segment lists, a figure goes between groups
+            figs_between = []
+            ci_ = 0
+            for u0, u1 in keep:
+                pts = [d for d in cuts[ci_:] if u0 - 0.01 <= d['y'] < u1]
+                cur0 = u0
+                for d in pts:
+                    if d['y'] > cur0 + 0.5: groups[-1].append((p, cur0, d['y']))
+                    figs_between.append(d); groups.append([]); cur0 = d['y']; ci_ += 1
+                groups[-1].append((p, cur0, u1))
+            rest_figs = cuts[ci_:]
+            for k, g in enumerate(groups):
+                if g:
+                    hh = sum(b_ - a_ for _, a_, b_ in g)
+                    e = dict(segs=g, frame=fr,
+                             title=hh < 45 and len(g) == 1 and (not fr or is_heading(p, g[0][1], g[0][2], 45)))
+                    if g[-1][2] < y1 - 0.01: e['closebot'] = True
+                    if g[0][1] > y0 + 0.01: e['cont'] = True
+                    seq.append(e)
+                if k < len(figs_between): seq.append(fig_el(figs_between[k]))
+            for d in rest_figs: seq.append(fig_el(d))
         for d in ins:   # 'end' or past the last slice
             seq.append(fig_el(d))
     chapters.append((ci, 'flow', seq))
 
 # ---------------- pack a flow chapter
-def pack(seq):
+def pack(seq, GAP=GAP):
     pages = [[]]; cur = TOP
     queue = list(seq)
     while queue:
@@ -174,6 +204,11 @@ def pack(seq):
                     and not queue[0]['title']:
                 nxt = queue.pop(0); queue.insert(0, dict(e, defer=e.get('defer', 0) + 1)); queue.insert(0, nxt); continue
             pages.append([]); cur = TOP; queue.insert(0, e); continue
+        if len(e['segs']) > 1:
+            parts = [dict(e, segs=[sg], closebot=True, cont=True) for sg in e['segs']]
+            parts[0]['cont'] = e.get('cont', False); parts[-1]['closebot'] = e.get('closebot', False)
+            for q_ in reversed(parts): queue.insert(0, q_)
+            continue
         done = False
         p, y0, y1 = e['segs'][0]
         if room > 60 and len(e['segs']) == 1:
@@ -277,7 +312,9 @@ for ci, kind, payload in chapters:
             band('BD', p, HB, FB)
             finish(res, ops); info.append(dict(new=pageno, src=p))
         continue
-    pages = pack(payload)
+    for gap in (GAP, 9.0, 8.0, 7.0):   # a near-empty last page: pack the chapter a little tighter
+        pages = pack([dict(e) for e in payload], gap)
+        if sum(h(e) for e, *_ in pages[-1]) >= 0.25 * (BOT - TOP): break
     for items in pages:
         res, ops, use, band = start_page(ci)
         n = 0
