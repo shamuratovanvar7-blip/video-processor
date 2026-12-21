@@ -11,8 +11,9 @@ import sys, importlib.util
 import numpy as np
 import pymupdf
 
-CT, CB = 52.0, 779.0        # kontent oynasi (sarlavha/kolontitul tashqarisida)
-LIM = 777.0                 # joylashtirish quyi chegarasi
+CT, CB = 52.0, 782.2
+CBF = 782.8        # kontent oynasi (sarlavha/kolontitul tashqarisida)
+LIM = 779.0                 # joylashtirish quyi chegarasi
 TOP = 58.0                  # bet kontent boshi
 DPI = 144
 S = DPI / 72.0
@@ -31,6 +32,44 @@ class Block:
 
     def __repr__(self):
         return f'B(p{self.pno + 1} {self.y0:.0f}-{self.y1:.0f} h={self.h:.0f} cuts={len(self.cuts)} gap={self.gap:.0f})'
+
+
+def squeeze(b, keep=8.0, edge=25.0):
+    """blokning ichki katta oq bandlarini `keep` pt gacha qisqartiradi; blok butun qoladi (bo'linmaydi)"""
+    parts, cur, saved = [], b.y0, 0.0
+    for (ya, yb) in b.cuts:
+        w = yb - ya
+        if yb == ya or w <= keep + 1 or ya - b.y0 < edge or b.y1 - yb < edge:
+            continue
+        parts.append((cur, ya + keep / 2))
+        cur = yb - keep / 2
+        saved += w - keep
+    parts.append((cur, b.y1))
+    b.parts = parts
+    b.cuts = []
+    b.y1 = b.y1 - saved
+    b.saved = saved
+    return b
+
+
+def squeeze_soft(b, keep=10.0, minw=18.0, edge=25.0):
+    """katta bandlarni qisqartiradi, lekin blok bo'linadigan qoladi: blokni bir nechta mayda bloklarga ajratmaydi,
+    shuning uchun faqat blok ichidagi >=minw bandlar bo'yicha qisqartirib, qolgan kesish nuqtalarini siljitadi"""
+    parts, cur, saved = [], b.y0, 0.0
+    newcuts = []
+    for (ya, yb) in b.cuts:
+        w = yb - ya
+        if yb == ya or w < minw or ya - b.y0 < edge or b.y1 - yb < edge:
+            continue
+        parts.append((cur, ya + keep / 2))
+        cur = yb - keep / 2
+        saved += w - keep
+    if saved <= 0:
+        return b
+    b.parts = parts + [(cur, b.y1)]
+    b.cuts = []
+    b.y1 -= saved
+    return b
 
 
 def ink_rows(page, y0=CT, y1=CB):
@@ -142,16 +181,18 @@ def run(inp, outp, cfg):
         for p in range(a - 1, b):
             bl += blocks_of(src[p], p)
         chblocks[(a, b)] = bl
+    drop = []
     for ch in C.CHAPTERS:
         chblocks[ch] = C.prepare(ch, chblocks[ch], chblocks)
     for (a, b) in C.CHAPTERS:
         pnos = list(range(a - 1, b))
         blocks = chblocks[(a, b)]
         total = sum(x.h + x.gap for x in blocks)
-        top = tops[(a, b)]
+        top = tops[(a, b)] - getattr(C, 'TOPADJ', {}).get((a, b), 0.0)
         import copy
         done = False
-        for gs in (1.0, 0.9, 0.8, 0.7):
+        target = getattr(C, 'TARGET', {}).get((a, b), len(pnos))
+        for gs in (1.0, 0.95, 0.9, 0.85, 0.8, 0.7):
             bl2 = []
             for x in blocks:
                 y = copy.copy(x)
@@ -159,7 +200,7 @@ def run(inp, outp, cfg):
                 bl2.append(y)
             for mb in (12.0, 10.0, 8.0, 6.0, 4.0):
                 pages = layout_pages(bl2, top, mb)
-                if len(pages) <= len(pnos):
+                if len(pages) <= target:
                     done = True
                     break
             if done:
@@ -167,31 +208,55 @@ def run(inp, outp, cfg):
         blocks = bl2
         print('   minband', mb, 'gap*', gs)
         print(f'bob {a}-{b}: kontent {total:.0f}pt, bet {len(pnos)}, kerak {len(pages)}')
-        if len(pages) > len(pnos):
+        if len(pages) > target:
             raise RuntimeError('bob uzayib ketdi')
+        drop.extend(pnos[len(pages):] if target < len(pnos) else [])
         for p in pnos:
             W_, H_ = dst[p].rect.width, dst[p].rect.height
             dst.insert_page(p, width=W_, height=H_)
             dst.delete_page(p + 1)
             npg = dst[p]
             npg.show_pdf_page(pymupdf.Rect(0, 0, W_, CT), src, p, clip=pymupdf.Rect(0, 0, W_, CT))
-            npg.show_pdf_page(pymupdf.Rect(0, CB, W_, H_), src, p, clip=pymupdf.Rect(0, CB, W_, H_))
+            npg.show_pdf_page(pymupdf.Rect(0, CBF, W_, H_), src, p, clip=pymupdf.Rect(0, CBF, W_, H_))
         for k, items in enumerate(pages):
             tp = pnos[k]
             pg = dst[tp]
             for (blk, ya, yb, ytop, topline, botline) in items:
                 sp = blk.pno
                 dx = sidex[tp] - sidex[sp]
-                clip = pymupdf.Rect(0, ya, 595.28, yb)
-                tgt = pymupdf.Rect(dx, ytop, 595.28 + dx, ytop + (yb - ya))
-                pg.show_pdf_page(tgt, src, sp, clip=clip, overlay=True)
+                if getattr(blk, 'parts', None):
+                    off = 0.0
+                    for (p0, p1) in blk.parts:
+                        pg.show_pdf_page(pymupdf.Rect(dx, ytop + off, 595.28 + dx, ytop + off + (p1 - p0)), src, sp,
+                                         clip=pymupdf.Rect(0, p0, 595.28, p1), overlay=True)
+                        off += p1 - p0
+                else:
+                    clip = pymupdf.Rect(0, ya, 595.28, yb)
+                    tgt = pymupdf.Rect(dx, ytop, 595.28 + dx, ytop + (yb - ya))
+                    pg.show_pdf_page(tgt, src, sp, clip=clip, overlay=True)
                 x0, x1 = blk.x0 + dx, blk.x1 + dx
                 if topline:
                     pg.draw_line((x0, ytop + 0.3), (x1, ytop + 0.3), color=CYAN, width=0.6, dashes='[3 2] 0')
                 if botline:
                     pg.draw_line((x0, ytop + yb - ya - 0.3), (x1, ytop + yb - ya - 0.3), color=CYAN, width=0.6,
                                  dashes='[3 2] 0')
+        for p in pnos:
+            dst[p].draw_rect(pymupdf.Rect(0, LIM + 0.4, dst[p].rect.width, CBF), color=None, fill=(1, 1, 1), overlay=True)
         print('  oxirgi bet band:', round(max([it[3] + it[2] - it[1] for it in pages[-1]] or [0])))
+    if drop:
+        assert len(drop) % 2 == 0, 'toq sondagi betni o`chirish juft/toq tartibni buzadi'
+        import json, tempfile, subprocess, os
+        n0 = len(dst)
+        keep = [i for i in range(n0) if i not in set(drop)]
+        dst.select(keep)
+        info = [{'old': keep[i] + 1, 'new': i + 1, 'flip': False} for i in range(len(keep))]
+        tmp = outp + '.tmp.pdf'
+        dst.save(tmp, garbage=3, deflate=True)
+        ij = outp + '.info.json'
+        json.dump(info, open(ij, 'w'))
+        subprocess.check_call([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'renumber_1qism.py'), tmp, ij, outp])
+        os.remove(tmp); os.remove(ij)
+        return
     dst.save(outp, garbage=3, deflate=True)
 
 

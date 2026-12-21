@@ -29,7 +29,7 @@ for k, x in enumerate(info):
     sh.commit()
     t = str(new)
     w = font.text_length(t, 13)
-    pg.insert_text((cx - w / 2, 808.02), t, fontsize=13, fontname='LMB', fontfile=FONT, color=(0, 0, 0))
+    pg.insert_text((cx - w / 2, 808.02), t, fontsize=13, fontname='LMBn%d' % k, fontfile=FONT, color=(0, 0, 0))
     n += 1
 doc.save(OUT, garbage=3, deflate=True)
 print('renumbered', n)
