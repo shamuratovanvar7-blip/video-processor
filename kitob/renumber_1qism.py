@@ -5,6 +5,7 @@ import sys, json
 import fitz
 
 IN, INFO, OUT = sys.argv[1:4]
+REDACT = len(sys.argv) > 4 and sys.argv[4] == 'redact'
 FONT = '/usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf'
 font = fitz.Font(fontfile=FONT)
 info = json.load(open(INFO))
@@ -17,8 +18,9 @@ for k, x in enumerate(info):
     pg = doc[k]
     cx = 563.88 if new % 2 else 31.4
     cy = 803.6
-    pg.add_redact_annot(fitz.Rect(cx - 19.5, cy - 19.5, cx + 19.5, cy + 19.5))
-    pg.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=1, text=0)
+    if REDACT:   # redaksiya sahifa shakllarini (Form XObject) nusxalab fayl hajmini oshiradi, shuning uchun default o'chiq;
+        pg.add_redact_annot(fitz.Rect(cx - 19.5, cy - 19.5, cx + 19.5, cy + 19.5))   # eski raqam ustidan shaffof bo'lmagan nishon chiziladi
+        pg.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=1, text=0)
     sh = pg.new_shape()
     sh.draw_circle((cx, cy), 18.4)
     sh.finish(color=None, fill=(1, 1, 1), width=0)

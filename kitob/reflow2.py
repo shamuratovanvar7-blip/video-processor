@@ -181,6 +181,16 @@ def run(inp, outp, cfg):
         for p in range(a - 1, b):
             bl += blocks_of(src[p], p)
         chblocks[(a, b)] = bl
+    formx = {}
+    scratch = []
+
+    def form_of(sp):
+        if sp not in formx:
+            scp = dst.new_page(-1, width=595.28, height=841.89)
+            scratch.append(scp.number)
+            formx[sp] = scp.show_pdf_page(scp.rect, src, sp)
+        return formx[sp]
+
     drop = []
     for ch in C.CHAPTERS:
         chblocks[ch] = C.prepare(ch, chblocks[ch], chblocks)
@@ -211,38 +221,56 @@ def run(inp, outp, cfg):
         if len(pages) > target:
             raise RuntimeError('bob uzayib ketdi')
         drop.extend(pnos[len(pages):] if target < len(pnos) else [])
+        W_, H_ = 595.28, 841.89
+        ops = {p: [] for p in pnos}
+        used = {p: {} for p in pnos}
+
+        def place(tp, sp, ya, yb, dx, ytop):
+            """sp-manba betining [ya,yb] qismini tp-betga qo'yadi (bitta umumiy forma, kesish — chizma buyruqlari bilan)"""
+            nm = 'fzR%d' % sp
+            used[tp][nm] = form_of(sp)
+            h = yb - ya
+            ops[tp].append('q %.3f %.3f %.3f %.3f re W n 1 0 0 1 %.3f %.3f cm /%s Do Q' % (
+                dx, H_ - ytop - h, W_, h, dx, ya - ytop, nm))
+
+        def line(tp, x0, x1, y):
+            ops[tp].append('q 0 0.8 1 RG 0.6 w [3 2] 0 d %.3f %.3f m %.3f %.3f l S Q' % (x0, H_ - y, x1, H_ - y))
+
         for p in pnos:
-            W_, H_ = dst[p].rect.width, dst[p].rect.height
-            dst.insert_page(p, width=W_, height=H_)
-            dst.delete_page(p + 1)
-            npg = dst[p]
-            npg.show_pdf_page(pymupdf.Rect(0, 0, W_, CT), src, p, clip=pymupdf.Rect(0, 0, W_, CT))
-            npg.show_pdf_page(pymupdf.Rect(0, CBF, W_, H_), src, p, clip=pymupdf.Rect(0, CBF, W_, H_))
+            place(p, p, 0, CT, 0, 0)
+            place(p, p, CBF, H_, 0, CBF)
         for k, items in enumerate(pages):
             tp = pnos[k]
-            pg = dst[tp]
             for (blk, ya, yb, ytop, topline, botline) in items:
                 sp = blk.pno
                 dx = sidex[tp] - sidex[sp]
                 if getattr(blk, 'parts', None):
                     off = 0.0
                     for (p0, p1) in blk.parts:
-                        pg.show_pdf_page(pymupdf.Rect(dx, ytop + off, 595.28 + dx, ytop + off + (p1 - p0)), src, sp,
-                                         clip=pymupdf.Rect(0, p0, 595.28, p1), overlay=True)
+                        place(tp, sp, p0, p1, dx, ytop + off)
                         off += p1 - p0
                 else:
-                    clip = pymupdf.Rect(0, ya, 595.28, yb)
-                    tgt = pymupdf.Rect(dx, ytop, 595.28 + dx, ytop + (yb - ya))
-                    pg.show_pdf_page(tgt, src, sp, clip=clip, overlay=True)
+                    place(tp, sp, ya, yb, dx, ytop)
                 x0, x1 = blk.x0 + dx, blk.x1 + dx
                 if topline:
-                    pg.draw_line((x0, ytop + 0.3), (x1, ytop + 0.3), color=CYAN, width=0.6, dashes='[3 2] 0')
+                    line(tp, x0, x1, ytop + 0.3)
                 if botline:
-                    pg.draw_line((x0, ytop + yb - ya - 0.3), (x1, ytop + yb - ya - 0.3), color=CYAN, width=0.6,
-                                 dashes='[3 2] 0')
+                    line(tp, x0, x1, ytop + yb - ya - 0.3)
         for p in pnos:
-            dst[p].draw_rect(pymupdf.Rect(0, LIM + 0.4, dst[p].rect.width, CBF), color=None, fill=(1, 1, 1), overlay=True)
+            ops[p].append('q 1 1 1 rg 0 %.3f %.3f %.3f re f Q' % (H_ - CBF, W_, CBF - LIM - 0.4))
+            dst.insert_page(p, width=W_, height=H_)
+            dst.delete_page(p + 1)
+            pg = dst[p]
+            cx = dst.get_new_xref()
+            dst.update_object(cx, '<<>>')
+            dst.update_stream(cx, ('\n'.join(ops[p])).encode('latin1'))
+            dst.xref_set_key(pg.xref, 'Contents', '%d 0 R' % cx)
+            dst.xref_set_key(pg.xref, 'Resources', '<<>>')
+            for nm, xr in used[p].items():
+                dst.xref_set_key(pg.xref, 'Resources/XObject/' + nm, '%d 0 R' % xr)
         print('  oxirgi bet band:', round(max([it[3] + it[2] - it[1] for it in pages[-1]] or [0])))
+    for n in sorted(scratch, reverse=True):
+        dst.delete_page(n)
     if drop:
         assert len(drop) % 2 == 0, 'toq sondagi betni o`chirish juft/toq tartibni buzadi'
         import json, tempfile, subprocess, os
