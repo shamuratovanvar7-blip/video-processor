@@ -1,0 +1,47 @@
+\input{pre}
+% Uglerodning sp2-gibridlanishi (was a 1550x950 px raster; 1 px = 0.2755 pt). Only the lower half is shown in the book.
+\begin{document}
+\begin{tikzpicture}[x=0.2755pt,y=-0.2755pt]
+\useasboundingbox (0,0) rectangle (1550,950);
+\newcommand{\ob}[6]{\draw[#6,rounded corners=1.6pt] (#1,#2) rectangle (#3,#4); \node[font=\fs{12.5}] at ({(#1+#3)/2},{(#2+#4)/2}) {#5};}
+\tikzset{bx/.style={dk,line width=.85pt},sb/.style={grn,line width=.85pt,dash pattern=on .9pt off .9pt,fill=lgrn},
+ pb/.style={tlb,line width=.85pt,dash pattern=on .9pt off .9pt,fill=lcy!70}}
+% title tag
+\fill[ylw,rounded corners=4pt] (25,410) rectangle (660,475);
+\node[font=\fs{11}\bfseries,text=dk,anchor=west] at (55,443) {Uglerodning sp\textsuperscript{2}-gibridlanishi};
+% energy axis
+\draw[dk,line width=.8pt,-{Stealth[length=4pt]}] (55,875) -- (55,512);
+\node[text=gr,font=\fs{7}] at (82,532) {E};
+% ground state
+\node[text=tl,font=\fs{8.3}\bfseries] at (245,518) {Asosiy holat};
+\node[text=gr,font=\fs{6.6}] at (245,553) {2s\textsuperscript{2} 2p\textsuperscript{2}};
+\ob{108}{652}{185}{712}{$\uparrow$}{bx}\ob{193}{652}{270}{712}{$\uparrow$}{bx}\ob{278}{652}{355}{712}{}{bx}
+\node[text=gr,font=\fs{6.6}] at (232,737) {2p};
+\ob{167}{765}{243}{823}{$\uparrow\!\downarrow$}{bx}
+\node[text=gr,font=\fs{6.6}] at (205,848) {2s};
+% excitation
+\draw[dk,line width=1.1pt,-{Stealth[length=4.5pt]}] (368,720) -- (470,720);
+\node[text=red2,font=\fs{6.6}] at (420,690) {qo‘zg‘alish};
+\node[text=tl,font=\fs{8.3}\bfseries] at (647,518) {Qo‘zg‘algan holat};
+\node[text=gr,font=\fs{6.6}] at (647,553) {2s\textsuperscript{1} 2p\textsuperscript{3}};
+\ob{507}{630}{583}{688}{$\uparrow$}{bx}\ob{592}{630}{668}{688}{$\uparrow$}{bx}\ob{677}{630}{753}{688}{$\uparrow$}{bx}
+\node[text=gr,font=\fs{6.6}] at (630,713) {2p};
+\ob{569}{765}{645}{823}{$\uparrow$}{bx}
+\node[text=gr,font=\fs{6.6}] at (607,848) {2s};
+% hybridization
+\draw[dk,line width=1.1pt,-{Stealth[length=4.5pt]}] (790,720) -- (912,720);
+\node[text=red2,font=\fs{6.6}] at (851,681) {gibridlanish};
+\node[text=gr,font=\fs{5.6}] at (851,752) {1s + 2p $\rightarrow$ 3sp\textsuperscript{2}};
+\node[text=tl,font=\fs{8.3}\bfseries] at (1195,518) {sp\textsuperscript{2}-gibridlangan holat};
+\node[text=gr,font=\fs{6.6}] at (1195,555) {(sp\textsuperscript{2})\textsuperscript{3} 2p\textsuperscript{1}};
+\begin{scope}[text=grn]
+\ob{945}{734}{1021}{791}{\textcolor{grn}{$\uparrow$}}{sb}\ob{1030}{734}{1106}{791}{\textcolor{grn}{$\uparrow$}}{sb}\ob{1115}{734}{1191}{791}{\textcolor{grn}{$\uparrow$}}{sb}
+\end{scope}
+\node[text=gr,font=\fs{6.6}] at (1068,816) {sp\textsuperscript{2}};
+\node[text=grn,font=\fs{6.6}] at (1077,868) {3 ta $\symup{\sigma}$-bog‘ uchun};
+\ob{1220}{627}{1296}{684}{\textcolor{tlb}{$\uparrow$}}{pb}
+\node[text=tlb,font=\fs{6}] at (1258,606) {gibridlanmagan p};
+\node[text=gr,font=\fs{6.6}] at (1258,708) {2p};
+\node[text=tlb,font=\fs{6.6}] at (1265,897) {$\symup{\pi}$-bog‘ uchun};
+\end{tikzpicture}
+\end{document}

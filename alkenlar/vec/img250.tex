@@ -1,0 +1,19 @@
+\input{pre}
+% Bromli suvni rangsizlantirish (was a 1150x250 px raster; 1 px = 0.3148 pt)
+\begin{document}
+\begin{tikzpicture}[x=0.3148pt,y=-0.3148pt]
+\useasboundingbox (0,0) rectangle (1150,250);
+\newcommand{\tube}[1]{\draw[glass,line width=1.2pt] (#1-27,27) -- (#1-27,186) .. controls (#1-27,200) and (#1-14,210) .. (#1,210) .. controls (#1+14,210) and (#1+27,200) .. (#1+27,186) -- (#1+27,27);
+ \draw[glass,line width=1.5pt,line cap=round] (#1-37,27) -- (#1+37,27);}
+\fill[org] (70,100) -- (70,186) .. controls (70,200) and (83,210) .. (97,210) .. controls (111,210) and (124,200) .. (124,186) -- (124,100) -- cycle;
+\fill[orgd!80] (70,98) rectangle (124,104);
+\tube{97}
+\node[text=gr,font=\fs{9}] at (218,147) {+};
+\node[fill=lcy,rounded corners=4pt,minimum width=178*0.3148pt,minimum height=64*0.3148pt,font=\fs{9.5}] at (344,123) {CH$_2$=CH$_2$};
+\draw[tlb!45,line width=.5pt] (307,165) -- (382,165);
+\node[text=tl,font=\fs{8}\bfseries] at (344,187) {alken};
+\draw[dk,line width=.6pt,-{Stealth[length=5pt]}] (472,145) -- (635,145);
+\tube{770}
+\draw[tlb!35,line width=.6pt] (22,247) -- (172,247);\draw[tlb!35,line width=.6pt] (670,247) -- (872,247);
+\end{tikzpicture}
+\end{document}

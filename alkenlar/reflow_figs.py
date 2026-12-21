@@ -227,12 +227,21 @@ for k, items in enumerate(pages):
                     cx, cy = 74.75, y + (oy - a)
                     ops.extend([([], Op('q')), ([1, 0, 0, 1, cx - 9.965, PH - cy - 9.965], Op('cm')), ([Name('/C' + lab)], Op('Do')), ([], Op('Q'))])
             y += b - a
-        # closing edges for split frames
-        dash = [([], Op('q')), ([0, 0.8, 1], Op('RG')), ([0.75], Op('w')), ([pikepdf.Array([3, 2]), 0], Op('d'))]
+        # closing edges for split frames: dashed like the frames, with rounded corners
+        def close(Y, up):
+            r, k = 6.0, 6.0 * 0.5523; xl, xr = 51.3, 543.8; sg = 1 if up else -1
+            # hide the cut ends of the side lines, then draw corner - edge - corner
+            ops.extend([([], Op('q')), ([1], Op('g')),
+                        ([xl - 1.5, Y - 3 if up else Y - r - 0.6, 3.0, r + 3.6], Op('re')),
+                        ([xr - 1.5, Y - 3 if up else Y - r - 0.6, 3.0, r + 3.6], Op('re')), ([], Op('f')), ([], Op('Q'))])
+            ops.extend([([], Op('q')), ([0, 0.8, 1], Op('RG')), ([0.6], Op('w')), ([pikepdf.Array([3, 2]), 0], Op('d')),
+                        ([xl, Y + sg * r], Op('m')), ([xl, Y + sg * (r - k), xl + r - k, Y, xl + r, Y], Op('c')),
+                        ([xr - r, Y], Op('l')), ([xr - r + k, Y, xr, Y + sg * (r - k), xr, Y + sg * r], Op('c')),
+                        ([], Op('S')), ([], Op('Q'))])
         if cutbottom or e.get('closebot'):
-            ops.extend(dash + [([FL, PH - y + 0.4], Op('m')), ([FR, PH - y + 0.4], Op('l')), ([], Op('S')), ([], Op('Q'))])
+            close(PH - y + 0.4, True)
         if e.get('cont') and e['frame']:
-            ops.extend(dash + [([FL, PH - t - 0.4], Op('m')), ([FR, PH - t - 0.4], Op('l')), ([], Op('S')), ([], Op('Q'))])
+            close(PH - t - 0.4, False)
     bf = mform(badge_idx(num)); use('BG', bf)
     bx = 563.8 if num % 2 else 31.2
     ops.extend([([], Op('q')), ([1, 0, 0, 1, bx - 17.935, PH - 803.2 - 17.935], Op('cm')), ([Name('/BG')], Op('Do')), ([], Op('Q'))])

@@ -1,0 +1,55 @@
+\input{pre}
+% Etilen va propilen molekulalarida bog'lar (was a 1550x587 px raster; 1 px = 0.2845 pt)
+\begin{document}
+\begin{tikzpicture}[x=0.2845pt,y=-0.2845pt]
+\useasboundingbox (0,0) rectangle (1550,587);
+\tikzset{pl/.style={fill=pil!80,draw=tlb!40,line width=.45pt,dash pattern=on 2pt off 1.5pt},
+ lob/.style={fill=pib,draw=tlb,line width=1.05pt,dash pattern=on 1.05pt off 1.05pt},
+ lobd/.style={fill=pil,draw=tlb,line width=1.05pt,dash pattern=on 1.05pt off 1.05pt},
+ sp/.style={inner color=lgrn!40,outer color=grn!55,draw=tlb,line width=.6pt,dash pattern=on .7pt off .7pt},
+ s3/.style={inner color=org!25,outer color=org,draw=orgd,line width=.6pt},
+ bd/.style={dk,line width=.85pt}}
+\newcommand{\up}[1]{\path[lob] (#1,222) .. controls (#1-12,195) and (#1-58,165) .. (#1-56,118) .. controls (#1-54,62) and (#1+54,62) .. (#1+56,118) .. controls (#1+58,165) and (#1+12,195) .. (#1,222);}
+\newcommand{\dn}[1]{\path[lobd] (#1,222) .. controls (#1-12,249) and (#1-58,279) .. (#1-56,326) .. controls (#1-54,382) and (#1+54,382) .. (#1+56,326) .. controls (#1+58,279) and (#1+12,249) .. (#1,222);}
+\newcommand{\el}[5]{\shade[sp,rotate around={#5:(#1,#2)}] (#1,#2) ellipse (#3 and #4);}
+\newcommand{\eo}[5]{\shade[s3,rotate around={#5:(#1,#2)}] (#1,#2) ellipse (#3 and #4);}
+\newcommand{\Hs}[2]{\shade[ball color=gray!22] (#1,#2) circle (27);\draw[gray!70,line width=.4pt] (#1,#2) circle (27);\node[font=\fs{5.7}\bfseries,text=dk] at (#1,#2) {H};}
+\newcommand{\Cs}[2]{\shade[ball color=dk!85] (#1,#2) circle (22);\node[font=\fs{5.7}\bfseries,text=white] at (#1,#2) {C};}
+% ---- ethylene
+\dn{300}\dn{485}
+\path[pl,opacity=.75] (20,132) -- (610,132) -- (770,312) -- (178,312) -- cycle;
+\Hs{515}{168}
+\el{500}{196}{32}{17}{-55}
+\el{236}{195}{58}{22}{23}\el{285}{250}{30}{17}{-62}
+\el{360}{222}{60}{26}{0}\el{425}{222}{60}{26}{0}
+\el{550}{250}{58}{22}{24}
+\draw[bd] (300,222) -- (172,168);\draw[bd] (300,222) -- (270,275);\draw[bd] (485,222) -- (612,277);
+\Cs{300}{222}\Cs{485}{222}
+\Hs{172}{168}\Hs{270}{275}\Hs{612}{277}
+\up{300}\up{485}
+\node[text=tl,font=\fs{6.8}\bfseries] at (392,35) {$\symup{\pi}$-bulut};
+\node[text=tl,font=\fs{6.8}\bfseries] at (392,428) {$\symup{\pi}$-bulut};
+\node[text=grn,font=\fs{6.6}\bfseries] at (473,338) {$\symup{\sigma}$ (sp\textsuperscript{2}–sp\textsuperscript{2})};
+% ---- propylene
+\dn{978}\dn{1163}
+\path[pl,opacity=.75] (693,132) -- (1340,132) -- (1500,305) -- (1500,335) -- (880,335) -- cycle;
+\Hs{1183}{165}
+\el{1175}{194}{30}{17}{-60}
+\el{914}{195}{58}{22}{23}\el{963}{250}{30}{17}{-62}
+\el{1038}{222}{60}{26}{0}\el{1103}{222}{60}{26}{0}
+\el{1222}{250}{55}{23}{24}
+\eo{1266}{266}{56}{29}{26}\eo{1366}{240}{62}{21}{-46}\eo{1368}{350}{60}{21}{48}\eo{1308}{318}{22}{14}{-72}
+\draw[bd] (978,222) -- (850,168);\draw[bd] (978,222) -- (947,275);
+\draw[bd] (1316,293) -- (1432,172);\draw[bd] (1316,293) -- (1432,418);\draw[bd] (1316,293) -- (1300,345);
+\Cs{978}{222}\Cs{1163}{222}\Cs{1316}{293}
+\Hs{850}{168}\Hs{947}{275}\Hs{1432}{172}\Hs{1300}{345}\Hs{1432}{418}
+\up{978}\up{1163}
+\node[text=tl,font=\fs{6.8}\bfseries] at (1070,35) {$\symup{\pi}$-bulut};
+\node[text=tl,font=\fs{6.8}\bfseries] at (1070,428) {$\symup{\pi}$-bulut};
+\node[text=grn,font=\fs{6.6}\bfseries] at (1172,360) {$\symup{\sigma}$ (sp\textsuperscript{2}–sp\textsuperscript{2})};
+% ---- captions
+\node[text=tl,font=\fs{8.5}\bfseries] at (392,488) {etilen CH$_\mathbf{2}$=CH$_\mathbf{2}$};
+\node[text=tl,font=\fs{8.5}\bfseries] at (1137,488) {propilen CH$_\mathbf{2}$=CH–CH$_\mathbf{3}$};
+\node[text=gr,font=\fs{6.8},align=center,text width=1530*0.2845pt] at (757,553) {yashil — sp\textsuperscript{2} orbital · binafsha — gibridlanmagan 2p ($\symup{\pi}$-bulut tekislikdan yuqorida va pastda) · to‘q sariq — sp\textsuperscript{3} orbital · kulrang sharcha — H (1s)};
+\end{tikzpicture}
+\end{document}
