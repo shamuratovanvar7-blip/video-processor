@@ -1,55 +1,92 @@
 \input{pre}
 % Etilen va propilen molekulalarida bog'lar (was a 1550x587 px raster; 1 px = 0.2845 pt)
+% Redrawn: p-orbitals as full dumbbells (both lobes touching the nucleus), translucent so the
+% atoms stay visible, side-by-side overlap shown as one pi-cloud above and below the plane,
+% sigma bonds marked with arrows, CH3 group with proper tetrahedral sp3 orbitals.
 \begin{document}
 \begin{tikzpicture}[x=0.2845pt,y=-0.2845pt]
 \useasboundingbox (0,0) rectangle (1550,587);
 \tikzset{pl/.style={fill=pil!80,draw=tlb!40,line width=.45pt,dash pattern=on 2pt off 1.5pt},
- lob/.style={fill=pib,draw=tlb,line width=1.05pt,dash pattern=on 1.05pt off 1.05pt},
- lobd/.style={fill=pil,draw=tlb,line width=1.05pt,dash pattern=on 1.05pt off 1.05pt},
+ lob/.style={fill=pib,fill opacity=.62,draw=tlb,line width=1.05pt,dash pattern=on 1.05pt off 1.05pt},
+ cld/.style={fill=lcy,fill opacity=.55,draw=tlb!70,line width=.6pt,dash pattern=on 2.2pt off 1.6pt},
  sp/.style={inner color=lgrn!40,outer color=grn!55,draw=tlb,line width=.6pt,dash pattern=on .7pt off .7pt},
  s3/.style={inner color=org!25,outer color=org,draw=orgd,line width=.6pt},
- bd/.style={dk,line width=.85pt}}
-\newcommand{\up}[1]{\path[lob] (#1,222) .. controls (#1-12,195) and (#1-58,165) .. (#1-56,118) .. controls (#1-54,62) and (#1+54,62) .. (#1+56,118) .. controls (#1+58,165) and (#1+12,195) .. (#1,222);}
-\newcommand{\dn}[1]{\path[lobd] (#1,222) .. controls (#1-12,249) and (#1-58,279) .. (#1-56,326) .. controls (#1-54,382) and (#1+54,382) .. (#1+56,326) .. controls (#1+58,279) and (#1+12,249) .. (#1,222);}
-\newcommand{\el}[5]{\shade[sp,rotate around={#5:(#1,#2)}] (#1,#2) ellipse (#3 and #4);}
-\newcommand{\eo}[5]{\shade[s3,rotate around={#5:(#1,#2)}] (#1,#2) ellipse (#3 and #4);}
+ bd/.style={dk,line width=.85pt},
+ ar/.style={-{Stealth[length=3.2pt,width=2.6pt]},line width=.55pt}}
+% p-orbital lobes of the carbon at (#1,#2): up / down
+\newcommand{\up}[2]{\path[lob] (#1,#2) .. controls (#1-12,#2-28) and (#1-60,#2-58) .. (#1-58,#2-106) .. controls (#1-56,#2-166) and (#1+56,#2-166) .. (#1+58,#2-106) .. controls (#1+60,#2-58) and (#1+12,#2-28) .. (#1,#2);}
+\newcommand{\dn}[2]{\path[lob] (#1,#2) .. controls (#1-12,#2+28) and (#1-60,#2+58) .. (#1-58,#2+106) .. controls (#1-56,#2+166) and (#1+56,#2+166) .. (#1+58,#2+106) .. controls (#1+60,#2+58) and (#1+12,#2+28) .. (#1,#2);}
+% hybrid orbital from atom (#1,#2) towards (#3,#4); #5 = style, #6 = length fraction, #7 = half width
+\newcommand{\orb}[7]{\pgfmathsetmacro\dx{#3-#1}\pgfmathsetmacro\dy{#4-#2}%
+ \pgfmathsetmacro\L{veclen(\dx,\dy)}\pgfmathsetmacro\ang{atan2(\dy,\dx)}%
+ \pgfmathsetmacro\a{#6*\L/2}%
+ \begin{scope}[shift={(#1,#2)},rotate=-\ang]\shade[#5] (\a,0) ellipse ({\a} and {#7});\end{scope}}
 \newcommand{\Hs}[2]{\shade[ball color=gray!22] (#1,#2) circle (27);\draw[gray!70,line width=.4pt] (#1,#2) circle (27);\node[font=\fs{5.7}\bfseries,text=dk] at (#1,#2) {H};}
+\newcommand{\Hb}[2]{\shade[ball color=gray!14] (#1,#2) circle (23);\draw[gray!55,line width=.4pt] (#1,#2) circle (23);\node[font=\fs{5}\bfseries,text=dk!80] at (#1,#2) {H};}
 \newcommand{\Cs}[2]{\shade[ball color=dk!85] (#1,#2) circle (22);\node[font=\fs{5.7}\bfseries,text=white] at (#1,#2) {C};}
-% ---- ethylene
-\dn{300}\dn{485}
-\path[pl,opacity=.75] (20,132) -- (610,132) -- (770,312) -- (178,312) -- cycle;
-\Hs{515}{168}
-\el{500}{196}{32}{17}{-55}
-\el{236}{195}{58}{22}{23}\el{285}{250}{30}{17}{-62}
-\el{360}{222}{60}{26}{0}\el{425}{222}{60}{26}{0}
-\el{550}{250}{58}{22}{24}
-\draw[bd] (300,222) -- (172,168);\draw[bd] (300,222) -- (270,275);\draw[bd] (485,222) -- (612,277);
-\Cs{300}{222}\Cs{485}{222}
-\Hs{172}{168}\Hs{270}{275}\Hs{612}{277}
-\up{300}\up{485}
-\node[text=tl,font=\fs{6.8}\bfseries] at (392,35) {$\symup{\pi}$-bulut};
-\node[text=tl,font=\fs{6.8}\bfseries] at (392,428) {$\symup{\pi}$-bulut};
-\node[text=grn,font=\fs{6.6}\bfseries] at (473,338) {$\symup{\sigma}$ (sp\textsuperscript{2}–sp\textsuperscript{2})};
-% ---- propylene
-\dn{978}\dn{1163}
-\path[pl,opacity=.75] (693,132) -- (1340,132) -- (1500,305) -- (1500,335) -- (880,335) -- cycle;
-\Hs{1183}{165}
-\el{1175}{194}{30}{17}{-60}
-\el{914}{195}{58}{22}{23}\el{963}{250}{30}{17}{-62}
-\el{1038}{222}{60}{26}{0}\el{1103}{222}{60}{26}{0}
-\el{1222}{250}{55}{23}{24}
-\eo{1266}{266}{56}{29}{26}\eo{1366}{240}{62}{21}{-46}\eo{1368}{350}{60}{21}{48}\eo{1308}{318}{22}{14}{-72}
-\draw[bd] (978,222) -- (850,168);\draw[bd] (978,222) -- (947,275);
-\draw[bd] (1316,293) -- (1432,172);\draw[bd] (1316,293) -- (1432,418);\draw[bd] (1316,293) -- (1300,345);
-\Cs{978}{222}\Cs{1163}{222}\Cs{1316}{293}
-\Hs{850}{168}\Hs{947}{275}\Hs{1432}{172}\Hs{1300}{345}\Hs{1432}{418}
-\up{978}\up{1163}
-\node[text=tl,font=\fs{6.8}\bfseries] at (1070,35) {$\symup{\pi}$-bulut};
-\node[text=tl,font=\fs{6.8}\bfseries] at (1070,428) {$\symup{\pi}$-bulut};
-\node[text=grn,font=\fs{6.6}\bfseries] at (1172,360) {$\symup{\sigma}$ (sp\textsuperscript{2}–sp\textsuperscript{2})};
+\newcommand{\lab}[3]{\node[text=#1,font=\fs{6.8}\bfseries] at (#2) {#3};}
+%
+% =========================== ethylene ===========================
+% C1 (315,232)  C2 (470,232); in-plane H: back = up-left/up-right, front = down
+\def\cy{232}
+% lower pi-cloud (below the plane)
+\path[cld] (392,\cy+30) .. controls (300,\cy+30) and (228,\cy+60) .. (232,\cy+128) .. controls (236,\cy+190) and (548,\cy+190) .. (552,\cy+128) .. controls (556,\cy+60) and (484,\cy+30) .. (392,\cy+30);
+\dn{315}{\cy}\dn{470}{\cy}
+\path[pl,opacity=.78] (20,140) -- (610,140) -- (770,322) -- (178,322) -- cycle;
+% back hydrogens (behind the p-orbitals)
+\orb{315}{\cy}{185}{172}{sp}{.78}{19}\orb{470}{\cy}{555}{160}{sp}{.78}{17}
+\draw[bd] (315,\cy) -- (185,172);\draw[bd] (470,\cy) -- (555,160);
+\Hb{185}{172}\Hb{555}{160}
+% sigma C-C (two sp2 lobes overlapping head-on) and front C-H
+\orb{315}{\cy}{470}{\cy}{sp}{.62}{25}\orb{470}{\cy}{315}{\cy}{sp}{.62}{25}
+\orb{315}{\cy}{230}{304}{sp}{.78}{19}\orb{470}{\cy}{600}{292}{sp}{.78}{20}
+\draw[bd] (315,\cy) -- (230,304);\draw[bd] (470,\cy) -- (600,292);
+% upper pi-cloud + p lobes
+\path[cld] (392,\cy-30) .. controls (300,\cy-30) and (228,\cy-60) .. (232,\cy-128) .. controls (236,\cy-190) and (548,\cy-190) .. (552,\cy-128) .. controls (556,\cy-60) and (484,\cy-30) .. (392,\cy-30);
+\up{315}{\cy}\up{470}{\cy}
+\Cs{315}{\cy}\Cs{470}{\cy}
+\Hs{230}{304}\Hs{600}{292}
+\lab{tl}{392,28}{$\symup{\pi}$-bulut}
+\lab{tl}{165,385}{$\symup{\pi}$-bulut}
+\draw[ar,tl] (196,374) -- (236,364);
+\node[text=grn!85!black,font=\fs{6.6}\bfseries] (s1) at (392,428) {$\symup{\sigma}$ (sp\textsuperscript{2}–sp\textsuperscript{2})};
+\draw[ar,grn!85!black] (392,410) -- (392,\cy+24);
+%
+% =========================== propylene ===========================
+% C1 (990,232)  C2 (1145,232)  C3 (CH3) (1300,292)
+\path[cld] (1067,\cy+30) .. controls (975,\cy+30) and (903,\cy+60) .. (907,\cy+128) .. controls (911,\cy+190) and (1223,\cy+190) .. (1227,\cy+128) .. controls (1231,\cy+60) and (1159,\cy+30) .. (1067,\cy+30);
+\dn{990}{\cy}\dn{1145}{\cy}
+\path[pl,opacity=.78] (695,140) -- (1330,140) -- (1500,322) -- (853,322) -- cycle;
+% back hydrogens
+\orb{990}{\cy}{860}{172}{sp}{.78}{19}\orb{1145}{\cy}{1230}{160}{sp}{.78}{17}
+\draw[bd] (990,\cy) -- (860,172);\draw[bd] (1145,\cy) -- (1230,160);
+\Hb{860}{172}\Hb{1230}{160}
+% CH3: back-right H in the plane (drawn first, it is behind)
+\orb{1300}{292}{1440}{262}{s3}{.74}{17}
+\draw[bd] (1300,292) -- (1440,262);\Hb{1440}{262}
+% sigma bonds: C1=C2 (sp2-sp2) and C2-C3 (sp2-sp3)
+\orb{990}{\cy}{1145}{\cy}{sp}{.62}{25}\orb{1145}{\cy}{990}{\cy}{sp}{.62}{25}
+\orb{1145}{\cy}{1300}{292}{sp}{.6}{22}\orb{1300}{292}{1145}{\cy}{s3}{.6}{24}
+\orb{990}{\cy}{905}{304}{sp}{.78}{19}
+\draw[bd] (990,\cy) -- (905,304);\draw[bd] (1145,\cy) -- (1300,292);
+% CH3: H above and below the plane
+\orb{1300}{292}{1388}{168}{s3}{.76}{21}\orb{1300}{292}{1392}{410}{s3}{.76}{21}
+\draw[bd] (1300,292) -- (1388,168);\draw[bd] (1300,292) -- (1392,410);
+% upper pi-cloud + p lobes
+\path[cld] (1067,\cy-30) .. controls (975,\cy-30) and (903,\cy-60) .. (907,\cy-128) .. controls (911,\cy-190) and (1223,\cy-190) .. (1227,\cy-128) .. controls (1231,\cy-60) and (1159,\cy-30) .. (1067,\cy-30);
+\up{990}{\cy}\up{1145}{\cy}
+\Cs{990}{\cy}\Cs{1145}{\cy}\Cs{1300}{292}
+\Hs{905}{304}\Hs{1388}{168}\Hs{1392}{410}
+\lab{tl}{1067,28}{$\symup{\pi}$-bulut}
+\lab{tl}{840,385}{$\symup{\pi}$-bulut}
+\draw[ar,tl] (871,374) -- (911,364);
+\node[text=grn!85!black,font=\fs{6.6}\bfseries] at (1067,428) {$\symup{\sigma}$ (sp\textsuperscript{2}–sp\textsuperscript{2})};
+\draw[ar,grn!85!black] (1067,410) -- (1067,\cy+24);
+\node[text=orgd,font=\fs{6.6}\bfseries] at (1262,428) {$\symup{\sigma}$ (sp\textsuperscript{2}–sp\textsuperscript{3})};
+\draw[ar,orgd] (1240,410) -- (1224,276);
 % ---- captions
 \node[text=tl,font=\fs{8.5}\bfseries] at (392,488) {etilen CH$_\mathbf{2}$=CH$_\mathbf{2}$};
 \node[text=tl,font=\fs{8.5}\bfseries] at (1137,488) {propilen CH$_\mathbf{2}$=CH–CH$_\mathbf{3}$};
-\node[text=gr,font=\fs{6.8},align=center,text width=1530*0.2845pt] at (757,553) {yashil — sp\textsuperscript{2} orbital · binafsha — gibridlanmagan 2p ($\symup{\pi}$-bulut tekislikdan yuqorida va pastda) · to‘q sariq — sp\textsuperscript{3} orbital · kulrang sharcha — H (1s)};
+\node[text=gr,font=\fs{6.8},align=center,text width=1530*0.2845pt] at (757,553) {yashil — sp\textsuperscript{2} orbital · havorang — gibridlanmagan 2p ($\symup{\pi}$-bulut tekislikdan yuqorida va pastda) · to‘q sariq — sp\textsuperscript{3} orbital · kulrang sharcha — H (1s)};
 \end{tikzpicture}
 \end{document}

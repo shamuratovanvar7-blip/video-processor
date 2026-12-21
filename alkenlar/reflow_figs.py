@@ -103,7 +103,7 @@ for k, f in enumerate(FIGS):
     else:
         BEFORE.setdefault(tuple(f['before']), []).append(FIG(k, f['hgt'], f.get('nodefer', False)))
 # whole chapter in its own order; the definition block (1) goes right after the 4.1-§ heading
-seq = []
+seq = []; elmap = {}
 for p in range(52, 75):
     for i in range(len(sl[p])):
         seq.extend(BEFORE.get((p, i), []))
@@ -113,9 +113,22 @@ for p in range(52, 75):
             top = el(p, i); top['segs'] = segs_of(p, y0, yc); top['closebot'] = True
             bot = el(p, i); bot['segs'] = segs_of(p, yc, y1); bot['cont'] = True
             seq.append(top); seq.extend(figs); seq.append(bot)
+            elmap[p, i, 'top'] = top
             continue
-        seq.append(el(p, i))
+        seq.append(el(p, i)); elmap[p, i] = seq[-1]
         if (p, i) == (52, 1): seq.append(DEF)
+
+# frames split by a page break in the source: glue the parts back into one frame
+# (a, b, cut-off bottom of a, start of b below its top edge, blank band put between them)
+JOIN = [((53, 1), (54, 0, 'top'), 745.0, 74.8, (54, 108.0, 115.0))]
+for ka, kb, ya, yb, spacer in JOIN:
+    A, B = elmap.get(ka), elmap.get(kb)
+    if A is None or B is None: continue
+    q, a0, _ = A['segs'][-1]; A['segs'][-1] = (q, a0, ya)
+    q, _, b1 = B['segs'][0]; A['segs'] += [spacer, (q, yb, b1)] + B['segs'][1:]   # spacer: blank band inside the frame
+    A['ov'] = A['ov'] + B['ov']
+    if B.get('closebot'): A['closebot'] = True
+    seq.remove(B)
 
 def h(e): return e['hgt'] if 'mk' in e else sum(b - a for _, a, b in e['segs'])
 
