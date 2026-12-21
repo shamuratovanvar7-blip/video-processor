@@ -1,0 +1,285 @@
+% Alkenlar: extra figures (one per page), each a dashed-cyan block like the chapter's own.
+% Pages: 1 sp2-gibridlanish, 2 sis/trans p-orbitallar, 3 sis/trans o'rinbosarlar,
+%        4 degidratlash, 5 qattiq oksidlanish, 6 Vagner oksidlanish darajalari
+\documentclass[10.5pt]{article}
+\usepackage{neokimyo}
+\usepackage{pifont}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,shapes.misc}
+\AtBeginDocument{\ClearShipoutPictureBG}
+\definecolor{orb}{HTML}{F3BE4E}
+\definecolor{orbd}{HTML}{D9962A}
+\definecolor{hblue}{HTML}{A9DDF0}
+\definecolor{hblued}{HTML}{5FB4D6}
+\definecolor{lavo}{HTML}{C9B8E3}
+\definecolor{olive}{HTML}{6E8B3D}
+\definecolor{cred}{HTML}{B5182B}
+\definecolor{ored}{HTML}{D9302C}
+\definecolor{och}{HTML}{E07B2E}
+\definecolor{mblue}{HTML}{5B82C2}
+\definecolor{brn}{HTML}{8B5A2B}
+\definecolor{pinkk}{HTML}{E0559A}
+\definecolor{lgray}{HTML}{9A9A9A}
+\newcommand{\ftitle}[1]{\noindent\colorbox{ylw}{\strut\bfseries #1}\par\vspace{4pt}}
+\tikzset{x=1pt,y=1pt,
+ orbF/.style={fill=orb,draw=orbd,line width=.5pt},
+ orbP/.style={fill=orb!40,draw=orb!75,line width=.4pt},
+ nuc/.style={circle,draw=black!70,fill=white,line width=.5pt,inner sep=0pt,minimum size=8pt,font=\fontsize{7}{7}\selectfont},
+ el/.style={circle,fill=brn!85!black,inner sep=0pt,minimum size=2.6pt},
+ capg/.style={text=lgray,font=\small},
+ capr/.style={text=cred,font=\small\bfseries}}
+% lobe: tip at current origin, pointing along +x, length #1, half-width #2, style #3
+\newcommand{\lobe}[3]{\path[#3] (0,0) .. controls (.30*#1,.95*#2) and (#1,1.05*#2) .. (#1,0) .. controls (#1,-1.05*#2) and (.30*#1,-.95*#2) .. (0,0) -- cycle;}
+% hybrid orbital at (#1) rotated #2: big lobe #3 long, small back lobe, style #4
+\newcommand{\hyb}[4]{\begin{scope}[shift={(#1)},rotate=#2]\lobe{.30*#3}{.22*#3}{#4}\begin{scope}[rotate=180]\end{scope}\end{scope}%
+ \begin{scope}[shift={(#1)},rotate=#2+180]\lobe{.30*#3}{.22*#3}{#4}\end{scope}%
+ \begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.36*#3}{#4}\end{scope}}
+% p orbital (dumbbell) at (#1) rotated #2, lobe length #3, style #4
+\newcommand{\porb}[4]{\begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.48*#3}{#4}\end{scope}\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{#3}{.48*#3}{#4}\end{scope}}
+\newcommand{\Hball}[2]{\shade[inner color=white,outer color=hblue!90!hblued] (#1) circle (#2);\draw[hblued,line width=.4pt] (#1) circle (#2);}
+% test tube: at (#1) (bottom centre), liquid colour #2, precipitate (1/0)
+\newcommand{\tube}[3]{\begin{scope}[shift={(#1)}]
+ \fill[#2] (-3.2,13) -- (-3.2,3.2) arc (180:360:3.2) -- (3.2,13) -- cycle;
+ \ifnum#3=1 \fill[brn] (-3.2,4.2) -- (-3.2,3.2) arc (180:360:3.2) -- (3.2,4.2) -- cycle; \fill[brn] (0,4.2) ellipse (3.2 and 1.2);\fi
+ \draw[black!60,line width=.6pt] (-3.2,19) -- (-3.2,3.2) arc (180:360:3.2) -- (3.2,19);
+ \draw[black!60,line width=.9pt,line cap=round] (-4.4,19) -- (4.4,19);\end{scope}}
+\begin{document}
+%==================================================================== 1
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{sp\textsuperscript{2}-gibridlanish va $\sigma$-, $\pi$-bog‘larning hosil bo‘lishi}
+\centering
+\begin{tikzpicture}
+ % left: s + 3p (pale)
+ \shade[inner color=white,outer color=orb!55] (18,104) circle (9);\draw[orb!75,line width=.4pt](18,104)circle(9);
+ \node[capg] at (18,89) {s};
+ \foreach \y in {70,42,14} {\porb{18,\y}{0}{17}{orbP}\node[capg] at (18,\y-15) {p};}
+ \draw[decorate,decoration={brace,amplitude=7pt},lgray,line width=.8pt] (46,116) -- (46,0);
+ % hybrids
+ \foreach \y in {104,76} {\hyb{78,\y}{0}{36}{orbF}\Hball{116,\y}{9}\node[el] at (106.5,\y+2.5){};\node[el] at (106.5,\y-2.5){};}
+ \hyb{78,48}{0}{36}{orbF}
+ \porb{86,14}{0}{17}{orbF}\node[text=black!70,font=\small] at (116,14) {p};
+ % arrow
+ \fill[black!35] (140,62) -- (172,62) -- (172,68) -- (184,58) -- (172,48) -- (172,54) -- (140,54) -- cycle;
+ % sphere
+ \begin{scope}[shift={(262,58)}]
+  \shade[inner color=white,outer color=orb!22] (0,0) circle (56);\draw[orb!60,line width=.5pt] (0,0) circle (56);
+  \porb{0,0}{90}{44}{orbP}
+  \hyb{0,0}{180}{42}{orbF}\hyb{0,0}{28}{42}{orbF}\hyb{0,0}{-28}{42}{orbF}
+  \draw[orb!70,line width=.5pt] (0,0) ellipse (56 and 13);
+  \Hball{40,21}{9}\node[font=\bfseries\small] at (40,21) {H};
+  \Hball{40,-21}{9}\node[font=\bfseries\small] at (40,-21) {H};
+  \draw[black!55,dashed,line width=.5pt] (40,12) -- (40,-12);
+  \draw[black!55,dashed,line width=.5pt] (31,21) -- (-50,0) -- (31,-21);
+  \node[el] at (30,15){};\node[el] at (27,18){};\node[el] at (30,-15){};\node[el] at (27,-18){};
+  \node[el] at (0,36){};
+  \node[circle,fill=white,draw=black!50,line width=.5pt,inner sep=1.5pt,font=\bfseries] at (0,0) {C};
+  \node[font=\bfseries,text=black!55] at (-63,0) {C};
+  \draw[-{Stealth[length=4pt]},cred,line width=.8pt] (-30,-6) to[bend right=35] node[below=1pt,font=\scriptsize\itshape,text=black] {$\approx120^\circ$} (22,-12);
+ \end{scope}
+ \node[text=black!60,font=\small,align=center] at (262,-12) {sp\textsuperscript{2}-gibridlanish\\uglerod atomlari};
+ \node[capr] at (262,-34) {yassi uchburchak};
+\end{tikzpicture}
+
+\vspace{6pt}
+\begin{tikzpicture}
+ % C-C sigma
+ \draw[black!40,line width=.4pt] (0,0) -- (150,0);\draw[black!40,line width=.4pt] (32,-20) -- (32,20);\draw[black!40,line width=.4pt] (118,-20) -- (118,20);
+ \hyb{32,0}{0}{48}{orbF}\hyb{118,0}{180}{48}{orbF}
+ \draw[orbd,line width=.5pt] (75,-15) arc (-90:90:2 and 15);
+ \node[el] at (75,3){};\node[el] at (75,-3){};
+ \node[nuc] at (32,0) {$+$};\node[nuc] at (118,0) {$+$};
+ \node[capg,align=center] at (75,-38) {C–C bog‘ining\\hosil bo‘lishi};
+ \node[capr] at (75,-60) {$\sigma$-bog‘};
+ % C-H sigma
+ \begin{scope}[shift={(170,0)}]
+ \draw[black!40,line width=.4pt] (0,0) -- (118,0);\draw[black!40,line width=.4pt] (30,-20) -- (30,20);
+ \hyb{30,0}{0}{48}{orbF}
+ \Hball{88,0}{22}
+ \draw[black!40,line width=.4pt] (88,-24) -- (88,24);
+ \node[el] at (68,3){};\node[el] at (68,-3){};
+ \node[nuc] at (30,0) {$+$};\node[nuc] at (88,0) {$+$};
+ \node[capg,align=center] at (59,-38) {C–H bog‘ining\\hosil bo‘lishi};
+ \node[capr] at (59,-60) {$\sigma$-bog‘};
+ \end{scope}
+ % C=C sigma + pi
+ \begin{scope}[shift={(328,6)}]
+ \porb{-8,0}{90}{30}{orbF}\porb{8,0}{90}{30}{orbF}
+ \draw[ored,line width=.5pt] (-26,0) -- (26,0);
+ \node[el] at (0,22){};\node[el] at (0,16){};
+ \node[nuc] at (-8,0) {$+$};\node[nuc] at (8,0) {$+$};
+ \node[capg,align=center] at (0,-44) {C=C bog‘ining\\hosil bo‘lishi};
+ \node[capr] at (0,-66) {$\sigma$- va $\pi$-bog‘lar};
+ \end{scope}
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 2
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Geometrik izomerlar — p-orbitallar bilan ko‘rinishi}
+\centering
+\newcommand{\geo}[3]{% #1 upper-right, #2 lower-right, #3 colour of upper right
+ \begin{scope}[opacity=.55]
+  \porb{-16,0}{90}{44}{fill=lavo,draw=none}\porb{16,0}{90}{44}{fill=lavo,draw=none}
+ \end{scope}
+ \fill[white,opacity=.9] (-16,0) circle (11);\fill[white,opacity=.9] (16,0) circle (11);
+ \node[text=cred,font=\Large] (c1) at (-16,0) {C};\node[text=cred,font=\Large] (c2) at (16,0) {C};
+ \draw[cred,line width=.8pt] (-6,0) -- (6,0);
+ \draw[black,line width=1.4pt,dash pattern=on 1.2pt off 1.2pt] (-25,7) -- (-40,20);
+ \node[text=olive,font=\Large] at (-47,28) {H};
+ \draw[cred,line width=.8pt] (-25,-7) -- (-40,-20);
+ \node[font=\Large,anchor=east] at (-34,-29) {H$_3$\textcolor{cred}{C}};
+ \draw[cred,line width=1.4pt,dash pattern=on 1.2pt off 1.2pt] (25,7) -- (40,20);
+ \node[font=\Large,anchor=west] at (37,29) {#1};
+ \draw[cred,line width=.8pt] (25,-7) -- (40,-20);
+ \node[font=\Large,anchor=west] at (36,-29) {#2};
+ \node[text=lgray,font=\small\itshape] at (-50,48) {bizdan uzoqda};\node[text=lgray,font=\small\itshape] at (52,48) {bizdan uzoqda};
+ \node[text=lgray,font=\small\itshape] at (-50,-48) {bizga tomon};\node[text=lgray,font=\small\itshape] at (52,-48) {bizga tomon};}
+\begin{tikzpicture}
+ \begin{scope}[shift={(80,0)}]\geo{\textcolor{olive}{H}}{\textcolor{cred}{C}H$_3$}{}\end{scope}
+ \begin{scope}[shift={(300,0)}]\geo{\textcolor{cred}{C}H$_3$}{\textcolor{olive}{H}}{}\end{scope}
+ \node[font=\itshape] (a) at (80,-72) {\colorbox{ylw}{sis-}buten-2};
+ \node[font=\itshape] (b) at (300,-72) {\colorbox{ylw}{trans-}buten-2};
+ \draw[lgray,line width=.6pt,-{Stealth[length=4pt]}] (80,-104) -- (80,-82);
+ \draw[lgray,line width=.6pt,-{Stealth[length=4pt]}] (300,-104) -- (300,-82);
+ \draw[lgray,line width=.6pt,rounded corners=3pt] (80,-100) -- (80,-104) -- (300,-104) -- (300,-100);
+ \draw[lgray,line width=.6pt] (190,-104) -- (190,-110);
+ \node[text=black!60] at (190,-120) {\textcolor{band}{geometrik izomerlar} ko‘rinishida mavjud};
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 3
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Sis- va trans-buten-2 — o‘rinbosarlarning joylashuvi}
+\centering
+\newcommand{\Hc}[1]{\node[circle,fill=mblue,text=white,minimum size=21pt,inner sep=0pt,font=\large] at (#1) {H};}
+\newcommand{\Mc}[1]{\node[circle,fill=och,text=black,minimum size=33pt,inner sep=0pt,font=\large] at (#1) {CH$_3$};}
+\newcommand{\cc}{\node[font=\LARGE] at (-17,0) {C};\node[font=\LARGE] at (17,0) {C};
+ \draw[line width=.7pt] (-9,1.6) -- (9,1.6);\draw[line width=.7pt] (-9,-1.6) -- (9,-1.6);
+ \draw[line width=.7pt] (-24,7) -- (-37,20);\draw[line width=.7pt] (-24,-7) -- (-37,-20);
+ \draw[line width=.7pt] (24,7) -- (37,20);\draw[line width=.7pt] (24,-7) -- (37,-20);}
+\begin{tikzpicture}
+ \draw[black!30,line width=.6pt,dash pattern=on 4pt off 3pt] (0,0) -- (390,0);
+ \begin{scope}[shift={(95,0)}]
+  \fill[white] (-30,-8) rectangle (30,8);\cc
+  \Hc{-46,31}\Mc{-52,-37}\Mc{55,40}\Hc{46,-31}
+  \draw[black!30,line width=.6pt,-{Stealth[length=4pt]}] (-75,-4) to[bend right=50] (-72,-34);
+  \draw[black!30,line width=.6pt,-{Stealth[length=4pt]}] (78,4) to[bend right=50] (78,36);
+ \end{scope}
+ \begin{scope}[shift={(290,0)}]
+  \fill[white] (-30,-8) rectangle (30,8);\cc
+  \Hc{-46,31}\Mc{-52,-37}\Hc{46,31}\Mc{52,-37}
+  \draw[black!30,line width=.6pt,-{Stealth[length=4pt]}] (-75,-4) to[bend right=50] (-72,-34);
+  \draw[black!30,line width=.6pt,-{Stealth[length=4pt]}] (75,-4) to[bend left=50] (72,-34);
+ \end{scope}
+ \node[text=lgray] at (95,-72) {Trans-buten-2};
+ \node[text=lgray] at (290,-72) {Sis-buten-2};
+\end{tikzpicture}
+
+\vspace{2pt}
+\raggedright\tri Sis-izomerda ikkala CH$_3$ guruhi qo‘sh bog‘ tekisligining \kw{bir tomonida}, trans-izomerda esa \kw{qarama-qarshi tomonlarida} joylashadi.
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 4
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Spirtlarni degidratlash — misollar}
+\centering
+\newcommand{\cond}{\begin{tikzpicture}[baseline=-3pt]\draw[black!60,line width=.5pt,-{Stealth[length=4pt]}] (0,0) -- (70,0);
+ \node[font=\footnotesize,text=black!70,anchor=south] at (35,1.5) {H$_2$SO$_4$\,(konts.)};\node[font=\footnotesize,text=cred,anchor=north] at (35,-1.5) {t\,>\,140\,°C};\end{tikzpicture}}
+% #1 text before H-carbon, #2 H-carbon group, #3 between, #4 OH-carbon group, #5 product, #6 alcohol name, #7 product name
+\newcommand{\dhy}[7]{\begin{tikzpicture}[baseline=(c1.base)]
+ \node[inner sep=0pt,anchor=base west] (pre) at (0,0) {\large #1};
+ \node[inner sep=0pt,anchor=base west] (c1) at (pre.base east) {\large C};
+ \node[inner sep=0pt,anchor=base west] (g1) at (c1.base east) {\large #2};
+ \node[inner sep=0pt,anchor=base west] (mid) at (g1.base east) {\large #3};
+ \node[inner sep=0pt,anchor=base west] (c2) at (mid.base east) {\large C};
+ \node[inner sep=0pt,anchor=base west] (g2) at (c2.base east) {\large #4};
+ \fill[och!28,rounded corners=3pt] ([xshift=-6pt]c1.south |- 0,-26) rectangle ([xshift=22pt]c2.south |- 0,-8);
+ \draw[line width=.5pt] (c1.south) -- ++(0,-6);\draw[line width=.5pt] (c2.south) -- ++(0,-6);
+ \node[text=och,font=\large,anchor=north] at ([yshift=-6.5pt]c1.south) {H};
+ \node[text=och,font=\large,anchor=north west] at ([yshift=-6.5pt,xshift=-4.5pt]c2.south) {OH};
+ \node[text=black!55,anchor=north west,font=\small] at (0,-29) {#6};
+ \node[anchor=base west] (ar) at ([xshift=8pt]g2.base east) {\cond};
+ \node[anchor=base west] (pr) at ([xshift=2pt]ar.base east) {\large #5 + \textcolor{och}{H$_2$O}};
+ \node[text=black!55,anchor=north west,font=\small] at ([yshift=-4pt]pr.south west) {#7};
+\end{tikzpicture}\par\vspace{8pt}}
+\dhy{}{H$_2$–}{}{H$_2$}{CH$_2$=CH$_2$}{Etanol}{Eten, etilen}
+\dhy{CH$_3$–}{H–}{}{H$_2$}{CH$_3$–CH\textcolor{ored}{=}CH$_2$}{Propanol-1}{Propen, propilen}
+\dhy{CH$_3$–CH$_2$–}{H–}{}{H$_2$}{CH$_3$–CH$_2$–CH\textcolor{ored}{=}CH$_2$}{Butanol-1}{But\textcolor{ored}{en-1}}
+\vspace{-4pt}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 5
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Qattiq oksidlanish (KMnO$_4$ + H$_2$SO$_4$) — qo‘sh bog‘ uziladi}
+\footnotesize
+\newcommand{\cut}[1]{\tikz[baseline=(e.base)]{\node[inner sep=0pt](e){#1};
+ \draw[overlay,och,line width=.8pt,dash pattern=on .8pt off 1.2pt] ([yshift=11pt]e.center) -- ([yshift=-8pt]e.center);
+ \node[overlay,text=brn,rotate=-90,font=\normalsize] at ([yshift=15pt]e.center) {\ding{34}};}}
+\newcommand{\co}[1]{\textcolor{lgray}{#1}}
+\newcommand{\nm}[1]{\par\vspace{-1pt}{\color{lgray}\scriptsize #1}}
+\setlength{\tabcolsep}{0pt}
+\vspace{16pt}
+\begin{tabular}{@{}l@{\hspace{5pt}}l@{}}
+\co{5}CH$_3$–CH\cut{=}CH–CH$_3$ + \co{8}KMnO$_4$ + \co{12}H$_2$SO$_4$ \raisebox{2pt}{\tikz\draw[band,line width=.5pt,-{Stealth[length=3.5pt]}](0,0)--(20,0);}&
+ \co{10}CH$_3$–COOH + \co{8}MnSO$_4$ + \co{4}K$_2$SO$_4$ + \co{12}H$_2$O\\[-1pt]
+{\color{lgray}\scriptsize Buten-2} & {\color{lgray}\scriptsize Etan (sirka) kislota}\\[22pt]
+CH$_3$–CH$_2$–CH\cut{=}CH$_2$ + \co{2}KMnO$_4$ + \co{3}H$_2$SO$_4$ \raisebox{2pt}{\tikz\draw[band,line width=.5pt,-{Stealth[length=3.5pt]}](0,0)--(20,0);}&
+ CH$_3$–CH$_2$–COOH + CO$_2$\co{$\uparrow$} + \co{2}MnSO$_4$ + K$_2$SO$_4$ + \co{4}H$_2$O\\[-1pt]
+{\color{lgray}\scriptsize Buten-1} & {\color{lgray}\scriptsize Propan kislota}\\[24pt]
+\co{5}CH$_3$–\tikz[baseline=(x.base)]{\node[inner sep=0pt](x){C};\draw[overlay,line width=.4pt]([yshift=-1pt]x.south)--++(0,-5);\node[overlay,inner sep=0pt,anchor=north,xshift=2pt] at ([yshift=-6.5pt]x.south){CH$_3$};}\cut{=}CH–CH$_3$ + \co{6}KMnO$_4$ + \co{9}H$_2$SO$_4$ \raisebox{2pt}{\tikz\draw[band,line width=.5pt,-{Stealth[length=3.5pt]}](0,0)--(20,0);}&
+ \co{5}CH$_3$–\tikz[baseline=(y.base)]{\node[inner sep=0pt](y){C};\draw[overlay,line width=.4pt]([yshift=1pt,xshift=-.8pt]y.north)--++(0,5);\draw[overlay,line width=.4pt]([yshift=1pt,xshift=.8pt]y.north)--++(0,5);\node[overlay,inner sep=0pt,anchor=south] at ([yshift=6.5pt]y.north){O};}–CH$_3$ + \co{5}CH$_3$–COOH + \co{6}MnSO$_4$ + \co{3}K$_2$SO$_4$ + \co{9}H$_2$O\\[12pt]
+{\color{lgray}\scriptsize 2-metilbuten-2} & {\color{lgray}\scriptsize Aseton (propanon) va sirka kislota}
+\end{tabular}\par\vspace{2pt}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 6
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Vagner reaksiyasi — oksidlanish darajalari va probirkalar}
+\centering
+\begin{tikzpicture}
+ \newcommand{\hb}[2]{\node[fill=ylw!80,rounded corners=3pt,inner sep=2pt,anchor=base west,font=\large] (#1) at #2;}
+ % reactant
+ \node[fill=ylw!80,rounded corners=3pt,inner sep=2pt,anchor=base west,font=\large] (a1) at (0,0) {CH$_2$};
+ \node[anchor=base west,inner sep=0pt,font=\large] (eq) at ([xshift=1pt]a1.base east) {=};
+ \node[fill=ylw!80,rounded corners=3pt,inner sep=2pt,anchor=base west,font=\large] (a2) at ([xshift=1pt]eq.base east) {CH};
+ \node[anchor=base west,inner sep=0pt,font=\large] (a3) at ([xshift=1pt]a2.base east) {–CH$_3$};
+ \node[text=ored,font=\small\bfseries] (n1) at ([yshift=8pt]a1.north) {$-2$};
+ \node[text=ored,font=\small\bfseries] (n2) at ([yshift=8pt]a2.north) {$-1$};
+ \draw[black!45,line width=.5pt,-{Stealth[length=4pt]}] ([xshift=6pt]a3.base east |- 0,4) -- ++(110,0);
+ % product
+ \node[fill=ylw!80,rounded corners=3pt,inner sep=2pt,anchor=base west,font=\large,minimum height=34pt,text depth=22pt] (b1) at (205,0) {CH$_2$};
+ \node[anchor=base west,inner sep=0pt,font=\large] (bm) at ([xshift=1pt]b1.base east) {–};
+ \node[fill=ylw!80,rounded corners=3pt,inner sep=2pt,anchor=base west,font=\large,minimum height=34pt,text depth=22pt] (b2) at ([xshift=1pt]bm.base east) {CH};
+ \node[anchor=base west,inner sep=0pt,font=\large] (b3) at ([xshift=1pt]b2.base east) {–CH$_3$};
+ \foreach \b in {b1,b2} {\draw[line width=.5pt] ([xshift=-4pt]\b.base |- 0,-3) -- ++(0,-6);
+   \node[font=\large,anchor=north] at ([xshift=0pt]\b.base |- 0,-10) {OH};}
+ \node[text=ored,font=\small\bfseries] (m1) at ([yshift=8pt]b1.north) {$-1$};
+ \node[text=ored,font=\small\bfseries] (m2) at ([yshift=8pt]b2.north) {$0$};
+ \draw[black!45,line width=.5pt,-{Stealth[length=4pt]}] (n1.north) .. controls +(0,24) and +(0,24) .. (m1.north);
+ \draw[black!45,line width=.5pt,-{Stealth[length=4pt]}] (n2.north) .. controls +(0,32) and +(0,32) .. (m2.north);
+\end{tikzpicture}
+
+\vspace{10pt}
+\newcommand{\varr}{\tikz[baseline=-3pt]{\draw[black!60,line width=.5pt,-{Stealth[length=4pt]}](0,0)--(42,0);\node[text=cred,font=\footnotesize] at (21,7){0–5\,°C};}}
+\newcommand{\ptube}{\tikz[baseline=0pt]\tube{0,-1}{pinkk}{0};}
+\newcommand{\btube}{\tikz[baseline=0pt]\tube{0,-1}{hblue!50}{1};}
+\newcommand{\ohh}[1]{\tikz[baseline=(t.base)]{\node[inner sep=0pt](t){#1};\draw[overlay,line width=.4pt]([yshift=-1pt]t.south)--++(0,-5);\node[overlay,inner sep=0pt,anchor=north] at ([yshift=-6.5pt]t.south){OH};}}
+\normalsize
+\textcolor{lgray}{3}CH$_2$\textcolor{ored}{=}CH$_2$ + \textcolor{lgray}{2}KMnO$_4$\ptube\ + \textcolor{lgray}{4}H$_2$O \varr\ \textcolor{lgray}{3}\ohh{C}H$_2$–\ohh{C}H$_2$ + \textcolor{lgray}{2}MnO$_2$\textcolor{brn}{$\downarrow$}\btube\ + \textcolor{lgray}{2}KOH
+
+\vspace{22pt}
+\textcolor{lgray}{3}CH$_2$\textcolor{ored}{=}CH–CH$_3$ + \textcolor{lgray}{2}KMnO$_4$\ptube\ + \textcolor{lgray}{4}H$_2$O \varr\ \textcolor{lgray}{3}\ohh{C}H$_2$–\ohh{C}H–CH$_3$ + \textcolor{lgray}{2}MnO$_2$\textcolor{brn}{$\downarrow$}\btube\ + \textcolor{lgray}{2}KOH
+\vspace{14pt}
+\end{cb}
+\end{minipage}
+\end{document}
