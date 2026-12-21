@@ -71,9 +71,23 @@ def label_after(p, v):
     g = gray(p)[int(v*K):int((v+11)*K), int(57*K):int(537*K)]
     return (g < 200).any() and not (g < 110).any()
 
+# source bands removed because the same reaction is in one of the new figures (figs.tex)
+EXCISE = {60: [(678.5, 740.0)], 61: [(67.0, 110.0)], 70: [(263.0, 352.0)],
+          71: [(302.0, 386.5), (664.0, 723.5)], 72: [(126.0, 187.0), (249.5, 292.5)]}
+def segs_of(p, a, b):
+    out = [(p, a, b)]
+    for (u, v) in EXCISE.get(p, []):
+        nxt = []
+        for (q, x, y) in out:
+            if v <= x or u >= y: nxt.append((q, x, y)); continue
+            if u > x: nxt.append((q, x, u))
+            if v < y: nxt.append((q, v, y))
+        out = nxt
+    return out
+
 def el(p, i, ov=None):
     y0, y1 = sl[p][i]
-    return dict(segs=[(p, y0, y1)], ov=ov or [], frame=is_frame(p, y0, y1),
+    return dict(segs=segs_of(p, y0, y1), ov=ov or [], frame=is_frame(p, y0, y1),
                 title=(y1 - y0) < 45 and not is_frame(p, y0, y1))
 
 def H(k): return dict(segs=[], mk=('S', k), hgt=38.5, dx=51.0, ov=[], frame=False, title=True)
@@ -96,8 +110,8 @@ for p in range(52, 75):
         if (p, i) in CUT:
             # figure goes inside this slice: close the frame above it, reopen below it
             y0, y1 = sl[p][i]; yc, figs = CUT[p, i]
-            top = el(p, i); top['segs'] = [(p, y0, yc)]; top['closebot'] = True
-            bot = el(p, i); bot['segs'] = [(p, yc, y1)]; bot['cont'] = True
+            top = el(p, i); top['segs'] = segs_of(p, y0, yc); top['closebot'] = True
+            bot = el(p, i); bot['segs'] = segs_of(p, yc, y1); bot['cont'] = True
             seq.append(top); seq.extend(figs); seq.append(bot)
             continue
         seq.append(el(p, i))
@@ -121,28 +135,38 @@ while queue:
     if 'mk' in e and e['mk'][0] == 'F' and e.get('defer', 0) < 2 and queue and room > 120 \
             and not queue[0].get('cont') and 'mk' not in queue[0]:
         nxt = queue.pop(0); queue.insert(0, dict(e, defer=e.get('defer', 0) + 1)); queue.insert(0, nxt); continue
-    # try split (single-segment elements only)
-    pre = e['segs'][:-1]; off = sum(b - a for _, a, b in pre)
-    if room - off > 60 and e['segs']:
-        p, y0, y1 = e['segs'][-1]; r2 = room - off
-        allc = split_cands(p, y0, y1)
-        # don't leave a lone title/caption (< 45 pt chunk) at the bottom of a page
-        c = [v for k_, v in enumerate(allc) if v - y0 <= r2 and not is_heading(p, allc[k_-1] if k_ else y0, v)
-             and not (k_ >= 2 and v - allc[k_-1] < 20 and not has_black(p, allc[k_-1], v) and v - allc[k_-2] <= 50 and is_heading(p, allc[k_-2], v, 50))]
-        cg = [v for v in c if not label_after(p, v)]
-        if c and cg and max(c) - max(cg) <= 90: c = cg
-        strict_all = [y0] + split_cands(p, y0, y1) if False else [y0] + [v for v in allc]
-        # loose (table-row) cuts: keep at least ~2 table rows above the cut
-        cl = [v for v in split_cands_loose(p, y0, y1) if v - y0 <= r2 and v - max(u for u in strict_all if u < v) >= 45]
-        if cl and (not c or max(cl) > max(c) + 40):
-            c = cl
+    # try split: inside the latest piece that still starts on this page, or between two pieces
+    done = False
+    for j in range(len(e['segs']) - 1, -1, -1):
+        pre = e['segs'][:j]; off = sum(b_ - a_ for _, a_, b_ in pre)
+        if room - off <= 60 and not (j and room - off > 0):
+            continue
+        p, y0, y1 = e['segs'][j]; r2 = room - off
+        c = []
+        if room - off > 60:
+            allc = split_cands(p, y0, y1)
+            # don't leave a lone title/caption (< 45 pt chunk) at the bottom of a page
+            c = [v for k_, v in enumerate(allc) if v - y0 <= r2 and not is_heading(p, allc[k_-1] if k_ else y0, v)
+                 and not (k_ >= 2 and v - allc[k_-1] < 20 and not has_black(p, allc[k_-1], v) and v - allc[k_-2] <= 50 and is_heading(p, allc[k_-2], v, 50))]
+            cg = [v for v in c if not label_after(p, v)]
+            if c and cg and max(c) - max(cg) <= 90: c = cg
+            strict_all = [y0] + [v for v in allc]
+            # loose (table-row) cuts: keep at least ~2 table rows above the cut
+            cl = [v for v in split_cands_loose(p, y0, y1) if v - y0 <= r2 and v - max(u for u in strict_all if u < v) >= 45]
+            if cl and (not c or max(cl) > max(c) + 40):
+                c = cl
+        if not c and j and off >= 75 and h(e) - off >= 55:
+            c = [y0]          # cut exactly where an excised band was
         if c:
             v = max(c)
             later = lambda o: o[0] == p and o[1] >= v
-            top = dict(e, segs=pre + [(p, y0, v)], ov=[o for o in e['ov'] if not later(o)])
-            rest = dict(e, segs=[(p, v, y1)], ov=[o for o in e['ov'] if later(o)], cont=True)
+            topsegs = pre + ([(p, y0, v)] if v > y0 else [])
+            top = dict(e, segs=topsegs, ov=[o for o in e['ov'] if not later(o)])
+            rest = dict(e, segs=[(p, v, y1)] + e['segs'][j+1:], ov=[o for o in e['ov'] if later(o)], cont=True)
             pages[-1].append((top, cur, False, e['frame']))
-            pages.append([]); cur = TOP; queue.insert(0, rest); continue
+            pages.append([]); cur = TOP; queue.insert(0, rest); done = True
+            break
+    if done: continue
     pages.append([]); cur = TOP; queue.insert(0, e)
 
 # --- build pdf
