@@ -1,0 +1,244 @@
+\documentclass[10.5pt]{article}
+\usepackage{neokimyo}
+\usepackage{pifont}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,shapes.misc,backgrounds,fit}
+\AtBeginDocument{\ClearShipoutPictureBG}
+\definecolor{orb}{HTML}{F3BE4E}
+\definecolor{orbd}{HTML}{D9962A}
+\definecolor{hblue}{HTML}{A9DDF0}
+\definecolor{hblued}{HTML}{5FB4D6}
+\definecolor{lavo}{HTML}{C9B8E3}
+\definecolor{purp}{HTML}{7B52C9}
+\definecolor{purpd}{HTML}{5A2FA8}
+\definecolor{olive}{HTML}{6E8B3D}
+\definecolor{cred}{HTML}{B5182B}
+\definecolor{ored}{HTML}{D9302C}
+\definecolor{och}{HTML}{E07B2E}
+\definecolor{mblue}{HTML}{5B82C2}
+\definecolor{brn}{HTML}{8B5A2B}
+\definecolor{pinkk}{HTML}{E0559A}
+\definecolor{lgray}{HTML}{9A9A9A}
+\definecolor{magen}{HTML}{D1279B}
+\definecolor{cublue}{HTML}{2B4FD6}
+\definecolor{pinkh}{HTML}{F8D3D8}
+\definecolor{cyanh}{HTML}{CDEFF7}
+\newcommand{\ftitle}[1]{\noindent\colorbox{ylw}{\strut\bfseries #1}\par\vspace{4pt}}
+\tikzset{x=1pt,y=1pt,
+ orbF/.style={fill=orb,draw=orbd,line width=.5pt},
+ orbP/.style={fill=orb!40,draw=orb!75,line width=.4pt},
+ capg/.style={text=lgray,font=\small},
+ capr/.style={text=cred,font=\small\bfseries},
+ t/.style={inner sep=0pt,outer sep=0pt},
+ hc/.style={fill=cyanh,rounded corners=2.5pt},
+ hp/.style={fill=pinkh,rounded corners=2.5pt},
+ bd/.style={line width=.55pt},
+ tdot/.style={band,line width=.8pt,dash pattern=on .9pt off 1.6pt,line cap=round,-{Stealth[length=5pt,width=4pt]}},
+ rdot/.style={cred,line width=.8pt,dash pattern=on .9pt off 1.6pt,line cap=round,-{Stealth[length=5pt,width=4pt]}}}
+% lobe: tip at current origin, pointing along +x, length #1, half-width #2, style #3
+\newcommand{\lobe}[3]{\path[#3] (0,0) .. controls (.30*#1,.95*#2) and (#1,1.05*#2) .. (#1,0) .. controls (#1,-1.05*#2) and (.30*#1,-.95*#2) .. (0,0) -- cycle;}
+\newcommand{\hyb}[4]{\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{.30*#3}{.22*#3}{#4}\end{scope}%
+ \begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.36*#3}{#4}\end{scope}}
+\newcommand{\porb}[4]{\begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.48*#3}{#4}\end{scope}\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{#3}{.48*#3}{#4}\end{scope}}
+% chained formula pieces: \ch[opts]{name}{text} placed right after the previous piece
+\newcommand{\start}[2]{\node[t,anchor=base west](#1) at (#2) {};\def\lastn{#1}}
+\newcommand{\ch}[3][]{\node[t,anchor=base west,#1](#2) at (\lastn.base east) {#3};\def\lastn{#2}}
+\newcommand{\sk}[1]{\node[t,anchor=base west](sk\lastn) at ([xshift=#1]\lastn.base east) {};\edef\lastn{sk\lastn}}
+% red cut mark through point
+\newcommand{\cut}[1]{\draw[cred,line width=1pt] ($(#1)+(0,-4.5)$) -- ++(0,10);}
+\newcommand{\hcut}[1]{\draw[cred,line width=1pt] ($(#1)+(-4.5,0)$) -- ++(9,0);}
+% reaction arrow node: \rar{name}{length}{above}{below}
+\newcommand{\rar}[4]{\node[t,anchor=base west,minimum width=#2,minimum height=7pt](#1) at ([xshift=5pt]\lastn.base east) {};
+ \draw[black!70,line width=.55pt,-{Stealth[length=5pt]}] ([yshift=3.3pt]#1.base west) -- ([yshift=3.3pt]#1.base east);
+ \node[font=\footnotesize,text=black!75,anchor=south] at ([yshift=5pt]#1.base) {#3};
+ \node[font=\footnotesize,text=cred,anchor=north] at ([yshift=1.5pt]#1.base) {#4};
+ \node[t,anchor=base west](sk#1) at ([xshift=5pt]#1.base east) {};\def\lastn{sk#1}}
+\newcommand{\eqar}[4]{\node[t,anchor=base west,minimum width=#2,minimum height=7pt](#1) at ([xshift=5pt]\lastn.base east) {};
+ \draw[black!70,line width=.55pt,-{Straight Barb[left,length=4.5pt]}] ([yshift=5.2pt]#1.base west) -- ([yshift=5.2pt]#1.base east);
+ \draw[black!70,line width=.55pt,-{Straight Barb[left,length=4.5pt]}] ([yshift=1.6pt]#1.base east) -- ([yshift=1.6pt]#1.base west);
+ \node[font=\footnotesize,text=black!75,anchor=south] at ([yshift=7pt]#1.base) {#3};
+ \node[font=\footnotesize,text=cred,anchor=north] at ([yshift=0pt]#1.base) {#4};
+ \node[t,anchor=base west](sk#1) at ([xshift=5pt]#1.base east) {};\def\lastn{sk#1}}
+% caption under a node
+\newcommand{\capu}[3][0pt]{\node[capg,anchor=north,font=\footnotesize] at ([yshift=-#1]#2) {#3};}
+\newcommand{\hlf}[2]{\begin{scope}[on background layer]\node[#1,fit=#2,inner sep=1.8pt]{};\end{scope}}
+% atom above node #2 named #1 with text #3, x offset #4, double bond (1/0)
+\newcommand{\up}[5]{\node[t,anchor=south](#1) at ([xshift=#4,yshift=7pt]#2.north) {#3};
+ \ifnum#5=1 \draw[bd] ([xshift=-1.4pt,yshift=.5pt]#2.north) -- ([xshift=-1.4pt,yshift=-.3pt]#1.south);\draw[bd] ([xshift=1.4pt,yshift=.5pt]#2.north) -- ([xshift=1.4pt,yshift=-.3pt]#1.south);
+ \else \draw[bd] ([yshift=.5pt]#2.north) -- ([yshift=-.3pt]#1.south -| #2.north);\fi}
+\newcommand{\dn}[4]{\node[t,anchor=north](#1) at ([xshift=#4,yshift=-6pt]#2.south) {#3};\draw[bd] ([yshift=-.5pt]#2.south) -- ([yshift=.3pt]#1.north -| #2.south);}
+% continue chain after node #1 (gap #2) on the row baseline of node #3
+\newcommand{\after}[3]{\node[t,anchor=base west](af#1) at ([xshift=#2]#1.east |- #3.base) {};\def\lastn{af#1}}
+% ester  H3C–C(=O)–O–CH3 drawn with O up and O–CH3 down-right; prefix #1 for node names
+\newcommand{\ester}[1]{\ch{#1a}{H$_3$C–}\ch{#1c}{C}
+ \node[t,anchor=south](#1o) at ([xshift=5pt,yshift=7pt]#1c.north) {O};
+ \draw[bd] ([xshift=-.6pt,yshift=.6pt]#1c.north) -- ([xshift=1.8pt,yshift=-.2pt]#1o.south west);\draw[bd] ([xshift=2.2pt,yshift=.6pt]#1c.north) -- ([xshift=4.6pt,yshift=-.2pt]#1o.south west);
+ \node[t,anchor=north west](#1m) at ([xshift=1pt,yshift=-7pt]#1c.south) {O};\node[t,anchor=base west](#1n) at (#1m.base east) {–CH$_3$};
+ \draw[bd] ([xshift=1pt,yshift=-.5pt]#1c.south) -- ([xshift=3.2pt,yshift=.3pt]#1m.north west);}
+\newcommand{\capy}[3][-42]{\node[capg,anchor=base,font=\footnotesize] at (#2 |- 0,#1) {#3};}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\tri\small\bfseries #1}\par\vspace{2pt}}
+\begin{document}
+%==================================================================== 1
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Spirtlarning elektron va fazoviy tuzilishi}
+\centering
+\begin{tikzpicture}
+ \tikzset{hy/.style={fill=lavo,draw=purp,line width=.5pt,fill opacity=.85},lp/.style={fill=purp!75,draw=purpd,line width=.5pt,fill opacity=.9},
+   Hb/.style={circle,fill=purpd,text=white,font=\bfseries\large,minimum size=21pt,inner sep=0pt}}
+ \coordinate (C) at (0,0);\coordinate (O) at (88,0);
+ % C hybrids
+ \hyb{C}{100}{46}{hy}\hyb{C}{188}{46}{hy}\hyb{C}{238}{46}{hy}
+ % O hybrids
+ \hyb{O}{82}{44}{lp}\hyb{O}{252}{44}{lp}\hyb{O}{-28}{46}{hy}
+ \hyb{O}{180}{48}{hy}\hyb{C}{0}{48}{hy}
+ \foreach \dx in {-5,5} {\fill[ored] ($(O)+(82:36)+(\dx,3)$) circle (1.6);\fill[ored] ($(O)+(252:36)+(\dx,-3)$) circle (1.6);}
+ \node[Hb] at ($(C)+(100:58)$) {H};\node[Hb] at ($(C)+(188:58)$) {H};\node[Hb] at ($(C)+(238:58)$) {H};
+ \node[Hb] at ($(O)+(-28:58)$) {H};
+ \node[circle,fill=white,inner sep=.8pt,font=\bfseries] at (C) {C};
+ \node[circle,fill=white,inner sep=.8pt,font=\bfseries] at (O) {O};
+ % angles
+ \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]},line width=.8pt] ($(C)+(196:30)$) arc (196:230:30);
+ \node[font=\footnotesize,fill=white,inner sep=1pt] at ($(C)+(213:45)$) {109°};
+ \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]},line width=.8pt] ($(C)+(16:24)$) arc (16:84:24);
+ \node[font=\footnotesize,fill=white,inner sep=1pt] at ($(C)+(50:40)$) {110°};
+ \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]},line width=.8pt] ($(O)+(196:24)$) arc (196:236:24);
+ \node[font=\footnotesize,fill=white,inner sep=1pt] at ($(O)+(214:38)$) {109°};
+ \node[text=magen,font=\small\bfseries,anchor=west] at (128,58) {C va O atomlari};
+ \node[text=magen,font=\small\bfseries,anchor=west] at (128,45) {sp$^3$-gibridlangan};
+\end{tikzpicture}
+
+\vspace{8pt}
+\begin{tikzpicture}[font=\large]
+ \node (R) at (0,0) {R};\node (C) at (40,0) {C};\node (O) at (80,0) {O};\node (H) at (120,0) {H};
+ \node (Ht) at (40,34) {H};\node (Hb) at (40,-34) {H};
+ \foreach \a/\b in {R/C,C/O,H/O,Ht/C,Hb/C} {\draw[line width=.7pt,-{Stealth[length=5pt]},shorten <=1pt,shorten >=1pt] (\a) -- (\b);}
+ \fill (O.north) ++(-2.2,-1) circle (.9) ++(4.4,0) circle (.9);\fill (O.south) ++(-2.2,1.5) circle (.9) ++(4.4,0) circle (.9);
+ \node[font=\small,text=ored] at (52,14) {$\delta+$};\node[font=\small,text=mblue] at (82,16) {$\delta-$};\node[font=\small,text=ored] at (124,16) {$\delta+$};
+ \node[anchor=west,font=\normalsize,text=black!75,align=left] at (160,8) {elektromanfiylik:};
+ \node[anchor=west,font=\normalsize,align=left] at (160,-10) {3,5 \textcolor{mblue}{(O)} > 2,5 \textcolor{ored}{(C)} > 2,1 \textcolor{ored}{(H)}};
+\end{tikzpicture}\par\vspace{2pt}
+\raggedright\tri O–H va C–O bog‘lar \kw{qutbli}: elektron zichlik kislorod atomiga siljigan.
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 2
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Spirt molekulalari orasidagi vodorod bog‘lar}
+\centering
+\begin{tikzpicture}[font=\LARGE]
+ \start{s}{0,0}
+ \ch{d0}{$\cdots$}
+ \ch{h1}{\hspace*{3pt}H–}\ch{o1}{O}\ch{d1}{\hspace*{3pt}$\cdots$\hspace*{3pt}}\ch{h2}{H–}\ch{o2}{O}\ch{d2}{\hspace*{3pt}$\cdots$\hspace*{3pt}}\ch{h3}{H–}\ch{o3}{O}\ch{d3}{\hspace*{3pt}$\cdots$}
+ \foreach \i in {1,2,3} {\dn{r\i}{o\i}{R}{0pt}}
+ \node[text=band,font=\Large\bfseries] (lab) at ([yshift=70pt]$(d1)!.5!(d2)$) {vodorod bog‘lar};
+ \foreach \i in {0,1,2,3} {\draw[tdot] ([yshift=-4pt]lab.south) ++({(\i-1.5)*34},0) -- ([yshift=8pt]d\i.north);}
+\end{tikzpicture}\par\vspace{6pt}
+\raggedright\tri Bir molekulaning \textcolor{ored}{H (δ+)} atomi ikkinchi molekulaning \textcolor{mblue}{O (δ−)} atomi bilan tortishadi: O–H$\,\cdots\,$O. Shu sababli spirtlarning qaynash harorati mos uglevodorodlar va oddiy efirlarnikidan ancha yuqori.
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 3
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Spirtlarning olinishi: aldegidlarni qaytarish va murakkab efirlarni gidrolizlash}
+\sub{Aldegidlarni vodorod bilan qaytarish}
+\hspace*{6pt}\begin{tikzpicture}
+ \start{s}{0,0}\ch{a1}{H$_3$C–}\ch{a2}{C}
+ \node[t,anchor=south](ao) at ([xshift=6pt,yshift=8pt]a2.north) {O};
+ \draw[bd] ([xshift=-.4pt,yshift=.6pt]a2.north) -- ([xshift=2pt,yshift=-.2pt]ao.south west);\draw[bd] ([xshift=2.4pt,yshift=.6pt]a2.north) -- ([xshift=4.8pt,yshift=-.2pt]ao.south west);
+ \node[text=cred,font=\scriptsize\bfseries] at ([xshift=-1pt,yshift=4pt]$(a2.north)!.5!(ao.south west)$) {×};
+ \dn{ah}{a2}{H}{0pt}
+ \node[text=band,anchor=west,font=\small] at ([xshift=3pt]ah.east) {aldegid};
+ \after{a2}{34pt}{a2}\ch{pl}{+\hspace*{5pt}}\ch{hh}{H–H}\hlf{hc}{(hh)}
+ \draw[tdot] ([xshift=3pt,yshift=2pt]hh.north) to[out=110,in=10] ([xshift=1.5pt]ao.east);
+ \draw[tdot] ([xshift=-3pt,yshift=2pt]hh.north) to[out=125,in=20] ([xshift=2pt,yshift=1pt]a2.north east);
+ \rar{r}{56pt}{Ni, t°}{}\ch{p}{H$_3$C–CH$_2$–OH}
+ \capy[-30]{a1.east}{etanal (sirka aldegidi)}\capy[-30]{hh}{vodorod}\capy[-30]{p}{etanol}
+\end{tikzpicture}
+\raggedright
+\sub{Murakkab efirlarning qaytar kislotali gidrolizi}
+\hspace*{6pt}\begin{tikzpicture}
+ \start{s}{0,0}\ester{e}
+ \after{en}{12pt}{ec}\ch{pl}{+\hspace*{5pt}}\ch{w1}{H}\ch{w2}{–OH}\hlf{hp}{(w1)}\hlf{hc}{(w2)}
+ \draw[tdot] ([xshift=3pt,yshift=2pt]w2.north) to[out=125,in=15] ([xshift=1pt,yshift=2pt]ec.north east);
+ \draw[rdot] ([yshift=-1pt]w1.south) to[out=-100,in=-45] ([xshift=1.5pt,yshift=-.5pt]em.south east);
+ \eqar{r}{50pt}{H$^+$}{}\ch{p1}{H$_3$C–COOH + H$_3$C–OH}
+ \capy{ec}{metilatsetat}\capy{w1.east}{suv}
+ \node[capg,anchor=base west,font=\footnotesize] at (p1.west |- 0,-42) {sirka kislota\hspace{28pt}metanol};
+\end{tikzpicture}
+\raggedright
+\sub{va qaytmas ishqoriy gidroliz (sovunlanish)}
+\hspace*{6pt}\begin{tikzpicture}
+ \start{s}{0,0}\ester{e}
+ \after{en}{12pt}{ec}\ch{pl}{+\hspace*{5pt}}\ch{w1}{Na}\ch{w2}{–OH}\hlf{hp}{(w1)}\hlf{hc}{(w2)}
+ \draw[tdot] ([xshift=3pt,yshift=2pt]w2.north) to[out=125,in=15] ([xshift=1pt,yshift=2pt]ec.north east);
+ \draw[rdot] ([yshift=-1pt]w1.south) to[out=-100,in=-45] ([xshift=1.5pt,yshift=-.5pt]em.south east);
+ \rar{r}{50pt}{t°}{}\ch{p1}{H$_3$C–COONa + H$_3$C–OH}
+ \capy{ec}{metilatsetat}\capy{w1.east}{natriy gidroksid}
+ \node[capg,anchor=base west,font=\footnotesize] at (p1.west |- 0,-42) {natriy atsetat\hspace{24pt}metanol};
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 4
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Spirtlarning kislotalar bilan reaksiyalari}
+\sub{Karbon kislotalar bilan — eterifikatsiya (murakkab efir hosil bo‘ladi)}
+\hspace*{6pt}\begin{tikzpicture}
+ \start{s}{0,0}\ch{m1}{H$_3$C–O}\ch{mb}{–}\ch{m2}{H}\hlf{hc}{(m1)}\cut{$(mb.center)+(0,0)$}
+ \ch{pl}{\hspace*{5pt}+\hspace*{5pt}}\ch{a0}{H$_3$C–}\ch{a1}{C}\up{ao}{a1}{O}{0pt}{1}\ch{ab}{–}\ch{a2}{OH}\hlf{hp}{(a0)(a1)(ao)}\cut{$(ab.center)+(0,0)$}
+ \rar{r}{58pt}{H$_2$SO$_4$, t°}{}
+ \ch{p0}{H$_3$C–}\ch{p1}{C}\up{po}{p1}{O}{0pt}{1}\ch{p2}{–O–CH$_3$}\hlf{hp}{(p0)(p1)(po)}\hlf{hc}{(p2)}\ch{pw}{\hspace*{5pt}+ H$_2$O}
+ \node[anchor=south west,font=\small\bfseries] at ([xshift=4pt,yshift=1pt]po.north east) {\textcolor{band}{metil}\textcolor{cred}{atsetat}};
+ \draw[tdot] ([xshift=2pt,yshift=-3pt]m1.south west) .. controls +(0,-28) and +(-60,-26) .. ([yshift=-3pt]p2.south);
+ \node[capg,anchor=north west,font=\footnotesize] at ([xshift=9pt,yshift=-4pt]m1.south west) {metanol};\capu[4pt]{a1.south}{sirka kislota}
+\end{tikzpicture}
+\raggedright
+\sub{Nitrat kislota bilan — nitrat efiri}
+\hspace*{6pt}\begin{tikzpicture}
+ \start{s}{0,0}\ch{m1}{H$_3$C–O}\ch{mb}{–}\ch{m2}{H}\hlf{hc}{(m1)}\cut{mb.center}
+ \ch{pl}{\hspace*{5pt}+\hspace*{5pt}}\ch{a1}{HO}\ch{ab}{–}\ch{a2}{NO$_2$}\hlf{hp}{(a2)}\cut{ab.center}
+ \rar{r}{58pt}{H$_2$SO$_4$, t°}{}
+ \ch{p1}{H$_3$C–O}\ch{p2}{–NO$_2$}\hlf{hc}{(p1)}\hlf{hp}{(p2)}\ch{pw}{\hspace*{5pt}+ H$_2$O}
+ \capu[4pt]{m1.south}{metanol}\capu[4pt]{$(a1.south)!.5!(a2.south)$}{nitrat kislota}
+ \node[anchor=north,font=\small\bfseries] at ([yshift=-4pt]$(p1.south)!.5!(p2.south)$) {\textcolor{band}{metil}\textcolor{cred}{nitrat}};
+\end{tikzpicture}
+\raggedright
+\sub{Vodorod galogenidlar bilan — galogenalkan hosil bo‘ladi}
+\hspace*{6pt}\begin{tikzpicture}
+ \start{s}{0,0}\ch{e1}{H$_3$C–}\ch{e2}{C}\ch{e3}{H$_2$–}\ch{e4}{OH}\hlf{hc}{(e4)}
+ \ch{pl}{\hspace*{5pt}+\hspace*{5pt}}\ch{b1}{H}\ch{b2}{Br}\hlf{hp}{(b1)(b2)}
+ \draw[rdot] ([yshift=2pt]b2.north) to[out=125,in=55] ([yshift=2pt]e2.north);
+ \rar{r}{50pt}{H$^+$}{}
+ \ch{p1}{H$_3$C–CH$_2$–}\ch{p2}{Br}\hlf{hp}{(p2)}\ch{pp}{\hspace*{5pt}+\hspace*{5pt}}\ch{pw}{H$_2$O}\hlf{hc}{(pw)}
+ \capu[4pt]{$(e1.south)!.5!(e4.south)$}{etanol}\capu[4pt]{$(b1.south)!.5!(b2.south)$}{vodorod bromid}
+ \capu[4pt]{$(p1.south)!.5!(p2.south)$}{brometan}\capu[4pt]{pw.south}{suv}
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 5
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Molekulalararo degidratlanish — oddiy efir hosil bo‘lishi}
+\centering
+\begin{tikzpicture}
+ \start{s}{0,0}\ch{e1}{H$_3$C–}\ch{e2}{C}\ch{e3}{H$_2$}
+ \node[t,anchor=south](eo) at ([xshift=3pt,yshift=9pt]e2.north) {OH};\draw[bd] ([yshift=.5pt]e2.north) -- ([yshift=-.3pt]e2.north |- eo.south);
+ \hlf{hc}{(eo)}\hcut{$(e2.north)!.5!(e2.north |- eo.south)$}
+ \ch{pl}{\hspace*{5pt}+\hspace*{5pt}}\ch{f1}{H$_2$}\ch{f2}{C}\ch{f3}{–CH$_3$}
+ \node[t,anchor=south](fo) at ([yshift=9pt]f2.north) {O};\draw[bd] ([yshift=.5pt]f2.north) -- ([yshift=-.3pt]fo.south);
+ \node[t,anchor=base east](fb) at ([xshift=-.5pt]fo.base west) {–};\node[t,anchor=base east](fh) at (fb.base west) {H};
+ \hlf{hc}{(fh)}\cut{fb.center}
+ \draw[tdot] ([yshift=2pt]fo.north) .. controls +(0,34) and +(-16,30) .. ($(e2.north)!.5!(e2.north |- eo.south)+(-4,0)$);
+ \rar{r}{74pt}{H$_2$SO$_4$\,(konts.)}{t < 140 °C}
+ \ch{p}{H$_3$C–CH$_2$–\textcolor{cred}{O}–CH$_2$–CH$_3$}\ch{pp}{\hspace*{5pt}+\hspace*{5pt}}\ch{pw}{H$_2$O}\hlf{hc}{(pw)}
+ \node[anchor=south,text=band,font=\small\bfseries] at ([yshift=4pt]p.north) {oddiy efir};
+ \capu[6pt]{e2.south}{etanol}\capu[6pt]{f2.south}{etanol}\capu[6pt]{p.south}{dietil efir}\capu[6pt]{pw.south}{suv}
+\end{tikzpicture}\par\vspace{4pt}
+\raggedright\tri Konsentrlangan H$_2$SO$_4$ ishtirokida \kw{140 °C dan past} haroratda bir spirt molekulasidan –OH, ikkinchisidan –OH guruhning H atomi ajraladi.
+\end{cb}
+\end{minipage}
+\end{document}

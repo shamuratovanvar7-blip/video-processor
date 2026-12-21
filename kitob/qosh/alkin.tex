@@ -1,0 +1,101 @@
+\documentclass[10.5pt]{article}
+\usepackage{neokimyo}
+\usepackage{pifont}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,shapes.misc,shapes.geometric}
+\AtBeginDocument{\ClearShipoutPictureBG}
+\definecolor{orb}{HTML}{F3BE4E}
+\definecolor{orbd}{HTML}{D9962A}
+\definecolor{hblue}{HTML}{A9DDF0}
+\definecolor{hblued}{HTML}{5FB4D6}
+\definecolor{lavo}{HTML}{C9B8E3}
+\definecolor{cred}{HTML}{B5182B}
+\definecolor{ored}{HTML}{D9302C}
+\definecolor{och}{HTML}{E07B2E}
+\definecolor{mblue}{HTML}{5B82C2}
+\definecolor{brn}{HTML}{8B5A2B}
+\definecolor{pinkk}{HTML}{E0559A}
+\definecolor{lgray}{HTML}{9A9A9A}
+\definecolor{vioL}{HTML}{D6D0F8}
+\definecolor{vioD}{HTML}{6A5AD0}
+\definecolor{vio}{HTML}{7B6FE0}
+\definecolor{hpink}{HTML}{EE6FB3}
+\definecolor{mag}{HTML}{B04BB5}
+\definecolor{cB}{HTML}{3FA7C9}
+\definecolor{cardbg}{HTML}{DCEBF2}
+\newcommand{\ftitle}[1]{\noindent\colorbox{ylw}{\strut\bfseries #1}\par\vspace{4pt}}
+\tikzset{x=1pt,y=1pt,
+ orbF/.style={fill=orb,draw=orbd,line width=.5pt},
+ orbP/.style={fill=orb!40,draw=orb!75,line width=.4pt},
+ orbV/.style={fill=vioL,draw=vioD,line width=.5pt},
+ nuc/.style={circle,draw=black!70,fill=white,line width=.5pt,inner sep=0pt,minimum size=8pt,font=\fontsize{7}{7}\selectfont},
+ el/.style={circle,fill=brn!85!black,inner sep=0pt,minimum size=2.6pt},
+ capg/.style={text=lgray,font=\small},
+ capr/.style={text=cred,font=\small\bfseries},
+ arr/.style={black!70,line width=.6pt,-{Stealth[length=4pt]}},
+ garr/.style={lgray,line width=.5pt,-{Stealth[length=3.5pt]}}}
+\newcommand{\lobe}[3]{\path[#3] (0,0) .. controls (.30*#1,.95*#2) and (#1,1.05*#2) .. (#1,0) .. controls (#1,-1.05*#2) and (.30*#1,-.95*#2) .. (0,0) -- cycle;}
+\newcommand{\hyb}[4]{\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{.30*#3}{.22*#3}{#4}\end{scope}%
+ \begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.36*#3}{#4}\end{scope}}
+\newcommand{\porb}[4]{\begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.48*#3}{#4}\end{scope}\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{#3}{.48*#3}{#4}\end{scope}}
+\newcommand{\Hball}[2]{\shade[inner color=white,outer color=hblue!90!hblued] (#1) circle (#2);\draw[hblued,line width=.4pt] (#1) circle (#2);}
+\newcommand{\Vball}[2]{\shade[inner color=white,outer color=vio!75] (#1) circle (#2);\draw[vioD,line width=.4pt] (#1) circle (#2);}
+\newcommand{\Pball}[2]{\shade[inner color=white,outer color=hpink] (#1) circle (#2);\draw[hpink!80!black,line width=.4pt] (#1) circle (#2);}
+\newcommand{\ball}[3]{\shade[ball color=#3] (#1) circle (#2);}
+\newcommand{\sciss}[2]{\node[text=cB,rotate=#2,font=\normalsize,inner sep=0pt] at (#1) {\ding{34}};}
+% ---- summary card: #1 bullets (\item ...), #2 formula, #3 right panel (tikz etc.)
+\newcommand{\rb}{\textcolor{cred}{\large$\bullet$}\hspace{4pt}}
+\newcommand{\excl}{\tikz[baseline=-3.2pt]{\node[circle,fill=cred,text=white,inner sep=0pt,minimum size=11pt,font=\bfseries\footnotesize]{!};}}
+\newcommand{\sumcard}[3]{%
+ \begin{tcolorbox}[enhanced,colback=cardbg,frame hidden,arc=6pt,boxrule=0pt,left=8pt,right=6pt,top=6pt,bottom=6pt,nobeforeafter,width=.565\linewidth,box align=top,equal height group=sc]
+ \small\setlength{\parskip}{4pt}#1\par\vspace{4pt}{\bfseries Umumiy formula:}\ \ {\Large C$_n$H$_{#2}$}
+ \end{tcolorbox}\hfill
+ \begin{tcolorbox}[enhanced,colback=cardbg,frame hidden,arc=6pt,boxrule=0pt,left=6pt,right=4pt,top=6pt,bottom=6pt,nobeforeafter,width=.41\linewidth,box align=top,equal height group=sc]
+ #3
+ \end{tcolorbox}}
+% sp3 carbon with four sigma bonds
+\newcommand{\spthree}{\begin{tikzpicture}[baseline=(c.base)]
+ \node[text=cred,font=\fontsize{26}{26}\selectfont,inner sep=0pt] (c) at (0,0) {C};
+ \draw[line width=1pt] (-21,0)--(-10,0) (10,0)--(21,0) (0,11)--(0,20) (0,-11)--(0,-20);
+ \foreach \p in {(-15.5,-5),(15.5,-5),(5,16),(5,-16)} \node[text=cred,font=\scriptsize] at \p {$\sigma$};
+ \end{tikzpicture}}
+\newcommand{\iconCC}{\tikz[baseline=-2.5pt]{\hyb{0,0}{0}{17}{orbF}\hyb{31,0}{180}{17}{orbF}
+  \node[circle,fill=white,draw=orbd,line width=.3pt,inner sep=.6pt,font=\fontsize{5}{5}\selectfont] at (0,0) {C};
+  \node[circle,fill=white,draw=orbd,line width=.3pt,inner sep=.6pt,font=\fontsize{5}{5}\selectfont] at (31,0) {C};}}
+\newcommand{\iconCH}{\tikz[baseline=-2.5pt]{\hyb{0,0}{0}{17}{orbF}\Hball{21,0}{6.5}
+  \node[circle,fill=white,draw=orbd,line width=.3pt,inner sep=.6pt,font=\fontsize{5}{5}\selectfont] at (0,0) {C};
+  \node[font=\fontsize{6}{6}\selectfont] at (21,0) {H};}}
+\newcommand{\spthreepanel}{\small\excl\ Gibridlanish: barcha C — \textbf{sp$^3$}\par\vspace{6pt}
+ \begin{tabular}{@{}c@{\hspace{10pt}}l@{}}\raisebox{-4pt}{\spthree} &
+ \begin{tabular}[c]{@{}l@{}}{\footnotesize\textcolor{cred}{$\sigma$-bog‘} C–C:}\\[1pt]\hspace{8pt}\iconCC\\[5pt]{\footnotesize\textcolor{cred}{$\sigma$-bog‘} C–H:}\\[1pt]\hspace{8pt}\iconCH\end{tabular}\end{tabular}}
+\newcommand{\spC}[2]{% #1 = 1: single left, triple right; 2: triple left, single right
+ \begin{tikzpicture}[baseline=(c.base)]
+ \node[text=cred,font=\fontsize{24}{24}\selectfont,inner sep=0pt] (c) at (0,0) {C};
+ \ifnum#1=1
+  \draw[line width=1pt] (-22,0)--(-10,0);\node[text=cred,font=\scriptsize] at (-16,5) {$\sigma$};
+  \foreach \d in {-3.2,0,3.2} \draw[line width=.9pt] (10,\d)--(22,\d);
+  \node[text=cred,font=\scriptsize\bfseries] at (16,10) {$\pi$};\node[text=cred,font=\scriptsize\bfseries] at (16,-10) {$\pi$};\node[text=cred,font=\scriptsize] at (26,0) {$\sigma$};
+ \else
+  \foreach \d in {-3.2,0,3.2} \draw[line width=.9pt] (-22,\d)--(-10,\d);
+  \node[text=cred,font=\scriptsize\bfseries] at (-16,10) {$\pi$};\node[text=cred,font=\scriptsize\bfseries] at (-16,-10) {$\pi$};\node[text=cred,font=\scriptsize] at (-26,0) {$\sigma$};
+  \draw[line width=1pt] (10,0)--(22,0);\node[text=cred,font=\scriptsize] at (16,5) {$\sigma$};
+ \fi
+ \end{tikzpicture}}
+\newcommand{\pipair}[1]{\begin{tikzpicture}[baseline=-3pt]\begin{scope}[rotate=#1]
+  \porb{-5.5,0}{90}{15}{orbF}\porb{5.5,0}{90}{15}{orbF}
+  \draw[ored,line width=.6pt] (-16,0)--(16,0);
+  \node[el] at (0,13){};\node[el] at (0,9){};
+  \node[nuc,minimum size=5pt] at (-5.5,0) {};\node[nuc,minimum size=5pt] at (5.5,0) {};
+ \end{scope}\end{tikzpicture}}
+\begin{document}
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Alkinlar — qisqacha tavsif}
+\sumcard{\rb bitta C$\equiv$C bog‘ tutgan uglevodorodlar\par
+ \rb \textbf{to‘yinmagan}, kamida \textcolor{cred}{\bfseries C$_2$}\par
+ \rb birikish va almashinish reaksiyalari xos}{2n-2}{\small\excl\ Gibridlanish — \textbf{sp}\par\vspace{6pt}
+ \begin{tabular}{@{}c@{\hspace{6pt}}c@{}}
+ \begin{tabular}[c]{@{}c@{}}\spC{1}{}\\[10pt]\spC{2}{}\end{tabular} &
+ \begin{tabular}[c]{@{}c@{}}{\footnotesize\bfseries\textcolor{cred}{2 ta $\pi$-bog‘} C$\equiv$C da:}\\[4pt]\pipair{0}\hspace{3pt}\pipair{-35}\end{tabular}\end{tabular}}
+\end{cb}
+\end{minipage}
+\end{document}

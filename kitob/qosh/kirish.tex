@@ -1,0 +1,369 @@
+\documentclass[10.5pt]{article}
+\usepackage{neokimyo}
+\usepackage{pifont}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,shapes.misc,shapes.geometric}
+\AtBeginDocument{\ClearShipoutPictureBG}
+\definecolor{orb}{HTML}{F3BE4E}
+\definecolor{orbd}{HTML}{D9962A}
+\definecolor{hblue}{HTML}{A9DDF0}
+\definecolor{hblued}{HTML}{5FB4D6}
+\definecolor{lavo}{HTML}{C9B8E3}
+\definecolor{cred}{HTML}{B5182B}
+\definecolor{ored}{HTML}{D9302C}
+\definecolor{och}{HTML}{E07B2E}
+\definecolor{mblue}{HTML}{5B82C2}
+\definecolor{brn}{HTML}{8B5A2B}
+\definecolor{pinkk}{HTML}{E0559A}
+\definecolor{lgray}{HTML}{9A9A9A}
+\definecolor{vioL}{HTML}{D6D0F8}
+\definecolor{vioD}{HTML}{6A5AD0}
+\definecolor{vio}{HTML}{7B6FE0}
+\definecolor{hpink}{HTML}{EE6FB3}
+\definecolor{mag}{HTML}{B04BB5}
+\definecolor{cB}{HTML}{3FA7C9}
+\definecolor{cardbg}{HTML}{DCEBF2}
+\newcommand{\ftitle}[1]{\noindent\colorbox{ylw}{\strut\bfseries #1}\par\vspace{4pt}}
+\tikzset{x=1pt,y=1pt,
+ orbF/.style={fill=orb,draw=orbd,line width=.5pt},
+ orbP/.style={fill=orb!40,draw=orb!75,line width=.4pt},
+ orbV/.style={fill=vioL,draw=vioD,line width=.5pt},
+ nuc/.style={circle,draw=black!70,fill=white,line width=.5pt,inner sep=0pt,minimum size=8pt,font=\fontsize{7}{7}\selectfont},
+ el/.style={circle,fill=brn!85!black,inner sep=0pt,minimum size=2.6pt},
+ capg/.style={text=lgray,font=\small},
+ capr/.style={text=cred,font=\small\bfseries},
+ arr/.style={black!70,line width=.6pt,-{Stealth[length=4pt]}},
+ garr/.style={lgray,line width=.5pt,-{Stealth[length=3.5pt]}}}
+\newcommand{\lobe}[3]{\path[#3] (0,0) .. controls (.30*#1,.95*#2) and (#1,1.05*#2) .. (#1,0) .. controls (#1,-1.05*#2) and (.30*#1,-.95*#2) .. (0,0) -- cycle;}
+\newcommand{\hyb}[4]{\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{.30*#3}{.22*#3}{#4}\end{scope}%
+ \begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.36*#3}{#4}\end{scope}}
+\newcommand{\porb}[4]{\begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.48*#3}{#4}\end{scope}\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{#3}{.48*#3}{#4}\end{scope}}
+\newcommand{\Hball}[2]{\shade[inner color=white,outer color=hblue!90!hblued] (#1) circle (#2);\draw[hblued,line width=.4pt] (#1) circle (#2);}
+\newcommand{\Vball}[2]{\shade[inner color=white,outer color=vio!75] (#1) circle (#2);\draw[vioD,line width=.4pt] (#1) circle (#2);}
+\newcommand{\Pball}[2]{\shade[inner color=white,outer color=hpink] (#1) circle (#2);\draw[hpink!80!black,line width=.4pt] (#1) circle (#2);}
+\newcommand{\ball}[3]{\shade[ball color=#3] (#1) circle (#2);}
+\newcommand{\sciss}[2]{\node[text=cB,rotate=#2,font=\normalsize,inner sep=0pt] at (#1) {\ding{34}};}
+\definecolor{kR}{HTML}{E0464B}
+\definecolor{kB}{HTML}{5B9BD5}
+\definecolor{kO}{HTML}{E8822A}
+\definecolor{kY}{HTML}{E2B400}
+\definecolor{kG}{HTML}{5E9E43}
+\definecolor{kV}{HTML}{3F5FBF}
+% hexagon (pointy top) at #1, radius #2, type #3: 0 plain, 1 circle, 2 Kekule A, 3 Kekule B
+\newcommand{\hexa}[3]{\begin{scope}[shift={(#1)}]
+ \draw[line width=.6pt] (90:#2)--(150:#2)--(210:#2)--(270:#2)--(330:#2)--(30:#2)--cycle;
+ \ifnum#3=1 \draw[line width=.5pt] (0,0) circle (.55*#2);\fi
+ \ifnum#3=2 \foreach \a in {90,210,330} {\draw[line width=.5pt] ($(\a:.78*#2)!.15!(\a+60:.78*#2)$)--($(\a:.78*#2)!.85!(\a+60:.78*#2)$);}\fi
+ \ifnum#3=3 \foreach \a in {30,150,270} {\draw[line width=.5pt] ($(\a:.78*#2)!.15!(\a+60:.78*#2)$)--($(\a:.78*#2)!.85!(\a+60:.78*#2)$);}\fi
+ \end{scope}}
+\begin{document}
+%==================================================================== 1 tasnif
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Uglevodorodlarning tasnifi}
+\centering
+\begin{tikzpicture}[cap/.style={rounded corners=10pt,minimum height=25pt,inner xsep=5pt,font=\bfseries\small,text=black!75,fill=#1!22}]
+ \node[cap=kR,anchor=west] (k1) at (0,-60) {alk\textcolor{kR}{an}lar};
+ \node[cap=kB,right=7pt of k1] (k2) {sikloalk\textcolor{kB}{an}lar};
+ \node[cap=kO,right=7pt of k2] (k3) {alk\textcolor{kO}{en}lar};
+ \node[cap=kY,right=7pt of k3] (k4) {alka\textcolor{kY!85!black}{diyen}lar};
+ \node[cap=kG,right=7pt of k4] (k5) {alk\textcolor{kG}{in}lar};
+ \node[cap=kV,right=7pt of k5,align=center,font=\bfseries\footnotesize,inner ysep=2pt] (k6) {Aromatik\\[-2pt]{\scriptsize\mdseries (arenlar)}};
+ \path ($(k1.north)!.5!(k6.north)$) coordinate (mid);
+ \node[fill=black!22,rounded corners=11pt,inner xsep=16pt,inner ysep=6pt,font=\bfseries] (root) at (mid |- 0,0) {Uglevodorodlar};
+ \node[circle,draw=band!70!black,fill=black!8,line width=.8pt,minimum size=10pt,inner sep=0] (rc) at ([yshift=-1pt]root.south) {};
+ \draw[band!70!black,line width=.7pt] (rc.south) -- (mid |- 0,-30);
+ \draw[band!70!black,line width=.7pt] (k1.north |- 0,-30) -- (k6.north |- 0,-30);
+ \foreach \k/\c in {k1/kR,k2/kB,k3/kO,k4/kY,k5/kG,k6/kV} {\draw[\c,line width=.8pt,-{Triangle[length=5pt,width=5pt]}] (\k.north |- 0,-30) -- (\k.north);}
+ % symbols
+ \def\yy{-92}
+ \draw[line width=.8pt] ([xshift=-18pt]k1.south |- 0,\yy) -- ([xshift=18pt]k1.south |- 0,\yy);
+ \node[regular polygon,regular polygon sides=5,draw,line width=.6pt,minimum size=19pt,inner sep=0] at ([xshift=-21pt]k2.south |- 0,\yy) {};
+ \draw[line width=.6pt] ([xshift=-7pt]k2.south |- 0,\yy-7) rectangle ([xshift=7pt]k2.south |- 0,\yy+7);
+ \node[regular polygon,regular polygon sides=3,draw,line width=.6pt,minimum size=19pt,inner sep=0] at ([xshift=21pt]k2.south |- 0,\yy+1.5) {};
+ \foreach \d in {-1.6,1.6} \draw[line width=.7pt] ([xshift=-16pt]k3.south |- 0,\yy+\d) -- ([xshift=16pt]k3.south |- 0,\yy+\d);
+ \foreach \d in {-1.6,1.6} {\draw[line width=.7pt] ([xshift=-24pt]k4.south |- 0,\yy+\d) -- ([xshift=-4pt]k4.south |- 0,\yy+\d);
+   \draw[line width=.7pt] ([xshift=4pt]k4.south |- 0,\yy+\d) -- ([xshift=24pt]k4.south |- 0,\yy+\d);}
+ \foreach \d in {-2.6,0,2.6} \draw[line width=.7pt] ([xshift=-16pt]k5.south |- 0,\yy+\d) -- ([xshift=16pt]k5.south |- 0,\yy+\d);
+ \path (k6.south |- 0,\yy) coordinate (a6);
+ \hexa{$(a6)+(-19,0)$}{8.5}{1}\hexa{a6}{8.5}{2}\hexa{$(a6)+(19,0)$}{8.5}{3}
+ % captions
+ \foreach \k/\t in {k1/{faqat oddiy\\bog‘lar},k2/{halqa\\(siklik)},k3/{bitta qo‘sh\\bog‘},k4/{ikkita qo‘sh\\bog‘},k5/{bitta uch\\bog‘},k6/{benzol\\halqasi}}
+   \node[capg,font=\scriptsize,align=center,anchor=north] at (\k.south |- 0,\yy-13) {\t};
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 2 umumiy formulalar
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Uglevodorodlarning umumiy formulalari}
+\begin{tikzpicture}
+ \node[fill=ylw,rounded corners=2pt,font=\bfseries,anchor=west,inner sep=4pt] (al) at (0,0) {Alkanlar \ C$_n$H$_{2n+2}$};
+ \draw[lgray,line width=.7pt,rounded corners=4pt] (8,-9) -- (8,-28) -- (338,-28);
+ \foreach \x/\l/\f/\n in {
+   30/{+\,1 ta\\$\pi$-bog‘}/{C$_n$H$_{2n}$}/{Alkenlar},
+   104/{+\,halqa}/{C$_n$H$_{2n}$}/{Sikloalkanlar},
+   178/{+\,2 ta\\$\pi$-bog‘}/{C$_n$H$_{2n-2}$}/{Alkadiyenlar\\Alkinlar},
+   252/{+\,halqa va\\1 ta $\pi$-bog‘}/{C$_n$H$_{2n-2}$}/{Sikloalkenlar},
+   326/{+\,halqa va\\3 ta $\pi$-bog‘}/{C$_n$H$_{2n-6}$}/{Arenlar\\(aromatik)}} {
+  \draw[lgray,line width=.6pt] (\x,-28) -- (\x,-60);
+  \node[text=black!55,font=\scriptsize,align=left,anchor=north west,inner sep=1pt] at (\x+3,-31) {\l};
+  \node[text=cB,font=\bfseries\large,anchor=north west,inner sep=1pt] at (\x-5,-63) {\f};
+  \node[text=black!55,font=\small,align=left,anchor=north west,inner sep=1pt] at (\x-5,-82) {\n};}
+\end{tikzpicture}
+
+\vspace{4pt}
+\raggedright\small\tri Har bir \kw{$\pi$-bog‘} yoki \kw{halqa} formulada 2 ta H atomini kamaytiradi.
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 3 karrali bog'lar
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Karrali bog‘lar}
+\centering
+{\bfseries Karrali bog‘lar $\sigma$- va $\pi$-bog‘larning birikmasidan iborat.}\par\vspace{6pt}
+\begin{tikzpicture}[atm/.style={inner sep=1.2pt,font=\normalsize},
+  bd/.style={mag,line width=.8pt},
+  dd/.style={mag,line width=.6pt,double distance=2pt},
+  crd/.style={draw=lavo,line width=.8pt,rounded corners=6pt,text width=104pt,align=center,minimum height=50pt,font=\small,anchor=north}]
+ \node[crd] at (60,0) {\textbf{Oddiy bog‘}\\— faqat $\sigma$-bog‘};
+ \node[crd] at (191,0) {\textbf{Qo‘sh bog‘}\\— bitta $\sigma$- va bitta\\$\pi$-bog‘ birikmasi};
+ \node[crd] at (322,0) {\textbf{Uch bog‘}\\— bitta $\sigma$- va ikkita\\$\pi$-bog‘ birikmasi};
+ % single
+ \node[atm] (a1) at (48,-78) {C};\node[atm] (a2) at (72,-78) {C};
+ \draw[bd] (a1)--(a2);\draw[bd] (a1.west)--++(-8,0);\draw[bd] (a2.east)--++(8,0);
+ \foreach \n in {a1,a2} {\draw[bd] (\n.north)--++(0,7);\draw[bd] (\n.south)--++(0,-7);}
+ % double C=C
+ \node[atm] (b1) at (150,-78) {C};\node[atm] (b2) at (174,-78) {C};
+ \draw[dd] (b1)--(b2);\draw[bd] (b1.west)--++(-8,0);\draw[bd] (b2.east)--++(8,0);
+ \foreach \n in {b1,b2} \draw[bd] (\n.south)--++(0,-7);
+ % C=O
+ \node[atm] (c1) at (212,-78) {C};\node[atm] (c2) at (236,-78) {O};
+ \draw[dd] (c1)--(c2);\draw[bd] (c1.west)--++(-8,0);\draw[bd] (c1.south)--++(0,-7);
+ % aldehyde
+ \node[atm] (d1) at (186,-112) {C};\node[atm] (d2) at (202,-100) {O};\node[atm] (d3) at (202,-124) {H};
+ \draw[dd] (d1)--(d2);\draw[bd] (d1)--(d3);\draw[bd] (d1.west)--++(-8,0);
+ % triple
+ \node[atm] (e1) at (310,-78) {C};\node[atm] (e2) at (334,-78) {C};
+ \draw[mag,line width=.55pt,double distance=3.4pt] (e1)--(e2);\draw[mag,line width=.55pt] (e1)--(e2);
+ \draw[bd] (e1.west)--++(-8,0);\draw[bd] (e2.east)--++(8,0);
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 4 bog' turlari
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Kimyoviy bog‘ turlari: $\sigma$- va $\pi$-bog‘lar}
+\raggedright Uglerod atomlari orasida \kw{karrali} bog‘lar hosil bo‘lishi mumkin.\par\vspace{6pt}
+\centering
+\begin{tikzpicture}[bC/.style={font=\fontsize{24}{24}\selectfont,inner sep=0pt},
+  tg/.style={rounded corners=2pt,inner sep=3pt,font=\small,text=black!75}]
+ \node[tg,fill=pinkk!22,anchor=west] at (0,0) {oddiy};
+ \node[tg,fill=hblue!55,anchor=west] at (100,0) {qo‘sh};
+ \node[tg,fill=hblue!55,anchor=west] at (192,0) {uch};
+ % single
+ \node[bC] (s1) at (10,-30) {C};\node[bC] (s2) at (50,-30) {C};
+ \draw[cred,line width=1.4pt] ([xshift=3pt]s1.east) -- ([xshift=-3pt]s2.west);
+ \node[text=cred,font=\small] at (30,-23) {$\sigma$};
+ \node[font=\scriptsize,text=black!70,align=left,anchor=north west] at (-4,-46) {birinchi bog‘\\doim \textcolor{cred}{\bfseries$\sigma$}};
+ % double
+ \node[bC] (q1) at (110,-30) {C};\node[bC] (q2) at (150,-30) {C};
+ \draw[cred,line width=1.4pt] ([xshift=3pt,yshift=3pt]q1.east) -- ([xshift=-3pt,yshift=3pt]q2.west);
+ \draw[hblued,line width=1.4pt] ([xshift=3pt,yshift=-3pt]q1.east) -- ([xshift=-3pt,yshift=-3pt]q2.west);
+ \node[text=cred,font=\small] at (130,-18) {$\sigma$};\node[text=hblued,font=\small] at (130,-43) {$\pi$};
+ % triple
+ \node[bC] (t1) at (202,-30) {C};\node[bC] (t2) at (242,-30) {C};
+ \draw[cred,line width=1.4pt] ([xshift=3pt,yshift=5pt]t1.east) -- ([xshift=-3pt,yshift=5pt]t2.west);
+ \draw[hblued,line width=1.4pt] ([xshift=3pt]t1.east) -- ([xshift=-3pt]t2.west);
+ \draw[hblued,line width=1.4pt] ([xshift=3pt,yshift=-5pt]t1.east) -- ([xshift=-3pt,yshift=-5pt]t2.west);
+ \node[text=cred,font=\small] at (222,-16) {$\sigma$};
+ \draw[hblued,line width=.4pt] (219,-36) -- (215,-45);\draw[hblued,line width=.4pt] (225,-36) -- (229,-45);
+ \node[text=hblued,font=\small] at (213,-50) {$\pi$};\node[text=hblued,font=\small] at (231,-50) {$\pi$};
+ % energy note
+ \node[anchor=north west,align=left,font=\small,text width=96pt] at (264,6) {$\sigma$-bog‘ energiyasi\\$\pi$-bog‘nikidan katta.\\[3pt]\textcolor{cred}{\bfseries U mustahkamroq!}};
+ \begin{scope}[shift={(346,-42)},band]
+  \fill[rounded corners=1pt] (-10,-5) rectangle (-6,5);\fill[rounded corners=1pt] (6,-5) rectangle (10,5);
+  \fill[rounded corners=.6pt] (-13,-3.5) rectangle (-10,3.5);\fill[rounded corners=.6pt] (10,-3.5) rectangle (13,3.5);
+  \fill (-6,-1) rectangle (6,1);
+ \end{scope}
+ % orbitals
+ \begin{scope}[shift={(0,-110)}]
+ \draw[black!40,line width=.4pt] (0,0) -- (140,0);\draw[black!40,line width=.4pt] (30,-18) -- (30,18);\draw[black!40,line width=.4pt] (110,-18) -- (110,18);
+ \hyb{30,0}{0}{44}{orbF}\hyb{110,0}{180}{44}{orbF}
+ \draw[orbd,line width=.5pt] (70,-14) arc (-90:90:2 and 14);
+ \node[el] at (70,3){};\node[el] at (70,-3){};
+ \node[nuc] at (30,0) {$+$};\node[nuc] at (110,0) {$+$};
+ \node[capg,align=center] at (70,-36) {C–C bog‘ining\\hosil bo‘lishi};
+ \node[capr] at (70,-56) {$\sigma$-bog‘};
+ \end{scope}
+ \begin{scope}[shift={(160,-110)}]
+ \draw[black!40,line width=.4pt] (0,0) -- (112,0);\draw[black!40,line width=.4pt] (28,-18) -- (28,18);
+ \hyb{28,0}{0}{44}{orbF}
+ \Hball{84,0}{20}
+ \draw[black!40,line width=.4pt] (84,-22) -- (84,22);
+ \node[el] at (65,3){};\node[el] at (65,-3){};
+ \node[nuc] at (28,0) {$+$};\node[nuc] at (84,0) {$+$};
+ \node[capg,align=center] at (56,-36) {C–H bog‘ining\\hosil bo‘lishi};
+ \node[capr] at (56,-56) {$\sigma$-bog‘};
+ \end{scope}
+ \begin{scope}[shift={(335,-104)}]
+ \porb{-8,0}{90}{28}{orbF}\porb{8,0}{90}{28}{orbF}
+ \draw[black!40,line width=.4pt] (-24,0) -- (24,0);
+ \node[el] at (0,21){};\node[el] at (0,15){};
+ \node[nuc] at (-8,0) {$+$};\node[nuc] at (8,0) {$+$};
+ \node[capg,align=center] at (0,-42) {$\pi$-bog‘ning\\hosil bo‘lishi};
+ \node[text=hblued,font=\small\bfseries] at (0,-62) {$\pi$-bog‘};
+ \end{scope}
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 5 gibridlanish sp3
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Gibridlanish. sp$^3$-gibridlanish}
+\begin{note}\centering\small\textcolor{vioD}{\bfseries Gibridlanish} — molekulalarning fazoviy tuzilishini tushuntirishga imkon beradigan usul (matematik yondashuv).\end{note}
+\centering
+\tcbox[on line,colback=vioL!70,boxrule=0pt,arc=4pt,left=8pt,right=8pt,top=2pt,bottom=2pt]{\small sp$^3$-gibridlanish}\par\vspace{2pt}
+\begin{tikzpicture}
+ \node[draw=pinkk!70,line width=.6pt,rounded corners=4pt,font=\footnotesize,anchor=north east] at (374,64) {Valent burchak 109$^\circ$28$'$};
+ % s + 3p
+ \Vball{8,0}{8}
+ \node[font=\scriptsize] at (21,0) {+};
+ \foreach \y in {15,0,-15} \porb{38,\y}{0}{10}{orbV};
+ \draw[arr] (54,0) -- (72,0);
+ \foreach \y in {24,8,-8,-24} \hyb{84,\y}{0}{20}{orbV};
+ \draw[arr] (112,0) -- (130,0);
+ % methane tetrahedron
+ \begin{scope}[shift={(176,2)}]
+  \coordinate (h1) at (0,40);\coordinate (h2) at (-38,-14);\coordinate (h3) at (38,-12);\coordinate (h4) at (6,-34);
+  \hyb{0,0}{90}{34}{orbV}\hyb{0,0}{200}{34}{orbV}\hyb{0,0}{-17}{34}{orbV}\hyb{0,0}{-80}{28}{orbV}
+  \draw[black,line width=.6pt,dash pattern=on 2.5pt off 1.5pt] (h1)--(h2)--(h4)--(h3)--cycle (h1)--(h4) (h2)--(h3);
+  \foreach \h in {h1,h2,h3,h4} {\Pball{\h}{6.5}\node[font=\tiny\bfseries] at (\h) {H};}
+  \node[circle,fill=hpink,inner sep=1.3pt,font=\tiny\bfseries] at (0,0) {C};
+ \end{scope}
+ \node[font=\scriptsize\bfseries] at (8,-46) {s};\node[font=\scriptsize\bfseries] at (38,-46) {3p};
+ \node[font=\scriptsize\bfseries] at (92,-46) {4sp$^3$};\node[font=\scriptsize\bfseries] at (176,-46) {tetraedr};
+ \node[text=vio,font=\small\bfseries\itshape] at (176,-60) {metan};
+ % ethane
+ \begin{scope}[shift={(306,0)}]
+  \coordinate (c1) at (-24,0);\coordinate (c2) at (24,0);
+  \hyb{c1}{0}{28}{orbV}\hyb{c2}{180}{28}{orbV}
+  \foreach \a in {125,190,250} {\hyb{c1}{\a}{26}{orbV}\Pball{$(c1)+(\a:28)$}{7}\node[font=\tiny\bfseries] at ($(c1)+(\a:28)$) {H};}
+  \foreach \a in {55,-10,-70} {\hyb{c2}{\a}{26}{orbV}\Pball{$(c2)+(\a:28)$}{7}\node[font=\tiny\bfseries] at ($(c2)+(\a:28)$) {H};}
+  \node[font=\tiny\bfseries,fill=white,inner sep=.6pt] at ([yshift=8pt]c1) {C};\node[font=\tiny\bfseries,fill=white,inner sep=.6pt] at ([yshift=8pt]c2) {C};
+  \fill[vioD] (c1) circle (1.2);\fill[vioD] (c2) circle (1.2);
+ \end{scope}
+ \node[text=vio,font=\small\bfseries\itshape] at (306,-60) {etan};
+\end{tikzpicture}
+\par\vspace{2pt}
+\raggedright\small\tri Bitta s- va uchta p-orbital aralashib, \kw{to‘rtta bir xil sp$^3$-orbital} hosil qiladi; ular tetraedr uchlariga yo‘nalgan (alkanlar, sikloalkanlar).
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 6 sp2, sp
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{sp$^2$- va sp-gibridlanish}
+\centering
+\tcbox[on line,colback=vioL!70,boxrule=0pt,arc=4pt,left=8pt,right=8pt,top=2pt,bottom=2pt]{\small sp$^2$-gibridlanish}\par\vspace{4pt}
+\begin{tikzpicture}
+ \Vball{20,0}{9}\node[font=\scriptsize] at (34,0) {+};
+ \foreach \y in {9,-9} \porb{55,\y}{0}{11}{orbV};
+ \draw[arr] (74,0) -- (96,0);
+ \begin{scope}[shift={(130,0)}]\porb{0,0}{0}{22}{orbV}\porb{0,0}{90}{22}{orbV}\draw[vioD,line width=.5pt,fill=vioL,fill opacity=.6](0,0) circle (13);\porb{0,0}{0}{22}{draw=vioD,line width=.5pt}\porb{0,0}{90}{22}{draw=vioD,line width=.5pt}\end{scope}
+ \draw[arr] (164,0) -- (186,0);
+ \foreach \y in {20,0,-20} \hyb{200,\y}{0}{22}{orbV};
+ \draw[arr] (236,0) -- (258,0);
+ \begin{scope}[shift={(300,0)}]
+  \begin{scope}[rotate=72]\lobe{36}{4.5}{orbV}\begin{scope}[rotate=180]\lobe{36}{4.5}{orbV}\end{scope}\end{scope}
+  \hyb{0,0}{30}{30}{orbV}\hyb{0,0}{150}{30}{orbV}\hyb{0,0}{270}{30}{orbV}
+  \fill[vioD] (0,0) circle (1.2);
+  \draw[black,line width=.6pt,{Stealth[length=4pt]}-{Stealth[length=4pt]}] (12:36) arc (12:-78:36);
+  \node[font=\tiny\bfseries,rotate=-55] at (-33:45) {120$^\circ$};
+ \end{scope}
+ \node[font=\scriptsize\bfseries] at (20,-36) {s};\node[font=\scriptsize\bfseries] at (55,-36) {2p};\node[font=\scriptsize\bfseries] at (210,-36) {3sp$^2$};
+ % ethene in plane
+ \begin{scope}[shift={(150,-90)}]
+  \draw[line width=.8pt,fill=white] (-70,-32) -- (90,-32) -- (70,32) -- (-90,32) -- cycle;
+  \coordinate (c1) at (-20,0);\coordinate (c2) at (20,0);
+  \begin{scope}[opacity=.55]\porb{-20,0}{90}{26}{fill=hpink,draw=none}\porb{20,0}{90}{26}{fill=hpink,draw=none}\end{scope}
+  \hyb{c1}{0}{22}{orbV}\hyb{c2}{180}{22}{orbV}
+  \foreach \a in {120,240} {\hyb{c1}{\a}{22}{orbV}\Vball{$(c1)+(\a:24)$}{7}\node[font=\tiny\bfseries] at ($(c1)+(\a:24)$) {H};}
+  \foreach \a in {60,-60} {\hyb{c2}{\a}{22}{orbV}\Vball{$(c2)+(\a:24)$}{7}\node[font=\tiny\bfseries] at ($(c2)+(\a:24)$) {H};}
+  \fill[vioD] (c1) circle (1.2);\fill[vioD] (c2) circle (1.2);
+  \node[font=\tiny\bfseries,fill=white,inner sep=.5pt] at (-26,8) {C};\node[font=\tiny\bfseries,fill=white,inner sep=.5pt] at (26,8) {C};
+ \end{scope}
+ \node[draw=pinkk!70,line width=.6pt,rounded corners=4pt,font=\footnotesize,anchor=west] at (262,-100) {Valent burchak 120$^\circ$};
+ \node[text=vio,font=\small\bfseries\itshape,anchor=west] at (262,-80) {eten (bir tekislikda)};
+\end{tikzpicture}
+
+\vspace{6pt}
+\tcbox[on line,colback=vioL!70,boxrule=0pt,arc=4pt,left=8pt,right=8pt,top=2pt,bottom=2pt]{\small sp-gibridlanish}\par\vspace{4pt}
+\begin{tikzpicture}
+ \Vball{20,0}{9}\node[font=\scriptsize] at (34,0) {+};
+ \porb{55,0}{0}{11}{orbV};
+ \draw[arr] (74,0) -- (96,0);
+ \foreach \y in {10,-10} \hyb{110,\y}{0}{22}{orbV};
+ \draw[arr] (146,0) -- (168,0);
+ \begin{scope}[shift={(214,0)}]
+  \hyb{0,0}{0}{32}{orbV}\hyb{0,0}{180}{32}{orbV}\fill[vioD] (0,0) circle (1.2);
+  \draw[black,line width=.7pt,{Stealth[length=4pt]}-{Stealth[length=4pt]}] (38,4) arc (10:170:38.5 and 22);
+  \node[font=\tiny\bfseries] at (0,28) {180$^\circ$};
+ \end{scope}
+ \node[font=\scriptsize\bfseries] at (20,-26) {s};\node[font=\scriptsize\bfseries] at (55,-26) {p};\node[font=\scriptsize\bfseries] at (120,-26) {2sp};
+ \node[draw=pinkk!70,line width=.6pt,rounded corners=4pt,font=\footnotesize,anchor=west] at (272,0) {Valent burchak 180$^\circ$};
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 7 optik
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Optik izomeriya}
+\centering
+% simple hand (mitten) icon
+\newcommand{\hand}[1]{\begin{scope}[shift={(#1)},black!60,line width=.6pt]
+  \draw[fill=white,rounded corners=1.5pt] (6,-8) -- (12.5,-1) -- (10.8,1.6) -- (6,-2);
+  \foreach \x/\h in {-6/9,-2.6/12,.8/12.5,4.2/10.5} \draw[fill=white,rounded corners=1.6pt] (\x,0) rectangle (\x+3.4,\h);
+  \draw[fill=white,rounded corners=3pt] (-6,-12) rectangle (7.6,2);
+  \end{scope}}
+\begin{tikzpicture}
+ \draw[black!45,line width=.7pt,dash pattern=on 2pt off 2.5pt] (190,70) -- (190,-104);
+ \node[text=black!60,font=\small,fill=white] at (190,76) {ko‘zgu};
+ % left model
+ \begin{scope}[shift={(110,30)}]
+  \draw[black!50,line width=1.4pt] (0,0)--(0,24) (0,0)--(-22,-6) (0,0)--(28,-8) (0,0)--(-7,-17);
+  \ball{0,24}{7}{kG!80!green}\ball{-22,-6}{8}{yellow!85!orange}\ball{28,-8}{11}{orange!85!red}\ball{-7,-17}{5}{cyan!70!teal}\ball{0,0}{11}{vio}
+ \end{scope}
+ \begin{scope}[shift={(270,30)},xscale=-1]
+  \draw[black!50,line width=1.4pt] (0,0)--(0,24) (0,0)--(-22,-6) (0,0)--(28,-8) (0,0)--(-7,-17);
+  \ball{0,24}{7}{kG!80!green}\ball{-22,-6}{8}{yellow!85!orange}\ball{28,-8}{11}{orange!85!red}\ball{-7,-17}{5}{cyan!70!teal}\ball{0,0}{11}{vio}
+ \end{scope}
+ \hand{165,30}
+ \begin{scope}[xscale=-1]\hand{-215,30}\end{scope}
+ % formulas
+ \begin{scope}[font=\normalsize]
+  \node (lc) at (110,-30) {C$^*$};
+  \node[anchor=east] (ll) at ([xshift=-12pt]lc.west) {H$_3$C};\node[anchor=west] (lr) at ([xshift=12pt]lc.east) {COOH};
+  \node (lu) at (110,-6) {NH$_2$};\node (ld) at (110,-54) {H};
+  \draw (ll.east)--(lc.west) (lc.east)--(lr.west) (lu.south)--(lc.north) (lc.south)--(ld.north);
+  \node (rc) at (270,-30) {C$^*$};
+  \node[anchor=east] (rl) at ([xshift=-12pt]rc.west) {HOOC};\node[anchor=west] (rr) at ([xshift=12pt]rc.east) {CH$_3$};
+  \node (ru) at (270,-6) {NH$_2$};\node (rd) at (270,-54) {H};
+  \draw (rl.east)--(rc.west) (rc.east)--(rr.west) (ru.south)--(rc.north) (rc.south)--(rd.north);
+ \end{scope}
+ \node[capg,font=\small\itshape] at (85,-74) {L-alanin};
+ \node[capg,font=\small\itshape] at (295,-74) {D-alanin};
+ \node[font=\small\bfseries\itshape,fill=white] (xa) at (190,-100) {xiral atomlar};
+ \draw[black!60,line width=.5pt,-{Stealth[length=4pt]}] (xa.north west) to[bend left=30] ([xshift=5pt,yshift=-2pt]lc.south east);
+ \draw[black!60,line width=.5pt,-{Stealth[length=4pt]}] (xa.north east) to[bend right=30] ([xshift=-5pt,yshift=-2pt]rc.south west);
+\end{tikzpicture}
+
+\vspace{4pt}
+\raggedright\small\tri To‘rt xil o‘rinbosar tutgan uglerod atomi (C$^*$) — \kw{xiral (asimmetrik) atom}. Bunday molekulalar bir-birining ko‘zgudagi aksi bo‘lib, ustma-ust tushmaydi (o‘ng va chap qo‘l kabi) — \kw{optik izomerlar (enantiomerlar)}.
+\end{cb}
+\end{minipage}
+\end{document}

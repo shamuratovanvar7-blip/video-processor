@@ -1,0 +1,426 @@
+% Alkenlar: qo'shimcha rasmlar (har biri alohida sahifada, figs.tex uslubida)
+% 1 qisqacha karta, 2 sis/trans bo'lmaydigan alkenlar, 3 Markovnikov gidratatsiya,
+% 4 Zn bilan degalogenlash, 5 Vagner + telefon, 6 qattiq oksidlanish (eten, elektron balans),
+% 7 polietilen/polipropilen, 8 teflon/PVX
+\documentclass[10.5pt]{article}
+\usepackage{neokimyo}
+\usepackage{pifont}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,shapes.misc,shapes.geometric}
+\AtBeginDocument{\ClearShipoutPictureBG}
+\definecolor{orb}{HTML}{F3BE4E}
+\definecolor{orbd}{HTML}{D9962A}
+\definecolor{hblue}{HTML}{A9DDF0}
+\definecolor{hblued}{HTML}{4FA9CF}
+\definecolor{cred}{HTML}{B5182B}
+\definecolor{ored}{HTML}{D9302C}
+\definecolor{och}{HTML}{E07B2E}
+\definecolor{brn}{HTML}{8B5A2B}
+\definecolor{pinkk}{HTML}{E0559A}
+\definecolor{lgray}{HTML}{9A9A9A}
+\definecolor{pinkbg}{HTML}{F8D3D6}
+\definecolor{beige}{HTML}{F6EBD3}
+\definecolor{dgray}{HTML}{3A3A3A}
+\definecolor{olive}{HTML}{3C9A3C}
+\newcommand{\ftitle}[1]{\noindent\colorbox{ylw}{\strut\bfseries #1}\par\vspace{4pt}}
+\tikzset{x=1pt,y=1pt,
+ orbF/.style={fill=orb,draw=orbd,line width=.5pt},
+ capg/.style={text=lgray,font=\small},
+ t/.style={anchor=base west,inner sep=0pt},
+ ox/.style={font=\scriptsize\bfseries,inner sep=0pt,anchor=south},
+ bnd/.style={line width=.5pt}}
+\newcommand{\lobe}[3]{\path[#3] (0,0) .. controls (.30*#1,.95*#2) and (#1,1.05*#2) .. (#1,0) .. controls (#1,-1.05*#2) and (.30*#1,-.95*#2) .. (0,0) -- cycle;}
+\newcommand{\porb}[4]{\begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.48*#3}{#4}\end{scope}\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{#3}{.48*#3}{#4}\end{scope}}
+% test tube: bottom centre #1, liquid colour #2, precipitate 1/0
+\newcommand{\tube}[3]{\begin{scope}[shift={(#1)}]
+ \fill[#2] (-3.2,13) -- (-3.2,3.2) arc (180:360:3.2) -- (3.2,13) -- cycle;
+ \ifnum#3=1 \fill[brn] (-3.2,4.2) -- (-3.2,3.2) arc (180:360:3.2) -- (3.2,4.2) -- cycle; \fill[brn] (0,4.2) ellipse (3.2 and 1.2);\fi
+ \draw[black!60,line width=.6pt] (-3.2,19) -- (-3.2,3.2) arc (180:360:3.2) -- (3.2,19);
+ \draw[black!60,line width=.9pt,line cap=round] (-4.4,19) -- (4.4,19);\end{scope}}
+% chained text nodes inside a tikzpicture
+\newcommand{\st}[3][0]{\node[t] (#2) at (#1,0) {#3};\xdef\LN{#2}}
+\newcommand{\nx}[3][0pt]{\node[t] (#2) at ([xshift=#1]\LN.base east) {#3};\xdef\LN{#2}}
+\newcommand{\pl}{\kern3.5pt+\kern3.5pt}
+% vertical bond down from node #1 (x-offset #2) to text #3
+\newcommand{\down}[3][0pt]{\draw[bnd] ([xshift=#1,yshift=-1.5pt]#2.south) -- ++(0,-6.5);
+ \node[inner sep=0pt,anchor=north] at ([xshift=#1,yshift=-9pt]#2.south) {#3};}
+\newcommand{\cf}[1]{\textcolor{och}{#1}}
+\newcommand{\nn}{\textcolor{ored}{\ensuremath{\mathrm{n}}}}
+\begin{document}
+%==================================================================== 1
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Alkenlar — qisqacha}
+\centering
+\begin{tikzpicture}
+ \fill[notefill,rounded corners=7pt] (0,0) rectangle (222,-104);
+ \fill[notefill,rounded corners=7pt] (230,0) rectangle (376,-104);
+ \newcommand{\bul}[2]{\node[anchor=base west,inner sep=0pt] at (10,#1) {\textcolor{cred}{\large\textbullet}\hspace{5pt}#2};}
+ \bul{-20}{bitta C=C bog‘ tutgan uglevodorodlar}
+ \bul{-40}{to‘yin\textcolor{cred}{\bfseries ma}gan uglevodorodlar}
+ \bul{-60}{birikish reaksiyalariga kirishadi}
+ \node[anchor=base west,inner sep=0pt] at (12,-88) {\bfseries Umumiy formula:\hspace{6pt}\Large C$_n$H$_{2n}$};
+ % right panel
+ \node[circle,fill=cred,text=white,inner sep=0pt,minimum size=12pt,font=\bfseries\small] at (244,-16) {!};
+ \node[anchor=west,inner sep=0pt] at (254,-16) {\bfseries Gibridlanish — sp$^2$};
+ % C with bonds
+ \begin{scope}[shift={(268,-68)}]
+  \node[text=cred,font=\huge,inner sep=0pt] (C) at (0,0) {C};
+  \draw[line width=.7pt] (-8,5) -- (-17,15);\draw[line width=.7pt] (-8,-5) -- (-17,-15);
+  \node[font=\scriptsize] at (-9,15) {$\sigma$};\node[font=\scriptsize] at (-9,-15) {$\sigma$};
+  \draw[line width=.7pt] (9,2.5) -- (21,2.5);\draw[line width=.7pt] (9,-2.5) -- (21,-2.5);
+  \node[text=cred,font=\scriptsize\bfseries] at (15,9) {$\pi$};
+  \node[font=\scriptsize] at (15,-9) {$\sigma$};
+ \end{scope}
+ \node[font=\scriptsize,text=cred,anchor=west,inner sep=0pt] at (310,-36) {C=C da $\pi$-bog‘:};
+ \begin{scope}[shift={(338,-72)}]
+  \porb{-4.5,0}{90}{22}{orbF}\porb{4.5,0}{90}{22}{orbF}
+  \draw[ored,line width=.6pt] (-18,0) -- (18,0);
+  \fill[black!70] (-4.5,0) circle (1.3);\fill[black!70] (4.5,0) circle (1.3);
+ \end{scope}
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 2
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Sis- va trans-izomeriyasi bo‘lmaydigan alkenlar}
+\centering
+\begin{tikzpicture}[font=\large]
+ \newcommand{\same}[2]{\node[text=cred,font=\scriptsize\bfseries] at (#1) {#2};}
+ % molecule 1: (CH3)2C=C(CH3)2
+ \begin{scope}[shift={(95,0)}]
+  \fill[pinkbg,rounded corners=5pt] (-66,-34) rectangle (-28,34);
+  \fill[pinkbg,rounded corners=5pt] (28,-34) rectangle (66,34);
+  \draw[hblued,line width=.5pt,dash pattern=on 3pt off 2pt] (-70,0) -- (70,0);
+  \node (c1) at (-13,0) {C};\node (c2) at (13,0) {C};
+  \draw[line width=.6pt] (-6,1.5) -- (6,1.5);\draw[line width=.6pt] (-6,-1.5) -- (6,-1.5);
+  \draw[line width=.6pt] (-18,5) -- (-28,16);\draw[line width=.6pt] (-18,-5) -- (-28,-16);
+  \draw[line width=.6pt] (18,5) -- (28,16);\draw[line width=.6pt] (18,-5) -- (28,-16);
+  \node at (-46,20) {H$_3$C};\node at (-46,-20) {H$_3$C};
+  \node at (47,20) {CH$_3$};\node at (47,-20) {CH$_3$};
+  \same{-47,43}{bir xil}\same{47,43}{bir xil}
+  \node[capg] at (0,-48) {2,3-dimetilbuten-2};
+ \end{scope}
+ % molecule 2: H2C=CH-CH2-CH2-CH3
+ \begin{scope}[shift={(232,0)}]
+  \fill[pinkbg,rounded corners=5pt] (-38,-34) rectangle (-20,34);
+  \draw[hblued,line width=.5pt,dash pattern=on 3pt off 2pt] (-42,0) -- (40,0);
+  \node (c1) at (-5,0) {C};\node (c2) at (21,0) {C};
+  \draw[line width=.6pt] (2,1.5) -- (14,1.5);\draw[line width=.6pt] (2,-1.5) -- (14,-1.5);
+  \draw[line width=.6pt] (-10,5) -- (-20,16);\draw[line width=.6pt] (-10,-5) -- (-20,-16);
+  \draw[line width=.6pt] (26,5) -- (36,16);\draw[line width=.6pt] (26,-5) -- (36,-16);
+  \node at (-29,20) {H};\node at (-29,-20) {H};
+  \node[anchor=west] at (31,21) {CH$_2$–CH$_2$–CH$_3$};
+  \node at (41,-20) {H};
+  \same{-29,43}{bir xil}
+  \node[capg] at (40,-48) {penten-1};
+ \end{scope}
+ % bracket + note
+ \draw[lgray,line width=.6pt,rounded corners=5pt] (14,-58) -- (14,-66) -- (376,-66) -- (376,-58);
+ \fill[white] (66,-74) rectangle (322,-58);
+ \begin{scope}[shift={(84,-66)}]
+  \fill[orb] (-6,1) arc (180:0:6) -- cycle;\draw[orbd,line width=.4pt] (-7,1) -- (7,1);
+  \fill[orb!40] (0,-3.5) circle (4);\fill[black!60] (-1.6,-3) circle (.6);\fill[black!60] (1.6,-3) circle (.6);
+  \fill[hblued,rounded corners=2pt] (-6.5,-14) rectangle (6.5,-7.5);
+ \end{scope}
+ \node[anchor=west,font=\normalsize] at (94,-66) {Sis- va trans-shaklni tuzib \textcolor{cred}{\bfseries bo‘lmaydi}};
+\end{tikzpicture}
+
+\vspace{2pt}
+\raggedright\tri Qo‘sh bog‘dagi uglerodlardan \kw{kamida bittasida} ikkita bir xil o‘rinbosar bo‘lsa, sis–trans izomeriya bo‘lmaydi.
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 3
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Propenning gidratatsiyasi — Markovnikov qoidasi}
+\centering
+\begin{tikzpicture}[font=\Large]
+ \st{a}{CH$_2$}\nx{e}{=}\nx{b}{CH}\nx{r}{–CH$_3$}\nx{p}{\pl}\nx{h}{H}\nx{m}{–}\nx{oh}{\textcolor{hblued}{OH}}
+ \node[capg,anchor=north west,inner sep=0pt] at (0,-9) {propen};
+ \node[font=\bfseries\large,anchor=base west,inner sep=0pt] at (0,40) {\textcolor{ored}{2H}\hspace{10pt}>\hspace{10pt}\textcolor{hblued}{1H}};
+ \draw[black!45,line width=.6pt,-{Stealth[length=4.5pt]},rounded corners=9pt] (h.north) -- ++(0,14) -- ([yshift=14pt]a.north) -- ([yshift=2pt]a.north);
+ \draw[black!45,line width=.6pt,-{Stealth[length=4.5pt]},rounded corners=9pt] (oh.south) -- ++(0,-15) -- ([yshift=-15pt]b.south) -- ([yshift=-2pt]b.south);
+ \draw[black!55,line width=.5pt,-{Stealth[length=4.5pt]}] ([xshift=8pt,yshift=5pt]oh.base east) -- ++(86,0)
+   node[midway,above=1pt,font=\footnotesize,text=black!70] {H$_2$SO$_4$\,(konts.), t°};
+ \nx[102pt]{x}{CH$_3$}\nx{y}{–}\nx{z}{CH}\nx{w}{–CH$_3$}
+ \draw[bnd] ([xshift=-4pt,yshift=-1.5pt]z.south) -- ++(0,-7);
+ \node[inner sep=0pt,anchor=north,text=hblued] at ([xshift=-4pt,yshift=-10pt]z.south) {OH};
+ \node[capg,anchor=south] at ([yshift=7pt]z.north) {propanol-2};
+\end{tikzpicture}
+
+\vspace{4pt}
+\raggedright\tri H atomi vodorodi \textcolor{ored}{\bfseries ko‘p} uglerodga (CH$_2$), OH guruhi vodorodi \textcolor{hblued}{\bfseries kam} uglerodga (CH) birikadi.
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 4
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Degalogenlash — rux 1,2-digalogenalkandan galogenlarni «tishlab oladi»}
+\centering
+% cat icon
+\newcommand{\cat}{\begin{tikzpicture}[baseline=-3pt,x=1pt,y=1pt]
+ \fill[black!45] (-9,3) -- (-7.5,12) -- (-2.5,7) -- cycle;\fill[black!45] (9,3) -- (7.5,12) -- (2.5,7) -- cycle;
+ \fill[pinkk!45] (-7.5,5) -- (-7,9.5) -- (-4,6.5) -- cycle;\fill[pinkk!45] (7.5,5) -- (7,9.5) -- (4,6.5) -- cycle;
+ \fill[black!40] (0,0) ellipse (10.5 and 9);
+ \fill[white] (0,-4) ellipse (6 and 4.2);
+ \fill[white] (-4,1.5) circle (2.3);\fill[white] (4,1.5) circle (2.3);
+ \fill[black] (-4,1.3) circle (1.2);\fill[black] (4,1.3) circle (1.2);
+ \fill[pinkk] (0,-1.5) -- (-1.4,0) -- (1.4,0) -- cycle;
+ \draw[black,line width=.4pt] (-2.6,-4.2) .. controls (-1.3,-5.6) .. (0,-3.4) .. controls (1.3,-5.6) .. (2.6,-4.2);
+ \fill[white,draw=black!60,line width=.2pt] (-1.8,-4.4) -- (-1.2,-6.3) -- (-.6,-4.3) -- cycle;
+ \fill[white,draw=black!60,line width=.2pt] (1.8,-4.4) -- (1.2,-6.3) -- (.6,-4.3) -- cycle;
+ \draw[black!60,line width=.3pt] (-6,-2) -- (-13,-1);\draw[black!60,line width=.3pt] (-6,-3) -- (-13,-4);
+ \draw[black!60,line width=.3pt] (6,-2) -- (13,-1);\draw[black!60,line width=.3pt] (6,-3) -- (13,-4);
+ \end{tikzpicture}}
+\newcommand{\cond}[1]{\draw[black!55,line width=.5pt,-{Stealth[length=4.5pt]}] ([xshift=7pt,yshift=5pt]#1.base east) -- ++(50,0) node[midway,above=0pt,font=\footnotesize,text=black!70]{t°};}
+% zinc frame: halogen nodes x1,x2 and zn
+\newcommand{\znbox}{\draw[ored,line width=.6pt,dash pattern=on 2pt off 1.5pt,rounded corners=4pt]
+  ([xshift=-4pt]x1.west |- 0,-28) -- ([xshift=-4pt]x1.west |- 0,-8) -- ([xshift=-4pt]zn.west |- 0,-8)
+  -- ([xshift=-4pt,yshift=4pt]zn.north west) -- ([xshift=4pt,yshift=4pt]zn.north east) -- ([xshift=4pt]zn.east |- 0,-28) -- cycle;}
+\newcommand{\hal}[3]{\draw[bnd] ([xshift=-4pt]#1.base |- 0,-4.5) -- ++(0,-6.5);
+ \node[inner sep=0pt,anchor=base,text=ored] (#2) at ([xshift=-4pt]#1.base |- 0,-23) {#3};}
+\begin{tikzpicture}[font=\large]
+ \st{a}{CH$_2$}\nx{m}{–}\nx{b}{CH$_2$}\nx{p}{\pl}\nx{zn}{\textcolor{ored}{Zn}}
+ \hal{a}{x1}{Cl}\hal{b}{x2}{Cl}\znbox
+ \node[capg,anchor=north west,inner sep=0pt] at (0,-33) {1,2-dixloretan};
+ \node[anchor=west,inner sep=0pt] at ([xshift=12pt]zn.east |- 0,-22) {\cat\hspace{3pt}\textcolor{ored}{\bfseries\normalsize Tishladi!}};
+ \cond{zn}
+ \nx[64pt]{q}{CH$_2$=CH$_2$}\nx{r}{\pl}\nx{zc}{ZnCl$_2$}
+ \node[capg,anchor=north west,inner sep=0pt] at ([yshift=-8pt]q.base west) {eten};
+ \node[capg,anchor=north west,inner sep=0pt] at ([yshift=-8pt]zc.base west) {rux xlorid};
+ \begin{scope}[shift={(0,-72)}]
+ \st{a}{CH$_2$}\nx{m}{–}\nx{b}{CH}\nx{c}{–CH$_3$}\nx{p}{\pl}\nx{zn}{\textcolor{ored}{Zn}}
+ \hal{a}{x1}{Br}\hal{b}{x2}{Br}\znbox
+ \node[capg,anchor=north west,inner sep=0pt] at (0,-33) {1,2-dibrompropan};
+ \node[anchor=west,inner sep=0pt] at ([xshift=12pt]zn.east |- 0,-22) {\cat\hspace{3pt}\textcolor{ored}{\bfseries\normalsize Tishladi!}};
+ \cond{zn}
+ \nx[64pt]{q}{CH$_2$=CH–CH$_3$}\nx{r}{\pl}\nx{zc}{ZnBr$_2$}
+ \node[capg,anchor=north west,inner sep=0pt] at ([yshift=-8pt]q.base west) {propen};
+ \node[capg,anchor=north west,inner sep=0pt] at ([yshift=-8pt]zc.base west) {rux bromid};
+ \end{scope}
+\end{tikzpicture}
+
+\vspace{4pt}
+\raggedright\tri Zn ramkadagi ikki galogenni «tishlab» ZnX$_2$ holida olib ketadi — ular turgan uglerodlar orasida \kw{qo‘sh bog‘} hosil bo‘ladi.
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 5
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Yumshoq oksidlanish. Vagner reaksiyasi (+ KMnO$_4$, H$_2$O, 0 °C)}
+\centering
+\begin{tikzpicture}[font=\normalsize]
+ \st{k1}{\cf{3}}
+ \node[t,fill=ylw!80,rounded corners=2pt,inner xsep=1pt,inner ysep=2pt] (c1) at (k1.base east) {CH$_2$};\xdef\LN{c1}
+ \nx{e}{=}\nx{c2}{CH$_2$}\nx{p1}{\pl}\nx{k2}{\cf{2}}\nx{mn}{KMnO$_4$}
+ \node[t] (t1) at ([xshift=2pt]mn.base east) {\tikz[baseline=0pt]\tube{0,-1}{pinkk}{0};};\xdef\LN{t1}
+ \nx{p2}{\pl}\nx{k3}{\cf{4}}\nx{w}{H$_2$O}
+ \node[ox,text=ored] at ([yshift=2pt]c1.north) {$-2$};
+ \node[ox,text=ored] at ([yshift=4pt,xshift=-2pt]c2.north) {$-2$};
+ \node[ox,text=hblued] at ([yshift=4pt,xshift=3pt]mn.north) {$+7$};
+ \draw[black!55,line width=.5pt,-{Stealth[length=4.5pt]}] ([xshift=6pt,yshift=4pt]w.base east) -- ++(46,0) node[midway,above=0pt,font=\footnotesize,text=cred]{0–5 °C};
+ \nx[58pt]{k4}{\cf{3}}
+ \node[t,fill=ylw!80,rounded corners=2pt,inner xsep=1pt,inner ysep=2pt,text depth=20pt] (d1) at (k4.base east) {CH$_2$};\xdef\LN{d1}
+ \nx{m}{–}\nx{d2}{CH$_2$}\nx{p3}{\pl}\nx{k5}{\cf{2}}\nx{mo}{MnO$_2$\textcolor{brn}{$\downarrow$}}
+ \node[t] (t2) at ([xshift=2pt]mo.base east) {\tikz[baseline=0pt]\tube{0,-1}{hblue!50}{1};};\xdef\LN{t2}
+ \nx{p4}{\pl}\nx{k6}{\cf{2}}\nx{ko}{KOH}
+ \draw[bnd] ([xshift=-3pt]d1.base |- 0,-3) -- ++(0,-6);\draw[bnd] ([xshift=-3pt]d2.base |- 0,-3) -- ++(0,-6);
+ \node[inner sep=0pt,anchor=north] at ([xshift=-1pt]d1.base |- 0,-10) {OH};
+ \node[inner sep=0pt,anchor=north] at ([xshift=-1pt]d2.base |- 0,-10) {OH};
+ \node[ox,text=ored] at ([yshift=2pt]d1.north) {$-1$};
+ \node[ox,text=ored] at ([yshift=4pt,xshift=-2pt]d2.north) {$-1$};
+ \node[ox,text=hblued] at ([yshift=4pt,xshift=-3pt]mo.north) {$+4$};
+ \node[capg,font=\scriptsize,align=left,anchor=north west,inner sep=0pt] at ([yshift=-26pt]d1.base west) {etilenglikol\\(etandiol-1,2)};
+\end{tikzpicture}
+
+\vspace{14pt}
+% telephone mnemonic
+\begin{tikzpicture}
+ \draw[lgray,line width=.6pt,dash pattern=on 3pt off 2pt,rounded corners=6pt] (0,0) rectangle (232,64);
+ \begin{scope}[shift={(34,30)}]
+  % handset
+  \fill[cred,rounded corners=4pt] (-24,12) -- (-24,19) .. controls (-12,25) and (12,25) .. (24,19) -- (24,12) -- (15,12) -- (14,16) .. controls (5,18) and (-5,18) .. (-14,16) -- (-15,12) -- cycle;
+  % body
+  \fill[cred,rounded corners=3pt] (-15,13) -- (15,13) -- (21,-18) -- (-21,-18) -- cycle;
+  \fill[cred!70!black] (-21,-18) rectangle (21,-21);
+  \fill[white,rounded corners=2pt] (-11,-14) rectangle (11,8);
+  \foreach \i in {-1,0,1} {\foreach \j in {0,1,2,3} {\fill[cred] (\i*6.5-2.4,5.2-\j*5.2-2) rectangle (\i*6.5+2.4,5.2-\j*5.2+1.6);}}
+ \end{scope}
+ \node[anchor=west,text=cred,font=\large\bfseries,inner sep=0pt] at (68,46) {«Vagner telefoni»};
+ \node[anchor=west,font=\fontsize{26}{28}\selectfont,inner sep=0pt] at (68,18) {324–322};
+ \draw[lgray!60,line width=.5pt] (68,4) -- (222,4);
+ \node[anchor=west,align=left,font=\small,text=black!75,inner sep=0pt] at (246,32) {\cf{3} : \cf{2} : \cf{4} \ $\to$\ \cf{3} : \cf{2} : \cf{2}\\[2pt]alken : KMnO$_4$ : H$_2$O\\$\to$ glikol : MnO$_2$ : KOH};
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 6
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Qattiq oksidlanish (+ KMnO$_4$ yoki K$_2$Cr$_2$O$_7$, t°)}
+\centering
+\begin{tikzpicture}
+ \draw[lgray,line width=.6pt,dash pattern=on 3pt off 2pt,rounded corners=6pt] (0,0) rectangle (370,44);
+ \node[anchor=west,text=cred,font=\large\bfseries,inner sep=0pt] at (12,20) {Kislotali muhit};
+ \node[anchor=base west,inner sep=0pt] (k) at (128,15) {KMnO$_4$};
+ \node[ox,text=hblued] at ([yshift=3pt,xshift=4pt]k.north) {$+7$};
+ \begin{scope}[shift={([xshift=8pt]k.base east)}]\tube{0,-6}{pinkk}{0}\end{scope}
+ \draw[black!55,line width=.5pt,-{Stealth[length=4.5pt]}] ([xshift=18pt,yshift=4pt]k.base east) -- ++(36,0);
+ \node[anchor=base west,inner sep=0pt] (s) at ([xshift=62pt]k.base east) {MnSO$_4$};
+ \node[ox,text=hblued] at ([yshift=3pt,xshift=-4pt]s.north) {$+2$};
+ \begin{scope}[shift={([xshift=8pt]s.base east)}]\tube{0,-6}{hblue!35}{0}\end{scope}
+ \node[anchor=west,align=left,font=\small\bfseries,text=black!75,inner sep=0pt] at ([xshift=18pt,yshift=4pt]s.base east) {Rangsiz\\eritma};
+\end{tikzpicture}
+
+\vspace{18pt}
+\begin{tikzpicture}[font=\normalsize]
+ \st{k1}{\cf{5}}\nx{a}{CH$_2$}\nx{e}{\textcolor{ored}{=}}\nx{b}{CH$_2$}
+ \nx{r1}{\pl\cf{12}}\nx{km}{KMnO$_4$}\nx{r2}{\pl\cf{18}H$_2$SO$_4$}
+ \draw[black!55,line width=.5pt,-{Stealth[length=4pt]}] ([xshift=5pt,yshift=3.5pt]r2.base east) -- ++(24,0);
+ \nx[34pt]{k2}{\cf{10}}\nx{co}{C}\nx{co2}{O$_2$}\nx{s}{\pl\cf{12}}\nx{mn}{MnSO$_4$}\nx{rest}{\pl\cf{6}K$_2$SO$_4$\pl\cf{28}H$_2$O}
+ \node[ox,text=ored] at ([yshift=2pt,xshift=-2pt]a.north) {$-2$};
+ \node[ox,text=ored] at ([yshift=2pt,xshift=-2pt]b.north) {$-2$};
+ \node[ox,text=hblued] at ([yshift=2pt,xshift=-4pt]km.north) {$+7$};
+ \node[ox,text=ored] at ([yshift=2pt]co.north) {$+4$};
+ \node[ox,text=hblued] at ([yshift=2pt,xshift=-4pt]mn.north) {$+2$};
+ % scissors cut
+ \draw[och,line width=.8pt,dash pattern=on .8pt off 1.2pt] ([yshift=14pt]e.center) -- ([yshift=-9pt]e.center);
+ \node[text=hblued,rotate=-90,font=\large] at ([yshift=21pt]e.center) {\ding{34}};
+ % fragments
+ \fill[beige,rounded corners=4pt] (-4,-44) rectangle (98,-26);
+ \node[anchor=base west,inner sep=0pt] (f1) at (2,-39) {O=\textcolor{och}{C}=O};
+ \node[anchor=base west,inner sep=0pt] (f2) at (52,-39) {O=\textcolor{och}{C}=O};
+ \draw[black!45,line width=.5pt,dash pattern=on 1.5pt off 1pt,-{Stealth[length=3.5pt]}] ([xshift=-3pt,yshift=-1pt]a.south) -- ([yshift=1pt]f1.north);
+ \draw[black!45,line width=.5pt,dash pattern=on 1.5pt off 1pt,-{Stealth[length=3.5pt]}] ([xshift=-3pt,yshift=-1pt]b.south) -- ([yshift=1pt]f2.north);
+ % smiley
+ \begin{scope}[shift={(114,-35)}]
+  \fill[orb] (0,0) circle (8);\draw[orbd,line width=.4pt] (0,0) circle (8);
+  \draw[black!80,line width=.6pt] (-4.5,2.5) -- (-1.5,1.8);\draw[black!80,line width=.6pt] (1.5,1.8) -- (4.5,2.5);
+  \draw[black!80,line width=.6pt] (-3,-3.5) .. controls (-1,-2.5) and (1,-2.5) .. (3,-3.5);
+ \end{scope}
+ \node[anchor=west,align=left,font=\scriptsize\bfseries,text=black!80,inner sep=0pt] at (127,-35) {Test qismi uchun\\bilish kifoya};
+\end{tikzpicture}
+
+\vspace{14pt}
+\begin{tabular}{@{}r@{\hspace{10pt}}|@{\hspace{12pt}}l@{}}
+ 2\textcolor{olive}{C}$^{\textcolor{ored}{-2}}$ $-$ 12\textit{e} = 2\textcolor{olive}{C}$^{\textcolor{ored}{+4}}$ & \cf{\bfseries 5}\\[4pt]
+ Mn$^{\textcolor{hblued}{+7}}$ + 5\textit{e} = Mn$^{\textcolor{hblued}{+2}}$ & \cf{\bfseries 12}
+\end{tabular}
+
+\vspace{6pt}
+\raggedright\tri Eten molekulasidagi ikkala uglerod ham CO$_2$ gacha oksidlanadi; marganes Mn$^{+7}$ dan Mn$^{+2}$ gacha qaytariladi — eritma \kw{rangsizlanadi}.
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 7
+\newcommand{\recyc}[2]{\begin{tikzpicture}[x=1pt,y=1pt,baseline=0pt]
+ \coordinate (V0) at (90:20);\coordinate (V1) at (210:20);\coordinate (V2) at (330:20);
+ \foreach \i/\j/\k in {0/1/2,1/2/0,2/0/1} {
+   \draw[black,line width=2.3pt,rounded corners=3.5pt,-{Triangle[length=5pt,width=7.5pt]}]
+     ($(V\i)!.42!(V\j)$) -- (V\j) -- ($(V\j)!.34!(V\k)$);}
+ \node[font=\bfseries\large] at (0,-2.5) {#1};
+ \node[font=\bfseries\small,anchor=north] at (0,-15) {#2};
+ \end{tikzpicture}}
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Polimerlanish — polietilen va polipropilen}
+\centering
+\newcommand{\br}[1]{\textcolor{lgray}{#1}}
+\begin{tikzpicture}[font=\large]
+ % row 1
+ \st{a}{\nn CH$_2$=CH$_2$}
+ \node[capg,anchor=south west,inner sep=0pt] at ([xshift=8pt,yshift=5pt]a.north west) {etilen};
+ \nx{ar}{\kern4pt$\to$\kern4pt}\nx{p}{\br{[}–CH$_2$–CH$_2$–\br{]}$_{\nn}$}
+ \node[capg,anchor=south west,inner sep=0pt] at ([xshift=12pt,yshift=5pt]p.north west) {polietilen};
+ \node at (250,4) {\recyc{2}{HD\colorbox{ylw}{\kern-2pt PE\kern-2pt}}};
+ % film rolls
+ \begin{scope}[shift={(326,2)}]
+  \newcommand{\roll}[2]{\begin{scope}[shift={(#1)}]
+   \shade[top color=white,bottom color=black!18] (-22,-6) rectangle (22,6);
+   \draw[black!30,line width=.4pt] (-22,6) -- (22,6);\draw[black!30,line width=.4pt] (-22,-6) -- (22,-6);
+   \filldraw[fill=black!6,draw=black!35,line width=.4pt] (22,0) ellipse (3 and 6);
+   \filldraw[fill=white,draw=black!40,line width=.3pt] (22,0) ellipse (1.2 and 2.4);
+   \draw[white,line width=.6pt] (-16,3) -- (14,3);\end{scope}}
+  \roll{-4,-12}{}\roll{4,0}{}\roll{-6,12}{}
+ \end{scope}
+ % row 2
+ \begin{scope}[shift={(0,-70)}]
+  \st{a}{\nn CH$_2$=}\nx{c}{CH}
+  \draw[bnd] ([xshift=-3pt,yshift=-1.5pt]c.south) -- ++(0,-7);
+  \node[inner sep=0pt,anchor=north] at ([xshift=3pt,yshift=-10pt]c.south) {CH$_3$};
+  \node[capg,anchor=south west,inner sep=0pt] at ([xshift=8pt,yshift=5pt]a.north west) {propilen};
+  \nx{ar}{\kern4pt$\to$\kern4pt}\nx{p}{\br{[}–CH$_2$–}\nx{d}{CH}\nx{q}{–\br{]}$_{\nn}$}
+  \draw[bnd] ([xshift=-3pt,yshift=-1.5pt]d.south) -- ++(0,-7);
+  \node[inner sep=0pt,anchor=north] at ([xshift=3pt,yshift=-10pt]d.south) {CH$_3$};
+  \node[capg,anchor=south west,inner sep=0pt] at ([xshift=12pt,yshift=5pt]p.north west) {polipropilen};
+  \node at (250,4) {\recyc{5}{PP}};
+  % pipes
+  \begin{scope}[shift={(326,-6)}]
+   \newcommand{\pipe}[3]{\shade[left color=black!12,right color=black!22,middle color=white] (#1-#3,0) rectangle (#1+#3,#2);
+     \filldraw[fill=black!8,draw=black!35,line width=.3pt] (#1,#2) ellipse (#3 and 1.4);
+     \draw[black!25,line width=.3pt] (#1-#3,0) -- (#1-#3,#2);\draw[black!25,line width=.3pt] (#1+#3,0) -- (#1+#3,#2);}
+   \pipe{-14}{40}{3.5}\pipe{-4}{28}{4.5}\pipe{8}{46}{3}\pipe{16}{22}{5}
+   \shade[top color=white,bottom color=black!20] (-32,-8) rectangle (28,0);
+   \filldraw[fill=black!8,draw=black!35,line width=.3pt] (-32,-4) ellipse (1.6 and 4);
+   \filldraw[fill=white,draw=black!40,line width=.3pt] (-32,-4) ellipse (.8 and 2.6);
+   \filldraw[fill=white,draw=black!30,line width=.4pt] (26,-6) ellipse (7 and 3);
+   \filldraw[fill=black!5,draw=black!30,line width=.3pt] (26,-6) ellipse (3.5 and 1.5);
+  \end{scope}
+ \end{scope}
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 8
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Polimerlanish — teflon va polivinilxlorid}
+\centering
+\newcommand{\br}[1]{\textcolor{lgray}{#1}}
+\begin{tikzpicture}[font=\large]
+ \st{a}{\nn CF$_2$=CF$_2$}
+ \node[capg,anchor=south west,inner sep=0pt] at ([xshift=8pt,yshift=5pt]a.north west) {tetraftoreten};
+ \nx{ar}{\kern4pt$\to$\kern4pt}\nx{p}{\br{[}–CF$_2$–CF$_2$–\br{]}$_{\nn}$}
+ \node[capg,anchor=south west,inner sep=0pt,align=left] at ([xshift=12pt,yshift=5pt]p.north west) {teflon (politetraftoretilen)};
+ % frying pan
+ \begin{scope}[shift={(290,4)}]
+  \draw[dgray,line width=4.5pt,line cap=round] (26,10) -- (54,30);
+  \fill[black!80] (24,8) circle (3);
+  \fill[dgray] (0,0) ellipse (32 and 17);
+  \shade[inner color=black!55,outer color=black!85] (0,1.5) ellipse (27 and 13.5);
+  \draw[black!40,line width=.4pt] (0,1.5) ellipse (27 and 13.5);
+  \fill[black!65] (0,1.5) ellipse (4 and 2);
+ \end{scope}
+ % row 2
+ \begin{scope}[shift={(0,-78)}]
+  \st{a}{\nn CH$_2$=CHCl}
+  \node[capg,anchor=south west,fill=beige,inner sep=1pt,rounded corners=1pt] at ([xshift=7pt,yshift=4pt]a.north west) {vinilxlorid};
+  \nx{ar}{\kern4pt$\to$\kern4pt}\nx{p}{\br{[}–CH$_2$–}\nx{d}{CH}\nx{q}{–\br{]}$_{\nn}$}
+  \draw[bnd] ([xshift=-3pt,yshift=-1.5pt]d.south) -- ++(0,-7);
+  \node[inner sep=0pt,anchor=north] at ([xshift=-2pt,yshift=-10pt]d.south) {Cl};
+  \node[capg,anchor=south west,inner sep=0pt] at ([xshift=12pt,yshift=5pt]p.north west) {polivinilxlorid (PVX)};
+  % window
+  \begin{scope}[shift={(290,-26)}]
+   \fill[black!12] (-24,-2) rectangle (24,62);
+   \filldraw[fill=white,draw=black!35,line width=.5pt] (-22,0) rectangle (22,60);
+   \filldraw[fill=white,draw=black!35,line width=.4pt] (-18,4) rectangle (18,56);
+   \shade[top color=hblue!60,bottom color=hblue!15] (-14,8) rectangle (14,52);
+   \draw[black!30,line width=.4pt] (-14,8) rectangle (14,52);
+   \draw[white,line width=1.2pt] (-8,44) -- (2,52);\draw[white,line width=.8pt] (-12,40) -- (-2,48);
+   \fill[black!45,rounded corners=.8pt] (12,26) rectangle (15.5,36);
+   \fill[black!60] (13.75,34) circle (1.2);
+   \fill[black!8] (-26,-6) rectangle (26,-2);
+  \end{scope}
+ \end{scope}
+\end{tikzpicture}
+
+\vspace{2pt}
+\raggedright\tri Teflon — idishlarning yopishmaydigan qoplamasi; PVX — plastik deraza romlari, quvurlar, linoleum.
+\end{cb}
+\end{minipage}
+\end{document}

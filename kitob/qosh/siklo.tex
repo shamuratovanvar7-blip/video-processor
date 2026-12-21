@@ -1,0 +1,315 @@
+\documentclass[10.5pt]{article}
+\usepackage{neokimyo}
+\usepackage{pifont}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,shapes.misc,shapes.geometric}
+\AtBeginDocument{\ClearShipoutPictureBG}
+\definecolor{orb}{HTML}{F3BE4E}
+\definecolor{orbd}{HTML}{D9962A}
+\definecolor{hblue}{HTML}{A9DDF0}
+\definecolor{hblued}{HTML}{5FB4D6}
+\definecolor{lavo}{HTML}{C9B8E3}
+\definecolor{cred}{HTML}{B5182B}
+\definecolor{ored}{HTML}{D9302C}
+\definecolor{och}{HTML}{E07B2E}
+\definecolor{mblue}{HTML}{5B82C2}
+\definecolor{brn}{HTML}{8B5A2B}
+\definecolor{pinkk}{HTML}{E0559A}
+\definecolor{lgray}{HTML}{9A9A9A}
+\definecolor{vioL}{HTML}{D6D0F8}
+\definecolor{vioD}{HTML}{6A5AD0}
+\definecolor{vio}{HTML}{7B6FE0}
+\definecolor{hpink}{HTML}{EE6FB3}
+\definecolor{mag}{HTML}{B04BB5}
+\definecolor{cB}{HTML}{3FA7C9}
+\definecolor{cardbg}{HTML}{DCEBF2}
+\newcommand{\ftitle}[1]{\noindent\colorbox{ylw}{\strut\bfseries #1}\par\vspace{4pt}}
+\tikzset{x=1pt,y=1pt,
+ orbF/.style={fill=orb,draw=orbd,line width=.5pt},
+ orbP/.style={fill=orb!40,draw=orb!75,line width=.4pt},
+ orbV/.style={fill=vioL,draw=vioD,line width=.5pt},
+ nuc/.style={circle,draw=black!70,fill=white,line width=.5pt,inner sep=0pt,minimum size=8pt,font=\fontsize{7}{7}\selectfont},
+ el/.style={circle,fill=brn!85!black,inner sep=0pt,minimum size=2.6pt},
+ capg/.style={text=lgray,font=\small},
+ capr/.style={text=cred,font=\small\bfseries},
+ arr/.style={black!70,line width=.6pt,-{Stealth[length=4pt]}},
+ garr/.style={lgray,line width=.5pt,-{Stealth[length=3.5pt]}}}
+\newcommand{\lobe}[3]{\path[#3] (0,0) .. controls (.30*#1,.95*#2) and (#1,1.05*#2) .. (#1,0) .. controls (#1,-1.05*#2) and (.30*#1,-.95*#2) .. (0,0) -- cycle;}
+\newcommand{\hyb}[4]{\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{.30*#3}{.22*#3}{#4}\end{scope}%
+ \begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.36*#3}{#4}\end{scope}}
+\newcommand{\porb}[4]{\begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.48*#3}{#4}\end{scope}\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{#3}{.48*#3}{#4}\end{scope}}
+\newcommand{\Hball}[2]{\shade[inner color=white,outer color=hblue!90!hblued] (#1) circle (#2);\draw[hblued,line width=.4pt] (#1) circle (#2);}
+\newcommand{\Vball}[2]{\shade[inner color=white,outer color=vio!75] (#1) circle (#2);\draw[vioD,line width=.4pt] (#1) circle (#2);}
+\newcommand{\Pball}[2]{\shade[inner color=white,outer color=hpink] (#1) circle (#2);\draw[hpink!80!black,line width=.4pt] (#1) circle (#2);}
+\newcommand{\ball}[3]{\shade[ball color=#3] (#1) circle (#2);}
+\newcommand{\sciss}[2]{\node[text=cB,rotate=#2,font=\normalsize,inner sep=0pt] at (#1) {\ding{34}};}
+% ---- summary card: #1 bullets (\item ...), #2 formula, #3 right panel (tikz etc.)
+\newcommand{\rb}{\textcolor{cred}{\large$\bullet$}\hspace{4pt}}
+\newcommand{\excl}{\tikz[baseline=-3.2pt]{\node[circle,fill=cred,text=white,inner sep=0pt,minimum size=11pt,font=\bfseries\footnotesize]{!};}}
+\newcommand{\sumcard}[3]{%
+ \begin{tcolorbox}[enhanced,colback=cardbg,frame hidden,arc=6pt,boxrule=0pt,left=8pt,right=6pt,top=6pt,bottom=6pt,nobeforeafter,width=.565\linewidth,box align=top,equal height group=sc]
+ \small\setlength{\parskip}{4pt}#1\par\vspace{4pt}{\bfseries Umumiy formula:}\ \ {\Large C$_n$H$_{#2}$}
+ \end{tcolorbox}\hfill
+ \begin{tcolorbox}[enhanced,colback=cardbg,frame hidden,arc=6pt,boxrule=0pt,left=6pt,right=4pt,top=6pt,bottom=6pt,nobeforeafter,width=.41\linewidth,box align=top,equal height group=sc]
+ #3
+ \end{tcolorbox}}
+% sp3 carbon with four sigma bonds
+\newcommand{\spthree}{\begin{tikzpicture}[baseline=(c.base)]
+ \node[text=cred,font=\fontsize{26}{26}\selectfont,inner sep=0pt] (c) at (0,0) {C};
+ \draw[line width=1pt] (-21,0)--(-10,0) (10,0)--(21,0) (0,11)--(0,20) (0,-11)--(0,-20);
+ \foreach \p in {(-15.5,-5),(15.5,-5),(5,16),(5,-16)} \node[text=cred,font=\scriptsize] at \p {$\sigma$};
+ \end{tikzpicture}}
+\newcommand{\iconCC}{\tikz[baseline=-2.5pt]{\hyb{0,0}{0}{17}{orbF}\hyb{31,0}{180}{17}{orbF}
+  \node[circle,fill=white,draw=orbd,line width=.3pt,inner sep=.6pt,font=\fontsize{5}{5}\selectfont] at (0,0) {C};
+  \node[circle,fill=white,draw=orbd,line width=.3pt,inner sep=.6pt,font=\fontsize{5}{5}\selectfont] at (31,0) {C};}}
+\newcommand{\iconCH}{\tikz[baseline=-2.5pt]{\hyb{0,0}{0}{17}{orbF}\Hball{21,0}{6.5}
+  \node[circle,fill=white,draw=orbd,line width=.3pt,inner sep=.6pt,font=\fontsize{5}{5}\selectfont] at (0,0) {C};
+  \node[font=\fontsize{6}{6}\selectfont] at (21,0) {H};}}
+\newcommand{\spthreepanel}{\small\excl\ Gibridlanish: barcha C — \textbf{sp$^3$}\par\vspace{6pt}
+ \begin{tabular}{@{}c@{\hspace{10pt}}l@{}}\raisebox{-4pt}{\spthree} &
+ \begin{tabular}[c]{@{}l@{}}{\footnotesize\textcolor{cred}{$\sigma$-bog‘} C–C:}\\[1pt]\hspace{8pt}\iconCC\\[5pt]{\footnotesize\textcolor{cred}{$\sigma$-bog‘} C–H:}\\[1pt]\hspace{8pt}\iconCH\end{tabular}\end{tabular}}
+\tikzset{an/.style={inner sep=.8pt,font=\small},sb/.style={line width=.55pt,black!85},
+ hlg/.style={fill=olive!22,rounded corners=1.5pt},hlo/.style={fill=och!30,rounded corners=1.5pt},hlp/.style={fill=pinkk!22,rounded corners=1.5pt},
+ cpt/.style={text=lgray,font=\scriptsize},gloop/.style={lgray,line width=.5pt,-{Stealth[length=3pt]}}}
+\definecolor{olive}{HTML}{6E8B3D}
+% cut mark on segment #1--#2 (node names), scissors offset #3
+\newcommand{\cutb}[3]{\path ($(#1)!.5!(#2)$) coordinate (cm);
+ \draw[ored,line width=.55pt] ($(cm)+(-1.9,-1.9)$) -- ($(cm)+(1.9,1.9)$);\draw[ored,line width=.55pt] ($(cm)+(-1.9,1.9)$) -- ($(cm)+(1.9,-1.9)$);
+ \node[text=cB,xscale=-1,font=\normalsize,inner sep=0pt] at ($(cm)+(#3)$) {\ding{34}};}
+% reaction arrow from x #1 to #2 at height #3, text above #4
+\newcommand{\rar}[4]{\draw[black!70,line width=.55pt,-{Stealth[length=4.5pt]}] (#1,#3) -- (#2,#3);\node[font=\scriptsize,text=cred,anchor=south] at ({(#1+#2)/2},#3+1) {#4};}
+% cyclopropane: name prefix #1 at (#2,#3), texts top/left/right
+\newcommand{\cpr}[6]{\node[an] (#1t) at (#2,#3+19) {#4};\node[an] (#1l) at (#2-14,#3) {#5};\node[an] (#1r) at (#2+14,#3) {#6};}
+\newcommand{\cprb}[1]{\draw[sb] (#1t)--(#1l) (#1l)--(#1r) (#1t)--(#1r);}
+% cyclobutane: tl tr bl br
+\newcommand{\cbu}[7]{\node[an] (#1a) at (#2-14,#3+11) {#4};\node[an] (#1b) at (#2+14,#3+11) {#5};\node[an] (#1c) at (#2-14,#3-9) {#6};\node[an] (#1d) at (#2+14,#3-9) {#7};}
+% bracket around box (x1,y1)-(x2,y2)
+\newcommand{\brk}[4]{\draw[lgray,line width=.6pt,rounded corners=2pt] (#1+4,#2) -- (#1,#2) -- (#1,#4) -- (#1+4,#4);\draw[lgray,line width=.6pt,rounded corners=2pt] (#3-4,#2) -- (#3,#2) -- (#3,#4) -- (#3-4,#4);}
+% chain pieces
+\newcommand{\cs}[2]{\node[inner sep=0pt,anchor=base west] (#1) at (#2) {\strut};\def\lastn{#1}}
+\newcommand{\cc}[3][]{\node[inner sep=0pt,anchor=base west,font=\small,#1] (#2) at (\lastn.base east) {\strut #3};\def\lastn{#2}}
+% substituent below/above node #2 text #3
+\newcommand{\sbelow}[3][]{\draw[sb] ([yshift=1pt]#2.south) -- ++(0,-5);\node[inner sep=0pt,anchor=north,font=\small,#1] at ([yshift=-5pt]#2.south) {#3};}
+\newcommand{\sabove}[3][]{\draw[sb] ([yshift=-1.5pt]#2.north) -- ++(0,5);\node[inner sep=0pt,anchor=south,font=\small,#1] at ([yshift=4pt]#2.north) {#3};}
+\begin{document}
+%==================================================================== 1 card
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Sikloalkanlar — qisqacha tavsif}
+\sumcard{\rb barcha C–C bog‘lar oddiy\par
+ \rb molekulasida \textbf{halqa} bor\par
+ \rb halqa yopilishi uchun kamida \textcolor{cred}{\bfseries C$_3$} kerak}{2n}{\spthreepanel}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 2 nomlar
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Sikloalkanlarning nomlanishi va tuzilishi}
+\centering
+\begin{tikzpicture}[r/.style={an,font=\small}]
+ % siklopropan
+ \begin{scope}[shift={(40,0)}]
+  \node[r] (a) at (0,16) {CH$_2$};\node[r] (b) at (-16,-6) {H$_2$C};\node[r] (c) at (16,-6) {CH$_2$};
+  \draw[sb] (a)--(b) (b)--(c) (a)--(c);
+ \end{scope}
+ \begin{scope}[shift={(135,0)}]
+  \node[r] (a) at (-16,12) {H$_2$C};\node[r] (b) at (16,12) {CH$_2$};\node[r] (c) at (-16,-12) {H$_2$C};\node[r] (d) at (16,-12) {CH$_2$};
+  \draw[sb] (a)--(b) (c)--(d);\draw[sb] ([xshift=4pt]a.south)--([xshift=4pt]c.north);\draw[sb] ([xshift=-4pt]b.south)--([xshift=-4pt]d.north);
+ \end{scope}
+ \begin{scope}[shift={(235,-2)}]
+  \foreach \a/\t [count=\i] in {90/CH$_2$,162/H$_2$C,234/H$_2$C,306/CH$_2$,18/CH$_2$} \node[r] (p\i) at (\a:23) {\t};
+  \draw[sb] (p1)--(p2)--(p3)--(p4)--(p5)--(p1);
+ \end{scope}
+ \begin{scope}[shift={(338,-2)}]
+  \foreach \a/\t [count=\i] in {90/CH$_2$,150/H$_2$C,210/H$_2$C,270/CH$_2$,330/CH$_2$,30/CH$_2$} \node[r] (h\i) at (\a:25) {\t};
+  \draw[sb] (h1)--(h2)--(h3)--(h4)--(h5)--(h6)--(h1);
+ \end{scope}
+ \foreach \x/\n in {40/prop,135/but,235/pent,338/geks} \node[font=\small\bfseries] at (\x,-46) {\textcolor{och}{Siklo}\textcolor{cB}{\n}\textcolor{cred}{an}};
+ \node[regular polygon,regular polygon sides=3,draw,line width=.7pt,minimum size=30pt,inner sep=0] at (40,-70) {};
+ \draw[line width=.7pt] (124,-81) rectangle (146,-59);
+ \node[regular polygon,regular polygon sides=5,draw,line width=.7pt,minimum size=30pt,inner sep=0] at (235,-70) {};
+ \node[regular polygon,regular polygon sides=6,draw,line width=.7pt,minimum size=30pt,inner sep=0,rotate=30] at (338,-70) {};
+ \foreach \x/\c/\h in {40/3/6,135/4/8,235/5/10,338/6/12} \node[font=\large] at (\x,-98) {C$_{\textcolor{cB}{\c}}$H$_{\h}$};
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 3 gidrogenlash, galogenlash
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Kichik halqalarning ochilishi: gidrogenlash va galogenlash}
+\raggedright\tri\textbf{Gidrogenlash} (+\,H$_2$)\par\vspace{2pt}
+\centering
+\begin{tikzpicture}
+ % --- siklopropan + H2
+ \cpr{A}{28}{0}{CH$_2$}{H$_2$C}{CH$_2$}\cprb{A}\cutb{At}{Ar}{9,3}
+ \draw[gloop] (At.north east) .. controls +(13,5) and +(9,-7) .. (Ar.south east);
+ \node[an,anchor=west] at (60,3) {+ \textcolor{cB}{H–H}};
+ \rar{100}{136}{3}{t°, Ni}
+ \node[an,anchor=west] at (140,3) {CH$_3$–CH$_2$–CH$_3$};
+ \node[cpt] at (28,-12) {siklopropan};\node[cpt] at (178,-10) {propan};
+ % --- siklobutan + H2
+ \begin{scope}[shift={(0,-58)}]
+ \cbu{B}{28}{0}{H$_2$C}{CH$_2$}{H$_2$C}{CH$_2$}
+ \draw[sb] (Ba)--(Bb) (Bc)--(Bd);\draw[sb] ([xshift=4pt]Ba.south)--([xshift=4pt]Bc.north);\draw[sb] ([xshift=-4pt]Bb.south)--([xshift=-4pt]Bd.north);
+ \path ([xshift=-4pt]Bb.south) coordinate (u1) ([xshift=-4pt]Bd.north) coordinate (u2);\cutb{u1}{u2}{-12,0}
+ \draw[gloop] (Bb.north east) .. controls +(12,5) and +(12,-5) .. (Bd.south east);
+ \node[an,anchor=west] at (64,1) {+ \textcolor{cB}{H–H}};
+ \rar{104}{140}{1}{t°, Ni}
+ \node[an,anchor=west] at (144,1) {CH$_3$–CH$_2$–CH$_2$–CH$_3$};
+ \node[cpt] at (28,-22) {siklobutan};\node[cpt] at (200,-12) {\textit{n}-butan};
+ \end{scope}
+\end{tikzpicture}
+
+\vspace{6pt}
+\raggedright\tri\textbf{Galogenlash} (+\,Hal$_2$)\par\vspace{2pt}
+\centering
+\begin{tikzpicture}
+ % --- siklopropan + Cl2
+ \cpr{C}{28}{0}{CH$_2$}{H$_2$C}{CH$_2$}\cprb{C}\cutb{Ct}{Cr}{9,3}
+ \draw[gloop] (Ct.north east) .. controls +(13,5) and +(9,-7) .. (Cr.south east);
+ \node[an,anchor=west] at (60,3) {+ \textcolor{ored}{Cl–Cl}};
+ \rar{98}{122}{3}{t°}
+ \node[an,anchor=west] (Dt) at (138,17) {CH$_2$–\textcolor{ored}{Cl}};
+ \node[an] (Dl) at (136,0) {H$_2$C};\node[an,anchor=west] (Dr) at (154,0) {CH$_2$–\textcolor{ored}{Cl}};
+ \draw[sb] ([xshift=6pt]Dt.south west)--(Dl) (Dl)--(Dr);
+ \brk{124}{27}{192}{-9}
+ \rar{198}{222}{3}{}
+ \cs{p0}{228,0}\cc{p1}{CH$_2$}\cc{p2}{–CH$_2$–}\cc{p3}{CH$_2$}
+ \sbelow[text=ored]{p1}{Cl}\sbelow[text=ored]{p3}{Cl}
+ \node[cpt] at (28,-12) {siklopropan};\node[cpt] at (262,-24) {1,3-dixlorpropan};
+ % --- metilsiklopropan + Br2
+ \begin{scope}[shift={(0,-78)}]
+ \cpr{E}{28}{0}{CH}{H$_2$C}{CH$_2$}\cprb{E}\cutb{Et}{Er}{9,3}
+ \node[an,hlg,anchor=south] (Em) at ([yshift=5pt]Et.north) {CH$_3$};\draw[sb] (Em)--(Et);
+ \draw[gloop] (Et.north east) .. controls +(13,5) and +(9,-7) .. (Er.south east);
+ \node[an,anchor=west] (EB) at (60,3) {+ \textcolor{ored}{Br–Br}};
+ \rar{100}{124}{3}{t°}
+ \node[an,hlg] (Fm) at (146,36) {CH$_3$};
+ \node[an,anchor=west] (Ft) at (140,17) {CH–\textcolor{ored}{Br}};
+ \node[an] (Fl) at (138,0) {H$_2$C};\node[an,anchor=west] (Fr) at (156,0) {CH$_2$–\textcolor{ored}{Br}};
+ \draw[sb] (Fm)--([xshift=6pt]Ft.north west) ([xshift=6pt]Ft.south west)--(Fl) (Fl)--(Fr);
+ \brk{126}{46}{194}{-9}
+ \rar{200}{224}{3}{}
+ \cs{q0}{230,0}\cc[hlg]{q1}{CH$_3$}\cc{q2}{–}\cc{q3}{CH}\cc{q4}{–CH$_2$–}\cc{q5}{CH$_2$}
+ \sbelow[text=ored]{q3}{Br}\sbelow[text=ored]{q5}{Br}
+ \node[cpt] at (28,-12) {metilsiklopropan};\node[cpt] at (268,-24) {1,3-dibrombutan};
+ \node[fill=black!8,rounded corners=2pt,font=\scriptsize,inner sep=3pt] (nt) at (112,-26) {Br$_2$ (suvli eritma), t° tarzida ham berilishi mumkin};
+ \draw[black!25,line width=2.4pt,-{Triangle[length=4pt,width=7pt]}] (nt.north -| 92,0) -- (92,-6);
+ \end{scope}
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 4 gidrogalogenlash + Markovnikov
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Kichik halqalarning ochilishi: gidrogalogenlash (+\,HHal)}
+\centering
+\begin{tikzpicture}
+ % --- siklopropan + HCl
+ \cpr{A}{28}{0}{CH$_2$}{H$_2$C}{CH$_2$}\cprb{A}\cutb{At}{Ar}{9,3}
+ \draw[gloop] (At.north east) .. controls +(13,5) and +(9,-7) .. (Ar.south east);
+ \node[an,anchor=west] at (60,3) {+ \textcolor{cB}{H}\textcolor{ored}{Cl}};
+ \rar{88}{112}{3}{t°}
+ \node[an,anchor=west] (Dt) at (126,17) {CH$_2$–\textcolor{cB}{H}};
+ \node[an] (Dl) at (124,0) {H$_2$C};\node[an,anchor=west] (Dr) at (142,0) {CH$_2$–\textcolor{ored}{Cl}};
+ \draw[sb] ([xshift=6pt]Dt.south west)--(Dl) (Dl)--(Dr);
+ \brk{112}{27}{180}{-9}
+ \rar{186}{210}{3}{}
+ \cs{p0}{216,0}\cc{p1}{CH$_3$–CH$_2$–}\cc{p3}{CH$_2$}
+ \sbelow[text=ored]{p3}{Cl}
+ \node[cpt] at (28,-12) {siklopropan};\node[cpt] at (246,-24) {1-xlorpropan};
+ % --- siklobutan + HBr
+ \begin{scope}[shift={(0,-70)}]
+ \cbu{B}{28}{0}{H$_2$C}{CH$_2$}{H$_2$C}{CH$_2$}
+ \draw[sb] (Ba)--(Bb) (Bc)--(Bd);\draw[sb] ([xshift=4pt]Ba.south)--([xshift=4pt]Bc.north);\draw[sb] ([xshift=-4pt]Bb.south)--([xshift=-4pt]Bd.north);
+ \path ([xshift=-4pt]Bb.south) coordinate (u1) ([xshift=-4pt]Bd.north) coordinate (u2);\cutb{u1}{u2}{-12,0}
+ \draw[gloop] (Bb.north east) .. controls +(12,5) and +(12,-5) .. (Bd.south east);
+ \node[an,anchor=west] at (64,1) {+ \textcolor{cB}{H}\textcolor{ored}{Br}};
+ \rar{92}{116}{1}{t°}
+ \node[an] (Ga) at (130,11) {H$_2$C};\node[an,anchor=west] (Gb) at (144,11) {CH$_2$–\textcolor{cB}{H}};
+ \node[an] (Gc) at (130,-9) {H$_2$C};\node[an,anchor=west] (Gd) at (144,-9) {CH$_2$–\textcolor{ored}{Br}};
+ \draw[sb] (Ga)--(Gb) (Gc)--(Gd) ([xshift=4pt]Ga.south)--([xshift=4pt]Gc.north);
+ \brk{117}{21}{190}{-17}
+ \rar{196}{220}{1}{}
+ \cs{p0}{226,-2}\cc{p1}{CH$_3$–CH$_2$–CH$_2$–}\cc{p3}{CH$_2$}
+ \sbelow[text=ored]{p3}{Br}
+ \node[draw=black!30,fill=black!5,rounded corners=2pt,font=\scriptsize\bfseries,inner sep=2.5pt] at (290,20) {Qog‘ozdagi (nazariy) reaksiya};
+ \node[cpt] at (28,-22) {siklobutan};\node[cpt] at (266,-26) {1-brombutan};
+ \end{scope}
+\end{tikzpicture}
+
+\vspace{8pt}
+\raggedright\tri \textbf{Markovnikov qoidasi:} halqa eng ko‘p va eng kam gidrogenlangan C atomlari orasidan uziladi; \textcolor{cB}{H} — vodorodi ko‘p C ga, \textcolor{ored}{galogen} — vodorodi kam C ga birikadi.\par\vspace{4pt}
+\centering
+\begin{tikzpicture}
+ % --- metilsiklopropan + HBr
+ \cpr{M}{40}{0}{CH}{H$_2$C}{CH$_2$}\cprb{M}\cutb{Mt}{Mr}{9,3}
+ \node[an,anchor=south] (Mm) at ([yshift=5pt]Mt.north) {CH$_3$};\draw[sb] (Mm)--(Mt);
+ \node[an,text=ored,font=\small\bfseries,anchor=east] at ([xshift=-3pt]Mt.west) {1H};
+ \node[an,text=cB,font=\small\bfseries,anchor=north] at ([yshift=-1pt]Mr.south) {2H};
+ \draw[gloop] (Mt.north east) .. controls +(13,5) and +(9,-7) .. (Mr.south east);
+ \node[an,anchor=west] at (78,3) {+ \textcolor{cB}{H}\textcolor{ored}{Br}};
+ \rar{110}{134}{3}{t°}
+ \cs{m0}{140,0}\cc{m1}{CH$_3$–}\cc[hlo]{m2}{CH}\cc{m3}{–CH$_2$–CH$_3$}
+ \sbelow[text=ored]{m2}{Br}
+ \node[cpt,anchor=south west] at (140,14) {2-brombutan};
+ % --- 1,1-dimetilsiklopropan + HCl
+ \begin{scope}[shift={(0,-70)}]
+ \cpr{N}{40}{0}{C}{H$_2$C}{CH$_2$}\cprb{N}\cutb{Nt}{Nr}{9,3}
+ \node[an] (N1) at (28,34) {CH$_3$};\node[an] (N2) at (54,34) {CH$_3$};\draw[sb] (N1)--(Nt) (N2)--(Nt);
+ \node[an,text=ored,font=\small\bfseries,anchor=east] at ([xshift=-3pt]Nt.west) {0H};
+ \node[an,text=cB,font=\small\bfseries,anchor=north] at ([yshift=-1pt]Nr.south) {2H};
+ \draw[gloop] (Nt.east) .. controls +(16,3) and +(9,-7) .. (Nr.south east);
+ \node[an,anchor=west] at (78,3) {+ \textcolor{cB}{H}\textcolor{ored}{Cl}};
+ \rar{110}{134}{3}{t°}
+ \cs{n0}{140,0}\cc{n1}{CH$_3$–}\cc[hlo]{n2}{C}\cc{n3}{–CH$_2$–CH$_3$}
+ \sbelow[text=ored]{n2}{Cl}\sabove{n2}{CH$_3$}
+ \node[cpt,anchor=south west] at (200,14) {2-metil-2-xlorbutan};
+ \end{scope}
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 5 olinishi
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Sikloalkanlarning olinishi: digalogenalkanlarga Zn (Mg, Na) ta’siri}
+\centering
+\begin{tikzpicture}[font=\normalsize]
+ \tikzset{an/.append style={font=\normalsize}}
+ \cs{a0}{0,0}\cc[text=cB,font=\normalsize]{a1}{Br}\cc[font=\normalsize]{a2}{–}\cc[font=\normalsize]{a3}{CH$_2$}\cc[font=\normalsize]{a4}{–CH$_2$–}\cc[font=\normalsize]{a5}{CH$_2$}\cc[font=\normalsize]{a6}{–}\cc[text=cB,font=\normalsize]{a7}{Br}
+ \draw[decorate,decoration={brace,amplitude=4pt},lgray,line width=.6pt] ([yshift=3pt]a3.north west) -- ([yshift=3pt]a5.north east) node[midway,above=4pt,cpt] {halqaga};
+ \node[cpt,anchor=north west] at (0,-6) {\textcolor{cB}{1,3}-dibrompropan};
+ \node[anchor=base west,inner sep=0pt] (pl) at ([xshift=4pt]a7.base east) {+};
+ \node[anchor=base west,fill=och!28,rounded corners=3pt,inner sep=2pt] at ([xshift=3pt]pl.base east) {\begin{tabular}[t]{@{}c@{}}Zn\\Mg\\Na\end{tabular}};
+ \rar{150}{186}{3}{t°}
+ \cpr{P}{218}{0}{CH$_2$}{H$_2$C}{CH$_2$}\cprb{P}
+ \node[anchor=base west] at (244,0) {+ Zn\textcolor{cB}{Br$_2$}};
+ \node[cpt] at (218,-13) {siklopropan};
+ % second
+ \begin{scope}[shift={(0,-80)}]
+ \cs{b0}{0,0}\cc[font=\normalsize]{b1}{CH$_2$}\cc[font=\normalsize]{b2}{–CH$_2$–}\cc[font=\normalsize]{b3}{CH}\cc[font=\normalsize]{b4}{–}\cc[hlp,text=ored,font=\normalsize]{b5}{CH$_3$}
+ \foreach \n/\k in {b1/1,b3/3,b5/4} \node[cpt,anchor=south] at ([yshift=1pt]\n.north) {\k};
+ \node[cpt,anchor=south] at ([yshift=1pt,xshift=-1pt]b2.north) {2};
+ \sbelow[text=cB,font=\normalsize]{b1}{Br}\sbelow[text=cB,font=\normalsize]{b3}{Br}
+ \node[text=ored,font=\scriptsize\bfseries,anchor=north] at ([yshift=-3pt]b5.south) {«osma»};
+ \draw[decorate,decoration={brace,amplitude=4pt,mirror},lgray,line width=.6pt] ([yshift=-21pt]b1.south) -- ([yshift=-21pt]b3.south) node[midway,below=4pt,cpt] (hq) {halqaga};
+ \node[cpt,anchor=north west] at (0,-40) {1,3-dibrombutan};
+ \node[anchor=base west] at ([xshift=4pt]b5.base east) {+ Zn};
+ \rar{150}{186}{3}{t°}
+ \cpr{Q}{218}{0}{CH}{H$_2$C}{CH$_2$}\cprb{Q}
+ \node[an,hlp,text=ored,anchor=south] (Qm) at ([yshift=5pt]Qt.north) {CH$_3$};\draw[sb] (Qm)--(Qt);
+ \node[cpt,anchor=east] at (Qt.west) {3};\node[cpt,anchor=east] at (Qm.west) {4};
+ \node[cpt,anchor=north] at ([xshift=4pt]Ql.south) {1};\node[cpt,anchor=north] at ([xshift=-4pt]Qr.south) {2};
+ \node[anchor=base west] at (244,0) {+ Zn\textcolor{cB}{Br$_2$}};
+ \node[cpt] at (218,-24) {metilsiklopropan};
+ \end{scope}
+\end{tikzpicture}
+
+\vspace{4pt}
+\raggedright\small\tri Zanjir uchlaridagi (1- va 3-) galogen atomlari ajraladi, shu uglerodlar bog‘lanib \kw{halqa} hosil bo‘ladi; halqaga kirmagan CH$_3$ guruhi — \textcolor{ored}{\bfseries «osma»} (o‘rinbosar).
+\end{cb}
+\end{minipage}
+\end{document}

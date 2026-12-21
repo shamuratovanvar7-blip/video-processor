@@ -1,0 +1,178 @@
+\documentclass[10.5pt]{article}
+\usepackage{neokimyo}
+\usepackage{pifont}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,shapes.misc,backgrounds,fit}
+\AtBeginDocument{\ClearShipoutPictureBG}
+\definecolor{orb}{HTML}{F3BE4E}
+\definecolor{orbd}{HTML}{D9962A}
+\definecolor{hblue}{HTML}{A9DDF0}
+\definecolor{hblued}{HTML}{5FB4D6}
+\definecolor{lavo}{HTML}{C9B8E3}
+\definecolor{purp}{HTML}{7B52C9}
+\definecolor{purpd}{HTML}{5A2FA8}
+\definecolor{olive}{HTML}{6E8B3D}
+\definecolor{cred}{HTML}{B5182B}
+\definecolor{ored}{HTML}{D9302C}
+\definecolor{och}{HTML}{E07B2E}
+\definecolor{mblue}{HTML}{5B82C2}
+\definecolor{brn}{HTML}{8B5A2B}
+\definecolor{pinkk}{HTML}{E0559A}
+\definecolor{lgray}{HTML}{9A9A9A}
+\definecolor{magen}{HTML}{D1279B}
+\definecolor{cublue}{HTML}{2B4FD6}
+\definecolor{pinkh}{HTML}{F8D3D8}
+\definecolor{cyanh}{HTML}{CDEFF7}
+\newcommand{\ftitle}[1]{\noindent\colorbox{ylw}{\strut\bfseries #1}\par\vspace{4pt}}
+\tikzset{x=1pt,y=1pt,
+ orbF/.style={fill=orb,draw=orbd,line width=.5pt},
+ orbP/.style={fill=orb!40,draw=orb!75,line width=.4pt},
+ capg/.style={text=lgray,font=\small},
+ capr/.style={text=cred,font=\small\bfseries},
+ t/.style={inner sep=0pt,outer sep=0pt},
+ hc/.style={fill=cyanh,rounded corners=2.5pt},
+ hp/.style={fill=pinkh,rounded corners=2.5pt},
+ bd/.style={line width=.55pt},
+ tdot/.style={band,line width=.8pt,dash pattern=on .9pt off 1.6pt,line cap=round,-{Stealth[length=5pt,width=4pt]}},
+ rdot/.style={cred,line width=.8pt,dash pattern=on .9pt off 1.6pt,line cap=round,-{Stealth[length=5pt,width=4pt]}}}
+% lobe: tip at current origin, pointing along +x, length #1, half-width #2, style #3
+\newcommand{\lobe}[3]{\path[#3] (0,0) .. controls (.30*#1,.95*#2) and (#1,1.05*#2) .. (#1,0) .. controls (#1,-1.05*#2) and (.30*#1,-.95*#2) .. (0,0) -- cycle;}
+\newcommand{\hyb}[4]{\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{.30*#3}{.22*#3}{#4}\end{scope}%
+ \begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.36*#3}{#4}\end{scope}}
+\newcommand{\porb}[4]{\begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.48*#3}{#4}\end{scope}\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{#3}{.48*#3}{#4}\end{scope}}
+% chained formula pieces: \ch[opts]{name}{text} placed right after the previous piece
+\newcommand{\start}[2]{\node[t,anchor=base west](#1) at (#2) {};\def\lastn{#1}}
+\newcommand{\ch}[3][]{\node[t,anchor=base west,#1](#2) at (\lastn.base east) {#3};\def\lastn{#2}}
+\newcommand{\sk}[1]{\node[t,anchor=base west](sk\lastn) at ([xshift=#1]\lastn.base east) {};\edef\lastn{sk\lastn}}
+% red cut mark through point
+\newcommand{\cut}[1]{\draw[cred,line width=1pt] ($(#1)+(0,-4.5)$) -- ++(0,10);}
+\newcommand{\hcut}[1]{\draw[cred,line width=1pt] ($(#1)+(-4.5,0)$) -- ++(9,0);}
+% reaction arrow node: \rar{name}{length}{above}{below}
+\newcommand{\rar}[4]{\node[t,anchor=base west,minimum width=#2,minimum height=7pt](#1) at ([xshift=5pt]\lastn.base east) {};
+ \draw[black!70,line width=.55pt,-{Stealth[length=5pt]}] ([yshift=3.3pt]#1.base west) -- ([yshift=3.3pt]#1.base east);
+ \node[font=\footnotesize,text=black!75,anchor=south] at ([yshift=5pt]#1.base) {#3};
+ \node[font=\footnotesize,text=cred,anchor=north] at ([yshift=1.5pt]#1.base) {#4};
+ \node[t,anchor=base west](sk#1) at ([xshift=5pt]#1.base east) {};\def\lastn{sk#1}}
+\newcommand{\eqar}[4]{\node[t,anchor=base west,minimum width=#2,minimum height=7pt](#1) at ([xshift=5pt]\lastn.base east) {};
+ \draw[black!70,line width=.55pt,-{Straight Barb[left,length=4.5pt]}] ([yshift=5.2pt]#1.base west) -- ([yshift=5.2pt]#1.base east);
+ \draw[black!70,line width=.55pt,-{Straight Barb[left,length=4.5pt]}] ([yshift=1.6pt]#1.base east) -- ([yshift=1.6pt]#1.base west);
+ \node[font=\footnotesize,text=black!75,anchor=south] at ([yshift=7pt]#1.base) {#3};
+ \node[font=\footnotesize,text=cred,anchor=north] at ([yshift=0pt]#1.base) {#4};
+ \node[t,anchor=base west](sk#1) at ([xshift=5pt]#1.base east) {};\def\lastn{sk#1}}
+% caption under a node
+\newcommand{\capu}[3][0pt]{\node[capg,anchor=north,font=\footnotesize] at ([yshift=-#1]#2) {#3};}
+\newcommand{\hlf}[2]{\begin{scope}[on background layer]\node[#1,fit=#2,inner sep=1.8pt]{};\end{scope}}
+\newcommand{\up}[5]{\node[t,anchor=south](#1) at ([xshift=#4,yshift=7pt]#2.north) {#3};
+ \draw[bd] ([yshift=.5pt]#2.north) -- ([yshift=-.3pt]#1.south -| #2.north);}
+% vertical chain of rows: C atom at x=0 in each row; #1 = list  y/left/atom/right  ; names r1,r2,...
+\newcommand{\vch}[2][]{\begin{tikzpicture}[baseline=0pt,#1]
+ \foreach \y/\l/\a/\r [count=\i] in {#2} {\node[t,anchor=base](c\i) at (0,\y) {\a};\node[t,anchor=base east](l\i) at (c\i.base west) {\l};\node[t,anchor=base west](r\i) at (c\i.base east) {\r};}
+ \foreach \y/\l/\a/\r [count=\i] in {#2} {\ifnum\i>1 \pgfmathtruncatemacro\j{\i-1}\draw[bd] ([yshift=-.3pt]c\j.south) -- ([yshift=.3pt]c\i.north);\fi}
+ \end{tikzpicture}}
+\newcommand{\arr}[3][28]{\tikz[baseline=-3pt]{\draw[black!70,line width=.55pt,-{Stealth[length=5pt]}](0,0)--(#1,0);\node[font=\scriptsize,text=black!75,anchor=south] at (#1/2,1.5) {#2};\node[font=\scriptsize,text=cred,anchor=north] at (#1/2,-1.5) {#3};}}
+\newcommand{\plus}{\hspace{4pt}+\hspace{4pt}}
+% ---- chelates ----
+% glycolate: #1 = 1 -> H on upper-left O & lower-right O (k02 style), 2 -> H on lower-left O & upper-right O
+\newcommand{\cuglyc}[1]{\begin{tikzpicture}[baseline=0pt]
+ \node[t,anchor=base](lc1) at (0,7.5) {C};\node[t,anchor=base east] at (lc1.base west) {H$_2$};\node[t,anchor=base west](lo1) at (lc1.base east) {–O};
+ \node[t,anchor=base](lc2) at (0,-9.5) {C};\node[t,anchor=base east] at (lc2.base west) {H$_2$};\node[t,anchor=base west](lo2) at (lc2.base east) {–O};
+ \draw[bd] ([yshift=-.3pt]lc1.south) -- ([yshift=.3pt]lc2.north);
+ \node[t,font=\bfseries](cu) at ([xshift=20pt]lo1.east |- 0,2) {Cu};
+ \node[t,anchor=base west](ro1) at ([xshift=40pt]lo1.base east) {O–};\node[t,anchor=base west](rc1) at (ro1.base east) {C};\node[t,anchor=base west] at (rc1.base east) {H$_2$};
+ \node[t,anchor=base west](ro2) at ([xshift=40pt]lo2.base east) {O–};\node[t,anchor=base west](rc2) at (ro2.base east) {C};\node[t,anchor=base west] at (rc2.base east) {H$_2$};
+ \draw[bd] ([yshift=-.3pt]rc1.south) -- ([yshift=.3pt]rc2.north);
+ \coordinate (L1) at ([xshift=-3.5pt,yshift=3.5pt]lo1.base east);\coordinate (L2) at ([xshift=-3.5pt,yshift=3.5pt]lo2.base east);
+ \coordinate (R1) at ([xshift=3.5pt,yshift=3.5pt]ro1.base west);\coordinate (R2) at ([xshift=3.5pt,yshift=3.5pt]ro2.base west);
+ \ifnum#1=1
+  \draw[bd,dash pattern=on .8pt off 1.2pt] ([xshift=4pt]L1) -- (cu.north west);\draw[bd] ([xshift=4pt]L2) -- (cu.south west);
+  \draw[bd] ([xshift=-4pt]R1) -- (cu.north east);\draw[bd,dash pattern=on .8pt off 1.2pt] ([xshift=-4pt]R2) -- (cu.south east);
+  \node[t,anchor=south](h1) at ([yshift=12pt]L1) {H};\draw[bd] ([yshift=5pt]L1) -- (h1.south);
+  \node[t,anchor=north](h2) at ([yshift=-12pt]R2) {H};\draw[bd] ([yshift=-5pt]R2) -- (h2.north);
+ \else
+  \draw[bd] ([xshift=4pt]L1) -- (cu.north west);\draw[bd,dash pattern=on .8pt off 1.2pt] ([xshift=4pt]L2) -- (cu.south west);
+  \draw[bd,dash pattern=on .8pt off 1.2pt] ([xshift=-4pt]R1) -- (cu.north east);\draw[bd] ([xshift=-4pt]R2) -- (cu.south east);
+  \node[t,anchor=north](h1) at ([yshift=-12pt]L2) {H};\draw[bd] ([yshift=-5pt]L2) -- (h1.north);
+  \node[t,anchor=south](h2) at ([yshift=12pt]R1) {H};\draw[bd] ([yshift=5pt]R1) -- (h2.south);
+ \fi
+ \end{tikzpicture}}
+\newcommand{\cuglit}{\begin{tikzpicture}[baseline=0pt]
+ \node[t,anchor=base](lc1) at (0,16) {C};\node[t,anchor=base east] at (lc1.base west) {H$_2$};\node[t,anchor=base west](lo1) at (lc1.base east) {–O};
+ \node[t,anchor=base](lc2) at (0,-1) {C};\node[t,anchor=base east] at (lc2.base west) {H};\node[t,anchor=base west](lo2) at (lc2.base east) {–O};
+ \node[t,anchor=base](lc3) at (0,-26) {C};\node[t,anchor=base east] at (lc3.base west) {H$_2$};\node[t,anchor=base west] at (lc3.base east) {–OH};
+ \draw[bd] ([yshift=-.3pt]lc1.south) -- ([yshift=.3pt]lc2.north);\draw[bd] ([yshift=-.3pt]lc2.south) -- ([yshift=.3pt]lc3.north);
+ \node[t,font=\bfseries](cu) at ([xshift=20pt]lo1.east |- 0,10.5) {Cu};
+ \node[t,anchor=base west](ro1) at ([xshift=40pt]lo1.base east) {O–};\node[t,anchor=base west](rc1) at (ro1.base east) {C};\node[t,anchor=base west] at (rc1.base east) {H$_2$};
+ \node[t,anchor=base west](ro2) at ([xshift=40pt]lo2.base east) {O–};\node[t,anchor=base west](rc2) at (ro2.base east) {C};\node[t,anchor=base west] at (rc2.base east) {H};
+ \node[t,anchor=base](rc3) at (rc2.base |- 0,-26) {C};\node[t,anchor=base east] at (rc3.base west) {HO–};\node[t,anchor=base west] at (rc3.base east) {H$_2$};
+ \draw[bd] ([yshift=-.3pt]rc1.south) -- ([yshift=.3pt]rc2.north);\draw[bd] ([yshift=-.3pt]rc2.south) -- ([yshift=.3pt]rc3.north);
+ \coordinate (L1) at ([xshift=-3.5pt,yshift=3.5pt]lo1.base east);\coordinate (L2) at ([xshift=-3.5pt,yshift=3.5pt]lo2.base east);
+ \coordinate (R1) at ([xshift=3.5pt,yshift=3.5pt]ro1.base west);\coordinate (R2) at ([xshift=3.5pt,yshift=3.5pt]ro2.base west);
+ \draw[bd] ([xshift=4pt]L1) -- (cu.north west);\draw[bd,dash pattern=on .8pt off 1.2pt] ([xshift=4pt]L2) -- (cu.south west);
+ \draw[bd,dash pattern=on .8pt off 1.2pt] ([xshift=-4pt]R1) -- (cu.north east);\draw[bd] ([xshift=-4pt]R2) -- (cu.south east);
+ \node[t,anchor=north,font=\footnotesize](h1) at ([xshift=4pt,yshift=-9pt]L2) {H};\draw[bd] ([xshift=1.5pt,yshift=-5pt]L2) -- ([xshift=1pt]h1.north);
+ \node[t,anchor=south](h2) at ([yshift=12pt]R1) {H};\draw[bd] ([yshift=5pt]R1) -- (h2.south);
+ \end{tikzpicture}}
+% test tube with deep-blue solution
+\newcommand{\btube}[1][1]{\begin{tikzpicture}[baseline=-14pt,scale=#1]
+ \fill[cublue] (-5,10) -- (-5,-22) arc (180:360:5) -- (5,10) -- cycle;
+ \fill[white,opacity=.35] (-3.6,8) rectangle (-2.2,-20);
+ \draw[black!55,line width=.6pt] (-5,20) -- (-5,-22) arc (180:360:5) -- (5,20);
+ \draw[black!55,line width=.9pt,line cap=round] (-6.6,20) -- (6.6,20);\end{tikzpicture}}
+\begin{document}
+%==================================================================== 1
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Ikki atomli spirtlarning olinishi — digalogenalkanlar gidrolizi}
+\centering
+\begin{tikzpicture}
+ \start{s}{0,0}\ch{c1}{H$_2$C}\ch{b1}{–}\ch{c2}{CH}\ch{c3}{–CH$_3$}
+ \up{x1}{c1}{Cl}{0pt}{0}\up{x2}{c2}{Cl}{0pt}{0}\hlf{hp}{(x1)}\hlf{hp}{(x2)}
+ \rar{r}{78pt}{2KOH \scriptsize(suvli)}{}
+ \ch{d1}{H$_2$C}\ch{e1}{–}\ch{d2}{CH}\ch{d3}{–CH$_3$}
+ \up{y1}{d1}{HO}{-2pt}{0}\up{y2}{d2}{OH}{2pt}{0}\hlf{hc}{(y1)}\hlf{hc}{(y2)}
+ \ch{pl}{\hspace*{5pt}+\hspace*{5pt}}\ch{k1}{2K}\ch{k2}{Cl}\hlf{hp}{(k2)}
+ \coordinate (P) at ([xshift=12pt,yshift=-2pt]r.base west);
+ \draw[tdot] (P) .. controls +(-14,-16) and +(8,-14) .. ([yshift=-2pt]c2.south);
+ \draw[tdot] (P) .. controls +(-30,-34) and +(8,-22) .. ([yshift=-2pt]c1.south);
+ \coordinate (q1) at ($(c1)!.5!(c3)$);\coordinate (q2) at ($(d1)!.5!(d3)$);
+ \node[capg,anchor=base,font=\footnotesize] at (q1 |- 0,-40) {1,2-dixlorpropan};
+ \node[capg,anchor=base,font=\footnotesize] at (q2 |- 0,-40) {propandiol-1,2};
+ \node[capg,anchor=base,font=\footnotesize] at (k2.west |- 0,-40) {kaliy xlorid};
+\end{tikzpicture}\par\vspace{2pt}
+\raggedright\tri Galogen atomlari \kw{–OH guruhlarga} almashinadi: har bir C–Cl bog‘ o‘rnida C–OH bog‘ hosil bo‘ladi.
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 2
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Etilenglikolning kimyoviy xossalari}
+{\tri\small\bfseries Ishqor bilan — glikolyat hosil bo‘ladi}\par\vspace{6pt}
+\hspace*{10pt}\vch{7.5/H$_2$/C/–OH,-9.5/H$_2$/C/–OH}\plus 2NaOH\hspace{4pt}\arr[48]{}{}\hspace{4pt}\vch{7.5/H$_2$/C/–O–Na,-9.5/H$_2$/C/–O–Na}\plus 2H$_2$O\par
+\hspace*{10pt}\makebox[56pt]{\footnotesize\color{lgray}etilenglikol}\hspace{120pt}\makebox[60pt]{\footnotesize\color{lgray}natriy glikolyat}\par
+\vspace{12pt}
+{\tri\small\bfseries Mis(II) gidroksid bilan — mis(II) glikolyat (ko‘k eritma)}\par\vspace{14pt}
+\hspace*{4pt}\vch{7.5/H$_2$/C/–OH,-9.5/H$_2$/C/–OH}\plus Cu(OH)$_2$\plus\vch{7.5/HO–/C/H$_2$,-9.5/HO–/C/H$_2$}\hspace{4pt}\arr[34]{}{}\hspace{4pt}\cuglyc{1}\plus 2H$_2$O\par
+\vspace{10pt}
+\hspace*{4pt}\makebox[44pt]{\footnotesize\color{lgray}etilenglikol}\hspace{66pt}\makebox[44pt]{\footnotesize\color{lgray}etilenglikol}\hspace{40pt}\makebox[90pt]{\footnotesize\color{lgray}mis(II) glikolyat}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 3
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Ko‘p atomli spirtlarga sifat reaksiyasi — mis(II) gidroksid}
+\centering
+C$_2$H$_5$OH\plus Cu(OH)$_2$\hspace{6pt}\tikz[baseline=-3pt]{\draw[magen,line width=.6pt,-{Stealth[length=5pt]}](0,0)--(30,0);\draw[magen,line width=.9pt](11,-5)--(19,5);\draw[magen,line width=.9pt](11,5)--(19,-5);}\hspace{6pt}{\small\color{lgray}(bir atomli spirt — reaksiya bormaydi)}\par
+\vspace{18pt}
+\raggedright
+\begin{tabular}{@{}l@{\hspace{14pt}}c@{}}
+2\,\vch{7.5//C/H$_2$–OH,-9.5//C/H$_2$–OH}\plus Cu(OH)$_2$\hspace{3pt}\arr[24]{}{}\hspace{3pt}\cuglyc{2}\plus 2H$_2$O & \btube \\[16pt]
+{\footnotesize\color{lgray}\hspace{8pt}etilenglikol\hspace{122pt}mis(II) glikolyat} & {\footnotesize\color{lgray}ko‘k eritma}\\[30pt]
+2\,\vch{16//C/H$_2$–OH,-1//C/H–OH,-18//C/H$_2$–OH}\plus Cu(OH)$_2$\hspace{3pt}\arr[24]{}{}\hspace{3pt}\cuglit\plus 2H$_2$O &
+ \tikz[baseline=-6pt]{\draw[magen!70,line width=2pt,fill=lav!50] (0,0) circle (24);\begin{scope}[shift={(0,4)}]\fill[cublue] (-5,10) -- (-5,-22) arc (180:360:5) -- (5,10) -- cycle;\fill[white,opacity=.35] (-3.6,8) rectangle (-2.2,-20);\draw[black!55,line width=.6pt] (-5,16) -- (-5,-22) arc (180:360:5) -- (5,16);\end{scope}}\\[30pt]
+{\footnotesize\color{lgray}\hspace{8pt}glitserin\hspace{132pt}mis(II) glitserat} & {\footnotesize\color{lgray}to‘q ko‘k eritma}
+\end{tabular}\par\vspace{8pt}
+\tri Ko‘p atomli spirtlar yangi cho‘ktirilgan Cu(OH)$_2$ ni eritib, \kw{to‘q ko‘k} rangli eritma hosil qiladi — bu ularni bir atomli spirtlardan farqlovchi \kw{sifat reaksiyasi}.
+\end{cb}
+\end{minipage}
+\end{document}

@@ -1,0 +1,190 @@
+\documentclass[10.5pt]{article}
+\usepackage{neokimyo}
+\usepackage{pifont}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,shapes.misc,backgrounds,fit}
+\AtBeginDocument{\ClearShipoutPictureBG}
+\definecolor{orb}{HTML}{F3BE4E}
+\definecolor{orbd}{HTML}{D9962A}
+\definecolor{hblue}{HTML}{A9DDF0}
+\definecolor{hblued}{HTML}{5FB4D6}
+\definecolor{lavo}{HTML}{C9B8E3}
+\definecolor{purp}{HTML}{7B52C9}
+\definecolor{purpd}{HTML}{5A2FA8}
+\definecolor{olive}{HTML}{6E8B3D}
+\definecolor{cred}{HTML}{B5182B}
+\definecolor{ored}{HTML}{D9302C}
+\definecolor{och}{HTML}{E07B2E}
+\definecolor{mblue}{HTML}{5B82C2}
+\definecolor{brn}{HTML}{8B5A2B}
+\definecolor{pinkk}{HTML}{E0559A}
+\definecolor{lgray}{HTML}{9A9A9A}
+\definecolor{magen}{HTML}{D1279B}
+\definecolor{cublue}{HTML}{2B4FD6}
+\definecolor{pinkh}{HTML}{F8D3D8}
+\definecolor{cyanh}{HTML}{CDEFF7}
+\newcommand{\ftitle}[1]{\noindent\colorbox{ylw}{\strut\bfseries #1}\par\vspace{4pt}}
+\tikzset{x=1pt,y=1pt,
+ orbF/.style={fill=orb,draw=orbd,line width=.5pt},
+ orbP/.style={fill=orb!40,draw=orb!75,line width=.4pt},
+ capg/.style={text=lgray,font=\small},
+ capr/.style={text=cred,font=\small\bfseries},
+ t/.style={inner sep=0pt,outer sep=0pt},
+ hc/.style={fill=cyanh,rounded corners=2.5pt},
+ hp/.style={fill=pinkh,rounded corners=2.5pt},
+ bd/.style={line width=.55pt},
+ tdot/.style={band,line width=.8pt,dash pattern=on .9pt off 1.6pt,line cap=round,-{Stealth[length=5pt,width=4pt]}},
+ rdot/.style={cred,line width=.8pt,dash pattern=on .9pt off 1.6pt,line cap=round,-{Stealth[length=5pt,width=4pt]}}}
+% lobe: tip at current origin, pointing along +x, length #1, half-width #2, style #3
+\newcommand{\lobe}[3]{\path[#3] (0,0) .. controls (.30*#1,.95*#2) and (#1,1.05*#2) .. (#1,0) .. controls (#1,-1.05*#2) and (.30*#1,-.95*#2) .. (0,0) -- cycle;}
+\newcommand{\hyb}[4]{\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{.30*#3}{.22*#3}{#4}\end{scope}%
+ \begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.36*#3}{#4}\end{scope}}
+\newcommand{\porb}[4]{\begin{scope}[shift={(#1)},rotate=#2]\lobe{#3}{.48*#3}{#4}\end{scope}\begin{scope}[shift={(#1)},rotate=#2+180]\lobe{#3}{.48*#3}{#4}\end{scope}}
+% chained formula pieces: \ch[opts]{name}{text} placed right after the previous piece
+\newcommand{\start}[2]{\node[t,anchor=base west](#1) at (#2) {};\def\lastn{#1}}
+\newcommand{\ch}[3][]{\node[t,anchor=base west,#1](#2) at (\lastn.base east) {#3};\def\lastn{#2}}
+\newcommand{\sk}[1]{\node[t,anchor=base west](sk\lastn) at ([xshift=#1]\lastn.base east) {};\edef\lastn{sk\lastn}}
+% red cut mark through point
+\newcommand{\cut}[1]{\draw[cred,line width=1pt] ($(#1)+(0,-4.5)$) -- ++(0,10);}
+\newcommand{\hcut}[1]{\draw[cred,line width=1pt] ($(#1)+(-4.5,0)$) -- ++(9,0);}
+% reaction arrow node: \rar{name}{length}{above}{below}
+\newcommand{\rar}[4]{\node[t,anchor=base west,minimum width=#2,minimum height=7pt](#1) at ([xshift=5pt]\lastn.base east) {};
+ \draw[black!70,line width=.55pt,-{Stealth[length=5pt]}] ([yshift=3.3pt]#1.base west) -- ([yshift=3.3pt]#1.base east);
+ \node[font=\footnotesize,text=black!75,anchor=south] at ([yshift=5pt]#1.base) {#3};
+ \node[font=\footnotesize,text=cred,anchor=north] at ([yshift=1.5pt]#1.base) {#4};
+ \node[t,anchor=base west](sk#1) at ([xshift=5pt]#1.base east) {};\def\lastn{sk#1}}
+\newcommand{\eqar}[4]{\node[t,anchor=base west,minimum width=#2,minimum height=7pt](#1) at ([xshift=5pt]\lastn.base east) {};
+ \draw[black!70,line width=.55pt,-{Straight Barb[left,length=4.5pt]}] ([yshift=5.2pt]#1.base west) -- ([yshift=5.2pt]#1.base east);
+ \draw[black!70,line width=.55pt,-{Straight Barb[left,length=4.5pt]}] ([yshift=1.6pt]#1.base east) -- ([yshift=1.6pt]#1.base west);
+ \node[font=\footnotesize,text=black!75,anchor=south] at ([yshift=7pt]#1.base) {#3};
+ \node[font=\footnotesize,text=cred,anchor=north] at ([yshift=0pt]#1.base) {#4};
+ \node[t,anchor=base west](sk#1) at ([xshift=5pt]#1.base east) {};\def\lastn{sk#1}}
+% caption under a node
+\newcommand{\capu}[3][0pt]{\node[capg,anchor=north,font=\footnotesize] at ([yshift=-#1]#2) {#3};}
+% benzene: centre #1, radius #2, style #3, start angle #4 (90 = vertex up, 0 = vertex right)
+\newcommand{\benz}[4]{\begin{scope}[shift={(#1)}]
+ \draw[#3,line join=round] (#4:#2) -- (#4+60:#2) -- (#4+120:#2) -- (#4+180:#2) -- (#4+240:#2) -- (#4+300:#2) -- cycle;
+ \foreach \a in {0,120,240} {\draw[#3] ($(#4+\a:.76*#2)!.17!(#4+\a+60:.76*#2)$) -- ($(#4+\a:.76*#2)!.83!(#4+\a+60:.76*#2)$);}
+ \end{scope}}
+\newcommand{\nobul}{\textcolor{ored}{$\bullet$}\hspace{4pt}}
+\newcommand{\cross}{\textcolor{ored}{\large\ding{54}}}
+\begin{document}
+%==================================================================== 1
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Aromatik uglevodorodlar (arenlar)}
+\begin{note}
+\nobul molekulasida \kw{benzol halqasi} bo‘ladi\par
+\nobul to‘yinmagan birikmalar\par
+\nobul «\kw{arenlar}» sinfiga kiradi\par\vspace{3pt}
+{\bfseries Umumiy formulasi:}\hspace{8pt}{\large C$_n$H$_{2n-6}$}
+\end{note}
+\vspace{2pt}
+\begin{card}[width=.49\linewidth,equal height group=A]
+{\bfseries To‘yinmagan}\par\centering
+\begin{tikzpicture}
+ \foreach \i in {0,...,5} {\coordinate (pc\i) at (90+60*\i:30);\path (90+60*\i:30) node[t,font=\large](c\i){C}; \path (90+60*\i:52) node[t,font=\large](h\i){H};
+   \draw[bd] (c\i) -- (h\i);
+   \node[text=orbd,font=\fontsize{6}{6}\selectfont] at (90+60*\i+22:39) {sp$^2$};}
+ \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/0} {\draw[cred,line width=1.1pt,shorten <=2.5pt,shorten >=2.5pt] (c\i) -- (c\j);}
+ \foreach \i/\j in {0/1,2/3,4/5} {\draw[hblued,line width=1.1pt,shorten <=6pt,shorten >=6pt] ($(pc\i)!.22!(0,0)$) -- ($(pc\j)!.22!(0,0)$);}
+ \draw[cred,line width=1.5pt] (72,12) -- (112,12);\node[text=cred,font=\small] at (92,22) {$\sigma$-bog‘};
+ \draw[hblued,line width=1.5pt] (72,-18) -- (112,-18);\node[text=hblued,font=\small] at (92,-8) {$\pi$-bog‘};
+\end{tikzpicture}
+\end{card}\hfill
+\begin{card}[width=.49\linewidth,equal height group=A]
+\tikz[baseline=-3pt]\node[circle,fill=ored,text=white,inner sep=0pt,minimum size=11pt,font=\bfseries\small]{!};\,{\bfseries\textcolor{ored}{LEKIN:}}\par\centering
+\begin{tikzpicture}
+ \benz{0,0}{24}{black!80,line width=.7pt}{90}
+ \draw[black!60,line width=.55pt] (30,0) -- (62,0);
+ \draw[black!60,line width=.55pt,rounded corners=4pt] (62,-34) -- (52,-34) -- (52,34) -- (62,34);
+ \foreach \y/\r in {34/{+ Br$_2$ {\scriptsize(suvli)}},0/{+ KMnO$_4$},-34/{+ HCl}} {
+   \draw[black!60,line width=.55pt,-{Stealth[length=4pt]}] (52,\y) -- (122,\y);
+   \node[anchor=south,font=\small] at (87,\y+1) {\r};
+   \node at (134,\y) {\cross};}
+\end{tikzpicture}\par\vspace{2pt}
+{\footnotesize\color{black!70}benzol bu reagentlar bilan reaksiyaga kirishmaydi}
+\end{card}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 2
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Benzolning gomologlari}
+\centering
+\begin{tikzpicture}[font=\large]
+ \newcommand{\nm}[2]{\node[font=\normalsize] at (#1,46) {#2};}
+ \benz{30,0}{25}{band,line width=.8pt}{0}\nm{30}{\textcolor{band}{benzol}}
+ \benz{150,0}{25}{band,line width=.8pt}{0}\draw[bd] (175,0) -- (184,0);\node[t,anchor=west] at (185,-.5) {CH$_3$};
+ \nm{165}{metil\textcolor{band}{benzol}}
+ \benz{280,0}{25}{band,line width=.8pt}{0}\draw[bd] (305,0) -- (314,0);\node[t,anchor=west] at (315,-.5) {CH$_2$–CH$_3$};
+ \nm{315}{etil\textcolor{band}{benzol}}
+ \node[capg] at (30,-38) {C$_6$H$_6$, benzol};
+ \node[capg] at (165,-38) {C$_7$H$_8$, toluol (metilbenzol)};
+ \node[capg] at (315,-38) {C$_8$H$_{10}$, etilbenzol};
+\end{tikzpicture}
+
+\vspace{14pt}
+\begin{tcolorbox}[enhanced,colback=white,boxrule=0pt,frame hidden,arc=6pt,left=6pt,right=6pt,top=14pt,bottom=6pt,
+ borderline={0.6pt}{0pt}{black!35,dash pattern=on 2pt off 2pt},overlay={\node[anchor=west,fill=pinkh,text=ored,font=\bfseries,rounded corners=3pt,inner sep=3pt] at ([xshift=8pt]frame.north west) {\tikz[baseline=-3pt]\node[circle,fill=ored,text=white,inner sep=0pt,minimum size=11pt,font=\bfseries\scriptsize]{\ding{55}}; Benzol gomologlari EMAS};}]
+\centering
+\begin{tikzpicture}[font=\large]
+ \benz{25,0}{25}{band,line width=.8pt}{0}\draw[bd] (50,0) -- (57,0);
+ \node[t,anchor=west,fill=pinkh,rounded corners=3pt,inner sep=2.5pt] at (57,-.5) {CH\textcolor{ored}{=}CH$_2$};
+ \node[anchor=west] at (0,-40) {C$_8$H$_8$\hspace{8pt}\textcolor{lgray}{C$_n$H$_{2n-8}$}};
+ \node[capg,anchor=west] at (0,-58) {stirol (vinilbenzol)};
+ \benz{225,0}{25}{band,line width=.8pt}{0}\draw[bd] (250,0) -- (257,0);
+ \node[t,anchor=west,fill=pinkh,rounded corners=3pt,inner sep=2.5pt] at (257,-.5) {C\textcolor{ored}{$\equiv$}CH};
+ \node[anchor=west] at (200,-40) {C$_8$H$_6$\hspace{8pt}\textcolor{lgray}{C$_n$H$_{2n-10}$}};
+ \node[capg,anchor=west] at (200,-58) {fenilatsetilen};
+\end{tikzpicture}
+\end{tcolorbox}
+\end{cb}
+\end{minipage}
+\newpage
+%==================================================================== 3
+\noindent\begin{minipage}{410.8bp}
+\begin{cb}
+\ftitle{Aromatiklik}
+\raggedright{\large\bfseries Aromatiklik —} halqali $\pi$-elektron sistemasining \textcolor{och}{\bfseries alohida (anomal) barqarorligini} ifodalovchi tushuncha.\par
+\vspace{6pt}\centering
+% torus ring half: centre #1, rx #2, ry #3, from #4 to #5 deg
+\newcommand{\ring}[5]{\begin{scope}[shift={(#1)}]
+ \draw[black!28,line width=14pt] (#4:#2 and #3) arc (#4:#5:#2 and #3);
+ \draw[black!6,line width=11pt] (#4:#2 and #3) arc (#4:#5:#2 and #3);
+ \draw[white,line width=4pt,yshift=2.5pt] (#4:#2 and #3) arc (#4:#5:#2 and #3);\end{scope}}
+\begin{tikzpicture}
+ \def\R{62}\def\ry{.36}
+ \ring{0,56}{72}{24}{-4}{184}\ring{0,-56}{72}{24}{-4}{184}
+ \foreach \a in {0,60,...,300} {
+   \coordinate (C\a) at ({\R*cos(\a)},{\R*\ry*sin(\a)});
+   \coordinate (H\a) at ({1.55*\R*cos(\a)},{1.55*\R*\ry*sin(\a)});}
+ \foreach \a in {60,120} {\porb{C\a}{90}{27}{orbF}}
+ \foreach \a in {0,60,...,300} {\pgfmathsetmacro\b{\a+60}\pgfmathtruncatemacro\bb{mod(\a+60,360)}
+   \draw[orbd,line width=3.2pt,line cap=round] (C\a) -- (C\bb);\draw[orb!60,line width=1.8pt,line cap=round] (C\a) -- (C\bb);
+   \draw[orbd,line width=3.2pt,line cap=round] (C\a) -- (H\a);\draw[orb!60,line width=1.8pt,line cap=round] (C\a) -- (H\a);}
+ \foreach \a in {0,60,...,300} {\shade[inner color=white,outer color=hblue] (H\a) circle (7);\draw[hblued,line width=.4pt] (H\a) circle (7);\node[font=\scriptsize\bfseries] at (H\a) {H};}
+ \foreach \a in {0,180,240,300} {\porb{C\a}{90}{27}{orbF}}
+ \foreach \a in {0,60,...,300} {\node[circle,fill=white,draw=black!50,line width=.4pt,inner sep=.6pt,font=\fontsize{6.5}{6.5}\selectfont\bfseries] at (C\a) {C};}
+ \ring{0,56}{72}{24}{180}{360}\ring{0,-56}{72}{24}{180}{360}
+ \node[capr,font=\bfseries] at (0,-100) {Yassi molekula};
+ % icon: rings + skeleton
+ \begin{scope}[shift={(165,42)},scale=.55]
+  \ring{0,40}{60}{20}{-4}{184}\ring{0,40}{60}{20}{180}{364}
+  \foreach \a in {0,60,...,300} {\coordinate (c\a) at ({48*cos(\a)},{48*.34*sin(\a)});}
+  \draw[black,line width=.7pt] (c0)--(c60)--(c120)--(c180)--(c240)--(c300)--cycle;
+  \foreach \a in {0,60,...,300} {\draw[black,line width=.5pt] (c\a) -- ++(0,38); \begin{scope}[shift={(c\a)},rotate=-90]\lobe{24}{9}{draw=black,line width=.5pt,fill=white}\end{scope}}
+ \end{scope}
+ % donut
+ \begin{scope}[shift={(165,-55)}]
+  \fill[brn!55!orb] (0,-4) ellipse (40 and 25);
+  \fill[brn!80!black] (0,0) ellipse (37 and 21);
+  \fill[brn!55!black] (0,0) ellipse (37 and 21);\fill[brn!75!black] (-3,3) ellipse (32 and 16);
+  \fill[brn!55!orb] (0,-1) ellipse (13 and 7);\fill[white] (0,1) ellipse (12 and 6);
+  \foreach \x/\y/\r/\c in {-25/6/30/pinkk,-14/13/-20/ylw,2/15/70/hblued,18/12/10/olive,28/4/-40/pinkk,24/-8/60/ylw,10/-13/-15/white,-8/-13/40/och,-24/-8/-60/hblued,-31/-1/80/white,-18/2/0/olive,17/2/-70/och,-4/-6/20/ylw}
+   {\fill[\c,rotate around={\r:(\x,\y)}] (\x-2.6,\y-.8) rectangle (\x+2.6,\y+.8);}
+ \end{scope}
+\end{tikzpicture}
+\end{cb}
+\end{minipage}
+\end{document}

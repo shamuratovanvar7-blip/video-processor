@@ -1,0 +1,311 @@
+"""Insert new figure blocks into the finished book and re-lay the affected chapters.
+
+usage: reflow_book.py BOOK.pdf INS.json RENDER_DIR OUT.pdf
+  INS.json: [{"page": 7, "y": 412.0, "fig": "kitob/qosh/kirish.pdf", "idx": 0}, ...]
+    page/y: book page and y (pt from the top) where the block goes; a y inside a frame cuts the
+            frame there (closed with rounded dashed edges above, reopened below); "y": "end"
+            puts it after the last slice of the page.
+  RENDER_DIR: cache of 144 dpi grey / 72 dpi colour renders of BOOK.pdf (made when missing).
+
+Chapters without insertions are copied page by page (body unchanged); every page gets the
+header/footer strip of its new parity (taken from a page of the same chapter, or for a
+one-parity chapter, a neighbour's strip with the chapter badge pasted in).  Page numbers are
+drawn afterwards by renumber_1qism.py (after flatten_forms.py)."""
+import sys, json, os, subprocess
+import numpy as np
+from PIL import Image
+import pikepdf
+from pikepdf import Operator as Op, Name
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'alkenlar'))
+from yfilter import Filter
+
+BOOK, INSJ, RDIR, OUT = sys.argv[1:5]
+PH, PW = 841.89, 595.28
+TOP, BOT, GAP = 62.0, 772.0, 10.0
+FL, FR = 51.0, 543.75
+K = 2
+HB, FB = 56.0, 778.0            # header band [0,HB], footer band [FB,PH]
+
+src = pikepdf.open(BOOK)
+NP = len(src.pages)
+os.makedirs(RDIR, exist_ok=True)
+if not os.path.exists(f'{RDIR}/g-{NP:03d}.png'):
+    subprocess.run(['pdftoppm', '-r', '144', '-gray', '-png', BOOK, f'{RDIR}/g'], check=True)
+    subprocess.run(['pdftoppm', '-r', '72', '-png', BOOK, f'{RDIR}/c'], check=True)
+def fn(kind, p):
+    for w in (3, 2, 1):
+        f = f'{RDIR}/{kind}-{p:0{w}d}.png'
+        if os.path.exists(f): return f
+    raise FileNotFoundError(p)
+imgs, cimgs = {}, {}
+def gray(p):
+    if p not in imgs: imgs[p] = np.array(Image.open(fn('g', p)).convert('L')).astype(int)
+    return imgs[p]
+def col(p):
+    if p not in cimgs: cimgs[p] = np.array(Image.open(fn('c', p)).convert('RGB')).astype(int)
+    return cimgs[p]
+
+# ---------------- chapters
+CHAP = [(1, 12), (13, 37), (38, 47), (48, 72), (73, 83), (84, 87), (88, 100), (101, 127), (128, 142), (143, 143)]
+def chap_of(p): return next(i for i, (a, b) in enumerate(CHAP) if a <= p <= b)
+
+# ---------------- slices (bands of content separated by white rows)
+def slices(p):
+    a = gray(p); x0, x1 = int(40*K), int(555*K); y0, y1 = int(HB*K), int(FB*K)
+    nonw = (a[y0:y1, x0:x1] < 235).any(axis=1)
+    runs = []; s = None
+    for j, v in enumerate(nonw):
+        if v and s is None: s = j
+        if not v and s is not None: runs.append([s, j]); s = None
+    if s is not None: runs.append([s, len(nonw)])
+    m = []
+    for r in runs:
+        if m and r[0] - m[-1][1] < 3*K: m[-1][1] = r[1]
+        else: m.append(r)
+    return [(round((r[0]+y0)/K, 1), round((r[1]+y0)/K, 1)) for r in m if r[1] - r[0] > 2*K]
+
+def inner_white(p):
+    return (gray(p)[:, int(57*K):int(537*K)] > 235).all(axis=1)
+def is_frame(p, y0, y1):
+    c = gray(p)[int(y0*K):int(y1*K), int((FL-1)*K):int((FL+1.5)*K)]
+    return (c < 235).any(axis=1).mean() > 0.3
+def split_cands(p, y0, y1):
+    w = inner_white(p); c = []; s = None
+    for y in range(int(y0*K), int(y1*K)):
+        if w[y] and s is None: s = y
+        if not w[y] and s is not None:
+            if y - s >= 2*K: c.append((s + y) / 2 / K)
+            s = None
+    return [v for v in c if v - y0 >= 75 and y1 - v >= 55]
+def is_heading(p, a, b, lim=32):
+    if b - a > lim: return False
+    c = col(p)[int(a):int(b)+1, 57:537]
+    yel = (c[..., 0] > 235) & (c[..., 1] > 235) & (c[..., 2] < 200)
+    return yel.sum(axis=1).max(initial=0) > 40
+def has_black(p, a, b):
+    g = gray(p)[int(a*K):int(b*K), int(57*K):int(537*K)] < 150
+    return g.any(axis=0).mean() > 0.15
+def table_rule_near(a, y):
+    for yy in range(max(0, y - 5*K), min(len(a), y + 5*K + 1)):
+        r = a[yy]
+        if (r < 235).mean() > 0.4 and (r < 120).mean() < 0.02: return True
+    return False
+def split_cands_loose(p, y0, y1):
+    a = gray(p)[:, int(57*K):int(537*K)]
+    w = (a < 200).mean(axis=1) < 0.03
+    c = []; s = None
+    for y in range(int(y0*K), int(y1*K)):
+        if w[y] and s is None: s = y
+        if not w[y] and s is not None:
+            if y - s >= 3 and table_rule_near(a, (s + y) // 2): c.append((s + y) / 2 / K)
+            s = None
+    return [v for v in c if v - y0 >= 40 and y1 - v >= 30]
+def label_after(p, v):
+    g = gray(p)[int(v*K):int((v+11)*K), int(57*K):int(537*K)]
+    return (g < 200).any() and not (g < 110).any()
+
+def el(p, y0, y1):
+    fr = is_frame(p, y0, y1)
+    return dict(segs=[(p, y0, y1)], frame=fr, title=(y1 - y0) < 45 and not fr)
+def h(e): return e['hgt'] if 'fig' in e else sum(b - a for _, a, b in e['segs'])
+
+# ---------------- insertions
+INS = json.load(open(INSJ))
+figpdfs = {}
+def fig_el(d):
+    f = d['fig']
+    if f not in figpdfs:
+        figpdfs[f] = pikepdf.open(f)
+    pg = figpdfs[f].pages[d['idx']]
+    # content height: last non-white row of a render of that page
+    if 'hgt' not in d:
+        subprocess.run(['pdftoppm', '-r', '72', '-gray', '-png', '-f', str(d['idx']+1), '-l', str(d['idx']+1), '-singlefile', f, f'{RDIR}/_fh'], check=True)
+        a = np.array(Image.open(f'{RDIR}/_fh.png').convert('L'))
+        rows = np.where((a < 245).any(axis=1))[0]
+        d['hgt'] = round((rows.max() + 1.5 - 69.5) * 1.2, 1)
+    return dict(fig=(f, d['idx']), hgt=d['hgt'], frame=True, title=False, segs=[])
+
+ins_by_page = {}
+for d in INS: ins_by_page.setdefault(d['page'], []).append(d)
+
+# ---------------- build element sequence per chapter
+chapters = []   # list of (chapter index, kind, payload)
+for ci, (a, b) in enumerate(CHAP):
+    pages_here = range(a, b + 1)
+    if not any(p in ins_by_page for p in pages_here):
+        chapters.append((ci, 'copy', list(pages_here))); continue
+    seq = []
+    for p in pages_here:
+        sl = slices(p)
+        ins = sorted(ins_by_page.get(p, []), key=lambda d: 1e9 if d['y'] == 'end' else d['y'])
+        for (y0, y1) in sl:
+            while ins and ins[0]['y'] != 'end' and ins[0]['y'] <= y0 + 3:
+                seq.append(fig_el(ins.pop(0)))
+            cuts = []
+            while ins and ins[0]['y'] != 'end' and ins[0]['y'] < y1 - 3:
+                cuts.append(ins.pop(0))
+            fr = is_frame(p, y0, y1)
+            bnd = [y0] + [d['y'] for d in cuts] + [y1]
+            for k in range(len(bnd) - 1):
+                hh = bnd[k+1] - bnd[k]
+                e = dict(segs=[(p, bnd[k], bnd[k+1])], frame=fr,
+                         title=hh < 45 and (not fr or is_heading(p, bnd[k], bnd[k+1], 45)))
+                if k < len(bnd) - 2: e['closebot'] = True
+                if k > 0: e['cont'] = True
+                seq.append(e)
+                if k < len(cuts): seq.append(fig_el(cuts[k]))
+        for d in ins:   # 'end' or past the last slice
+            seq.append(fig_el(d))
+    chapters.append((ci, 'flow', seq))
+
+# ---------------- pack a flow chapter
+def pack(seq):
+    pages = [[]]; cur = TOP
+    queue = list(seq)
+    while queue:
+        e = queue.pop(0)
+        room = BOT - cur
+        if h(e) <= room:
+            if e['title'] and queue and room - h(e) - GAP < min(80, h(queue[0])):
+                pages.append([]); cur = TOP; queue.insert(0, e); continue
+            pages[-1].append((e, cur, False)); cur += h(e) + GAP; continue
+        if 'fig' in e:
+            if e.get('defer', 0) < 2 and queue and room > 120 and not queue[0].get('cont') and 'fig' not in queue[0] \
+                    and not queue[0]['title']:
+                nxt = queue.pop(0); queue.insert(0, dict(e, defer=e.get('defer', 0) + 1)); queue.insert(0, nxt); continue
+            pages.append([]); cur = TOP; queue.insert(0, e); continue
+        done = False
+        p, y0, y1 = e['segs'][0]
+        if room > 60 and len(e['segs']) == 1:
+            allc = split_cands(p, y0, y1)
+            c = [v for k_, v in enumerate(allc) if v - y0 <= room and not is_heading(p, allc[k_-1] if k_ else y0, v)
+                 and not (k_ >= 2 and v - allc[k_-1] < 20 and not has_black(p, allc[k_-1], v) and v - allc[k_-2] <= 50 and is_heading(p, allc[k_-2], v, 50))]
+            cg = [v for v in c if not label_after(p, v)]
+            if c and cg and max(c) - max(cg) <= 90: c = cg
+            strict_all = [y0] + allc
+            cl = [v for v in split_cands_loose(p, y0, y1) if v - y0 <= room and v - max(u for u in strict_all if u < v) >= 45]
+            if cl and (not c or max(cl) > max(c) + 40): c = cl
+            if c:
+                v = max(c)
+                top = dict(e, segs=[(p, y0, v)])
+                rest = dict(e, segs=[(p, v, y1)], cont=True, closebot=e.get('closebot'))
+                top['closebot'] = False
+                pages[-1].append((top, cur, e['frame'])); pages.append([]); cur = TOP; queue.insert(0, rest); done = True
+        if done: continue
+        if not pages[-1]:   # taller than a page and no cut: place anyway (clipped at BOT)
+            pages[-1].append((e, cur, False)); pages.append([]); cur = TOP; continue
+        pages.append([]); cur = TOP; queue.insert(0, e)
+    if not pages[-1]: pages.pop()
+    return pages
+
+# ---------------- header strip donors
+def badge_x(p):
+    a = col(p)[26:51, :, :]
+    yel = (a[:, :, 0] > 240) & (a[:, :, 1] > 240) & (a[:, :, 2] < 140)
+    cols = np.where(yel.sum(0) > 3)[0]
+    return cols.min() - 1.2, cols.max() + 1.7
+def donor(ci, parity):
+    a, b = CHAP[ci]
+    for p in range(a + 1, b + 1):
+        if p % 2 == parity: return (p, None)
+    if a % 2 == parity: return (a, None)
+    # no page of that parity in the chapter: neighbour strip + own badge
+    for q in (a - 1, b + 1, a - 3, b + 3):
+        if 1 <= q <= NP and q % 2 == parity: return (q, a)
+    raise SystemExit('no donor')
+
+# ---------------- build
+pdf = src
+forms = {}
+def form(p):
+    if p not in forms: forms[p] = pikepdf.Page(pdf.pages[p - 1]).as_form_xobject()
+    return forms[p]
+flt = Filter(pdf)
+xk = {}
+def figform(f, idx):
+    if (f, idx) not in xk: xk[f, idx] = pdf.copy_foreign(pikepdf.Page(figpdfs[f].pages[idx]).as_form_xobject())
+    return xk[f, idx]
+
+newpages = []; info = []
+pageno = 0
+def start_page(ci):
+    global pageno
+    pageno += 1
+    res = pikepdf.Dictionary(XObject=pikepdf.Dictionary()); ops = []
+    def use(nm, f): res.XObject[Name('/' + nm)] = f
+    def band(nm, p, a, b, dy=0.0):
+        use(nm, flt.form(form(p), [1, 0, 0, 1, 0, 0], PH - b - 1, PH - a + 1))
+        ops.extend([([], Op('q')), ([0, PH - b - dy, PW, b - a], Op('re')), ([], Op('W')), ([], Op('n')),
+                    ([1, 0, 0, 1, 0, -dy], Op('cm')), ([Name('/' + nm)], Op('Do')), ([], Op('Q'))])
+    dp, own = donor(ci, pageno % 2)
+    band('HD', dp, 0, HB); band('FT', dp, FB, PH)
+    if own:
+        dx0, dx1 = badge_x(dp); ox0, ox1 = badge_x(own)
+        bar = (0, 564.1) if pageno % 2 else (31.2, PW)
+        ops.extend([([], Op('q')), ([1], Op('g')), ([dx0, PH - 49.7, dx1 - dx0, 22.3], Op('re')), ([], Op('f')),
+                    ([0.082, 0.627, 0.639], Op('rg')), ([max(dx0, bar[0]), PH - 47.3, min(dx1, bar[1]) - max(dx0, bar[0]), 17.5], Op('re')), ([], Op('f')), ([], Op('Q'))])
+        nx0 = dx1 - (ox1 - ox0) if pageno % 2 else dx0
+        use('OB', form(own))
+        ops.extend([([], Op('q')), ([nx0, PH - 49.7, ox1 - ox0, 22.3], Op('re')), ([], Op('W')), ([], Op('n')),
+                    ([1, 0, 0, 1, nx0 - ox0, 0], Op('cm')), ([Name('/OB')], Op('Do')), ([], Op('Q'))])
+    return res, ops, use, band
+
+def clean(v):
+    if isinstance(v, (np.floating, np.integer)): return float(v)
+    return v
+def finish(res, ops):
+    ops = [([clean(v) for v in a], o) for a, o in ops]
+    page = pikepdf.Dictionary(Type=Name.Page, MediaBox=[0, 0, PW, PH], Resources=res,
+                              Contents=pdf.make_stream(pikepdf.unparse_content_stream(ops)))
+    newpages.append(pdf.make_indirect(page))
+
+def close(ops, Y, up):
+    r, k = 6.0, 6.0 * 0.5523; xl, xr = 51.3, 543.8; sg = 1 if up else -1
+    ops.extend([([], Op('q')), ([1], Op('g')),
+                ([xl - 1.5, Y - 3 if up else Y - r - 0.6, 3.0, r + 3.6], Op('re')),
+                ([xr - 1.5, Y - 3 if up else Y - r - 0.6, 3.0, r + 3.6], Op('re')), ([], Op('f')), ([], Op('Q'))])
+    ops.extend([([], Op('q')), ([0, 0.8, 1], Op('RG')), ([0.6], Op('w')), ([pikepdf.Array([3, 2]), 0], Op('d')),
+                ([xl, Y + sg * r], Op('m')), ([xl, Y + sg * (r - k), xl + r - k, Y, xl + r, Y], Op('c')),
+                ([xr - r, Y], Op('l')), ([xr - r + k, Y, xr, Y + sg * (r - k), xr, Y + sg * r], Op('c')),
+                ([], Op('S')), ([], Op('Q'))])
+
+report = []; figlog = []
+for ci, kind, payload in chapters:
+    if kind == 'copy':
+        for p in payload:
+            res, ops, use, band = start_page(ci)
+            band('BD', p, HB, FB)
+            finish(res, ops); info.append(dict(new=pageno, src=p))
+        continue
+    pages = pack(payload)
+    for items in pages:
+        res, ops, use, band = start_page(ci)
+        n = 0
+        for e, t, cutbottom in items:
+            n += 1
+            if 'fig' in e:
+                figlog.append((pageno, os.path.basename(e['fig'][0]), e['fig'][1]))
+                nm = f'F{n}'; use(nm, figform(*e['fig']))
+                ops.extend([([], Op('q')), ([0, PH - t - e['hgt'] - 1, PW, e['hgt'] + 2], Op('re')), ([], Op('W')), ([], Op('n')),
+                            ([1.2, 0, 0, 1.2, FL - 1.2 * 49.75, PH - t + 1 - 1.2 * (PH - 69.5)], Op('cm')), ([Name('/' + nm)], Op('Do')), ([], Op('Q'))])
+                continue
+            y = t
+            for (p, a, b) in e['segs']:
+                nm = f'P{p}_{int(a*10)}'; use(nm, flt.form(form(p), [1, 0, 0, 1, 0, 0], PH - b - 1, PH - a + 1))
+                dy = y - a
+                ops.extend([([], Op('q')), ([0, PH - (y + b - a + 0.4), PW, b - a + 0.8], Op('re')), ([], Op('W')), ([], Op('n')),
+                            ([1, 0, 0, 1, 0, -dy], Op('cm')), ([Name('/' + nm)], Op('Do')), ([], Op('Q'))])
+                y += b - a
+            if (cutbottom or e.get('closebot')) and e['frame']: close(ops, PH - y + 0.4, True)
+            if e.get('cont') and e['frame']: close(ops, PH - t - 0.4, False)
+        finish(res, ops); info.append(dict(new=pageno, src=None))
+        report.append((pageno, round(sum(h(e) for e, *_ in items) / (BOT - TOP) * 100)))
+
+n_old = len(pdf.pages)
+for np_ in newpages: pdf.pages.append(pikepdf.Page(np_))
+for _ in range(n_old): del pdf.pages[0]
+pdf.save(OUT)
+json.dump([dict(new=x['new'], old=-1, flip=True, donor=None) for x in info], open(OUT + '.json', 'w'))
+print('pages', len(pdf.pages))
+print('reflowed page fill %:', report)
+print('figures:', figlog)
