@@ -6,6 +6,7 @@ FD='/usr/local/lib/python3.13/dist-packages/matplotlib/mpl-data/fonts/ttf/'
 import os
 REG=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','fonts','stix','STIXTwoText-latin.ttf')
 FONT=fitz.Font(fontfile=REG)
+FN='nn4'  # har qayta ishga tushirishda yangi nom: eski nomli qism-shrift qayta ishlatilsa harflar buziladi
 W=594.96
 TEAL=(0.0745,0.7333,0.6863); YEL=(1,1,0.4); CYAN=(0,0.8,1); WHITE=(1,1,1); BLACK=(0,0,0)
 HY0,HY1=24.75,45.0; FY0,FY1=795.75,816.0
@@ -17,7 +18,7 @@ def base(y0,y1,s):  # bbox -> baseline
 
 def put(pg,x,y,t,s,c,k=1.0):
     s=s*k
-    pg.insert_text((x,y),t,fontname='nkx',fontfile=REG,fontsize=s,color=c)
+    pg.insert_text((x,y),t,fontname=FN,fontfile=REG,fontsize=s,color=c)
 
 def spaced(pg,x0,x1,y,t,s,c):
     """harflarni x0..x1 oralig'iga teng tarqatib yozish"""
@@ -57,7 +58,7 @@ def header(pg,odd,num,name,nwid=None):
     bands(pg,odd,HY0,HY1)
     atom(pg,X(79.9,odd),34.9)
     T='N E O K I M Y O'; g=(95.0-sum(tw(k,11.5) for k in T))/(len(T)-1)
-    B='T U R O N'; bw=sum(tw(k,11.5) for k in B)+g*(len(B)-1)
+    B='N A N O'; bw=sum(tw(k,11.5) for k in B)+g*(len(B)-1)
     if odd: spaced(pg,96.0,96.0+bw,base(29.1,40.6,11.5),B,11.5,WHITE)
     else:   spaced(pg,496.4-bw,496.4,base(29.1,40.6,11.5),B,11.5,WHITE)
     if not name: return
@@ -97,16 +98,34 @@ def chapter(pg):
                 elif sp['color']==0xffffff and t.isdigit(): nums.append(t)
     return names,nums
 
+def roman(r):
+    v={'I':1,'V':5,'X':10,'L':50};t=0
+    for a,b in zip(r,r[1:]+' '):
+        t+= -v[a] if b!=' ' and v[a]<v[b] else v[a]
+    return t
+
 if __name__=='__main__':
+    # python3 renum.py IN OUT [birinchi_bet] [cfg.json]  -- cfg berilsa bob nomlari mundarijadan olinadi
     src,dst=sys.argv[1],sys.argv[2]; first=int(sys.argv[3]) if len(sys.argv)>3 else 9
+    canon={}
+    if len(sys.argv)>4:
+        import json
+        for e in json.load(open(sys.argv[4]))['toc']:
+            if e[0]=='bob': canon[str(roman(e[1]))]=e[2]
     d=fitz.open(src); warn=[]
     for i in range(first-1,len(d)):
         pg=d[i]; n=i+1; odd=n%2==1
         names,nums=chapter(pg)
-        name=max(names,key=len).replace("'",'‘') if names else ''
         num=max(set(nums),key=nums.count) if nums else ''
-        if len(set(names))>1 or len(set(nums))>1: warn.append((n,set(names),set(nums)))
-        header(pg,odd,num,name,wid.get(name)); footer(pg,odd,n)
+        if canon:
+            name=canon.get(num,'') if names else ''
+            if names and not name: warn.append((n,'bob raqami topilmadi',set(nums)))
+            nw=(tw(name,12.5)+1.0*(len(name)-1)) if name else None
+        else:
+            name=max(names,key=len).replace("'",'‘') if names else ''
+            nw=wid.get(name)
+            if len(set(names))>1 or len(set(nums))>1: warn.append((n,set(names),set(nums)))
+        header(pg,odd,num,name,nw); footer(pg,odd,n)
     d.save(dst,garbage=3,deflate=True)
     for w in warn: print('WARN',w)
     print('ok',len(d))

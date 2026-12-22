@@ -42,7 +42,7 @@ def rrect(p,r,fill=None,col=None,rad=0.25,w=1,dash=None):
     p.draw_rect(r,color=col,fill=fill,radius=rad,width=w,dashes=dash)
 def header(p):
     p.draw_rect(fitz.Rect(0,24.75,W,45),fill=TEAL,color=None)
-    txt(p,52,39,'T U R O N','r',11.5,WHITE)
+    txt(p,52,39,'N A N O','r',11.5,WHITE)
     p.draw_rect(fitz.Rect(0,790,W,812),fill=TEAL,color=None)
     ctxt(p,805,'S H A M U R A T O V   A N V A R   •   U M U M I Y   K I M Y O','r',10,WHITE)
 def boxhead(p,y0,t):
