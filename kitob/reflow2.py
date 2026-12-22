@@ -215,6 +215,17 @@ def run(inp, outp, cfg):
                     break
             if done:
                 break
+        minp = getattr(C, 'MINPAGES', {}).get((a, b))
+        if minp and len(pages) < minp:      # bob bet sonini saqlash: bloklar orasi kengaytiriladi (oxirgi bet bo'sh qolmasin)
+            for gs in [1.0 + 0.04 * i for i in range(1, 60)]:
+                bl2 = []
+                for x in blocks:
+                    y = copy.copy(x)
+                    y.gap = x.gap * gs
+                    bl2.append(y)
+                pages = layout_pages(bl2, top, mb)
+                if len(pages) >= minp:
+                    break
         blocks = bl2
         print('   minband', mb, 'gap*', gs)
         print(f'bob {a}-{b}: kontent {total:.0f}pt, bet {len(pnos)}, kerak {len(pages)}')
