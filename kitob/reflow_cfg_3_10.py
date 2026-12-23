@@ -8,6 +8,7 @@ CUTS={  # (manba bet 1-asosli, blok y0): [(ya, yb), ...]  -- blok ichidan olib t
     (104,376): [(490, 660)],
     (105,62): [(208, 383)],
     (140,108): [(196, 247)],
+    (56,210): [(281, 354)],   # sis-/trans-buten-2 va eten rasmlari
 }
 def remove(b, ranges):
     parts, cur, saved = [], b.y0, 0.0
