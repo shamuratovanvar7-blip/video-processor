@@ -28,6 +28,41 @@ def edge_cov(pg, b, top):
     return float(a.mean(axis=1).max()) if a.size else 0.0
 
 
+def real_rules(pg, b):
+    """reflow2 matn asos chizig'ini ham jadval chizig'i deb oladi: atrofi deyarli bo'sh bo'lgan chiziqlargina qoldiriladi"""
+    keep = []
+    for ya, yb in b.cuts:
+        if ya == yb:
+            cov = []
+            for y0, y1 in ((ya - 2.2, ya - 1.0), (ya + 1.0, ya + 2.2)):
+                pm = pg.get_pixmap(dpi=144, clip=pymupdf.Rect(b.x0 + 6, y0, b.x1 - 6, y1), colorspace=pymupdf.csGRAY)
+                a = np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width) < 247
+                cov.append(float(a.mean(axis=1).max()) if a.size else 0.0)
+            if max(cov) >= 0.08:
+                continue
+        keep.append((ya, yb))
+    return keep
+
+
+def no_orphan_heads(pg, b):
+    """sariq sarlavha qatoridan keyin darrov kesilmaydi (sarlavha bet tagida yolg'iz qolmasin)"""
+    if not b.cuts or b.y1 - b.y0 < 5:
+        return b.cuts
+    pm = pg.get_pixmap(dpi=72, clip=pymupdf.Rect(b.x0, b.y0, b.x1, b.y1))
+    a = np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width, pm.n).astype(int)
+    yellow = (a[:, :, 0] > 240) & (a[:, :, 1] > 240) & (a[:, :, 2] < 140)
+    heads = np.where(yellow.sum(axis=1) >= 100)[0] + b.y0
+    return [(ya, yb) for ya, yb in b.cuts if not ((heads < ya + 1) & (heads > ya - 9)).any()]
+
+
+def page_blocks(src, p):
+    bl = R.blocks_of(src[p], p)
+    for b in bl:
+        b.cuts = real_rules(src[p], b)
+        b.cuts = no_orphan_heads(src[p], b)
+    return bl
+
+
 def framed(b):
     return b.x1 - b.x0 > 478
 
@@ -35,7 +70,7 @@ def framed(b):
 def chapter_blocks(src, a, b):
     bl = []
     for p in range(a - 1, b):
-        page_bl = R.blocks_of(src[p], p)
+        page_bl = page_blocks(src, p)
         if bl and page_bl:
             prev, first = bl[-1], page_bl[0]
             joined = (framed(prev) and framed(first) and edge_cov(src[prev.pno], prev, False) < 0.3
@@ -88,7 +123,7 @@ def renumber_badges(src):
 
 def compose(src, blocks):
     """144-bet bloklarini olib tashlab, ularning mazmunini MOVED bo'yicha boshqa bloklar ichiga qo'yadi"""
-    cuts1 = [c for x in R.blocks_of(src[1], 1) for c in x.cuts]
+    cuts1 = [c for x in page_blocks(src, 1) for c in x.cuts]
     out, used = [], set()
     for b in blocks:
         if b.pno == 1:
@@ -118,6 +153,36 @@ def compose(src, blocks):
     return out
 
 
+def get_segs(b):
+    return getattr(b, 'segs', None) or [(b.y0, b.y1, b.pno, b.y0)]
+
+
+def ends_with_head(src, b):
+    """blok oxirida (yoki butun kichik blok sifatida) sarlavha qatori bormi"""
+    v0, v1, sp, s0 = get_segs(b)[-1]
+    s1 = s0 + v1 - v0
+    pm = src[sp].get_pixmap(dpi=72, clip=pymupdf.Rect(b.x0, max(s0, s1 - (30 if b.h < 45 else 14)), b.x1, s1))
+    a = np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width, pm.n).astype(int)
+    yellow = (a[:, :, 0] > 240) & (a[:, :, 1] > 240) & (a[:, :, 2] < 140)
+    return bool((yellow.sum(axis=1) >= 100).any())
+
+
+def merge_heads(src, blocks):
+    """sarlavha bilan tugagan blok keyingisiga biriktiriladi"""
+    out = []
+    for b in blocks:
+        if out and ends_with_head(src, out[-1]):
+            a = out[-1]
+            shift = a.y1 + b.gap - b.y0
+            a.segs = get_segs(a) + [(v0 + shift, v1 + shift, sp, s0) for v0, v1, sp, s0 in get_segs(b)]
+            a.cuts = list(a.cuts) + [(ya + shift, yb + shift) for ya, yb in b.cuts]
+            a.y1 = b.y1 + shift
+            print('  sarlavha biriktirildi: bet', a.pno + 1, '+', b.pno + 1)
+        else:
+            out.append(b)
+    return out
+
+
 def sides(blocks):
     xs = {0: [], 1: []}
     for x in blocks:
@@ -141,6 +206,7 @@ def main(inp, outp, infop, first=143):
         blocks = chapter_blocks(src, a, b)
         if a == 1:
             blocks = compose(src, blocks)
+        blocks = merge_heads(src, blocks)
         side = sides(blocks)
         best = None
         for mb in (12.0, 10.0, 8.0, 6.0, 4.0):
@@ -157,6 +223,7 @@ def main(inp, outp, infop, first=143):
         for items in pages:
             k = len(out)
             pg = out.new_page(width=W, height=H)
+            placed = []
             frame_src = next(p for p in range(max(a - 1, LEAD), b) if p % 2 == k % 2)
             for (ya, yb) in ((0, R.CT), (R.CBF, H)):
                 r = pymupdf.Rect(0, ya, W, yb)
@@ -171,12 +238,13 @@ def main(inp, outp, infop, first=143):
                     sa, sc = s0 + a_ - v0, s0 + c_ - v0
                     d_ = X0 - side[sp % 2] if sp != 1 else dx
                     top_ = ytop + a_ - ya
+                    placed.append((sp, round(sa, 1), round(sc, 1)))
                     pg.show_pdf_page(pymupdf.Rect(d_, top_, W + d_, top_ + c_ - a_), src, sp,
                                      clip=pymupdf.Rect(0, sa, W, sc))
                 for flag, y in ((topline, ytop + 0.3), (botline, ytop + yb - ya - 0.3)):
                     if flag:
                         pg.draw_line((blk.x0 + dx, y), (blk.x1 + dx, y), color=R.CYAN, width=0.6, dashes='[3 2] 0')
-            info.append({'old': 0, 'new': first + k, 'flip': False})
+            info.append({'old': 0, 'new': first + k, 'flip': False, 'src': placed})
     json.dump(info, open(infop, 'w'))
     out.save(outp, garbage=3, deflate=True)
     print('jami bet', len(out), 'boblar', ch_out)
