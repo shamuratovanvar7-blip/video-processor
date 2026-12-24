@@ -18,6 +18,10 @@ def remove(b, ranges):
     b.parts = parts; b.cuts = []; b.y1 = b.y1 - saved
     return b
 def prepare(ch, blocks, all_):
+    # manba betning birinchi bloki (gap=0) boshqa betdagi blokdan keyin qo'yilsa, ramka chegaralari bir-biriga yopishib qolmasin
+    for i in range(1, len(blocks)):
+        if blocks[i].gap < 3 and blocks[i].pno != blocks[i - 1].pno:
+            blocks[i].gap = 7.0
     for x in blocks:
         k = (x.pno + 1, round(x.y0))
         if k in CUTS:
