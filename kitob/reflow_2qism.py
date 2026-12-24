@@ -6,6 +6,7 @@ usage: python3 reflow_2qism.py IN.pdf OUT.pdf INFO.json [FIRST_PAGE_NO]
 IN: sarlavhasi va ramkalari tayyor, chetlari hali surilmagan 2-qism. Keyin renumber_1qism.py va alkenlar/margins.py.
 Oxirgi qadam (xato tuzatishlari): apply_patches.py FINISHED.pdf OUT.pdf patches2/r0*.py (subset_fonts ishlatilmasin: belgilar yoqoladi).
 Keyin: fix_ring_bonds.py (halqa bog'lari; ring_manual_2qism.json) va qosh2_rasmlar.apply (muallif rasmlari).
+So'ng: fix_misol_fenol.py (Misol ramkalari olinadi, XII bobga fenol gibridlanishi qo'shiladi).
 """
 import os, sys, json, tempfile
 import numpy as np

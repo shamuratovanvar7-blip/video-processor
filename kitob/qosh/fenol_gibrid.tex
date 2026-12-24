@@ -1,0 +1,58 @@
+\documentclass[border=0pt]{standalone}
+\usepackage{fontspec,amsmath,xcolor,tikz}
+\setmainfont{lmroman10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold]
+\definecolor{frm}{rgb}{0,0.8,1}
+\definecolor{pill}{HTML}{FFFF66}
+\definecolor{cfill}{HTML}{DAF0F2}
+\definecolor{teal}{HTML}{1A8F96}
+\definecolor{ofill}{HTML}{FFFCC9}
+\definecolor{orim}{HTML}{B5622A}
+\definecolor{lab}{HTML}{7B1035}
+\tikzset{
+  C/.style={circle,draw=frm,dashed,line width=0.5pt,fill=cfill,minimum size=21pt,inner sep=0pt,
+            font=\fontsize{8}{7}\selectfont\bfseries,align=center},
+  O/.style={C,draw=orim,fill=ofill},
+  H/.style={circle,inner sep=1pt,font=\fontsize{9.5}{10}\selectfont},
+  b/.style={line width=0.7pt},
+  l/.style={midway,fill=white,inner sep=0.6pt,text=lab,font=\fontsize{6.6}{7}\selectfont\bfseries}}
+\newcommand\cc[1]{C\\[-1pt]{\color{teal}\fontsize{6.6}{7}\selectfont sp\textsuperscript{#1}}}
+\newcommand\oo{O\\[-1pt]{\color{teal}\fontsize{6.6}{7}\selectfont sp\textsuperscript{3}}}
+\newcommand\sigsp[2]{sp\textsuperscript{#1}--sp\textsuperscript{#2}}
+\newcommand\ssp[1]{s--sp\textsuperscript{#1}}
+% halqa: #1 = chap tomondagi o'rinbosar (H yoki metil)
+\newcommand\ring{%
+  \foreach \k/\a in {1/0,2/60,3/120,4/180,5/240,6/300} \node[C] (c\k) at (\a:46) {\cc{2}};
+  \draw[frm!60!black,line width=0.6pt] (0,0) circle (25);
+  \node[font=\fontsize{8}{9}\selectfont\bfseries,text=lab] at (0,0) {3$\pi$: p--p};
+  \draw[b] (c1) -- node[l]{\sigsp22} (c2);
+  \draw[b] (c2) -- node[l]{\sigsp22} (c3);
+  \draw[b] (c3) -- node[l]{\sigsp22} (c4);
+  \draw[b] (c4) -- node[l]{\sigsp22} (c5);
+  \draw[b] (c5) -- node[l]{\sigsp22} (c6);
+  \draw[b] (c6) -- node[l]{\sigsp22} (c1);
+  \foreach \k/\a in {2/60,3/120,5/240,6/300} {\node[H] (h\k) at (\a:78) {H}; \draw[b] (c\k) -- node[l]{\ssp2} (h\k);}
+  \node[O] (o) at (0:88) {\oo};
+  \draw[b] (c1) -- node[l]{\sigsp23} (o);
+  \node[H] (ho) at ([shift={(44:36)}]o.center) {H};
+  \draw[b] (o) -- node[l]{\ssp3} (ho);}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\path[use as bounding box] (0,0) rectangle (496.7,214);
+\draw[frm,line width=0.6pt,dash pattern=on 3pt off 2pt,rounded corners=10pt] (0.4,0.4) rectangle (496.3,213.6);
+\node[anchor=west,fill=pill,rounded corners=5pt,inner xsep=6pt,inner ysep=3pt,font=\fontsize{10.5}{12}\selectfont\bfseries]
+  at (10,200) {Struktura holatida: fenol va \textit{p}-krezolning gibridlanishi};
+\begin{scope}[shift={(100,104)}]
+  \ring
+  \node[H] (h4) at (180:78) {H}; \draw[b] (c4) -- node[l]{\ssp2} (h4);
+\end{scope}
+\begin{scope}[shift={(355,104)}]
+  \ring
+  \node[C] (m) at (180:88) {\cc{3}};
+  \draw[b] (c4) -- node[l]{\sigsp23} (m);
+  \foreach \k/\a in {1/108,2/180,3/252} {\node[H] (mh\k) at ([shift={(\a:34)}]m.center) {H}; \draw[b] (m) -- node[l]{\ssp3} (mh\k);}
+\end{scope}
+\node[font=\fontsize{9}{10}\selectfont\bfseries,text=teal] at (108,26) {fenol C\textsubscript{6}H\textsubscript{5}OH: 13 ta $\sigma$, 3 ta $\pi$};
+\node[font=\fontsize{9}{10}\selectfont\bfseries,text=teal] at (355,26) {\textit{p}-krezol CH\textsubscript{3}--C\textsubscript{6}H\textsubscript{4}--OH: 16 ta $\sigma$, 3 ta $\pi$};
+\node[font=\fontsize{8.6}{10}\selectfont] at (248,10) {Halqada C--O bog‘i sp\textsuperscript{2}--sp\textsuperscript{3}, metil guruhining uglerodi sp\textsuperscript{3}. \textit{o}- va \textit{m}-krezolda ham shunday.};
+\end{tikzpicture}
+\end{document}
