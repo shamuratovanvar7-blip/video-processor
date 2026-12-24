@@ -40,6 +40,12 @@ def real_rules(pg, b):
                 cov.append(float(a.mean(axis=1).max()) if a.size else 0.0)
             if max(cov) >= 0.08:
                 continue
+            # ikki alohida kartochkaning yuqori cheti ham "chiziq" bo'lib ko'rinadi: o'rtasida keng uzilish bor
+            pm = pg.get_pixmap(dpi=144, clip=pymupdf.Rect(b.x0 + 6, ya - 0.8, b.x1 - 6, ya + 0.8), colorspace=pymupdf.csGRAY)
+            row = (np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width) < 247).any(axis=0)
+            xs = np.where(row)[0]
+            if len(xs) > 1 and np.diff(xs).max() > 16:
+                continue
         keep.append((ya, yb))
     return keep
 
