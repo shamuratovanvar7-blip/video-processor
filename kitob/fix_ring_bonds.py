@@ -256,6 +256,9 @@ def manual(doc, frozen, path):
         vals, n = np.unique(a, axis=0, return_counts=True)
         doc[p].draw_rect(r, color=None, fill=tuple(float(v) / 255 for v in vals[n.argmax()]), width=0, overlay=True)
     for e in entries:
+        if 'erase' in e:
+            doc[e['p']].draw_rect(pymupdf.Rect(e['erase']), color=None, fill=(1, 1, 1), width=0, overlay=True)
+    for e in entries:
         if 'line' in e:                      # [x1, y1, x2, y2, qalinlik, [r, g, b]]
             x1, y1, x2, y2, w, col = e['line']
             doc[e['p']].draw_line((x1, y1), (x2, y2), color=col, width=w, overlay=True)
@@ -263,7 +266,14 @@ def manual(doc, frozen, path):
         if 'rect' not in e:
             continue
         r = pymupdf.Rect(e['rect'])
-        doc[e['p']].show_pdf_page(r + (e['dx'], 0, e['dx'], 0), frozen, e['p'], clip=r, overlay=True)
+        d = (e['dx'], e.get('dy', 0))
+        doc[e['p']].show_pdf_page(r + (d[0], d[1], d[0], d[1]), frozen, e['p'], clip=r, overlay=True)
+
+
+    for e in entries:                        # toza nusxa: asl betning boshqa joyidagi xuddi shu yozuv
+        if 'copy' in e:
+            r = pymupdf.Rect(e['copy'])
+            doc[e['p']].show_pdf_page(r + (e['dx'], e['dy'], e['dx'], e['dy']), frozen, e['p'], clip=r, overlay=True)
 
 
 def detect(job):
