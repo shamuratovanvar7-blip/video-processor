@@ -5,10 +5,12 @@ usage: python3 reflow_2qism.py IN.pdf OUT.pdf INFO.json [FIRST_PAGE_NO]
 (FIRST_PAGE_NO odatda 143: 1-qism 142 bet)
 IN: sarlavhasi va ramkalari tayyor, chetlari hali surilmagan 2-qism. Keyin renumber_1qism.py va alkenlar/margins.py.
 """
-import sys, json
+import os, sys, json, tempfile
 import numpy as np
 import pymupdf
 import reflow2 as R
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qosh'))
+import x_reaksiyalar
 
 # kirish faylining 1-2-betlari: 1-qismdan ko'chirilgan "X-bob. Ko'p atomli spirtlar" boshi (10.1-§)
 LEAD = 2
@@ -87,12 +89,27 @@ def chapter_blocks(src, a, b):
     return bl
 
 
-# 1-qismdan kelgan 144-betdagi 3-5-bandlar mazmuni o'z bo'limlariga qo'yiladi (takror qatorlar o'rniga).
-# kalit: (kirish beti 0-asosli, blok y0) -> (olib tashlanadigan [ya, yb], kirish betining 2-betidan olinadigan [pa, pb])
-MOVED = {
-    (4, 117): ((464.0, 511.0), (98.0, 218.0)),    # 3-band -> 10.3, "Dihalogenalkanlarni gidrolizlash" (1,2-dixlorpropan qatori o'rniga)
-    (6, 118): ((302.0, 388.0), (279.0, 351.0)),   # 4-band -> 10.4, "Faol metallar bilan" (etilenglikol + 2Na qatori o'rniga)
-    (9, 176): ((252.5, 525.0), (405.0, 670.0)),   # 5-band -> 10.4, Cu(OH)2 sifat reaksiyasi (eski ikki chizma o'rniga)
+# X-bobdagi o'zgarishlar. kalit: (kirish beti 0-asosli, blok y0) -> [(ya, yb, amal)]:
+#   'drop'     -> blok butunlay olib tashlanadi (bo'sh qolgan ramka qoldig'i)
+#   amal None  -> [ya, yb] olib tashlanadi
+#   amal ('mv', bet, pa, pb) -> o'rniga kirish betining [pa, pb] bo'lagi qo'yiladi
+#   amal ('rx', guruhlar)    -> o'rniga tuzilma formulali reaksiyalar (qosh/x_reaksiyalar.py) qo'yiladi
+# 1-betning (1-qismdan kelgan eski 144-bet) 3- va 5-band mazmuni o'z bo'limlariga ko'chirilgan.
+EDITS = {
+    (4, 117): [(246.0, 296.0, ('rx', 'vagner')), (418.0, 464.0, ('rx', 'digal')),
+               (464.0, 511.0, ('mv', 1, 98.0, 218.0)), (624.0, 726.0, ('rx', 'oksid'))],
+    (5, 80): [(163.0, 322.0, ('rx', 'yog')), (437.5, 437.5, ('rx', 'trixlor')), (437.5, 437.5, ('mv', 5, 637.0, 679.0)),
+              (508.0, 542.0, ('rx', 'allil')), (563.0, 579.0, None), (595.0, 680.0, None)],
+    (6, 117): [(300.0, 655.0, ('rx', 'na')), (678.0, 762.0, ('rx', 'naoh'))],
+    (7, 68): 'drop',
+    (7, 139): [(226.0, 730.0, ('rx', 'hal'))],
+    (8, 68): 'drop',
+    (5, 71): 'drop',
+    (8, 142): [(228.0, 762.0, ('rx', 'kislota'))],
+    (9, 65): [(67.0, 105.0, None)],
+    (9, 175): [(252.5, 525.0, ('mv', 1, 405.0, 670.0))],
+    (9, 598): [(650.0, 712.0, ('rx', 'aldegid'))],
+    (10, 71): [(74.0, 262.0, ('rx', 'dioksan')), (280.0, 362.0, ('rx', 'kmno4')), (472.0, 562.0, ('rx', 'yonish'))],
 }
 BADGE_FROM = 4             # 3-band ko'chirilgach, 4-14-bandlar 3-13 bo'ladi
 FONT_B = '/usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf'
@@ -127,35 +144,69 @@ def renumber_badges(src):
     print('  band raqamlari:', sorted((p, n) for p, n, _ in done))
 
 
-def compose(src, blocks):
-    """144-bet bloklarini olib tashlab, ularning mazmunini MOVED bo'yicha boshqa bloklar ichiga qo'yadi"""
-    cuts1 = [c for x in page_blocks(src, 1) for c in x.cuts]
+def make_strip(src, group, rxdoc, rxidx, x0, x1):
+    """reaksiyalar guruhini bitta yordamchi betga teradi -> (bet raqami, balandlik, kesish joylari)"""
+    pages = [rxdoc[i] for i in rxidx[group]]
+    gap = 10.0
+    h = 4.0 + sum(p.rect.height for p in pages) + gap * (len(pages) - 1) + 4.0
+    pg = src.new_page(width=W, height=max(h, H))
+    y, cuts = 4.0, []
+    for k, p in enumerate(pages):
+        if k:
+            cuts.append((y + 1.0, y + gap - 1.0))
+            y += gap
+        pg.show_pdf_page(pymupdf.Rect(72.4, y, 72.4 + p.rect.width, y + p.rect.height), rxdoc, p.number)
+        y += p.rect.height
+    for x in (x0 + 0.4, x1 - 0.55):
+        pg.draw_line((x, 0), (x, h), color=R.CYAN, width=0.6, dashes='[3 2] 0')
+    return pg.number, h, cuts
+
+
+def compose(src, blocks, rxdoc, rxidx):
+    """X-bob bloklariga EDITS ni qo'llaydi; 144-bet bloklarining o'zi olib tashlanadi"""
+    cache = {p: [c for x in page_blocks(src, p) for c in x.cuts] for p in (1, 5)}
     out, used = [], set()
     for b in blocks:
         if b.pno == 1:
             continue
-        key = next((k for k in MOVED if k[0] == b.pno and abs(k[1] - b.y0) < 2), None)
-        if key:
-            used.add(key)
-            (ya, yb), (pa, pb) = MOVED[key]
-            parts = [(b.pno, b.y0, ya, b.cuts), (1, pa, pb, cuts1), (b.pno, yb, b.y1, b.cuts)]
-            v, segs, bands = b.y0, [], []
-            for sp, s0, s1, cc in parts:
-                segs.append((v, v + s1 - s0, sp, s0))
-                for c0, c1 in cc:
-                    lo, hi = max(c0, s0), min(c1, s1)
-                    if hi > lo or (c0 == c1 and s0 < c0 < s1):
-                        bands.append((v + lo - s0, v + hi - s0))
-                v += s1 - s0
-            merged = []
-            for lo, hi in sorted(bands):
-                if merged and lo <= merged[-1][1] + 0.1 and hi > lo and merged[-1][1] > merged[-1][0]:
-                    merged[-1] = (merged[-1][0], max(hi, merged[-1][1]))
-                else:
-                    merged.append((lo, hi))
-            b.segs, b.cuts, b.y1 = segs, merged, v
+        key = next((k for k in EDITS if k[0] == b.pno and abs(k[1] - b.y0) < 2), None)
+        if not key:
+            out.append(b)
+            continue
+        used.add(key)
+        if EDITS[key] == 'drop':
+            continue
+        parts, at = [], b.y0
+        for ya, yb, act in EDITS[key]:
+            if ya > at:
+                parts.append((b.pno, at, ya, b.cuts))
+            if act and act[0] == 'mv':
+                parts.append((act[1], act[2], act[3], cache[act[1]]))
+            elif act:
+                n, h, cc = make_strip(src, act[1], rxdoc, rxidx, b.x0, b.x1)
+                parts.append((n, 0.0, h, cc))
+            at = max(at, yb)
+        if b.y1 > at:
+            parts.append((b.pno, at, b.y1, b.cuts))
+        v, segs, bands = b.y0, [], []
+        for k, (sp, s0, s1, cc) in enumerate(parts):
+            segs.append((v, v + s1 - s0, sp, s0))
+            if k:
+                bands.append((v - 0.5, v + 0.5))
+            for c0, c1 in cc:
+                lo, hi = max(c0, s0), min(c1, s1)
+                if hi > lo or (c0 == c1 and s0 < c0 < s1):
+                    bands.append((v + lo - s0, v + hi - s0))
+            v += s1 - s0
+        merged = []
+        for lo, hi in sorted(bands):
+            if merged and lo <= merged[-1][1] + 0.1 and hi > lo and merged[-1][1] > merged[-1][0]:
+                merged[-1] = (merged[-1][0], max(hi, merged[-1][1]))
+            else:
+                merged.append((lo, hi))
+        b.segs, b.cuts, b.y1 = segs, merged, v
         out.append(b)
-    assert used == set(MOVED), ('blok topilmadi', set(MOVED) - used)
+    assert used == set(EDITS), ('blok topilmadi', set(EDITS) - used)
     return out
 
 
@@ -203,6 +254,11 @@ def sides(blocks):
 
 def main(inp, outp, infop, first=143):
     src = pymupdf.open(inp)
+    norig = len(src)
+    rxdir = tempfile.mkdtemp()
+    x_reaksiyalar.build(rxdir)
+    rxdoc = pymupdf.open(rxdir + '/x_rx.pdf')
+    rxidx = json.load(open(rxdir + '/x_rx.json'))
     out = pymupdf.open()
     info, ch_out = [], []
     renumber_badges(src)
@@ -211,7 +267,7 @@ def main(inp, outp, infop, first=143):
     for (a, b) in CHAPTERS:
         blocks = chapter_blocks(src, a, b)
         if a == 1:
-            blocks = compose(src, blocks)
+            blocks = compose(src, blocks, rxdoc, rxidx)
         blocks = merge_heads(src, blocks)
         side = sides(blocks)
         best = None
@@ -242,7 +298,7 @@ def main(inp, outp, infop, first=143):
                     if c_ - a_ < 0.05:
                         continue
                     sa, sc = s0 + a_ - v0, s0 + c_ - v0
-                    d_ = X0 - side[sp % 2] if sp != 1 else dx
+                    d_ = X0 - side[sp % 2] if sp != 1 and sp < norig else dx
                     top_ = ytop + a_ - ya
                     placed.append((sp, round(sa, 1), round(sc, 1)))
                     pg.show_pdf_page(pymupdf.Rect(d_, top_, W + d_, top_ + c_ - a_), src, sp,
