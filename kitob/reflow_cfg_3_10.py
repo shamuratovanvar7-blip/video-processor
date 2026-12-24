@@ -3,25 +3,34 @@
 #   104-bet: 'sigma-skelet va pi-bulut' rasmlari;  105-bet: 'Benzol strukturasi' rasmi;  140-bet: matn ko'rinishidagi 2-chi H-bog' formulasi
 import reflow2 as R
 CHAPTERS=[(39,48),(49,74),(75,85),(86,89),(90,102),(103,121),(122,130),(131,146),(147,148)]
-TARGET={(103,121):17}
+TARGET={(103,121):17,(122,130):7}
 CUTS={  # (manba bet 1-asosli, blok y0): [(ya, yb), ...]  -- blok ichidan olib tashlanadigan oraliqlar
     (104,376): [(490, 660)],
     (105,62): [(208, 383)],
     (140,108): [(196, 247)],
+    (139,422): [(545, 640)],  # 'Misol 1-2' qutilari
     (56,210): [(281, 354)],   # sis-/trans-buten-2 va eten rasmlari
 }
 def remove(b, ranges):
-    parts, cur, saved = [], b.y0, 0.0
+    """blok ichidan [ya, yb] oraliqlarni olib tashlaydi; blok boshqa joyga bo'linishi mumkin (kesish nuqtalari virtual koordinatada)"""
+    vmap, cur_s, cur_v, saved, cuts = [], b.y0, b.y0, 0.0, list(b.cuts)
     for ya, yb in sorted(ranges):
-        parts.append((cur, ya)); cur = yb; saved += yb - ya
-    parts.append((cur, b.y1))
-    b.parts = parts; b.cuts = []; b.y1 = b.y1 - saved
+        vmap.append((cur_v, cur_v + (ya - cur_s), cur_s)); cur_v += ya - cur_s; cur_s = yb
+        newc = []
+        for (c0, c1) in cuts:
+            if c1 <= ya: newc.append((c0, c1))
+            elif c0 >= yb: newc.append((c0 - (yb - ya), c1 - (yb - ya)))
+        cuts = newc; saved += yb - ya
+    vmap.append((cur_v, cur_v + (b.y1 - cur_s), cur_s))
+    b.vmap = vmap; b.cuts = cuts; b.y1 = b.y1 - saved
     return b
 def prepare(ch, blocks, all_):
     # manba betning birinchi bloki (gap=0) boshqa betdagi blokdan keyin qo'yilsa, ramka chegaralari bir-biriga yopishib qolmasin
     for i in range(1, len(blocks)):
         if blocks[i].gap < 3 and blocks[i].pno != blocks[i - 1].pno:
             blocks[i].gap = 7.0
+    if ch == (122, 130):       # 'Tabiiy manbalar' bobining oxirgi 2 beti (masalalar, xulosa) olib tashlandi
+        blocks = [x for x in blocks if x.pno < 128]
     for x in blocks:
         k = (x.pno + 1, round(x.y0))
         if k in CUTS:

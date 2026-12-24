@@ -255,7 +255,12 @@ def run(inp, outp, cfg):
             for (blk, ya, yb, ytop, topline, botline) in items:
                 sp = blk.pno
                 dx = sidex[tp] - sidex[sp]
-                if getattr(blk, 'parts', None):
+                if getattr(blk, 'vmap', None):      # ichidan oraliq olib tashlangan blok: virtual koordinata -> manba
+                    for (v0, v1, s0) in blk.vmap:
+                        a_, c_ = max(ya, v0), min(yb, v1)
+                        if c_ > a_:
+                            place(tp, sp, s0 + (a_ - v0), s0 + (c_ - v0), dx, ytop + (a_ - ya))
+                elif getattr(blk, 'parts', None):
                     off = 0.0
                     for (p0, p1) in blk.parts:
                         place(tp, sp, p0, p1, dx, ytop + off)
