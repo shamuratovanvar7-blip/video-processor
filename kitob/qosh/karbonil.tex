@@ -1,0 +1,107 @@
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage{fontspec,amsmath,xcolor}
+\usetikzlibrary{arrows.meta}
+\setmainfont{lmroman10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold]
+\definecolor{hl}{HTML}{D8EAF3}
+\definecolor{hred}{HTML}{B3231B}
+\definecolor{gr}{HTML}{7F7F7F}
+\definecolor{sinf}{HTML}{2E93BD}
+\definecolor{cblue}{HTML}{CDDDF6}
+\definecolor{corange}{HTML}{DE9E73}
+\tikzset{
+  x=1pt, y=1pt,
+  a/.style={inner sep=1.2pt, outer sep=0pt, font=\fontsize{13}{15}\selectfont, anchor=base},
+  b/.style={line width=0.8pt},
+  str/.style={draw=gr, line width=0.8pt, -{Stealth[length=5pt,width=4.5pt]}},
+  nom/.style={text=gr, font=\fontsize{11}{13}\selectfont, anchor=base west, inner sep=0pt},
+  tur/.style={nom, text=sinf},
+  shart/.style={text=gr, font=\fontsize{10}{11}\selectfont, above, inner sep=2.5pt}}
+\newcommand\R[1]{{\color{hred}#1}}
+\begin{document}
+% 1) aldegid + H2
+\begin{tikzpicture}
+  \draw[hl, line width=19pt, line cap=round, line join=round] (60,21) -- (41,4.5) -- (60,-12);
+  \node[a, anchor=base east] at (26,0) {CH$_3$};
+  \node[a] (C) at (41,0) {C};
+  \node[a] (O) at (62,17) {O};
+  \node[a] (H) at (62,-17) {H};
+  \draw[b] (27,4.5) -- (35,4.5);
+  \draw[b] (44.4,10.6) -- (54.6,19.4)  (47,7.6) -- (57.2,16.4);
+  \draw[b] (46,0.6) -- (56,-8);
+  \node[a] at (87,0) {+};
+  \node[a] at (108,0) {\R{H}};
+  \draw[b, hred] (115,4.5) -- (125,4.5);
+  \node[a] at (132,0) {\R{H}};
+  \draw[str] (108,13) .. controls (105,36) and (80,39) .. (68,25);
+  \draw[str] (132,-4) .. controls (127,-48) and (58,-50) .. (41,-5);
+  \draw[b, -{Stealth[length=6pt]}] (148,4.5) -- node[shart] {t°, Ni} (228,4.5);
+  \fill[hl, rounded corners=4pt] (279,-6) rectangle (346,15);
+  \node[a] at (254,0) {CH$_3$};
+  \draw[b] (265,4.5) -- (281,4.5);
+  \node[a] at (295,0) {CH$_2$};
+  \draw[b] (309,4.5) -- (323,4.5);
+  \node[a] at (334,0) {O\R{H}};
+  \node[nom] at (357,0) {Etanol};
+  \node[tur] at (357,-15) {(birlamchi spirt)};
+  \node[nom] at (5,-40) {Etanal};
+  \node[tur] at (5,-54) {(aldegid)};
+\end{tikzpicture}
+% 2) keton + H2
+\begin{tikzpicture}
+  \fill[hl, rounded corners=4pt] (36,-36) rectangle (55,14);
+  \node[a, anchor=base east] at (28,0) {CH$_3$};
+  \node[a] (C) at (45.5,0) {C};
+  \node[a, anchor=base west] at (62,0) {CH$_3$};
+  \node[a] (O) at (45.5,-32) {O};
+  \draw[b] (29,4.5) -- (39,4.5)  (52,4.5) -- (61,4.5);
+  \draw[b] (43.8,-3) -- (43.8,-19.5)  (47.2,-3) -- (47.2,-19.5);
+  \node[a] at (101,0) {+};
+  \node[a] at (121,0) {\R{H}};
+  \draw[b, hred] (128,4.5) -- (138,4.5);
+  \node[a] at (145,0) {\R{H}};
+  \draw[str, rounded corners=7pt] (121,13) -- (121,28) -- (45.5,28) -- (45.5,13);
+  \draw[str, rounded corners=7pt] (145,-4) -- (145,-27.5) -- (56,-27.5);
+  \draw[b, -{Stealth[length=6pt]}] (161,4.5) -- node[shart] {t°, Pt} (241,4.5);
+  \fill[hl, rounded corners=4pt] (296,-6) rectangle (322,15);
+  \fill[hl, rounded corners=4pt] (296,-39) rectangle (322,-18);
+  \fill[hl] (301,-22) rectangle (305,0);
+  \node[a, anchor=base east] at (281,0) {CH$_3$};
+  \node[a] at (303,0) {C};
+  \node[a, anchor=base west] at (307.4,0) {\R{H}};
+  \node[a, anchor=base west] at (332,0) {CH$_3$};
+  \draw[b] (283,4.5) -- (296.5,4.5)  (318,4.5) -- (330,4.5);
+  \node[a] at (303,-33) {O};
+  \node[a, anchor=base west] at (307.6,-33) {\R{H}};
+  \draw[b] (303,-3) -- (303,-21);
+  \node[nom] at (330,-22) {Propanol-2};
+  \node[tur] at (330,-36) {(ikkilamchi spirt)};
+  \node[nom] (P) at (48,-52) {Propanon };
+  \node[tur, xshift=3pt] at (P.base east) {(keton)};
+\end{tikzpicture}
+% 3) C=O bog'ining qutblanishi
+\pgfdeclarehorizontalshading{qutb}{100bp}{
+  color(0bp)=(white); color(28bp)=(white); color(41bp)=(cblue!45);
+  color(50bp)=(cblue); color(72bp)=(corange); color(100bp)=(corange)}
+\begin{tikzpicture}
+  \begin{scope}[scale=0.72, every node/.style={transform shape}]
+  \begin{scope}
+    \clip (0,0) circle (38) (36,0) circle (39) (112,0) circle (52)
+          (-38,33) ellipse [x radius=56, y radius=30, rotate=-42]
+          (-38,-33) ellipse [x radius=56, y radius=30, rotate=42];
+    \shade[shading=qutb] (-100,-80) rectangle (170,80);
+  \end{scope}
+  \draw[line width=1.2pt] (-11,9) -- (-46,42)  (-11,-9) -- (-46,-42);
+  \draw[line width=1.2pt] (13,3.6) -- (96,3.6)  (13,-3.6) -- (96,-3.6);
+  \node[font=\fontsize{28}{30}\selectfont] at (0,0) {C};
+  \node[font=\fontsize{28}{30}\selectfont] at (112,0) {O};
+  \node[font=\fontsize{19}{21}\selectfont, text=hred] at (19,25) {$\delta^{+}$};
+  \node[font=\fontsize{19}{21}\selectfont] at (134,26) {$\delta^{-}$};
+  \draw[line width=1.2pt, -{Stealth[length=10pt,width=9pt]}]
+        (45,40) .. controls (50,100) and (105,100) .. (112,57);
+  \end{scope}
+  \node[anchor=west, text width=275pt, inner sep=0pt, font=\fontsize{12.5}{15.5}\selectfont] at (135,0)
+    {\textbf{C=O bog‘i qutbli.} Kislorod uglerodga nisbatan elektronegativroq, shuning uchun qo‘sh
+     bog‘ning elektron buluti O atomiga siljiydi: C da qisman musbat ($\delta^{+}$), O da qisman manfiy
+     ($\delta^{-}$) zaryad hosil bo‘ladi. Shu sababli karbonil guruh birikish reaksiyalariga oson kirishadi.};
+\end{tikzpicture}
+\end{document}
