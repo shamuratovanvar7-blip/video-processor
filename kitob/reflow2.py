@@ -208,7 +208,7 @@ def run(inp, outp, cfg):
                 y = copy.copy(x)
                 y.gap = x.gap * gs
                 bl2.append(y)
-            for mb in (12.0, 10.0, 8.0, 6.0, 4.0):
+            for mb in getattr(C, 'MBLIST', {}).get((a, b), (12.0, 10.0, 8.0, 6.0, 4.0)):
                 pages = layout_pages(bl2, top, mb)
                 if len(pages) <= target:
                     done = True
