@@ -46,6 +46,78 @@ def chapter_blocks(src, a, b):
     return bl
 
 
+# 1-qismdan kelgan 144-betdagi 3-5-bandlar mazmuni o'z bo'limlariga qo'yiladi (takror qatorlar o'rniga).
+# kalit: (kirish beti 0-asosli, blok y0) -> (olib tashlanadigan [ya, yb], kirish betining 2-betidan olinadigan [pa, pb])
+MOVED = {
+    (4, 117): ((464.0, 511.0), (98.0, 218.0)),    # 3-band -> 10.3, "Dihalogenalkanlarni gidrolizlash" (1,2-dixlorpropan qatori o'rniga)
+    (6, 118): ((302.0, 388.0), (279.0, 351.0)),   # 4-band -> 10.4, "Faol metallar bilan" (etilenglikol + 2Na qatori o'rniga)
+    (9, 176): ((252.5, 525.0), (405.0, 670.0)),   # 5-band -> 10.4, Cu(OH)2 sifat reaksiyasi (eski ikki chizma o'rniga)
+}
+BADGE_FROM = 4             # 3-band ko'chirilgach, 4-14-bandlar 3-13 bo'ladi
+FONT_B = '/usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf'
+
+
+def renumber_badges(src):
+    """X-bobdagi band raqamlarini (to'q qizil doira) bittaga kamaytiradi"""
+    done = []
+    for p in range(LEAD, CHAPTERS[0][1]):
+        pg = src[p]
+        words = pg.get_text('words')
+        seen = set()
+        for d in pg.get_drawings():
+            f, r = d.get('fill'), d['rect']
+            if not f or not (11 < r.width < 22 and abs(r.width - r.height) < 1 and r.x0 < 110):
+                continue
+            if abs(f[0] - 0.482) > 0.03 or abs(f[1] - 0.051) > 0.03:
+                continue
+            key = (round(r.x0), round(r.y0))
+            nums = [int(w[4]) for w in words if w[4].isdigit() and r.contains(pymupdf.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2))]
+            if key in seen or not nums or nums[0] < BADGE_FROM:
+                continue
+            seen.add(key)
+            done.append((p, nums[0], r))
+    for p, n, r in done:
+        pg = src[p]
+        c = pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2)
+        pg.draw_circle(c, r.width / 2 + 0.2, color=None, fill=(0.482, 0.051, 0.165))
+        t = str(n - 1)
+        font = pymupdf.Font(fontfile=FONT_B)
+        pg.insert_text((c.x - font.text_length(t, 9) / 2, c.y + 3.1), t, fontsize=9, fontname='LMBbadge', fontfile=FONT_B, color=(1, 1, 1))
+    print('  band raqamlari:', sorted((p, n) for p, n, _ in done))
+
+
+def compose(src, blocks):
+    """144-bet bloklarini olib tashlab, ularning mazmunini MOVED bo'yicha boshqa bloklar ichiga qo'yadi"""
+    cuts1 = [c for x in R.blocks_of(src[1], 1) for c in x.cuts]
+    out, used = [], set()
+    for b in blocks:
+        if b.pno == 1:
+            continue
+        key = next((k for k in MOVED if k[0] == b.pno and abs(k[1] - b.y0) < 2), None)
+        if key:
+            used.add(key)
+            (ya, yb), (pa, pb) = MOVED[key]
+            parts = [(b.pno, b.y0, ya, b.cuts), (1, pa, pb, cuts1), (b.pno, yb, b.y1, b.cuts)]
+            v, segs, bands = b.y0, [], []
+            for sp, s0, s1, cc in parts:
+                segs.append((v, v + s1 - s0, sp, s0))
+                for c0, c1 in cc:
+                    lo, hi = max(c0, s0), min(c1, s1)
+                    if hi > lo or (c0 == c1 and s0 < c0 < s1):
+                        bands.append((v + lo - s0, v + hi - s0))
+                v += s1 - s0
+            merged = []
+            for lo, hi in sorted(bands):
+                if merged and lo <= merged[-1][1] + 0.1 and hi > lo and merged[-1][1] > merged[-1][0]:
+                    merged[-1] = (merged[-1][0], max(hi, merged[-1][1]))
+                else:
+                    merged.append((lo, hi))
+            b.segs, b.cuts, b.y1 = segs, merged, v
+        out.append(b)
+    assert used == set(MOVED), ('blok topilmadi', set(MOVED) - used)
+    return out
+
+
 def sides(blocks):
     xs = {0: [], 1: []}
     for x in blocks:
@@ -62,8 +134,13 @@ def main(inp, outp, infop, first=143):
     src = pymupdf.open(inp)
     out = pymupdf.open()
     info, ch_out = [], []
+    renumber_badges(src)
+    # olib tashlanadigan eski chizmaning yuqori "H" harfi matn qatoriga yaqin turadi: oq bilan yopiladi
+    src[9].draw_rect(pymupdf.Rect(250, 249.5, 420, 266), color=None, fill=(1, 1, 1))
     for (a, b) in CHAPTERS:
         blocks = chapter_blocks(src, a, b)
+        if a == 1:
+            blocks = compose(src, blocks)
         side = sides(blocks)
         best = None
         for mb in (12.0, 10.0, 8.0, 6.0, 4.0):
@@ -86,8 +163,16 @@ def main(inp, outp, infop, first=143):
                 pg.show_pdf_page(r, src, frame_src, clip=r)
             for (blk, ya, yb, ytop, topline, botline) in items:
                 dx = X0 - side[blk.pno % 2]
-                pg.show_pdf_page(pymupdf.Rect(dx, ytop, W + dx, ytop + yb - ya), src, blk.pno,
-                                 clip=pymupdf.Rect(0, ya, W, yb))
+                segs = getattr(blk, 'segs', None) or [(blk.y0 - 1000, blk.y1 + 1000, blk.pno, blk.y0 - 1000)]
+                for v0, v1, sp, s0 in segs:
+                    a_, c_ = max(ya, v0), min(yb, v1)
+                    if c_ - a_ < 0.05:
+                        continue
+                    sa, sc = s0 + a_ - v0, s0 + c_ - v0
+                    d_ = X0 - side[sp % 2] if sp != 1 else dx
+                    top_ = ytop + a_ - ya
+                    pg.show_pdf_page(pymupdf.Rect(d_, top_, W + d_, top_ + c_ - a_), src, sp,
+                                     clip=pymupdf.Rect(0, sa, W, sc))
                 for flag, y in ((topline, ytop + 0.3), (botline, ytop + yb - ya - 0.3)):
                     if flag:
                         pg.draw_line((blk.x0 + dx, y), (blk.x1 + dx, y), color=R.CYAN, width=0.6, dashes='[3 2] 0')
