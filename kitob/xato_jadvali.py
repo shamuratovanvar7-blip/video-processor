@@ -9,19 +9,20 @@ out, title, files = sys.argv[1], sys.argv[2], sys.argv[3:]
 items = []
 for f in files:
     items += json.load(open(f, encoding='utf-8'))
-items.sort(key=lambda x: (int(x['bet']), x['tur']))
+items.sort(key=lambda x: (int(str(x['bet']).split(',')[0].split('–')[0]), x['tur']))
 cnt = collections.Counter(x['tur'] for x in items)
 BG = {'Kimyo': '#fde0e0', 'Raqamlash': '#fff6c2'}
 E = lambda s: html.escape(str(s))
+MATN = any(x.get('matn') for x in items)
 rows = []
 for n, x in enumerate(items, 1):
     m = E(x['muammo']) + (' <i>(ehtimol)</i>' if x.get('ehtimol') else '')
     st = ' style="background-color:%s"' % BG[x['tur']] if x['tur'] in BG else ''
     rows.append(f'<tr{st}><td>{n}</td><td>{E(x["bet"])}</td><td>{E(x["tur"])}</td><td>{E(x["joyi"])}</td>'
-                f'<td>{E(x["matn"])}</td><td>{m}</td><td>{E(x["tuzatish"])}</td></tr>')
-head = ''.join(f'<th>{c}</th>' for c in ('№', 'Bet', 'Tur', 'Joyi', 'Matn', 'Muammo', 'Tuzatish'))
+                + (f'<td>{E(x["matn"])}</td>' if MATN else '') + f'<td>{m}</td><td>{E(x["tuzatish"])}</td></tr>')
+head = ''.join(f'<th>{c}</th>' for c in ('№', 'Bet', 'Tur', 'Joyi', *(['Matn'] if MATN else []), 'Muammo', 'Tuzatish'))
 summary = ', '.join(f'{k} — {v}' for k, v in sorted(cnt.items()))
-doc = (f'<h2>{E(title)}</h2><p>Bet: kitobdagi bet raqami. Qizil — kimyoviy xato, sariq — raqamlash. '
+doc = (f'<h2>{E(title)}</h2><p>Bet: kitobdagi bet raqami. Qizil qatorlar — kimyoviy xatolar. '
        f'“ehtimol” — tekshirib ko‘rish kerak.</p><p><b>Jami: {len(items)} ta</b> ({summary})</p>'
        f'<table><tr style="background-color:#dddddd">{head}</tr>{"".join(rows)}</table>')
 CSS = ('body{font-family:sans-serif;font-size:8px} h2{font-size:13px} table{width:100%;border-collapse:collapse}'

@@ -1,0 +1,50 @@
+% Kitob ma'lumoti va So'zboshi betlari (sarlavha/pastki tasmani birlashtir.py chizadi)
+\documentclass[11pt]{article}
+\usepackage[paperwidth=595.28bp,paperheight=841.89bp,margin=0pt]{geometry}
+\usepackage{fontspec,tikz}
+\setmainfont{TeX Gyre Termes}[Extension=.otf,UprightFont=texgyretermes-regular,BoldFont=texgyretermes-bold,
+  ItalicFont=texgyretermes-italic,BoldItalicFont=texgyretermes-bolditalic]
+\pagestyle{empty}
+\definecolor{och}{RGB}{181,234,230}
+\newcommand{\bet}[1]{\noindent\begin{tikzpicture}[x=1bp,y=-1bp]
+  \useasboundingbox (0,0) rectangle (595.28,841.89);#1\end{tikzpicture}}
+\newcommand{\quti}[4]{\node[anchor=north west,inner sep=0pt,align=left] at (#1,#2) {\begin{minipage}{#3bp}#4\end{minipage}};}
+\begin{document}
+\bet{
+\quti{70}{68}{455}{\fontsize{12}{15}\selectfont
+  \textbf{Shamuratov, A.}\par
+  \textbf{Organik kimyo. 2-kitob} [Matn]: uslubiy qo‘llanma / A.~Shamuratov. – Urganch: muallif nashri, 2027. – 287~b.}
+\quti{70}{141}{455}{\fontsize{12}{16.8}\selectfont\itshape\setlength{\parindent}{28bp}\sloppy
+  Ushbu uslubiy qo‘llanmada organik birikmalarning tuzilish nazariyasi, uglevodorodlar va ularning tabiiy manbalari,
+  kislorodli va azotli organik birikmalar, uglevodlar, aminokislotalar, oqsillar hamda yuqori molekulyar birikmalar
+  didaktik talab, mezon va tamoyillarga asoslangan holda ketma-ket, izchil bayon qilingan.\par
+  Uslubiy qo‘llanma oliy ta’lim tashkilotlariga kirish uchun abituriyentlarga, akademik litsey va maktab
+  o‘quvchilariga, qolaversa, o‘qituvchilarga mo‘ljallangan.}
+\quti{77}{456}{442}{\fontsize{12}{16.8}\selectfont\itshape\centering
+  Ushbu kitob uchun barcha huquqlar A.~Shamuratovga tegishli bo‘lib, uning ruxsatisiz\\
+  kitobni turli shakl va ko‘rinishda chop etish, elektron va audio shaklda tarqatish man\\
+  etiladi va O‘zbekiston Respublikasi qonunlariga muvofiq tartibda javobgarlikka tortiladi.\par}
+\node[anchor=base east,inner sep=0pt] at (525,759) {\fontsize{13}{15}\selectfont © A.~Shamuratov, 2027};
+}
+\newpage
+\bet{
+\fill[och,rounded corners=17bp] (57,74) rectangle (538,132);
+\node at (297.6,103) {\fontsize{27}{30}\selectfont So‘zboshi};
+\quti{62}{160}{471}{\fontsize{12}{18.2}\selectfont\setlength{\parindent}{24bp}\setlength{\parskip}{8bp}\sloppy
+  Qo‘lingizdagi uslubiy qo‘llanma organik kimyo kursini puxta o‘zlashtirish va oliy ta’lim tashkilotlariga kirish
+  imtihonlariga tayyorlanish uchun mo‘ljallangan. Kitob ikki qismdan iborat bo‘lib, ushbu ikkinchi kitobda organik
+  birikmalarning tuzilish nazariyasi, uglevodorodlar va ularning tabiiy manbalari, spirtlar, oddiy efirlar, fenollar,
+  aldegid va ketonlar, karbon kislotalar, murakkab efirlar, yog‘lar, uglevodlar, azotli birikmalar, aminokislotalar,
+  oqsillar hamda yuqori molekulyar birikmalar yoritilgan.\par
+  Har bir mavzu qisqa va aniq ta’riflar, rangli sxemalar, jadvallar va reaksiya tenglamalari yordamida tushuntirilgan.
+  Murakkab tushunchalar hayotiy misollar va taqqoslashlar orqali sodda tilda bayon qilingan, muhim qoidalar va
+  formulalar alohida ramkalarda ajratib ko‘rsatilgan. Bu o‘quvchiga mavzuni tez eslab qolish va takrorlashda qulaylik
+  yaratadi.\par
+  Mavzular oddiydan murakkabga tamoyili asosida joylashtirilgan: avval nazariy asoslar beriladi, so‘ngra birikmalarning
+  olinishi, xossalari va ishlatilishi ko‘rsatiladi. Shu sababli kitobni boshidan boshlab ketma-ket o‘rganish tavsiya
+  etiladi.\par
+  Qo‘llanma abituriyentlar, akademik litsey va maktab o‘quvchilari hamda kimyo o‘qituvchilari uchun foydali manba
+  bo‘ladi, degan umiddamiz. Kitob haqidagi fikr va mulohazalaringizni mamnuniyat bilan qabul qilamiz.\par
+  \vspace{22bp}\hfill\textbf{\itshape Muallif}\par}
+}
+\end{document}
