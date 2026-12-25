@@ -18,4 +18,4 @@ for m in mods or sorted(os.path.basename(f)[:-3] for f in glob.glob(os.path.join
     importlib.import_module(m).apply(bk)
     print(m, 'ok')
 for d, out in zip(bk.docs, (out1, out2)):
-    d.save(out, garbage=3, deflate=True, use_objstms=1)
+    d.save(out, garbage=4, deflate=True, use_objstms=1)
