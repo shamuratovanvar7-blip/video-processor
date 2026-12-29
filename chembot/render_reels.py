@@ -104,14 +104,102 @@ def glow(img, cx, cy, r, color, strength=1.0):
     img.paste(patch, (int(cx - pad), int(cy - pad)), patch)
 
 
+_sp = {}
+
+
+def sphere_img(r, color):
+    """3D ko'rinishli yaltiroq shar (Fong yoritilishi, aks, chekka nuri)."""
+    key = (int(r), color)
+    if key in _sp:
+        return _sp[key]
+    n = int(r * 2 + 6)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    x = (xx - n / 2) / r
+    y = (yy - n / 2) / r
+    rr = x * x + y * y
+    inside = rr <= 1.0
+    z = np.sqrt(np.clip(1 - rr, 0, 1))
+    L = np.array([-0.45, -0.6, 0.66], np.float32)
+    L /= np.linalg.norm(L)
+    diff = np.clip(x * L[0] + y * L[1] + z * L[2], 0, 1)
+    H = L + np.array([0, 0, 1], np.float32)
+    H /= np.linalg.norm(H)
+    spec = np.clip(x * H[0] + y * H[1] + z * H[2], 0, 1) ** 60
+    rim = (1 - z) ** 2.2
+    base = np.array(color, np.float32)[None, None, :]
+    amb = 0.30
+    col = base * (amb + 0.85 * diff[:, :, None] ** 1.1)
+    # pastdan qaytgan ikkilamchi yorug'lik
+    bounce = np.clip(y * 0.9 + 0.2, 0, 1) * np.clip(1 - z, 0, 1)
+    col += base * 0.35 * bounce[:, :, None] + 60 * bounce[:, :, None] * 0.5
+    col += 255 * spec[:, :, None] * 0.95
+    col += np.array([200, 225, 255], np.float32)[None, None, :] * rim[:, :, None] * 0.22
+    edge = np.clip((1.0 - np.sqrt(rr)) * r * 0.9, 0, 1)
+    alpha = np.where(inside, edge, 0) * 255
+    arr = np.dstack([np.clip(col, 0, 255), alpha]).astype(np.uint8)
+    im = Image.fromarray(arr, "RGBA")
+    _sp[key] = im
+    return im
+
+
 def ball(img, d, cx, cy, r, color, label=None, lsize=None, gl=True):
     if gl:
-        glow(img, cx, cy, r * 1.15, color, 0.7)
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=color + (255,), outline=(255, 255, 255, 200), width=3)
-    d.ellipse((cx - r * 0.55, cy - r * 0.62, cx - r * 0.05, cy - r * 0.2), fill=(255, 255, 255, 90))
+        glow(img, cx, cy, r * 1.25, color, 0.55)
+    # yerga tushgan yumshoq soya
+    sh = Image.new("RGBA", (int(r * 3), int(r * 1.2)), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((r * 0.3, r * 0.3, r * 2.7, r * 0.9), fill=(0, 0, 0, 55))
+    sh = sh.filter(ImageFilter.GaussianBlur(r * 0.18))
+    img.paste(sh, (int(cx - r * 1.5), int(cy + r * 0.95)), sh)
+    sp = sphere_img(r, tuple(color))
+    img.paste(sp, (int(cx - sp.width / 2), int(cy - sp.height / 2)), sp)
     if label:
         f = F("xb", lsize or r * 0.8)
+        d.text((cx + 1, cy + 3), label, font=f, fill=(0, 0, 0, 90), anchor="mm")
         d.text((cx, cy), label, font=f, fill=WHITE + (255,), anchor="mm")
+
+
+def stick(img, x0, y0, x1, y1, w=16):
+    """Silindr ko'rinishidagi bog' (ball-and-stick)."""
+    ang = math.atan2(y1 - y0, x1 - x0)
+    L = int(math.hypot(x1 - x0, y1 - y0))
+    cyl = Image.new("RGBA", (L, int(w)), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(cyl)
+    for j in range(int(w)):
+        k = (j / (w - 1)) * 2 - 1
+        b = int(130 + 125 * (1 - abs(k + 0.35) ** 1.5))
+        cd.line((0, j, L, j), fill=(b, b, min(b + 8, 255), 255))
+    cyl = cyl.rotate(-math.degrees(ang), expand=True, resample=Image.BICUBIC)
+    img.paste(cyl, (int((x0 + x1) / 2 - cyl.width / 2), int((y0 + y1) / 2 - cyl.height / 2)), cyl)
+
+
+def glass(img, d, x0, y0, x1, y1, rad, liq_top=None, liq_color=None, k_alpha=170):
+    """Shisha idish: suyuqlik (gradient), yaltiroq chiziqlar, yuqori halqa."""
+    w, h = int(x1 - x0), int(y1 - y0)
+    layer = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    body = Image.new("L", layer.size, 0)
+    ImageDraw.Draw(body).rounded_rectangle((20, 20, 20 + w, 20 + h), rad, fill=255)
+    ld.rounded_rectangle((20, 20, 20 + w, 20 + h), rad, fill=(255, 255, 255, 28))
+    if liq_top is not None and liq_color is not None:
+        ly = int(liq_top - y0) + 20
+        gr = np.zeros((layer.size[1], layer.size[0], 4), np.uint8)
+        t = np.clip((np.arange(layer.size[1])[:, None] - ly) / max(h - (ly - 20), 1), 0, 1)
+        shade = 1 - 0.38 * t
+        for c in range(3):
+            gr[:, :, c] = np.clip(liq_color[c] * shade, 0, 255).astype(np.uint8)[:, 0][:, None]
+        gr[:, :, 3] = k_alpha
+        liq = Image.fromarray(gr, "RGBA")
+        lm = Image.new("L", layer.size, 0)
+        ImageDraw.Draw(lm).rectangle((0, ly, layer.size[0], layer.size[1]), fill=255)
+        lm = ImageChops.multiply(lm, body)
+        layer.paste(liq, (0, 0), lm)
+        ld.ellipse((22, ly - 9, 18 + w, ly + 9), fill=tuple(min(c + 50, 255) for c in liq_color) + (120,))
+    # chekka va yaltiroq chiziqlar
+    ld.rounded_rectangle((20, 20, 20 + w, 20 + h), rad, outline=(255, 255, 255, 215), width=5)
+    ld.rounded_rectangle((20 + 14, 20 + 24, 20 + 28, 20 + h - rad - 10), 7, fill=(255, 255, 255, 120))
+    ld.rounded_rectangle((20 + w - 26, 20 + 40, 20 + w - 18, 20 + h - rad - 40), 4, fill=(255, 255, 255, 70))
+    ld.ellipse((20, 8, 20 + w, 36), outline=(255, 255, 255, 190), width=4)
+    img.paste(layer, (int(x0 - 20), int(y0 - 20)), layer)
 
 
 # ---------------------------------------------------------------- matn (harakatli so'zlar)
@@ -230,8 +318,8 @@ def g_hcl(img, d, t, u, acc):
         d.ellipse((cx - 250 - k * 18, CY + bob - 70 - k * 8, cx + 250 + k * 18, CY + bob + 70 + k * 8), outline=acc + (90 - k * 25,), width=2)
     ang = math.sin(t * 0.8) * 0.35
     ox, oy = math.cos(ang) * 105, math.sin(ang) * 105
-    d.line((cx - ox, CY + bob - oy, cx + ox, CY + bob + oy), fill=(255, 255, 255, 230), width=12)
-    ball(img, d, cx - ox, CY + bob - oy, 62, (238, 238, 246), "H", 56)
+    stick(img, cx - ox, CY + bob - oy, cx + ox, CY + bob + oy, 18)
+    ball(img, d, cx - ox, CY + bob - oy, 62, (236, 238, 250), None)
     d.text((cx - ox, CY + bob - oy), "H", font=F("xb", 56), fill=(60, 60, 90, 255), anchor="mm")
     ball(img, d, cx + ox, CY + bob + oy, 98, (46, 180, 90), "Cl", 70)
     d.text((CX, CY + 190 + bob), "HCl", font=F("xb", 64), fill=WHITE + (255,), anchor="mm")
@@ -248,7 +336,7 @@ def g_dissoc(img, d, t, u, acc):
         d.ellipse((px - 6, py - 6, px + 6, py + 6), fill=(150, 200, 255, 90))
     wob = math.sin(t * 5) * 4 * p
     if p < 0.9:
-        d.line((CX - gap, cy, CX + gap * 0.9, cy), fill=(255, 255, 255, int(230 * (1 - p))), width=12)
+        stick(img, CX - gap, cy, CX + gap * 0.9, cy, 18)
     ball(img, d, CX - gap, cy + wob, 56, (240, 240, 250), None)
     d.text((CX - gap, cy + wob), "H", font=F("xb", 52), fill=(60, 60, 90, 255), anchor="mm")
     ball(img, d, CX + gap * 0.9, cy - wob, 92, (46, 180, 90), "Cl", 64)
@@ -261,41 +349,50 @@ def g_dissoc(img, d, t, u, acc):
 
 def g_litmus(img, d, t, u, acc):
     k = ease((u - 0.3) / 0.45)
-    liq = lerp((120, 170, 255), (255, 70, 70), k)
+    liq = lerp((110, 160, 255), (255, 60, 60), k)
     x0, x1, yt, yb = CX - 150, CX + 150, 480, 820
-    d.rounded_rectangle((x0, yt, x1, yb), 40, outline=(255, 255, 255, 200), width=6, fill=(255, 255, 255, 25))
-    d.rounded_rectangle((x0 + 8, 600, x1 - 8, yb - 6), 34, fill=liq + (200,))
+    sh = Image.new("RGBA", (420, 90), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((30, 20, 390, 70), fill=(0, 0, 0, 110))
+    sh = sh.filter(ImageFilter.GaussianBlur(14))
+    img.paste(sh, (CX - 210, yb - 30), sh)
+    dip = ease(u / 0.3)
+    top = 470 + dip * 150
+    pc = lerp((110, 140, 255), (255, 60, 60), k)
+    # qog'oz idish orqasida
+    d.rounded_rectangle((CX - 26, top - 170, CX + 26, top + 110), 6, fill=(238, 240, 250, 255))
+    glass(img, d, x0, yt, x1, yb, 44, 600, liq, 190)
+    d2 = ImageDraw.Draw(img, "RGBA")
+    if top + 108 > 606:
+        d2.rectangle((CX - 24, 604, CX + 24, top + 108), fill=pc + (200,))
     for i in range(7):
         bx = x0 + 40 + (i * 43) % 220
         by = yb - 20 - ((t * 60 + i * 50) % 200)
-        if by > 610:
-            d.ellipse((bx - 7, by - 7, bx + 7, by + 7), outline=(255, 255, 255, 170), width=2)
-    # qog'oz: tushadi
-    dip = ease(u / 0.3)
-    top = 470 + dip * 150
-    pc = lerp((120, 140, 255), (255, 60, 60), k)
-    d.rounded_rectangle((CX - 26, top - 170, CX + 26, top + 110), 6, fill=(230, 232, 245, 255))
-    wet = max(600, top - 170)
-    if top + 110 > 600:
-        d.rectangle((CX - 26, 600, CX + 26, top + 110), fill=pc + (255,))
-    d.text((CX, 900), "kislota → qizil", font=F("xb", 52), fill=(255, 130, 130, 255), anchor="mm")
+        if by > 620:
+            ball(img, d2, bx, by, 8, (230, 240, 255), None, gl=False)
+    d2.text((CX, 900), "kislota → qizil", font=F("xb", 52), fill=(255, 130, 130, 255), anchor="mm")
 
 
 def g_zn(img, d, t, u, acc):
     x0, x1, yt, yb = CX - 110, CX + 110, 440, 900
-    d.rounded_rectangle((x0, yt, x1, yb), 70, outline=(255, 255, 255, 220), width=6, fill=(255, 255, 255, 25))
-    d.rounded_rectangle((x0 + 8, 620, x1 - 8, yb - 6), 62, fill=(160, 220, 255, 150))
-    d.polygon([(CX - 50, 850), (CX + 50, 850), (CX + 60, 895), (CX - 60, 895)], fill=(180, 186, 200, 255))
-    d.text((CX, 876), "Zn", font=F("xb", 34), fill=(40, 40, 60, 255), anchor="mm")
+    sh = Image.new("RGBA", (360, 80), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((30, 15, 330, 60), fill=(0, 0, 0, 110))
+    sh = sh.filter(ImageFilter.GaussianBlur(12))
+    img.paste(sh, (CX - 180, yb - 25), sh)
+    glass(img, d, x0, yt, x1, yb, 70, 620, (150, 215, 255), 150)
+    d2 = ImageDraw.Draw(img, "RGBA")
+    # rux bo'lagi (metall sharcha va plastinka)
+    d2.polygon([(CX - 55, 856), (CX + 55, 856), (CX + 62, 893), (CX - 62, 893)], fill=(168, 174, 190, 255), outline=(235, 238, 248, 255))
+    d2.line((CX - 50, 862, CX + 40, 862), fill=(255, 255, 255, 170), width=4)
+    d2.text((CX, 878), "Zn", font=F("xb", 30), fill=(40, 40, 60, 255), anchor="mm")
     rate = 0.3 + 0.7 * ease(u / 0.5)
     for i in range(22):
         ph = (t * rate * 0.7 + i * 0.173) % 1.0
         bx = CX - 70 + (i * 37) % 140 + math.sin(t * 3 + i) * 6
-        by = 840 - ph * 520
+        by = 840 - ph * 330
         r = 6 + 8 * ph
-        d.ellipse((bx - r, by - r, bx + r, by + r), outline=(255, 255, 255, int(220 * (1 - ph * 0.5))), width=3)
-    d.text((CX, 395), "H₂ ↑", font=F("xb", 70), fill=acc + (255,), anchor="mm")
-    d.text((CX, 965), "Zn + 2HCl → ZnCl₂ + H₂↑", font=F("xb", 38), fill=WHITE + (255,), anchor="mm")
+        ball(img, d2, bx, by, r, (225, 240, 255), None, gl=False)
+    d2.text((CX, 395), "H₂ ↑", font=F("xb", 70), fill=acc + (255,), anchor="mm")
+    d2.text((CX, 965), "Zn + 2HCl → ZnCl₂ + H₂↑", font=F("xb", 38), fill=WHITE + (255,), anchor="mm")
 
 
 def g_ph(img, d, t, u, acc):
