@@ -420,6 +420,155 @@ def make_orb_graphic(formula):
     return g
 
 
+# ---------------------------------------------------------------- stikerlar (rasmdan kesilgan chizmalar)
+def cutout(raw):
+    """Oq fonli chizmani shaffof stikerga aylantiradi."""
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+    im.thumbnail((420, 420))
+    w, h = im.size
+    work = im.copy()
+    for pt in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, 0), (w // 2, h - 1), (0, h // 2), (w - 1, h // 2)):
+        try:
+            if sum(work.getpixel(pt)) > 690:
+                ImageDraw.floodfill(work, pt, (255, 0, 255), thresh=38)
+        except Exception:  # noqa: BLE001
+            pass
+    arr = np.array(work)
+    bgm = (arr[:, :, 0] > 240) & (arr[:, :, 1] < 20) & (arr[:, :, 2] > 240)
+    alpha = Image.fromarray(np.where(bgm, 0, 255).astype(np.uint8), "L")
+    opened = alpha.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MaxFilter(7))
+    alpha = ImageChops.multiply(alpha, opened).filter(ImageFilter.GaussianBlur(0.8))
+    out = im.convert("RGBA")
+    out.putalpha(alpha)
+    bb = alpha.point(lambda v: 255 if v > 40 else 0).getbbox()
+    return out.crop(bb) if bb else out
+
+
+def back_out(p):
+    p = max(0.0, min(1.0, p))
+    c = 1.9
+    return 1 + (c + 1) * (p - 1) ** 3 + c * (p - 1) ** 2
+
+
+def chip(img, d, cx, cy, text, color, size=30, alpha=255):
+    f = F("xb", size)
+    w = f.getlength(text) + 44
+    d.rounded_rectangle((cx - w / 2, cy - size * 0.85, cx + w / 2, cy + size * 0.85), size * 0.85,
+                        fill=color + (int(210 * alpha / 255),), outline=(255, 255, 255, int(160 * alpha / 255)), width=2)
+    d.text((cx, cy), text, font=f, fill=(255, 255, 255, alpha), anchor="mm")
+
+
+def make_groups_graphic(groups, imgs):
+    """groups: [{"name", "items": [{"label", "photo", "crop"} ...]}] — chizmalar birin-ketin sakrab chiqadi."""
+    prepared = []
+    for gr in groups[:2]:
+        row = []
+        for it in gr.get("items", [])[:4]:
+            st = None
+            ph = it.get("img")
+            if ph is not None and ph < len(imgs):
+                try:
+                    st = cutout(imgs[ph])
+                except Exception:  # noqa: BLE001
+                    st = None
+            row.append((str(it.get("label", "")), st))
+        prepared.append((str(gr.get("name", "")), row))
+    total = sum(len(r) for _, r in prepared) or 1
+
+    def g(img, d, t, u, acc):
+        ng = len(prepared)
+        band = 310 if ng > 1 else 560
+        k = 0
+        for gi, (name, row) in enumerate(prepared):
+            top = (385 if ng > 1 else 420) + gi * band
+            ph = ease((t - 0.3 - gi * 0.2) / 0.5) if ng else 1
+            if name:
+                chip(img, d, RW // 2, top + 20 + (1 - ph) * -20, name, acc if gi % 2 == 0 else (255, 150, 150), 32, int(255 * ph))
+            n = len(row)
+            ih = 215 if ng == 1 else 118
+            cw = RW - 80
+            slot = cw / max(n, 1)
+            for i, (label, st) in enumerate(row):
+                t0 = 0.6 + k * 0.7
+                k += 1
+                p = back_out((t - t0) / 0.55)
+                if p <= 0:
+                    continue
+                cx = 40 + slot * (i + 0.5)
+                cy = top + 62 + ih / 2 + math.sin(t * 2 + k) * 6
+                glow(img, cx, cy, ih * 0.55, acc, 0.35 * min(p, 1))
+                if st is not None:
+                    sc = ih / max(st.height, 1)
+                    wmax = slot * 0.92
+                    sc = min(sc, wmax / max(st.width, 1)) * p
+                    if sc > 0.02:
+                        stk = st.resize((max(int(st.width * sc), 1), max(int(st.height * sc), 1)), Image.LANCZOS)
+                        sh = Image.new("RGBA", stk.size, (0, 0, 0, 0))
+                        sh.putalpha(stk.getchannel("A").point(lambda v: int(v * 0.35)))
+                        img.paste(sh.filter(ImageFilter.GaussianBlur(6)), (int(cx - stk.width / 2), int(cy - stk.height / 2 + 10)), sh.filter(ImageFilter.GaussianBlur(6)))
+                        img.paste(stk, (int(cx - stk.width / 2), int(cy - stk.height / 2)), stk)
+                else:
+                    d.ellipse((cx - 50 * p, cy - 50 * p, cx + 50 * p, cy + 50 * p), fill=acc + (120,))
+                if label and p > 0.6:
+                    chip(img, d, cx, cy + ih / 2 + 38, label, (30, 30, 60), 24, int(255 * min((p - 0.6) / 0.4, 1)))
+    return g
+
+
+def make_def_graphic(term, definition):
+    words = str(definition).split()
+
+    def g(img, d, t, u, acc):
+        x0, x1, y0, y1 = 50, RW - 50, 420, 900
+        pan = Image.new("RGBA", (RW, RH), (0, 0, 0, 0))
+        pd = ImageDraw.Draw(pan)
+        pd.rounded_rectangle((x0, y0, x1, y1), 40, fill=(255, 255, 255, 34), outline=(255, 255, 255, 120), width=3)
+        img.paste(pan, (0, 0), pan)
+        p = ease((t - 0.2) / 0.5)
+        f = F("xb", 78 if len(term) <= 9 else 58)
+        d.text((RW // 2, y0 + 90 - (1 - p) * 20), str(term).upper(), font=f, fill=acc + (int(255 * p),), anchor="mm")
+        d.line((RW // 2 - 90, y0 + 150, RW // 2 + 90, y0 + 150), fill=acc + (int(220 * p),), width=5)
+        fd = F("b", 40)
+        shown = int(len(words) * ease((u - 0.12) / 0.7)) + (1 if u > 0.12 else 0)
+        lines, cur = [], ""
+        for w in words:
+            tst = (cur + " " + w).strip()
+            if fd.getlength(tst) > x1 - x0 - 70 and cur:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = tst
+        lines.append(cur)
+        cnt = 0
+        for li, ln in enumerate(lines[:8]):
+            xx = x0 + 35
+            for w in ln.split():
+                cnt += 1
+                if cnt <= shown:
+                    d.text((xx, y0 + 215 + li * 62), w, font=fd, fill=WHITE + (255,), anchor="lm")
+                xx += fd.getlength(w + " ")
+    return g
+
+
+def make_steps_graphic(items):
+    items = [str(x) for x in items][:4]
+
+    def g(img, d, t, u, acc):
+        n = len(items)
+        hh = min(200, 560 // max(n, 1) - 24)
+        for i, tx in enumerate(items):
+            p = back_out((t - 0.5 - i * 0.9) / 0.6)
+            if p <= 0:
+                continue
+            y = 420 + i * (hh + 22)
+            off = (1 - min(p, 1)) * 400
+            d.rounded_rectangle((50 + off, y, RW - 50 + off, y + hh), 30, fill=(255, 255, 255, 38), outline=(255, 255, 255, 130), width=3)
+            d.ellipse((75 + off, y + hh / 2 - 36, 147 + off, y + hh / 2 + 36), fill=acc + (255,))
+            d.text((111 + off, y + hh / 2), str(i + 1), font=F("xb", 46), fill=(20, 20, 40, 255), anchor="mm")
+            fs = 46 if len(tx) <= 14 else 36 if len(tx) <= 24 else 28
+            d.text((180 + off, y + hh / 2), tx, font=F("xb", fs), fill=WHITE + (255,), anchor="lm")
+    return g
+
+
 def _head_lines(head, pal):
     acc = PALS[pal][2]
     lines = [str(x).strip().upper() for x in head if str(x).strip()][:3] or [""]
@@ -443,13 +592,21 @@ def user_slides(data):
     slides = []
     for i, sc in enumerate(data["scenes"]):
         pal = sc.get("pal") if sc.get("pal") in PALS else pals[i % len(pals)]
-        ph = sc.get("photo")
+        kind = sc.get("kind") or ("items" if sc.get("groups") else "def" if sc.get("term") else "steps" if sc.get("steps") else "photo")
         g = None
-        if isinstance(ph, int) and 1 <= ph <= len(imgs):
-            try:
-                g = make_photo_graphic(imgs[ph - 1])
-            except Exception:  # noqa: BLE001
-                g = None
+        if kind == "items" and sc.get("groups"):
+            g = make_groups_graphic(sc["groups"], imgs)
+        elif kind == "def" and sc.get("term"):
+            g = make_def_graphic(sc["term"], sc.get("definition", ""))
+        elif kind == "steps" and sc.get("steps"):
+            g = make_steps_graphic(sc["steps"])
+        else:
+            ph = sc.get("photo")
+            if isinstance(ph, int) and 0 <= ph < len(imgs):
+                try:
+                    g = make_photo_graphic(imgs[ph])
+                except Exception:  # noqa: BLE001
+                    g = None
         if g is None:
             g = make_orb_graphic(str(sc.get("formula") or "")[:14])
         subs = str(sc.get("subs") or sc.get("say") or "")

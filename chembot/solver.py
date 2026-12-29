@@ -243,28 +243,28 @@ def attach_figures(data, image_bytes, out_dir):
     return data
 
 
-REELS_SYSTEM = """Sen kimyo/biologiya o'qituvchisi va qisqa vertikal video (Reels) ssenariychisisan.
-Foydalanuvchi o'z matnini (va rasmlar sonini) yuboradi. Matn mazmunidan CHETGA CHIQMA, uni 5-8 ta qisqa sahnaga bo'l.
+REELS_SYSTEM = """Sen kimyo/biologiya o'qituvchisi va qisqa vertikal video (Reels) rejissyorisan.
+Foydalanuvchi o'z matnini va/yoki darslik sahifasi rasmini yuboradi. MUHIM: matnni QURI HOLDA ko'rsatma va so'zma-so'z o'qima.
+Uni VIDEO SAHNALARIGA aylantir: ta'rif kartasi, guruhlangan rasmli stikerlar, raqamli bosqichlar, katta sarlavha. Ekranda kamida so'z, ko'proq tasvir bo'lsin.
+Matn mazmunidan chetga chiqma (yangi fakt qo'shma), lekin uni qisqartir, jonlantir. 5-8 sahna, jami 40-70 soniya.
 FAQAT bitta JSON qaytar (markdown, izohsiz):
 {"title": "video nomi",
- "scenes": [
-  {"head": ["SARLAVHA 1-QATOR", "2-QATOR"],   // 1-3 qator, BOSH HARFLARDA, har qator <= 14 belgi; 1-sahnada birinchi qator "BUGUNGI MAVZU" bo'lishi mumkin
-   "subs": "Pastda ko'rinadigan qisqa gap (<= 12 so'z) va *kalit* so'zlar yulduzcha ichida.",
-   "say": "Shu sahnaning ovozli matni, 1-3 gap. Formulalarni so'z bilan yoz: CaCO3 -> kalsiy karbonat, H2SO4 -> sulfat kislota, pH -> pe-ash, mol -> mo'l.",
-   "photo": 1,        // foydalanuvchi rasmining raqami (1 dan) yoki null
-   "crop": [x0, y0, x1, y1],  // ixtiyoriy: shu rasmdan qirqib olinadigan joy (0..1000, chap-yuqori -> o'ng-past)
-   "formula": "H₂O"  // rasm bo'lmasa, sahnada ko'rsatiladigan qisqa formula/belgi (<= 10 belgi) yoki ""
-  }]}
+ "scenes": [ {sahna}, ... ]}
+Har sahnada umumiy maydonlar:
+ "head": ["BIRINCHI QATOR", "IKKINCHI"]   // 1-3 qator, BOSH HARFLARDA, qator <= 14 belgi
+ "subs": "Pastdagi qisqa gap (<= 12 so'z), kalit so'zlar *yulduzcha* ichida"
+ "say": "Ovozli matn, 1-3 ravon gap (hikoya tarzida). Formulalarni so'z bilan yoz: CaCO3 -> kalsiy karbonat, pH -> pe-ash, mol -> mo'l"
+ "kind": quyidagilardan biri:
+  1) "def" — ta'rif kartasi: "term": "KIMYO", "definition": "<=14 so'zli qisqa ta'rif"
+  2) "items" — rasmli stikerlar guruhlari (sahifadagi chizmalar uchun): "groups": [{"name": "JONLI TABIAT", "items": [{"label": "Daraxt", "photo": 1, "crop": [x0,y0,x1,y1]}, ...]}]
+     (1-2 guruh, guruhda 2-4 element; har element sahifadagi BITTA chizma, "crop" shu bitta chizmani YOZUVSIZ, atrofiga biroz joy qoldirib qamrasin; koordinatalar 0..1000, chap-yuqori -> o'ng-past; "label" ni o'zing yoz)
+  3) "steps" — raqamli bosqichlar yoki bo'limlar: "steps": ["Modda", "Maydon"] (2-4 ta, har biri <= 3 so'z)
+  4) "orb" — sarlavha sahnasi, "formula": "H₂O" (<= 8 belgi) yoki ""
+  5) "photo" — foydalanuvchi rasmini butunlay ko'rsatish: "photo": 1 (+ ixtiyoriy "crop"). Faqat rasm muhim chizma/sxema bo'lsa.
 Qoidalar:
-- Til: o'zbek (lotin). "say" tabiiy, ravon, hikoya tarzida bo'lsin; "subs" esa qisqa, "say" ning mazmuni.
-- Foydalanuvchi N ta rasm yuborgan bo'lsa, HAR BIR rasm aynan bitta sahnada ishlatilsin (tartib bilan: 1-rasm birinchi mos sahnada...). Rasmi bo'lmagan sahnalarda "photo": null va mos "formula".
-- Rasm izohi (caption) berilgan bo'lsa, o'sha rasm shu izoh mavzusidagi sahnaga tushsin.
-- Oxirgi sahna xulosa yoki eslatma bo'lsin. Jami video 40-70 soniya.
-- Rasm DARSLIK SAHIFASI bo'lsa: matnni rasmdan so'zma-so'z o'qi va shu matn asosida sahnalar tuz (bo'limma-bo'lim). Har sahnaga mos
-  chizma/rasm joyini "crop" bilan ber: faqat rasmlar yoki rasmli kartochka (masalan daraxt+quyon, yoki stakan+qoshiq+shar+ruchka),
-  matn bloklarini qamrama; chizma atrofiga biroz joy qoldir. Mos rasm bo'lmasa "photo": null va "formula" ber.
-  Bitta sahifadan ko'p sahna chiqishi mumkin, hammasida "photo": 1 va har xil "crop".
-- Faktlar to'g'ri bo'lsin. Foydalanuvchi matnida bo'lmagan yangi ma'lumot qo'shma (faqat eng zarur sharh mumkin).
+- MATN bloklarini, jadval yoki yozuvli parchalarni HECH QACHON rasm sifatida qirqma. Matn ma'nosini "def"/"steps"/"head"/"subs" orqali ber.
+- Birinchi sahna sarlavha ("orb"), oxirgisi xulosa ("steps" yoki "def").
+- Til: o'zbek (lotin). Faktlar to'g'ri bo'lsin.
 """
 
 
@@ -324,28 +324,34 @@ def _jpeg(raw, maxside=1600):
 
 
 def apply_crops(d, images):
-    """Sahnalardagi "photo"+"crop" bo'yicha rasmlardan bo'laklar qirqadi; "photo" yangi raqamga o'tadi."""
+    """Sahnalardagi "photo"/"crop" va groups[].items[] bo'yicha rasmdan bo'laklar qirqadi. Natija: bo'laklar ro'yxati;
+    "photo" / item["img"] shu ro'yxatdagi 0-dan boshlanadigan indekslarga aylanadi."""
     from io import BytesIO
     from PIL import Image, ImageOps
     out = []
-    for sc in d["scenes"]:
-        ph, box = sc.get("photo"), sc.get("crop")
+
+    def cut(ph, box):
         if not (isinstance(ph, int) and 1 <= ph <= len(images)):
-            sc["photo"] = None
-            continue
+            return None
         raw = images[ph - 1]
         try:
             if isinstance(box, list) and len(box) == 4:
                 im = ImageOps.exif_transpose(Image.open(BytesIO(raw))).convert("RGB")
                 w, h = im.size
                 x0, y0, x1, y1 = [max(0.0, min(1000.0, float(c))) for c in box]
-                if x1 - x0 > 20 and y1 - y0 > 20:
+                if x1 - x0 > 10 and y1 - y0 > 10:
                     im = im.crop((int(x0 * w / 1000), int(y0 * h / 1000), int(x1 * w / 1000), int(y1 * h / 1000)))
                     b = BytesIO()
-                    im.save(b, "JPEG", quality=90)
+                    im.save(b, "JPEG", quality=92)
                     raw = b.getvalue()
         except Exception:  # noqa: BLE001
             pass
         out.append(raw)
-        sc["photo"] = len(out)
+        return len(out) - 1
+
+    for sc in d["scenes"]:
+        sc["photo"] = cut(sc.get("photo"), sc.get("crop"))
+        for gr in sc.get("groups") or []:
+            for it in gr.get("items") or []:
+                it["img"] = cut(it.get("photo"), it.get("crop"))
     return out
