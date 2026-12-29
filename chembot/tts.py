@@ -163,7 +163,7 @@ def to_mp3(data):
 
 # ---------------------------------------------------------------- Aisha AI (o'zbek kompaniyasi)
 AISHA_BASE = os.getenv("AISHA_BASE", "https://back.aisha.group")
-AISHA_MODEL = os.getenv("AISHA_VOICE", "Gulnoza")  # ovoz nomi (space.aisha.group dan ayol ovozini tanlang)
+AISHA_MODEL = os.getenv("AISHA_VOICE", "Airport UZ V2")  # ovoz nomi (space.aisha.group dan ayol ovozini tanlang)
 
 
 def _find_audio_url(obj):
@@ -203,7 +203,8 @@ def synth_aisha(text, model=None, mood="Neutral", speed="1.0", timeout=90):
             raise RuntimeError("Aisha: API kalit noto'g'ri yoki ruxsat yo'q")
         if r.status_code == 402:
             raise RuntimeError("Aisha: hisobda mablag' yetarli emas")
-        r.raise_for_status()
+        if r.status_code >= 400:
+            raise RuntimeError(f"Aisha: HTTP {r.status_code}: {r.text[:200]} (ovoz nomi: {model or AISHA_MODEL})")
         ct = r.headers.get("content-type", "")
         if ct.startswith("audio") or "octet-stream" in ct:
             return r.content
