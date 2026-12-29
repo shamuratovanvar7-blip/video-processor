@@ -119,7 +119,7 @@ class Beat:
             d.rounded_rectangle((x0, y, x1, y + h), 16, fill=(255, 244, 110, int(235 * p)))
             if p > 0.3:
                 full = sp.get("text", "")
-                txt = full[:max(1, int(len(full) * min(lp / 0.9, 1)))]
+                txt = full[:max(1, int(len(full) * min(lp / 0.97, 1)))]
                 d.text(((x0 + x1) / 2, y + h / 2), txt, font=RR.F("xb", self.size), fill=(40, 36, 20, 255), anchor="mm")
             return
         if self.kind in ("text", "yellow", "mint", "quote"):
@@ -132,7 +132,7 @@ class Beat:
                 fill, outline, fg, kc = (255, 255, 255, int(34 * p)), (255, 255, 255, int(120 * p)), WHITE, acc
             d.rounded_rectangle((x0, y, x1, y + h), 26, fill=fill, outline=outline, width=3)
             total = sum(len(wd) + 1 for ln in self.lines for wd, _, _ in ln)
-            shown = int(total * min(lp / 0.92, 1)) + (1 if lp > 0 else 0)
+            shown = int(total * min(lp / 0.97, 1)) + (1 if lp > 0 else 0)
             f = RR.F("b" if self.kind != "quote" else "m", self.size)
             sw = f.getlength(" ")
             cnt = 0
@@ -194,6 +194,7 @@ class Beat:
 class PageSlide(WbSlide):
     size = (PW, PH)
     fps = 24
+    sync_full = True
 
     def __init__(self, pal, title, num, beats_spec, dur=None):
         self.pal, self.title, self.num = pal, title, num

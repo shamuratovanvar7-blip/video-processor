@@ -674,6 +674,11 @@ def _probe_duration(path):
 def _fit_to_audio(sl, dur):
     """Slayd vaqtini ovoz uzunligiga moslaydi: qatorlar gap bilan birga paydo bo'ladi."""
     lead, hold = 0.5, 0.8
+    if getattr(sl, "sync_full", False):
+        # yozuv ovoz bilan bir tekis yoziladi va ovoz tugaguncha slayd almashmaydi
+        sl.reveal = [max(dur, 1.0)]
+        sl.hold = hold
+        return
     n = len(sl.items)
     avail = max(dur + 0.4 - lead - hold, 0.5 * n)
     w = [max(x, 0.3) for x in (sl.reveal or [1.0] * n)]
