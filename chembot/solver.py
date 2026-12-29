@@ -241,3 +241,111 @@ def attach_figures(data, image_bytes, out_dir):
                 continue  # chizma joyi noto'g'ri: shu element tashlab yuboriladi
         st["lines"] = keep
     return data
+
+
+REELS_SYSTEM = """Sen kimyo/biologiya o'qituvchisi va qisqa vertikal video (Reels) ssenariychisisan.
+Foydalanuvchi o'z matnini (va rasmlar sonini) yuboradi. Matn mazmunidan CHETGA CHIQMA, uni 5-8 ta qisqa sahnaga bo'l.
+FAQAT bitta JSON qaytar (markdown, izohsiz):
+{"title": "video nomi",
+ "scenes": [
+  {"head": ["SARLAVHA 1-QATOR", "2-QATOR"],   // 1-3 qator, BOSH HARFLARDA, har qator <= 14 belgi; 1-sahnada birinchi qator "BUGUNGI MAVZU" bo'lishi mumkin
+   "subs": "Pastda ko'rinadigan qisqa gap (<= 12 so'z) va *kalit* so'zlar yulduzcha ichida.",
+   "say": "Shu sahnaning ovozli matni, 1-3 gap. Formulalarni so'z bilan yoz: CaCO3 -> kalsiy karbonat, H2SO4 -> sulfat kislota, pH -> pe-ash, mol -> mo'l.",
+   "photo": 1,        // foydalanuvchi rasmining raqami (1 dan) yoki null
+   "crop": [x0, y0, x1, y1],  // ixtiyoriy: shu rasmdan qirqib olinadigan joy (0..1000, chap-yuqori -> o'ng-past)
+   "formula": "H₂O"  // rasm bo'lmasa, sahnada ko'rsatiladigan qisqa formula/belgi (<= 10 belgi) yoki ""
+  }]}
+Qoidalar:
+- Til: o'zbek (lotin). "say" tabiiy, ravon, hikoya tarzida bo'lsin; "subs" esa qisqa, "say" ning mazmuni.
+- Foydalanuvchi N ta rasm yuborgan bo'lsa, HAR BIR rasm aynan bitta sahnada ishlatilsin (tartib bilan: 1-rasm birinchi mos sahnada...). Rasmi bo'lmagan sahnalarda "photo": null va mos "formula".
+- Rasm izohi (caption) berilgan bo'lsa, o'sha rasm shu izoh mavzusidagi sahnaga tushsin.
+- Oxirgi sahna xulosa yoki eslatma bo'lsin. Jami video 40-70 soniya.
+- Rasm DARSLIK SAHIFASI bo'lsa: matnni rasmdan so'zma-so'z o'qi va shu matn asosida sahnalar tuz (bo'limma-bo'lim). Har sahnaga mos
+  chizma/rasm joyini "crop" bilan ber: faqat rasmlar yoki rasmli kartochka (masalan daraxt+quyon, yoki stakan+qoshiq+shar+ruchka),
+  matn bloklarini qamrama; chizma atrofiga biroz joy qoldir. Mos rasm bo'lmasa "photo": null va "formula" ber.
+  Bitta sahifadan ko'p sahna chiqishi mumkin, hammasida "photo": 1 va har xil "crop".
+- Faktlar to'g'ri bo'lsin. Foydalanuvchi matnida bo'lmagan yangi ma'lumot qo'shma (faqat eng zarur sharh mumkin).
+"""
+
+
+def reels_plan(text, n_photos=0, subject=None, captions=None, images=None):
+    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip())
+    n_photos = len(images) if images else n_photos
+    parts = []
+    if subject:
+        parts.append(f"Fan: {subject}.")
+    parts.append(f"Foydalanuvchi {n_photos} ta rasm yubordi.")
+    for i, c in enumerate(captions or [], 1):
+        if c:
+            parts.append(f"Rasm {i} izohi: {c}")
+    parts.append("Matn:\n" + (text or "(matn berilmagan, rasmdagi matndan foydalan)"))
+    blocks = []
+    for i, raw_img in enumerate(images or [], 1):
+        blocks.append({"type": "text", "text": f"Rasm {i}:"})
+        blocks.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                   "data": base64.b64encode(_jpeg(raw_img)).decode()}})
+    blocks.append({"type": "text", "text": "\n".join(parts)})
+    last = None
+    tin = tout = 0
+    for _ in range(2):
+        msg = client.messages.create(model=MODEL, max_tokens=5000, system=REELS_SYSTEM,
+                                     messages=[{"role": "user", "content": blocks}])
+        raw = "".join(b.text for b in msg.content if b.type == "text")
+        tin += msg.usage.input_tokens
+        tout += msg.usage.output_tokens
+        try:
+            raw = re.sub(r"//[^\n\"]*$", "", raw, flags=re.M)
+            d = _extract_json(raw)
+            sc = d.get("scenes")
+            if not isinstance(sc, list) or not sc:
+                raise ValueError("scenes yo'q")
+            for s_ in sc:
+                if not isinstance(s_.get("head"), list):
+                    s_["head"] = [str(s_.get("head") or "")]
+            d["theme"] = "whiteboard"
+            d["mode"] = "theory"
+            d["wb_topic"] = "reels_user"
+            d["_images"] = apply_crops(d, images or [])
+            d["_usage"] = {"input": tin, "output": tout}
+            return d
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise RuntimeError(f"Ssenariyni o'qib bo'lmadi: {last}")
+
+
+def _jpeg(raw, maxside=1600):
+    from io import BytesIO
+    from PIL import Image, ImageOps
+    im = ImageOps.exif_transpose(Image.open(BytesIO(raw))).convert("RGB")
+    im.thumbnail((maxside, maxside))
+    b = BytesIO()
+    im.save(b, "JPEG", quality=88)
+    return b.getvalue()
+
+
+def apply_crops(d, images):
+    """Sahnalardagi "photo"+"crop" bo'yicha rasmlardan bo'laklar qirqadi; "photo" yangi raqamga o'tadi."""
+    from io import BytesIO
+    from PIL import Image, ImageOps
+    out = []
+    for sc in d["scenes"]:
+        ph, box = sc.get("photo"), sc.get("crop")
+        if not (isinstance(ph, int) and 1 <= ph <= len(images)):
+            sc["photo"] = None
+            continue
+        raw = images[ph - 1]
+        try:
+            if isinstance(box, list) and len(box) == 4:
+                im = ImageOps.exif_transpose(Image.open(BytesIO(raw))).convert("RGB")
+                w, h = im.size
+                x0, y0, x1, y1 = [max(0.0, min(1000.0, float(c))) for c in box]
+                if x1 - x0 > 20 and y1 - y0 > 20:
+                    im = im.crop((int(x0 * w / 1000), int(y0 * h / 1000), int(x1 * w / 1000), int(y1 * h / 1000)))
+                    b = BytesIO()
+                    im.save(b, "JPEG", quality=90)
+                    raw = b.getvalue()
+        except Exception:  # noqa: BLE001
+            pass
+        out.append(raw)
+        sc["photo"] = len(out)
+    return out

@@ -56,6 +56,7 @@ HELP = ("Salom! Men kimyo va biologiya nazariyasi hamda masalalarini video darsg
         "• «masala: 10 g CaCO3 parchalansa, necha l CO2 hosil bo'ladi?»: masalani yechib, tushuntirib video qilaman.\n"
         "• Fan: «biologiya mavzu: Mitoz» yoki «kimyo masala: ...». Fan yozilmasa, o'zim aniqlayman.\n\n"
         "Rasm yuborsangiz: izohiga «masala» desangiz, masalani yechaman; «mavzu» desangiz, kitob sahifasini konspekt videoga aylantiraman (chizmalarni rasmdan qirqib qo'yaman).\n\n"
+        "🎬 Reels (vertikal video): «reels» deb yozing, qo'llanma chiqadi (darslik sahifasi rasmi yoki o'z matningiz bilan).\n\n"
         "Video ~1-2 daqiqada tayyor bo'ladi.")
 
 
@@ -234,6 +235,99 @@ async def users(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("Foydalanuvchilar (qayta ishga tushganidan beri):\n" + "\n".join(rows[:40]))
 
 
+
+_reels = {}  # uid -> {"t": vaqt, "imgs": [bytes], "caps": [str], "grp": media_group_id}
+REELS_HELP = ("🎬 Reels (vertikal) video.\n\n"
+              "1) Darslik sahifasi rasmini yuboring, izohiga «reels» deb yozing: o'zim matnni o'qib, rasmlarni qirqib, video qilaman.\n"
+              "2) Bir nechta rasm: avval «reels» deb yozing, so'ng rasmlarni (xohlasangiz izoh bilan) yuboring, oxirida «reels tayyor» yoki "
+              "«reels: matn...» deb yozing.\n"
+              "3) Faqat matn: «reels: matningiz...».")
+
+
+def _make_voice_fn(fb_errors):
+    def voice_fn(t):
+        try:
+            return tts.synth_sync(t, VOICE)
+        except Exception as e:  # noqa: BLE001
+            if VOICE_FALLBACK and VOICE_FALLBACK != VOICE:
+                fb_errors.append(f"{type(e).__name__}: {str(e)[:160]}")
+                return tts.synth_sync(t, VOICE_FALLBACK)
+            raise
+    return voice_fn
+
+
+async def _reels_flow(update, ctx, body, text_is_kw):
+    msg, uid = update.message, update.effective_user.id
+    now = time.time()
+    sess = _reels.get(uid)
+    active = bool(sess and now - sess["t"] < 1800)
+    if msg.photo:
+        f = await msg.photo[-1].get_file()
+        raw = bytes(await f.download_as_bytearray())
+        if not active:
+            sess = _reels[uid] = {"t": now, "imgs": [], "caps": [], "grp": None}
+        sess["t"] = now
+        sess["imgs"].append(raw)
+        sess["caps"].append(body)
+        if text_is_kw and len(sess["imgs"]) == 1 and not msg.media_group_id and not active:
+            _reels.pop(uid, None)
+            await _reels_build(update, ctx, body, sess["imgs"], sess["caps"])
+            return
+        if msg.media_group_id is None or sess["grp"] != msg.media_group_id:
+            await msg.reply_text("✅ Rasm qabul qilindi. Yana rasm yuboring yoki «reels tayyor» deb yozing.")
+        sess["grp"] = msg.media_group_id
+        return
+    low = body.lower().strip(" .!")
+    if not body:
+        _reels[uid] = {"t": now, "imgs": [], "caps": [], "grp": None}
+        await msg.reply_text(REELS_HELP)
+        return
+    imgs, caps = (sess["imgs"], sess["caps"]) if active else ([], [])
+    _reels.pop(uid, None)
+    if low in ("tayyor", "tamom", "ok", "boshla"):
+        if not imgs:
+            await msg.reply_text("Avval rasm yoki matn yuboring. " + REELS_HELP)
+            return
+        body = ""
+    await _reels_build(update, ctx, body, imgs, caps)
+
+
+async def _reels_build(update, ctx, text, imgs, caps):
+    msg, uid = update.message, update.effective_user.id
+    if not rate_ok(uid):
+        await msg.reply_text("Soatlik limitga yetdingiz, birozdan so'ng urinib ko'ring.")
+        return
+    status = await msg.reply_text("⏳ Ssenariy tayyorlanmoqda...")
+    async with _sem:
+        try:
+            await ctx.bot.send_chat_action(msg.chat_id, ChatAction.TYPING)
+            data = await asyncio.to_thread(solver.reels_plan, text, len(imgs), None, caps, imgs)
+            u = data.pop("_usage", {})
+            _stat["requests"] += 1
+            _stat["input"] += u.get("input", 0)
+            _stat["output"] += u.get("output", 0)
+            await status.edit_text("🎬 Video tayyorlanmoqda...")
+            await ctx.bot.send_chat_action(msg.chat_id, ChatAction.UPLOAD_VIDEO)
+            with tempfile.TemporaryDirectory() as tmp:
+                out = os.path.join(tmp, "reels.mp4")
+                fb_errors = []
+                vf = _make_voice_fn(fb_errors) if VOICE_ON else None
+                stats = {}
+                await asyncio.to_thread(render.render_video, data, out, vf, stats)
+                note = ""
+                if VOICE_ON and stats.get("voiced", 0) == 0:
+                    note = "\n(ovoz olinmadi, video ovozsiz: " + str(stats.get("voice_error"))[:200] + ")"
+                elif fb_errors:
+                    note = f"\n(asosiy ovoz ishlamadi, {VOICE_FALLBACK} ishlatildi)"
+                with open(out, "rb") as fh:
+                    await msg.reply_video(fh, width=720, height=1280, supports_streaming=True,
+                                          caption=str(data.get("title", "Video"))[:200] + note)
+            await status.delete()
+        except Exception as e:  # noqa: BLE001
+            log.exception("reels xatolik")
+            await status.edit_text(f"❌ Xatolik yuz berdi.\n\nTexnik sabab: {type(e).__name__}: {e}"[:400])
+
+
 async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", text_override=None):
     msg, uid = update.message, update.effective_user.id
     u = update.effective_user
@@ -247,6 +341,12 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
             await msg.reply_text(f"Kechirasiz, sizga ruxsat berilmagan. (ID: {uid})")
         return
     text = (text_override if text_override is not None else (msg.text or msg.caption or "")).strip()
+    if mode == "auto":
+        mr = re.match(r"^\s*reels\b[\s:.,\-–—]*(.*)$", text, re.I | re.S)
+        _s = _reels.get(uid)
+        if mr or (msg.photo and _s and time.time() - _s["t"] < 1800):
+            await _reels_flow(update, ctx, mr.group(1).strip() if mr else text, bool(mr))
+            return
     img = None
     if msg.photo:
         f = await msg.photo[-1].get_file()

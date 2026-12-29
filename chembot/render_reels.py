@@ -3,9 +3,12 @@ pastda so'zlari rangli ajratilgan subtitr paneli va jonli kimyoviy sahnalar."""
 import math
 import os
 import random
+import re
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+import io
+
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 import render as R
 from render_whiteboard import WbSlide, new
@@ -192,13 +195,21 @@ def subtitle(img, d, chunks, u, accent):
 
 def parse_subs(s, per=4):
     words = []
+    inside = False
     for tok in s.split():
-        key = tok.startswith("*") or tok.endswith("*")
-        words.append((tok.strip("*"), key))
+        key = inside or "*" in tok
+        for _ in range(tok.count("*")):
+            inside = not inside
+        if tok.count("*") == 1 and tok.startswith("*") is False and inside is False:
+            key = True  # "so'z*" — kalit gap oxiri
+        words.append((tok.replace("*", ""), key))
     chunks, cur = [], []
     for w in words:
+        if cur and sum(len(x[0]) + 1 for x in cur) + len(w[0]) > 27:
+            chunks.append(cur)
+            cur = []
         cur.append(w)
-        if len(cur) >= per or w[0][-1] in ".,?!":
+        if len(cur) >= per or w[0][-1:] in ".,?!":
             chunks.append(cur)
             cur = []
     if cur:
@@ -362,7 +373,95 @@ def S(pal, title, subs, g, say, dur):
     return ReelSlide(pal, title, subs, g, say, dur)
 
 
+# ---------------------------------------------------------------- foydalanuvchi rasmi / formula
+CARD_W, CARD_H, CARD_Y = 640, 580, 390
+
+
+def make_photo_graphic(raw):
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+    k = 1.12
+    cw, ch = int(CARD_W * k), int(CARD_H * k)
+    light = sum(ImageOps.grayscale(im.resize((32, 32))).getdata()) / 1024 > 190
+    if light:  # darslik sahifasi: oq karta
+        bg = Image.new("RGB", (cw, ch), (255, 255, 255))
+    else:
+        bg = ImageOps.fit(im, (cw, ch), Image.BILINEAR).filter(ImageFilter.GaussianBlur(22))
+        bg = Image.blend(bg, Image.new("RGB", (cw, ch), (0, 0, 0)), 0.35)
+    fg = ImageOps.contain(im, (int(cw * 0.95), int(ch * 0.95)), Image.LANCZOS)
+    bg.paste(fg, ((cw - fg.width) // 2, (ch - fg.height) // 2))
+    mask = Image.new("L", (CARD_W, CARD_H), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, CARD_W - 1, CARD_H - 1), 34, fill=255)
+
+    def g(img, d, t, u, acc):
+        zoom = 1.0 + 0.10 * u
+        w, h = cw / zoom, ch / zoom
+        fx = (cw - w) / 2 + math.sin(t * 0.6) * (cw - w) * 0.3
+        fy = (ch - h) / 2
+        crop = bg.crop((int(fx), int(fy), int(fx + w), int(fy + h))).resize((CARD_W, CARD_H), Image.BILINEAR)
+        bob = math.sin(t * 1.6) * 8
+        x0, y0 = (RW - CARD_W) // 2, int(CARD_Y + bob)
+        glow(img, RW // 2, y0 + CARD_H // 2, 300, acc, 0.35)
+        img.paste(crop, (x0, y0), mask)
+        d.rounded_rectangle((x0, y0, x0 + CARD_W, y0 + CARD_H), 34, outline=(255, 255, 255, 190), width=4)
+    return g
+
+
+def make_orb_graphic(formula):
+    def g(img, d, t, u, acc):
+        cy = 650 + math.sin(t * 1.8) * 14
+        for k in range(4):
+            r = 120 + k * 55 + 10 * math.sin(t * 2 + k)
+            d.ellipse((CX - r, cy - r, CX + r, cy + r), outline=acc + (110 - k * 22,), width=3)
+        glow(img, CX, cy, 130, acc, 0.9)
+        d.ellipse((CX - 110, cy - 110, CX + 110, cy + 110), fill=acc + (60,), outline=WHITE + (200,), width=4)
+        if formula:
+            size = 80 if len(formula) <= 5 else 56 if len(formula) <= 9 else 40
+            d.text((CX, cy), formula, font=F("xb", size), fill=WHITE + (255,), anchor="mm")
+    return g
+
+
+def _head_lines(head, pal):
+    acc = PALS[pal][2]
+    lines = [str(x).strip().upper() for x in head if str(x).strip()][:3] or [""]
+    out = []
+    n = len(lines)
+    for i, ln in enumerate(lines):
+        small = n > 1 and i == 0 and len(ln) <= 18 and n == 3
+        if small:
+            out.append((ln, 40, (200, 230, 235)))
+            continue
+        sz = 104 if len(ln) <= 8 else 88 if len(ln) <= 11 else 72 if len(ln) <= 15 else 58
+        if n == 3:
+            sz = int(sz * 0.82)
+        out.append((ln, sz, WHITE if i % 2 == 0 or n == 1 else acc))
+    return out
+
+
+def user_slides(data):
+    imgs = data.get("_images") or []
+    pals = ["teal", "blue", "red", "green", "purple", "amber"]
+    slides = []
+    for i, sc in enumerate(data["scenes"]):
+        pal = sc.get("pal") if sc.get("pal") in PALS else pals[i % len(pals)]
+        ph = sc.get("photo")
+        g = None
+        if isinstance(ph, int) and 1 <= ph <= len(imgs):
+            try:
+                g = make_photo_graphic(imgs[ph - 1])
+            except Exception:  # noqa: BLE001
+                g = None
+        if g is None:
+            g = make_orb_graphic(str(sc.get("formula") or "")[:14])
+        subs = str(sc.get("subs") or sc.get("say") or "")
+        say = str(sc.get("say") or re.sub(r"\*", "", subs))
+        dur = max(4.0, min(14.0, len(say) * 0.075))
+        slides.append(S(pal, _head_lines(sc.get("head") or [sc.get("title", "")], pal), subs, g, say, dur))
+    return slides
+
+
 def build_slides(data):
+    if data.get("scenes"):
+        return user_slides(data)
     return [
         S("teal", [("BUGUNGI MAVZU", 34, (190, 230, 230)), ("KISLOTALAR", 104, WHITE)],
           "Bugun *kislotalar* haqida bilib olamiz.", g_hcl, "Bugun kislotalar haqida bilib olamiz.", 4.0),
