@@ -11,7 +11,7 @@ from collections import defaultdict, deque
 def _fix_env():
     """Railway'da nom yoki qiymat oxirida bo'sh joy/yangi qator, kichik harf yoki 'Variable' kabi xatolar bo'lsa ham ishlashi uchun."""
     known = ("TELEGRAM_BOT_TOKEN", "ANTHROPIC_API_KEY", "ALLOWED_USERS", "NEURON_API_KEY", "NEURON_VOICE", "VOICE",
-             "NARRATION", "THEME", "VOICE_FALLBACK")
+             "NARRATION", "THEME", "VOICE_FALLBACK", "AISHA_API_KEY", "AISHA_VOICE")
     for k, v in list(os.environ.items()):
         nk = k.strip().upper().replace("-", "_").replace(" ", "_")
         if nk in known and (nk not in os.environ or not os.environ[nk].strip()):
@@ -42,8 +42,8 @@ for _n in ("httpx", "httpcore"):
 # Kredit himoyasi
 ALLOWED = {int(x) for x in re.findall(r"\d+", os.getenv("ALLOWED_USERS", ""))}
 VOICE_ON = os.getenv("VOICE_ENABLED", "1") == "1"
-VOICE_FALLBACK = os.getenv("VOICE_FALLBACK", "sardor")  # asosiy ovoz xato bersa, shu ishlatiladi
-VOICE = os.getenv("VOICE") or ("neuron" if os.getenv("NEURON_API_KEY") else "sardor")  # kalit bo'lsa NeuronAI, bo'lmasa Sardor (bepul)
+VOICE_FALLBACK = os.getenv("VOICE_FALLBACK", "sardor").strip().lower()  # asosiy ovoz xato bersa, shu ishlatiladi
+VOICE = (os.getenv("VOICE") or ("neuron" if os.getenv("NEURON_API_KEY") else "sardor")).strip().lower()  # kalit bo'lsa NeuronAI, bo'lmasa Sardor (bepul)
 MAX_PER_HOUR = int(os.getenv("MAX_PER_HOUR", "10"))
 _hist = defaultdict(deque)
 _stat = {"requests": 0, "input": 0, "output": 0}
