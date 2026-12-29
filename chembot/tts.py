@@ -237,6 +237,22 @@ def _vl_voice_id(c, name, lang="uz"):
     return found
 
 
+def vl_list_voices(lang="uz"):
+    """VoiceLab ovozlari: [(nom, id)]"""
+    import httpx
+    out, page = [], 1
+    with httpx.Client(timeout=40) as c:
+        while page < 10:
+            r = c.get(f"{VOICELAB_BASE}/v1/voices", headers=_vl_headers(), params={"language": lang, "page_size": 100, "page": page})
+            _vl_check(r, "ovozlar ro'yxati")
+            b = r.json()
+            out += [(v.get("display_name") or v.get("name"), v["id"]) for v in b.get("data", [])]
+            if not (b.get("pagination") or {}).get("has_next"):
+                break
+            page += 1
+    return out
+
+
 def synth_aisha(text, model=None, mood="Neutral", speed="1.0", timeout=120):
     """VoiceLab (voicelab.uz) API: matn -> WAV. Nom 'aisha' eski; endi api.voicelab.uz ishlatiladi."""
     import httpx

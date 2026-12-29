@@ -160,6 +160,11 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     if voice == "muxlisa" and args and args[0] in ("0", "1"):
         spk = int(args.pop(0))
     nid = None
+    if voice == "aisha" and args and args[0].lower() in ("hamma", "barchasi", "list"):
+        await _voice_all_vl(update, " ".join(args[1:]).strip() or tts.SAMPLE)
+        return
+    if voice == "aisha" and args and args[0].lower().startswith("id="):
+        nid = args.pop(0)[3:].strip().replace("_", " ") or None
     if voice == "neuron" and args and args[0].lower().startswith("id="):
         nid = args.pop(0)[3:].strip() or None   # ovoz neuron id=saodat matn
     if args and args[0].lower() == "harf":
@@ -194,6 +199,22 @@ async def cmd_voice(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         tts.PRONUNCIATION.update(_old_pron)
 
 
+async def _voice_all_vl(update, text):
+    try:
+        voices = await asyncio.to_thread(tts.vl_list_voices)
+    except Exception as e:  # noqa: BLE001
+        await update.message.reply_text(f"Ovozlar ro'yxati olinmadi: {type(e).__name__}: {str(e)[:200]}")
+        return
+    await update.message.reply_text(f"VoiceLab: {len(voices)} ta o'zbekcha ovoz. Har birini yuboraman...")
+    for name, vid in voices[:12]:
+        try:
+            raw_a = await asyncio.to_thread(tts.synth_aisha, tts.speak_clean(text), vid)
+            audio = await asyncio.to_thread(tts.to_mp3, raw_a)
+            await update.message.reply_voice(audio, caption=f"Ovoz: {name}")
+        except Exception as e:  # noqa: BLE001
+            await update.message.reply_text(f"{name}: {type(e).__name__}: {str(e)[:150]}")
+
+
 async def _voice_variants(update, variants, text, nid, tmp):
     for v, sc, rw in variants:
         label = (f"muxlisa so'zlovchi {v[-1]}" if v.startswith("muxlisa") and v[-1] in "01" else f"{v}") + (" (xom matn)" if rw else " (yaxshilangan)") + (", kirill" if sc == "cyrillic" else "")
@@ -204,8 +225,9 @@ async def _voice_variants(update, variants, text, nid, tmp):
                 else:
                     audio = await asyncio.to_thread(tts.synth_sync, text, v, None, sc)
             elif v == "aisha":
-                raw_a = await asyncio.to_thread(tts.synth_aisha, tts.speak_clean(text))
+                raw_a = await asyncio.to_thread(tts.synth_aisha, tts.speak_clean(text), nid)
                 audio = await asyncio.to_thread(tts.to_mp3, raw_a)
+                label += " [ovoz: " + (nid or os.getenv("AISHA_VOICE", "Airport UZ V2")) + "]"
             elif v == "neuron":
                 raw_a = await asyncio.to_thread(tts.synth_neuron, tts.speak_clean(text), nid)
                 audio = await asyncio.to_thread(tts.to_mp3, raw_a)
