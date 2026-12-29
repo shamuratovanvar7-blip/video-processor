@@ -525,6 +525,9 @@ def s_summary():
 
 
 def build_slides(data):
+    if data.get("pages"):
+        import render_page
+        return render_page.build_slides(data)
     if str(data.get("wb_topic", "")).startswith("reels"):
         import render_reels
         return render_reels.build_slides(data)
