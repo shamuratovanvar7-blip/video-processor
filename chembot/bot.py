@@ -392,6 +392,11 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
             if m.group(2):
                 mode = "problem" if m.group(2).lower() == "masala" else "theory"
             text = text[m.end():].strip()
+    if mode == "auto" and text and not img:
+        # oldiga kalit so'z yozilmagan: raqamli/hisoblash so'zli bo'lsa — masala, aks holda nazariya
+        _prob = re.search(r"\d[\d.,]*\s*(g|gr|gramm|kg|mg|l|litr|ml|mol|mmol|%|m3|atm|°c)\b|hisoblang|toping|necha|qancha|aniqlang|yechib", text, re.I)
+        if not _prob:
+            mode = "theory"
     if img and mode == "theory":
         mode = "page"   # darslik sahifasi rasmi: konspekt (chizmalar rasmdan qirqiladi)
     if mode in ("theory", "page") and os.getenv("THEORY_STYLE", "albom").lower() == "albom" and (text or img):
