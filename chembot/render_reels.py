@@ -563,7 +563,13 @@ def make_groups_graphic(groups, imgs):
         for it in gr.get("items", [])[:4]:
             st = None
             ph = it.get("img")
-            if ph is not None and ph < len(imgs):
+            if it.get("icon"):
+                try:
+                    import render_icons
+                    st = render_icons.icon(it["icon"])
+                except Exception:  # noqa: BLE001
+                    st = None
+            if st is None and ph is not None and ph < len(imgs):
                 try:
                     st = cutout(imgs[ph])
                 except Exception:  # noqa: BLE001
@@ -574,25 +580,28 @@ def make_groups_graphic(groups, imgs):
 
     def g(img, d, t, u, acc):
         ng = len(prepared)
-        band = 310 if ng > 1 else 560
+        band = 322 if ng > 1 else 560
         k = 0
         for gi, (name, row) in enumerate(prepared):
-            top = (385 if ng > 1 else 420) + gi * band
+            top = (372 if ng > 1 else 380) + gi * band
             ph = ease((t - 0.3 - gi * 0.2) / 0.5) if ng else 1
             if name:
                 chip(img, d, RW // 2, top + 20 + (1 - ph) * -20, name, acc if gi % 2 == 0 else (255, 150, 150), 32, int(255 * ph))
             n = len(row)
-            ih = 215 if ng == 1 else 118
+            grid = ng == 1 and n >= 3
+            ih = 175 if grid else (215 if ng == 1 else 140)
             cw = RW - 80
-            slot = cw / max(n, 1)
+            cols = (n + 1) // 2 if grid else n
+            slot = cw / max(cols, 1)
             for i, (label, st) in enumerate(row):
                 t0 = 0.6 + k * 0.7
                 k += 1
                 p = back_out((t - t0) / 0.55)
                 if p <= 0:
                     continue
-                cx = 40 + slot * (i + 0.5)
-                cy = top + 62 + ih / 2 + math.sin(t * 2 + k) * 6
+                rr_, cc_ = (i // cols, i % cols) if grid else (0, i)
+                cx = 40 + slot * (cc_ + 0.5)
+                cy = top + 62 + ih / 2 + rr_ * 300 + math.sin(t * 2 + k) * 6
                 glow(img, cx, cy, ih * 0.55, acc, 0.35 * min(p, 1))
                 if st is not None:
                     sc = ih / max(st.height, 1)
@@ -602,7 +611,8 @@ def make_groups_graphic(groups, imgs):
                         stk = st.resize((max(int(st.width * sc), 1), max(int(st.height * sc), 1)), Image.LANCZOS)
                         sh = Image.new("RGBA", stk.size, (0, 0, 0, 0))
                         sh.putalpha(stk.getchannel("A").point(lambda v: int(v * 0.35)))
-                        img.paste(sh.filter(ImageFilter.GaussianBlur(6)), (int(cx - stk.width / 2), int(cy - stk.height / 2 + 10)), sh.filter(ImageFilter.GaussianBlur(6)))
+                        shb = sh.filter(ImageFilter.GaussianBlur(6))
+                        img.paste(shb, (int(cx - stk.width / 2), int(cy - stk.height / 2 + 10)), shb)
                         img.paste(stk, (int(cx - stk.width / 2), int(cy - stk.height / 2)), stk)
                 else:
                     d.ellipse((cx - 50 * p, cy - 50 * p, cx + 50 * p, cy + 50 * p), fill=acc + (120,))

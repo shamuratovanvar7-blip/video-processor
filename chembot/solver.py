@@ -257,7 +257,8 @@ Har sahnada umumiy maydonlar:
  "kind": quyidagilardan biri:
   1) "def" — ta'rif kartasi: "term": "KIMYO", "definition": "<=14 so'zli qisqa ta'rif"
   2) "items" — rasmli stikerlar guruhlari (sahifadagi chizmalar uchun): "groups": [{"name": "JONLI TABIAT", "items": [{"label": "Daraxt", "photo": 1, "crop": [x0,y0,x1,y1]}, ...]}]
-     (1-2 guruh, guruhda 2-4 element; har element sahifadagi BITTA chizma, "crop" shu bitta chizmani YOZUVSIZ, atrofiga biroz joy qoldirib qamrasin; koordinatalar 0..1000, chap-yuqori -> o'ng-past; "label" ni o'zing yoz)
+     Element uchun TAYYOR 3D PIKTOGRAMMA bor: "icon" ga shulardan birini yoz: daraxt, quyon, tog, suv, stakan, probirka, qoshiq, shar, ruchka — shunda "photo"/"crop" kerak emas.
+     Boshqa narsa uchun "photo"+"crop" ishlat (1-2 guruh, guruhda 2-4 element; har element sahifadagi BITTA chizma, "crop" shu bitta chizmani YOZUVSIZ, atrofiga biroz joy qoldirib qamrasin; koordinatalar 0..1000, chap-yuqori -> o'ng-past; "label" ni o'zing yoz)
   3) "steps" — raqamli bosqichlar yoki bo'limlar: "steps": ["Modda", "Maydon"] (2-4 ta, har biri <= 3 so'z)
   4) "orb" — sarlavha sahnasi, "formula": "H₂O" (<= 8 belgi) yoki ""
   5) "photo" — foydalanuvchi rasmini butunlay ko'rsatish: "photo": 1 (+ ixtiyoriy "crop"). Faqat rasm muhim chizma/sxema bo'lsa.
