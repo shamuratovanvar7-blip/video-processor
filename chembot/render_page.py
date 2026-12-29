@@ -198,13 +198,21 @@ class PageSlide(WbSlide):
     def __init__(self, pal, title, num, beats_spec, dur=None):
         self.pal, self.title, self.num = pal, title, num
         acc = PALS[pal][2]
-        y = 150
-        self.beats = []
-        for spec in beats_spec:
-            b = Beat(spec, y, acc)
-            self.beats.append(b)
-            y += b.h + 18
-        self.overflow = y - 18 > PH - 20
+        for shrink in (1.0, 0.88, 0.78, 0.68):
+            y = 150
+            self.beats = []
+            for spec in beats_spec:
+                sp = dict(spec)
+                if "size" in sp:
+                    sp["size"] = max(int(sp["size"] * shrink), 20)
+                if "h" in sp:
+                    sp["h"] = int(sp["h"] * shrink)
+                b = Beat(sp, y, acc)
+                self.beats.append(b)
+                y += b.h + 18
+            self.overflow = y - 18 > PH - 20
+            if not self.overflow:
+                break
         say = " ".join(b.say for b in self.beats)
         d = dur or max(5.0, min(26.0, len(say) * 0.072))
         super().__init__([(new(), d)], say=say, hold=1.2)

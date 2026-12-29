@@ -269,6 +269,62 @@ Qoidalar:
 """
 
 
+PAGE_SYSTEM = """Sen kimyo/biologiya darslik sahifasini ALBOM (gorizontal) videoga aylantiruvchi rejissyorsan.
+Foydalanuvchi sahifa rasmi va/yoki matn yuboradi. Sahifadagi BARCHA matnni SO'ZMA-SO'Z, hech narsa qoldirmasdan, o'zgartirmasdan ber (imlo xatolarini tuzatish mumkin). Ekranda yoziladi va ovozda aynan o'qiladi.
+FAQAT bitta JSON qaytar (markdown, izohsiz):
+{"title":"video nomi","pages":[ {slayd}, ... ]}
+Birinchi slayd muqova: {"cover":true,"small":"I-bob","title":"Bob nomi"}.
+Oddiy slayd: {"title":"Sarlavha (kichik, 1-2 so'z)","num":1 (ixtiyoriy bo'lim raqami),"beats":[ blok, ... ]}
+Bir slaydga jami ~8 qatordan ko'p matn sig'maydi (har blok ~size 30-34 da qator = ~75 belgi); sahifani bir necha slaydga bo'l, bo'limlar ketma-ketligini saqla.
+Blok turlari ("type"):
+ "text": {"text":"...", "size":31}  — oddiy matn kartasi; kalit/ta'riflanayotgan so'zni *yulduzcha* ichida yoz
+ "quote": {"text":"“...”","size":34} — iqtibos
+ "yellow": {"lines":["qator1","qator2"],"size":30} — sariq ajratilgan quti (▶ belgisi mumkin)
+ "mint": {"text":"...","size":30} — xulosa qutisi
+ "bar": {"text":"Sarlavha lentasi:"} — sariq qisqa lenta
+ "icons": {"h":250,"groups":[{"name":"Guruh nomi yoki \"\"","items":[{"label":"Daraxt","icon":"daraxt"}]}]} — rasmlar. "icon" faqat shulardan: daraxt, quyon, tog, suv, stakan, kolba, probirka, qoshiq, shar, ruchka, yer, quyosh, havo. Sahifadagi chizmaga mos kelmasa icons blokini qo'yma.
+Slayd balandligi 720: sarlavha 150 gacha band; bloklar balandligi yig'indisi <= 540. "icons" h: 200-270; matn bloki 1 qator ~ 80, 2 qator ~ 120, 3 qator ~ 165.
+Ovozli matn matndan avtomatik olinadi (yulduzchalarsiz). Til: o'zbek (lotin).
+"""
+
+
+def page_plan(text, subject=None, captions=None, images=None):
+    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip())
+    parts = []
+    if subject:
+        parts.append(f"Fan: {subject}.")
+    for i, c in enumerate(captions or [], 1):
+        if c:
+            parts.append(f"Rasm {i} izohi: {c}")
+    parts.append("Matn:\n" + (text or "(matn berilmagan, rasmdagi matndan foydalan)"))
+    blocks = []
+    for i, raw_img in enumerate(images or [], 1):
+        blocks.append({"type": "text", "text": f"Rasm {i}:"})
+        blocks.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                   "data": base64.b64encode(_jpeg(raw_img)).decode()}})
+    blocks.append({"type": "text", "text": "\n".join(parts)})
+    last = None
+    tin = tout = 0
+    for _ in range(2):
+        msg = client.messages.create(model=MODEL, max_tokens=8000, system=PAGE_SYSTEM,
+                                     messages=[{"role": "user", "content": blocks}])
+        raw = "".join(b.text for b in msg.content if b.type == "text")
+        tin += msg.usage.input_tokens
+        tout += msg.usage.output_tokens
+        try:
+            d = _extract_json(raw)
+            pg = d.get("pages")
+            if not isinstance(pg, list) or not pg:
+                raise ValueError("pages yo'q")
+            d["theme"] = "whiteboard"
+            d["mode"] = "theory"
+            d["_usage"] = {"input": tin, "output": tout}
+            return d
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise RuntimeError(f"Ssenariyni o'qib bo'lmadi: {last}")
+
+
 def reels_plan(text, n_photos=0, subject=None, captions=None, images=None):
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip())
     n_photos = len(images) if images else n_photos

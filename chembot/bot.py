@@ -241,7 +241,8 @@ REELS_HELP = ("🎬 Reels (vertikal) video.\n\n"
               "1) Darslik sahifasi rasmini yuboring, izohiga «reels» deb yozing: o'zim matnni o'qib, rasmlarni qirqib, video qilaman.\n"
               "2) Bir nechta rasm: avval «reels» deb yozing, so'ng rasmlarni (xohlasangiz izoh bilan) yuboring, oxirida «reels tayyor» yoki "
               "«reels: matn...» deb yozing.\n"
-              "3) Faqat matn: «reels: matningiz...».")
+              "3) Faqat matn: «reels: matningiz...».\n\n"
+              "🖥 Albom (gorizontal) video, matn TO'LIQ so'zma-so'z: xuddi shunday, lekin «albom» deb yozing (masalan, rasm izohiga «albom»).")
 
 
 def _make_voice_fn(fb_errors):
@@ -256,22 +257,24 @@ def _make_voice_fn(fb_errors):
     return voice_fn
 
 
-async def _reels_flow(update, ctx, body, text_is_kw):
+async def _reels_flow(update, ctx, body, text_is_kw, lay=None):
     msg, uid = update.message, update.effective_user.id
     now = time.time()
     sess = _reels.get(uid)
     active = bool(sess and now - sess["t"] < 1800)
+    if active and lay is None:
+        lay = sess.get("lay")
     if msg.photo:
         f = await msg.photo[-1].get_file()
         raw = bytes(await f.download_as_bytearray())
         if not active:
-            sess = _reels[uid] = {"t": now, "imgs": [], "caps": [], "grp": None}
+            sess = _reels[uid] = {"t": now, "imgs": [], "caps": [], "grp": None, "lay": lay}
         sess["t"] = now
         sess["imgs"].append(raw)
         sess["caps"].append(body)
         if text_is_kw and len(sess["imgs"]) == 1 and not msg.media_group_id and not active:
             _reels.pop(uid, None)
-            await _reels_build(update, ctx, body, sess["imgs"], sess["caps"])
+            await _reels_build(update, ctx, body, sess["imgs"], sess["caps"], lay)
             return
         if msg.media_group_id is None or sess["grp"] != msg.media_group_id:
             await msg.reply_text("✅ Rasm qabul qilindi. Yana rasm yuboring yoki «reels tayyor» deb yozing.")
@@ -279,7 +282,7 @@ async def _reels_flow(update, ctx, body, text_is_kw):
         return
     low = body.lower().strip(" .!")
     if not body:
-        _reels[uid] = {"t": now, "imgs": [], "caps": [], "grp": None}
+        _reels[uid] = {"t": now, "imgs": [], "caps": [], "grp": None, "lay": lay}
         await msg.reply_text(REELS_HELP)
         return
     imgs, caps = (sess["imgs"], sess["caps"]) if active else ([], [])
@@ -289,10 +292,10 @@ async def _reels_flow(update, ctx, body, text_is_kw):
             await msg.reply_text("Avval rasm yoki matn yuboring. " + REELS_HELP)
             return
         body = ""
-    await _reels_build(update, ctx, body, imgs, caps)
+    await _reels_build(update, ctx, body, imgs, caps, lay)
 
 
-async def _reels_build(update, ctx, text, imgs, caps):
+async def _reels_build(update, ctx, text, imgs, caps, lay=None):
     msg, uid = update.message, update.effective_user.id
     if not rate_ok(uid):
         await msg.reply_text("Soatlik limitga yetdingiz, birozdan so'ng urinib ko'ring.")
@@ -301,7 +304,7 @@ async def _reels_build(update, ctx, text, imgs, caps):
     async with _sem:
         try:
             await ctx.bot.send_chat_action(msg.chat_id, ChatAction.TYPING)
-            data = await asyncio.to_thread(solver.reels_plan, text, len(imgs), None, caps, imgs)
+            data = await (asyncio.to_thread(solver.page_plan, text, None, caps, imgs) if lay == "land" else asyncio.to_thread(solver.reels_plan, text, len(imgs), None, caps, imgs))
             u = data.pop("_usage", {})
             _stat["requests"] += 1
             _stat["input"] += u.get("input", 0)
@@ -320,7 +323,7 @@ async def _reels_build(update, ctx, text, imgs, caps):
                 elif fb_errors:
                     note = f"\n(asosiy ovoz ishlamadi, {VOICE_FALLBACK} ishlatildi)"
                 with open(out, "rb") as fh:
-                    await msg.reply_video(fh, width=720, height=1280, supports_streaming=True,
+                    await msg.reply_video(fh, width=1280 if lay == "land" else 720, height=720 if lay == "land" else 1280, supports_streaming=True,
                                           caption=str(data.get("title", "Video"))[:200] + note)
             await status.delete()
         except Exception as e:  # noqa: BLE001
@@ -342,10 +345,11 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
         return
     text = (text_override if text_override is not None else (msg.text or msg.caption or "")).strip()
     if mode == "auto":
-        mr = re.match(r"^\s*reels\b[\s:.,\-–—]*(.*)$", text, re.I | re.S)
+        mr = re.match(r"^\s*(reels|albom)\b[\s:.,\-–—]*(.*)$", text, re.I | re.S)
         _s = _reels.get(uid)
         if mr or (msg.photo and _s and time.time() - _s["t"] < 1800):
-            await _reels_flow(update, ctx, mr.group(1).strip() if mr else text, bool(mr))
+            lay = "land" if (mr and mr.group(1).lower() == "albom") else None
+            await _reels_flow(update, ctx, mr.group(2).strip() if mr else text, bool(mr), lay)
             return
     img = None
     if msg.photo:
