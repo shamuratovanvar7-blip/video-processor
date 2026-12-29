@@ -525,6 +525,9 @@ def s_summary():
 
 
 def build_slides(data):
+    if str(data.get("wb_topic", "")).startswith("jonli"):
+        import render_wb_live
+        return render_wb_live.build_slides(data)
     if str(data.get("wb_topic", "")).startswith("kvant"):
         import render_wb_quant
         return render_wb_quant.build_slides(data)
