@@ -1,6 +1,7 @@
 """Ovoz namunalari (TTS). Microsoft neyron ovozlari (edge-tts)."""
 import asyncio
 import os
+import uuid
 import re
 import subprocess
 import time
@@ -190,44 +191,84 @@ def _find_audio_url(obj):
     return None
 
 
-def synth_aisha(text, model=None, mood="Neutral", speed="1.0", timeout=90):
+VOICELAB_BASE = os.getenv("VOICELAB_BASE", "https://api.voicelab.uz")
+_VL_VOICES = {}
+
+
+def _vl_headers():
+    key = (os.getenv("VOICELAB_API_KEY") or os.environ["AISHA_API_KEY"]).strip()
+    return {"Authorization": f"Bearer {key}"}
+
+
+def _vl_check(r, what):
+    if r.status_code in (401, 403):
+        raise RuntimeError(f"VoiceLab: API kalit noto'g'ri yoki ruxsat yo'q ({what}, HTTP {r.status_code}: {r.text[:160]})")
+    if r.status_code == 402:
+        raise RuntimeError("VoiceLab: hisobda mablag' yetarli emas")
+    if r.status_code >= 400:
+        raise RuntimeError(f"VoiceLab {what}: HTTP {r.status_code}: {r.text[:200]}")
+
+
+def _vl_voice_id(c, name, lang="uz"):
+    """Ovoz nomini ('Airport UZ V2') VoiceLab ovoz ID siga ('voice_...') aylantiradi."""
+    name = (name or "").strip()
+    if name.startswith("voice_"):
+        return name
+    key = (name.lower(), lang)
+    if key in _VL_VOICES:
+        return _VL_VOICES[key]
+    norm = lambda x: re.sub(r"[^a-z0-9]+", "", str(x).lower())
+    page, found, names = 1, None, []
+    while page < 20:
+        r = c.get(f"{VOICELAB_BASE}/v1/voices", headers=_vl_headers(),
+                  params={"language": lang, "page_size": 100, "page": page})
+        _vl_check(r, "ovozlar ro'yxati")
+        body = r.json()
+        for v in body.get("data", []):
+            names.append(v.get("display_name") or v.get("name"))
+            if norm(v.get("display_name") or v.get("name")) == norm(name) or v.get("id") == name:
+                found = v["id"]
+        if found or not (body.get("pagination") or {}).get("has_next"):
+            break
+        page = (body["pagination"].get("next_page") or page + 1)
+    if not found:
+        raise RuntimeError(f"VoiceLab: '{name}' nomli ovoz topilmadi. Mavjudlari: " + ", ".join(map(str, names[:15])))
+    _VL_VOICES[key] = found
+    return found
+
+
+def synth_aisha(text, model=None, mood="Neutral", speed="1.0", timeout=120):
+    """VoiceLab (voicelab.uz) API: matn -> WAV. Nom 'aisha' eski; endi api.voicelab.uz ishlatiladi."""
     import httpx
 
-    key = os.environ["AISHA_API_KEY"].strip()
-    headers = {"X-Api-Key": key}
-    with httpx.Client(timeout=60, follow_redirects=True) as c:
-        r = c.post(f"{AISHA_BASE}/api/v1/tts/post/", headers=headers,
-                   data={"transcript": text, "language": "uz", "model": model or AISHA_MODEL,
-                         "mood": mood, "speed": speed})
-        if r.status_code in (401, 403):
-            raise RuntimeError("Aisha: API kalit noto'g'ri yoki ruxsat yo'q")
-        if r.status_code == 402:
-            raise RuntimeError("Aisha: hisobda mablag' yetarli emas")
-        if r.status_code >= 400:
-            raise RuntimeError(f"Aisha: HTTP {r.status_code}: {r.text[:200]} (ovoz nomi: {model or AISHA_MODEL})")
-        ct = r.headers.get("content-type", "")
-        if ct.startswith("audio") or "octet-stream" in ct:
+    lang = os.getenv("VOICELAB_LANG", "uz")
+    with httpx.Client(timeout=timeout, follow_redirects=True) as c:
+        vid = _vl_voice_id(c, model or AISHA_MODEL, lang)
+        body = {"text": text, "language": lang, "voice_id": vid, "speed": float(speed)}
+        mid = os.getenv("VOICELAB_MODEL")
+        if mid:
+            body["model_id"] = mid
+        r = c.post(f"{VOICELAB_BASE}/v1/tts", headers={**_vl_headers(), "Idempotency-Key": str(uuid.uuid4())}, json=body)
+        _vl_check(r, "TTS")
+        if r.status_code == 200 and r.content:
             return r.content
-        j = r.json()
-        url = _find_audio_url(j)
-        task = j.get("id") or j.get("task_id") if isinstance(j, dict) else None
+        job = r.json()
         deadline = time.time() + timeout
-        while not url and task and time.time() < deadline:
-            time.sleep(1.5)
-            sj = c.get(f"{AISHA_BASE}/api/v1/tts/status/{task}/", headers=headers).json()
-            state = str(sj.get("status") or sj.get("state") or "").upper()
-            if state == "FAILED":
-                raise RuntimeError("Aisha: ovoz yaratish muvaffaqiyatsiz tugadi")
-            url = _find_audio_url(sj)
-        if not url:
-            raise RuntimeError("Aisha: javobda audio manzili topilmadi: " + str(j)[:200])
-        if url.startswith("/"):
-            url = AISHA_BASE + url
-        a = c.get(url, headers=headers)
-        a.raise_for_status()
-        if not a.content:
-            raise RuntimeError("Aisha: bo'sh audio")
-        return a.content
+        delay = float(r.headers.get("Retry-After", 1))
+        while time.time() < deadline:
+            time.sleep(delay)
+            pj = c.get(f"{VOICELAB_BASE}{job['status_url']}", headers=_vl_headers())
+            _vl_check(pj, "holat")
+            job = pj.json()
+            st = job.get("status")
+            if st == "failed":
+                raise RuntimeError("VoiceLab: ovoz yaratish muvaffaqiyatsiz: " + str(job.get("error"))[:200])
+            if st == "completed":
+                a = c.get(job["audio_url"])
+                a.raise_for_status()
+                return a.content
+            delay = min(delay * 1.5, 4)
+        raise RuntimeError("VoiceLab: ovoz kutish vaqti tugadi")
 
 
 # ---------------------------------------------------------------- ElevenLabs
