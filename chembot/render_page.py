@@ -118,8 +118,8 @@ class Beat:
             p = RR.ease(t_b / 0.4)
             d.rounded_rectangle((x0, y, x1, y + h), 16, fill=(255, 244, 110, int(235 * p)))
             if p > 0.3:
-                shown = max(1, int(self.nwords * min(lp / 0.9, 1)))
-                txt = " ".join(sp.get("text", "").split()[:shown])
+                full = sp.get("text", "")
+                txt = full[:max(1, int(len(full) * min(lp / 0.9, 1)))]
                 d.text(((x0 + x1) / 2, y + h / 2), txt, font=RR.F("xb", self.size), fill=(40, 36, 20, 255), anchor="mm")
             return
         if self.kind in ("text", "yellow", "mint", "quote"):
@@ -131,18 +131,28 @@ class Beat:
             else:
                 fill, outline, fg, kc = (255, 255, 255, int(34 * p)), (255, 255, 255, int(120 * p)), WHITE, acc
             d.rounded_rectangle((x0, y, x1, y + h), 26, fill=fill, outline=outline, width=3)
-            shown = int(self.nwords * min(lp / 0.92, 1)) + (1 if lp > 0 else 0)
+            total = sum(len(wd) + 1 for ln in self.lines for wd, _, _ in ln)
+            shown = int(total * min(lp / 0.92, 1)) + (1 if lp > 0 else 0)
             f = RR.F("b" if self.kind != "quote" else "m", self.size)
             sw = f.getlength(" ")
             cnt = 0
+            cur_xy = None
             for li, ln in enumerate(self.lines):
                 xx = x0 + 28
                 for wd, key, ww in ln:
-                    cnt += 1
-                    if cnt <= shown:
-                        d.text((xx, y + 18 + li * self.lh + self.lh / 2 - 2), wd, font=RR.F("xb" if key else ("b" if self.kind != "quote" else "m"), self.size),
-                               fill=(kc if key else fg) + (255,), anchor="lm")
+                    left = shown - cnt
+                    cnt += len(wd) + 1
+                    if left > 0:
+                        part = wd[:left]
+                        fo = RR.F("xb" if key else ("b" if self.kind != "quote" else "m"), self.size)
+                        yy = y + 18 + li * self.lh + self.lh / 2 - 2
+                        d.text((xx, yy), part, font=fo, fill=(kc if key else fg) + (255,), anchor="lm")
+                        if left <= len(wd) + 1:
+                            cur_xy = (xx + fo.getlength(part) + 3, yy)
                     xx += ww + sw
+            if cur_xy and lp < 1 and int(t_b * 3) % 2 == 0:
+                cxx, cyy = cur_xy
+                d.rounded_rectangle((cxx, cyy - self.size * 0.55, cxx + 4, cyy + self.size * 0.55), 2, fill=(kc if self.kind != "quote" else acc) + (255,))
             return
         if self.kind == "icons":
             ng = len(self.groups)
