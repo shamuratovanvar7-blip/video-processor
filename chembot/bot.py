@@ -317,7 +317,7 @@ async def _reels_flow(update, ctx, body, text_is_kw, lay=None):
     await _reels_build(update, ctx, body, imgs, caps, lay)
 
 
-async def _reels_build(update, ctx, text, imgs, caps, lay=None):
+async def _reels_build(update, ctx, text, imgs, caps, lay=None, subject=None):
     msg, uid = update.message, update.effective_user.id
     if not rate_ok(uid):
         await msg.reply_text("Soatlik limitga yetdingiz, birozdan so'ng urinib ko'ring.")
@@ -326,7 +326,7 @@ async def _reels_build(update, ctx, text, imgs, caps, lay=None):
     async with _sem:
         try:
             await ctx.bot.send_chat_action(msg.chat_id, ChatAction.TYPING)
-            data = await (asyncio.to_thread(solver.page_plan, text, None, caps, imgs) if lay == "land" else asyncio.to_thread(solver.reels_plan, text, len(imgs), None, caps, imgs))
+            data = await (asyncio.to_thread(solver.page_plan, text, subject, caps, imgs) if lay == "land" else asyncio.to_thread(solver.reels_plan, text, len(imgs), None, caps, imgs))
             u = data.pop("_usage", {})
             _stat["requests"] += 1
             _stat["input"] += u.get("input", 0)
@@ -394,6 +394,10 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
             text = text[m.end():].strip()
     if img and mode == "theory":
         mode = "page"   # darslik sahifasi rasmi: konspekt (chizmalar rasmdan qirqiladi)
+    if mode in ("theory", "page") and os.getenv("THEORY_STYLE", "albom").lower() == "albom" and (text or img):
+        # yangi albom uslubi (matn harfma-harf, 3D rasmlar) — nazariya va sahifa rasmlari uchun standart
+        await _reels_build(update, ctx, text, [img] if img else [], [""] if img else [], "land", subject)
+        return
     if not text and not img:
         if mode != "auto":
             await msg.reply_text("Kalit so'zdan keyin matnni yozing.\nMasalan: «mavzu: Mol nima?» yoki «masala: 10 g CaCO3 parchalansa...»")

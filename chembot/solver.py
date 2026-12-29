@@ -285,6 +285,7 @@ Blok turlari ("type"):
  "icons": {"h":250,"groups":[{"name":"Guruh nomi yoki \"\"","items":[{"label":"Daraxt","icon":"daraxt"}]}]} — rasmlar. "icon" faqat shulardan: daraxt, quyon, tog, suv, stakan, kolba, probirka, qoshiq, shar, ruchka, yer, quyosh, havo. Sahifadagi chizmaga mos kelmasa icons blokini qo'yma.
 Slayd balandligi 720: sarlavha 150 gacha band; bloklar balandligi yig'indisi <= 540. "icons" h: 200-270; matn bloki 1 qator ~ 80, 2 qator ~ 120, 3 qator ~ 165.
 Ovozli matn matndan avtomatik olinadi (yulduzchalarsiz). Til: o'zbek (lotin).
+AGAR foydalanuvchi faqat MAVZU NOMINI yozsa (sahifa matni ham, rasm ham yo'q): o'zing o'quv-darslik uslubida aniq, to'g'ri, ravon matn yoz (ta'rif, asosiy xossalar, reaksiya tenglamalari so'z bilan, misollar) — 4-8 slayd, har slaydda 2-4 qisqa blok; formulalarni ekranda yoz (H₂, CaCO₃), lekin ovoz uchun "say" maydonida so'z bilan ("kalsiy karbonat") yoz: har blokka ixtiyoriy "say" qo'sh.
 """
 
 
