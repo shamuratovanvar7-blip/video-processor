@@ -717,6 +717,12 @@ def render_video(data, out_path, voice_fn=None, stats=None):
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "24",
             "-movflags", "+faststart", silent if audio else out_path,
         ]
+        _sz = getattr(slides[0], "size", None)
+        if _sz:
+            cmd[cmd.index(f"{W}x{H}")] = f"{_sz[0]}x{_sz[1]}"
+        _fps = getattr(slides[0], "fps", None)
+        if _fps:
+            cmd[cmd.index("-r") + 1] = str(_fps)
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         frames_per_slide = []
         try:
@@ -736,7 +742,7 @@ def render_video(data, out_path, voice_fn=None, stats=None):
         # 3) ovoz yo'lagi: har slayd uchun ovoz + jimlik, so'ng birlashtirish
         parts = []
         for i, n in enumerate(frames_per_slide):
-            D = n / FPS
+            D = n / (getattr(slides[0], "fps", None) or FPS)
             wav = os.path.join(tmp, f"a{i}.wav")
             if i in audio:
                 af = ["-i", audio[i][0], "-af", f"apad,atrim=0:{D:.3f}"]

@@ -1,0 +1,384 @@
+"""Reels uslubi (vertikal 720x1280): rangli gradient fon, yorug'lik nuri, zarrachalar, katta harakatli sarlavha,
+pastda so'zlari rangli ajratilgan subtitr paneli va jonli kimyoviy sahnalar."""
+import math
+import os
+import random
+
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+import render as R
+from render_whiteboard import WbSlide, new
+
+RW, RH = 720, 1280
+HERE = os.path.dirname(os.path.abspath(__file__))
+_FP = {
+    "xb": os.path.join(HERE, "assets", "fonts", "Inter-ExtraBold.otf"),
+    "b": os.path.join(HERE, "assets", "fonts", "Inter-Bold.otf"),
+    "m": os.path.join(HERE, "assets", "fonts", "Inter-Medium.otf"),
+}
+_fc = {}
+
+
+def F(k, size):
+    key = (k, int(size))
+    if key not in _fc:
+        _fc[key] = ImageFont.truetype(_FP[k], int(size))
+    return _fc[key]
+
+
+WHITE = (255, 255, 255)
+# (yuqori rang, pastki rang, urg'u rangi)
+PALS = {
+    "teal": ((8, 80, 92), (4, 22, 40), (120, 255, 214)),
+    "blue": ((30, 40, 150), (10, 12, 60), (255, 226, 90)),
+    "red": ((150, 44, 70), (50, 10, 30), (255, 210, 120)),
+    "amber": ((176, 108, 20), (50, 24, 10), (255, 240, 170)),
+    "purple": ((96, 52, 170), (22, 14, 70), (140, 240, 255)),
+    "green": ((16, 112, 80), (4, 32, 30), (255, 238, 120)),
+}
+
+
+def ease(p):
+    p = max(0.0, min(1.0, p))
+    return p * p * (3 - 2 * p)
+
+
+def lerp(a, b, k):
+    return tuple(int(a[i] + (b[i] - a[i]) * k) for i in range(3))
+
+
+# ---------------------------------------------------------------- fon
+_YY = np.linspace(0, 1, RH, dtype=np.float32)[:, None]
+_XX = np.arange(RW, dtype=np.float32)[None, :]
+_YP = np.arange(RH, dtype=np.float32)[:, None]
+_VIG = (1 - 0.35 * (((_XX - RW / 2) / (RW / 2)) ** 2 + ((_YP - RH / 2) / (RH / 2)) ** 2) / 2)[:, :, None]
+_grad = {}
+
+
+def background(pal, t):
+    c1, c2, _ = PALS[pal]
+    if pal not in _grad:
+        a = np.array(c1, np.float32)[None, None, :]
+        b = np.array(c2, np.float32)[None, None, :]
+        _grad[pal] = np.broadcast_to(a + (b - a) * _YY[:, :, None], (RH, RW, 3)).copy()
+    arr = _grad[pal].copy()
+    cx = RW / 2 + math.sin(t * 0.7) * 70
+    half = 30 + _YP * 0.45
+    beam = np.clip(1 - np.abs(_XX - cx) / half, 0, 1) * np.clip(1 - _YP / (RH * 0.8), 0, 1) * 0.30
+    arr += beam[:, :, None] * 255
+    arr *= _VIG
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+
+
+_PART = [(random.Random(5).random(), random.Random(i).random(), 0.02 + random.Random(i + 9).random() * 0.05,
+          2 + random.Random(i + 4).random() * 4) for i in range(26)]
+
+
+def particles(d, t, col):
+    for i, (px, py, sp, r) in enumerate(_PART):
+        x = (random.Random(i + 100).random() * RW + math.sin(t * 0.8 + i) * 22) % RW
+        y = (py * RH - t * sp * RH * 0.6) % RH
+        a = int(90 + 80 * math.sin(t * 2 + i))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=col + (max(a, 20),))
+
+
+# ---------------------------------------------------------------- yorug'lik (glow)
+_gl = {}
+
+
+def glow(img, cx, cy, r, color, strength=1.0):
+    key = (int(r), color)
+    if key not in _gl:
+        pad = int(r * 2.2)
+        patch = Image.new("RGBA", (pad * 2, pad * 2), (0, 0, 0, 0))
+        ImageDraw.Draw(patch).ellipse((pad - r, pad - r, pad + r, pad + r), fill=color + (200,))
+        _gl[key] = (patch.filter(ImageFilter.GaussianBlur(r * 0.6)), pad)
+    patch, pad = _gl[key]
+    if strength < 1:
+        patch = patch.copy()
+        patch.putalpha(patch.getchannel("A").point(lambda v: int(v * strength)))
+    img.paste(patch, (int(cx - pad), int(cy - pad)), patch)
+
+
+def ball(img, d, cx, cy, r, color, label=None, lsize=None, gl=True):
+    if gl:
+        glow(img, cx, cy, r * 1.15, color, 0.7)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=color + (255,), outline=(255, 255, 255, 200), width=3)
+    d.ellipse((cx - r * 0.55, cy - r * 0.62, cx - r * 0.05, cy - r * 0.2), fill=(255, 255, 255, 90))
+    if label:
+        f = F("xb", lsize or r * 0.8)
+        d.text((cx, cy), label, font=f, fill=WHITE + (255,), anchor="mm")
+
+
+# ---------------------------------------------------------------- matn (harakatli so'zlar)
+_wl = {}
+
+
+def word_layer(s, size, color):
+    key = (s, int(size), color)
+    if key not in _wl:
+        f = F("xb", size)
+        w = int(f.getlength(s)) + 90
+        h = int(size * 1.5) + 90
+        lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        sh = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).text((w // 2, h // 2 + 6), s, font=f, fill=(0, 0, 0, 150), anchor="mm")
+        lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7)))
+        ImageDraw.Draw(lay).text((w // 2, h // 2), s, font=f, fill=color + (255,), anchor="mm")
+        _wl[key] = lay
+    return _wl[key]
+
+
+def title_block(img, lines, t, y0=130):
+    """lines: [(matn, o'lcham, rang)]; so'zlar ketma-ket paydo bo'ladi."""
+    y = y0
+    k = 0
+    for text, size, color in lines:
+        f = F("xb", size)
+        words = text.split(" ")
+        sp = size * 0.28
+        widths = [f.getlength(w) for w in words]
+        total = sum(widths) + sp * (len(words) - 1)
+        # sig'masa bo'lsa, kichraytirish
+        scale_fit = min(1.0, (RW - 60) / max(total, 1))
+        x = (RW - total * scale_fit) / 2
+        for w, wd in zip(words, widths):
+            lay = word_layer(w, size, color)
+            p = ease((t - 0.15 - k * 0.2) / 0.45)
+            if p > 0:
+                sc = (1.35 - 0.35 * p) * scale_fit
+                l2 = lay.resize((max(int(lay.width * sc), 1), max(int(lay.height * sc), 1)), Image.BILINEAR)
+                if p < 0.98:
+                    l2 = l2.filter(ImageFilter.GaussianBlur((1 - p) * 9))
+                    l2.putalpha(l2.getchannel("A").point(lambda v: int(v * p)))
+                cxw = x + wd * scale_fit / 2
+                img.paste(l2, (int(cxw - l2.width / 2), int(y + size * 0.75 - l2.height / 2 + (1 - p) * 22)), l2)
+            x += (wd + sp) * scale_fit
+            k += 1
+        y += size * 1.12
+
+
+# ---------------------------------------------------------------- subtitr paneli
+def subtitle(img, d, chunks, u, accent):
+    """chunks: [[(so'z, kalit_mi), ...], ...] — ovoz bo'ylab ketma-ket almashadi."""
+    n = len(chunks)
+    wts = [sum(len(w) + 1 for w, _ in c) for c in chunks]
+    tot = float(sum(wts))
+    acc = 0.0
+    idx = n - 1
+    for i, wt in enumerate(wts):
+        acc += wt / tot
+        if u <= acc:
+            idx = i
+            break
+    ch = chunks[idx]
+    f = F("b", 34)
+    sp = f.getlength(" ")
+    total = sum(f.getlength(w) for w, _ in ch) + sp * (len(ch) - 1)
+    x0 = (RW - total) / 2
+    cy = 1040
+    pw, ph = total + 56, 74
+    pill = Image.new("RGBA", (int(pw) + 40, ph + 40), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(pill)
+    pd.rounded_rectangle((20, 20, 20 + pw, 20 + ph), 37, fill=(10, 10, 24, 175), outline=(255, 255, 255, 70), width=2)
+    pill = pill.filter(ImageFilter.GaussianBlur(0.6))
+    img.paste(pill, (int((RW - pw) / 2 - 20), int(cy - ph / 2 - 20)), pill)
+    x = x0
+    for w, key in ch:
+        d.text((x, cy), w, font=f, fill=(accent if key else WHITE) + (255,), anchor="lm")
+        x += f.getlength(w) + sp
+
+
+def parse_subs(s, per=4):
+    words = []
+    for tok in s.split():
+        key = tok.startswith("*") or tok.endswith("*")
+        words.append((tok.strip("*"), key))
+    chunks, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) >= per or w[0][-1] in ".,?!":
+            chunks.append(cur)
+            cur = []
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+# ---------------------------------------------------------------- grafikalar (markaz y ~ 560)
+CX, CY = RW // 2, 590
+
+
+def g_hcl(img, d, t, u, acc):
+    bob = math.sin(t * 2.2) * 14
+    rot = t * 0.9
+    hx, hy = CX - 86 * math.cos(rot) * 0 - 95, CY + bob
+    cx = CX
+    for k in range(3):
+        d.ellipse((cx - 250 - k * 18, CY + bob - 70 - k * 8, cx + 250 + k * 18, CY + bob + 70 + k * 8), outline=acc + (90 - k * 25,), width=2)
+    ang = math.sin(t * 0.8) * 0.35
+    ox, oy = math.cos(ang) * 105, math.sin(ang) * 105
+    d.line((cx - ox, CY + bob - oy, cx + ox, CY + bob + oy), fill=(255, 255, 255, 230), width=12)
+    ball(img, d, cx - ox, CY + bob - oy, 62, (238, 238, 246), "H", 56)
+    d.text((cx - ox, CY + bob - oy), "H", font=F("xb", 56), fill=(60, 60, 90, 255), anchor="mm")
+    ball(img, d, cx + ox, CY + bob + oy, 98, (46, 180, 90), "Cl", 70)
+    d.text((CX, CY + 190 + bob), "HCl", font=F("xb", 64), fill=WHITE + (255,), anchor="mm")
+    d.text((CX, CY + 250 + bob), "xlorid kislota", font=F("m", 28), fill=acc + (255,), anchor="mm")
+
+
+def g_dissoc(img, d, t, u, acc):
+    p = ease((u - 0.25) / 0.4)
+    cy = CY - 20
+    gap = 105 + p * 120
+    for k in range(14):  # suv zarrachalari
+        px = (k * 97 + t * 30) % RW
+        py = 400 + (k * 61) % 380 + math.sin(t * 2 + k) * 10
+        d.ellipse((px - 6, py - 6, px + 6, py + 6), fill=(150, 200, 255, 90))
+    wob = math.sin(t * 5) * 4 * p
+    if p < 0.9:
+        d.line((CX - gap, cy, CX + gap * 0.9, cy), fill=(255, 255, 255, int(230 * (1 - p))), width=12)
+    ball(img, d, CX - gap, cy + wob, 56, (240, 240, 250), None)
+    d.text((CX - gap, cy + wob), "H", font=F("xb", 52), fill=(60, 60, 90, 255), anchor="mm")
+    ball(img, d, CX + gap * 0.9, cy - wob, 92, (46, 180, 90), "Cl", 64)
+    if p > 0.4:
+        a = int(255 * ease((p - 0.4) / 0.6))
+        d.text((CX - gap, cy - 100), "H⁺", font=F("xb", 70), fill=(255, 120, 120, a), anchor="mm")
+        d.text((CX + gap * 0.9, cy - 150), "Cl⁻", font=F("xb", 70), fill=(130, 220, 255, a), anchor="mm")
+    d.text((CX, CY + 230), "HCl → H⁺ + Cl⁻", font=F("xb", 56), fill=WHITE + (255,), anchor="mm")
+
+
+def g_litmus(img, d, t, u, acc):
+    k = ease((u - 0.3) / 0.45)
+    liq = lerp((120, 170, 255), (255, 70, 70), k)
+    x0, x1, yt, yb = CX - 150, CX + 150, 480, 820
+    d.rounded_rectangle((x0, yt, x1, yb), 40, outline=(255, 255, 255, 200), width=6, fill=(255, 255, 255, 25))
+    d.rounded_rectangle((x0 + 8, 600, x1 - 8, yb - 6), 34, fill=liq + (200,))
+    for i in range(7):
+        bx = x0 + 40 + (i * 43) % 220
+        by = yb - 20 - ((t * 60 + i * 50) % 200)
+        if by > 610:
+            d.ellipse((bx - 7, by - 7, bx + 7, by + 7), outline=(255, 255, 255, 170), width=2)
+    # qog'oz: tushadi
+    dip = ease(u / 0.3)
+    top = 470 + dip * 150
+    pc = lerp((120, 140, 255), (255, 60, 60), k)
+    d.rounded_rectangle((CX - 26, top - 170, CX + 26, top + 110), 6, fill=(230, 232, 245, 255))
+    wet = max(600, top - 170)
+    if top + 110 > 600:
+        d.rectangle((CX - 26, 600, CX + 26, top + 110), fill=pc + (255,))
+    d.text((CX, 900), "kislota → qizil", font=F("xb", 52), fill=(255, 130, 130, 255), anchor="mm")
+
+
+def g_zn(img, d, t, u, acc):
+    x0, x1, yt, yb = CX - 110, CX + 110, 440, 900
+    d.rounded_rectangle((x0, yt, x1, yb), 70, outline=(255, 255, 255, 220), width=6, fill=(255, 255, 255, 25))
+    d.rounded_rectangle((x0 + 8, 620, x1 - 8, yb - 6), 62, fill=(160, 220, 255, 150))
+    d.polygon([(CX - 50, 850), (CX + 50, 850), (CX + 60, 895), (CX - 60, 895)], fill=(180, 186, 200, 255))
+    d.text((CX, 876), "Zn", font=F("xb", 34), fill=(40, 40, 60, 255), anchor="mm")
+    rate = 0.3 + 0.7 * ease(u / 0.5)
+    for i in range(22):
+        ph = (t * rate * 0.7 + i * 0.173) % 1.0
+        bx = CX - 70 + (i * 37) % 140 + math.sin(t * 3 + i) * 6
+        by = 840 - ph * 520
+        r = 6 + 8 * ph
+        d.ellipse((bx - r, by - r, bx + r, by + r), outline=(255, 255, 255, int(220 * (1 - ph * 0.5))), width=3)
+    d.text((CX, 395), "H₂ ↑", font=F("xb", 70), fill=acc + (255,), anchor="mm")
+    d.text((CX, 965), "Zn + 2HCl → ZnCl₂ + H₂↑", font=F("xb", 38), fill=WHITE + (255,), anchor="mm")
+
+
+def g_ph(img, d, t, u, acc):
+    x0, x1, y0, y1 = 50, RW - 50, 560, 640
+    n = x1 - x0
+    for i in range(n):
+        k = i / n
+        if k < 0.5:
+            col = lerp((255, 40, 40), (70, 210, 90), k / 0.5)
+        else:
+            col = lerp((70, 210, 90), (120, 70, 230), (k - 0.5) / 0.5)
+        d.line((x0 + i, y0, x0 + i, y1), fill=col + (255,))
+    d.rounded_rectangle((x0 - 3, y0 - 3, x1 + 3, y1 + 3), 8, outline=(255, 255, 255, 200), width=3)
+    for v in range(0, 15, 2):
+        xx = x0 + n * v / 14
+        d.text((xx, y1 + 30), str(v), font=F("b", 26), fill=WHITE + (255,), anchor="mm")
+    val = 7 - 6 * ease((u - 0.25) / 0.5)
+    mx = x0 + n * val / 14
+    d.polygon([(mx, y0 - 8), (mx - 22, y0 - 52), (mx + 22, y0 - 52)], fill=WHITE + (255,))
+    d.text((min(max(mx, 150), RW - 150), y0 - 110), f"pH = {val:.1f}".replace(".0", ".0"), font=F("xb", 54), fill=acc + (255,), anchor="mm")
+    d.text((x0 + 60, y1 + 100), "KISLOTA", font=F("xb", 30), fill=(255, 120, 120, 255), anchor="mm")
+    d.text((CX, y1 + 100), "NEYTRAL", font=F("xb", 30), fill=(150, 240, 150, 255), anchor="mm")
+    d.text((x1 - 60, y1 + 100), "ISHQOR", font=F("xb", 30), fill=(190, 150, 255, 255), anchor="mm")
+
+
+def g_warn(img, d, t, u, acc):
+    pulse = 1 + 0.06 * math.sin(t * 5)
+    s = 150 * pulse
+    glow(img, CX, 470, 150, (255, 190, 30), 0.8)
+    d.polygon([(CX, 470 - s), (CX - s * 1.1, 470 + s * 0.8), (CX + s * 1.1, 470 + s * 0.8)], fill=(255, 205, 40, 255), outline=WHITE + (255,))
+    d.text((CX, 500), "!", font=F("xb", 170), fill=(40, 30, 10, 255), anchor="mm")
+    # kislota -> suvga
+    d.text((CX, 770), "KISLOTA  →  SUV", font=F("xb", 52), fill=(120, 255, 160, 255), anchor="mm")
+    d.text((CX, 850), "SUV  →  KISLOTA", font=F("xb", 52), fill=(255, 120, 120, 255), anchor="mm")
+    cx2 = CX + 270
+    d.line((60, 850 - 3, RW - 60, 850 - 3), fill=(255, 90, 90, 255), width=0)
+    k = ease((u - 0.55) / 0.2)
+    if k > 0:
+        d.line((CX - 250, 850, CX + 250, 850), fill=(255, 60, 60, int(255 * k)), width=8)
+
+
+# ---------------------------------------------------------------- slayd
+class ReelSlide(WbSlide):
+    size = (RW, RH)
+    fps = 24
+
+    def __init__(self, pal, title, subs, g, say, dur):
+        super().__init__([(new(), dur)], say=say, hold=0.5)
+        self.size = (RW, RH)
+        self.pal, self.title, self.g = pal, title, g
+        self.chunks = parse_subs(subs)
+
+    def frames(self):
+        fps = self.fps
+        D = max(self.reveal[0], 1.0)
+        acc = PALS[self.pal][2]
+        n = int((D + self.hold) * fps)
+        for j in range(n):
+            t = j / fps
+            u = min(t / D, 1.0)
+            img = background(self.pal, t)
+            d = ImageDraw.Draw(img, "RGBA")
+            particles(d, t, acc)
+            title_block(img, self.title, t)
+            self.g(img, d, t, u, acc)
+            subtitle(img, d, self.chunks, u, acc)
+            d.text((36, 36), "ANVAR DOMLA KIMYO", font=F("b", 20), fill=(255, 255, 255, 150), anchor="lm")
+            if t < 0.3:  # kirish yaltirashi
+                fl = Image.new("RGB", (RW, RH), WHITE)
+                img = Image.blend(img, fl, 0.55 * (1 - t / 0.3))
+            yield img
+
+
+def S(pal, title, subs, g, say, dur):
+    return ReelSlide(pal, title, subs, g, say, dur)
+
+
+def build_slides(data):
+    return [
+        S("teal", [("BUGUNGI MAVZU", 34, (190, 230, 230)), ("KISLOTALAR", 104, WHITE)],
+          "Bugun *kislotalar* haqida bilib olamiz.", g_hcl, "Bugun kislotalar haqida bilib olamiz.", 4.0),
+        S("blue", [("KISLOTA", 100, WHITE), ("NIMA?", 100, (255, 226, 90))],
+          "Kislota suvda *vodorod ioni* hosil qiladi.", g_dissoc,
+          "Kislota suvda vodorod ioni hosil qiladigan moddadir. Masalan, xlorid kislota parchalanib, vodorod ioni va xlorid ioni hosil qiladi.", 8.0),
+        S("red", [("LAKMUS", 100, WHITE), ("QIZARADI", 86, (255, 210, 120))],
+          "Lakmus kislotada *qizil rangga* o'tadi.", g_litmus,
+          "Kislotani aniqlash oson. Ko'k lakmus qog'ozi kislotada qizil rangga o'tadi.", 6.5),
+        S("green", [("METALL +", 80, WHITE), ("KISLOTA", 96, (255, 238, 120))],
+          "Faol metall kislotadan *vodorod gazi* siqib chiqaradi.", g_zn,
+          "Faol metall kislota bilan reaksiyaga kirishib, vodorod gazini siqib chiqaradi. Masalan, rux xlorid kislotada eriydi, va pufakchalar ko'rinadi.", 8.0),
+        S("purple", [("pH SHKALASI", 84, WHITE)],
+          "pH yettidan past bo'lsa, muhit *kislotali.*", g_ph,
+          "Muhitni pe-ash shkalasi ko'rsatadi. Pe-ash yettidan past bo'lsa, muhit kislotali. Kislota kuchliroq bo'lsa, pe-ash kichikroq.", 8.0),
+        S("amber", [("OXIRGI", 60, (255, 240, 170)), ("QOIDA!", 110, WHITE)],
+          "Kislotani *suvga* quying, aksincha emas!", g_warn,
+          "Va eng muhim qoida: doim kislotani suvga quying. Suvni kislotaga hech qachon quymang!", 6.5),
+    ]
