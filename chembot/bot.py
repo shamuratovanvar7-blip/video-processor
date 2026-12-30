@@ -353,6 +353,52 @@ async def _reels_build(update, ctx, text, imgs, caps, lay=None, subject=None):
             await status.edit_text(f"❌ Xatolik yuz berdi.\n\nTexnik sabab: {type(e).__name__}: {e}"[:400])
 
 
+
+def _pdf_pages(raw, spec, maxn=4):
+    """PDF dan sahifalarni JPEG ga aylantiradi. spec: '5', '5-7' yoki '' (birinchi sahifalar)."""
+    import pymupdf as fitz  # PyMuPDF
+    doc = fitz.open(stream=raw, filetype="pdf")
+    n = doc.page_count
+    a, c = 1, min(n, maxn)
+    m = re.search(r"(\d+)\s*[-–]\s*(\d+)", spec or "")
+    m1 = re.search(r"(?:bet|sahifa|page|b\.?)?\s*(\d+)", spec or "", re.I)
+    if m:
+        a, c = int(m.group(1)), int(m.group(2))
+    elif m1:
+        a = c = int(m1.group(1))
+    a = max(1, min(a, n))
+    c = max(a, min(c, n, a + maxn - 1))
+    imgs = []
+    for i in range(a - 1, c):
+        pix = doc[i].get_pixmap(dpi=130)
+        imgs.append(pix.tobytes("jpeg"))
+    return imgs, a, c, n
+
+
+async def _pdf_flow(update, ctx):
+    msg = update.message
+    d = msg.document
+    if d.file_size and d.file_size > 18 * 1024 * 1024:
+        await msg.reply_text("PDF juda katta (18 MB dan oshmasin). Kerakli sahifalarni ajratib yuboring.")
+        return
+    cap = (msg.caption or "").strip()
+    mr = re.match(r"^\s*(reels|albom)\b[\s:.,\-–—]*(.*)$", cap, re.I | re.S)
+    lay = None if (mr and mr.group(1).lower() == "reels") else "land"
+    rest = mr.group(2).strip() if mr else cap
+    status = await msg.reply_text("📄 PDF o'qilmoqda...")
+    try:
+        f = await d.get_file()
+        raw = bytes(await f.download_as_bytearray())
+        imgs, a, c, n = await asyncio.to_thread(_pdf_pages, raw, rest)
+    except Exception as e:  # noqa: BLE001
+        log.exception("pdf xatolik")
+        await status.edit_text(f"PDF ni o'qib bo'lmadi: {type(e).__name__}: {str(e)[:150]}")
+        return
+    await status.edit_text(f"📄 PDF: {n} sahifadan {a}–{c} olindi. Video tayyorlanmoqda...")
+    text = re.sub(r"(?:\bbet\b|\bsahifa\b)?\s*\d+\s*(?:[-–]\s*\d+)?", "", rest, count=1).strip(" :.,-")
+    await _reels_build(update, ctx, text, imgs, [""] * len(imgs), lay)
+
+
 async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", text_override=None):
     msg, uid = update.message, update.effective_user.id
     u = update.effective_user
@@ -364,6 +410,9 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
         log.warning("RUXSATSIZ urinish: id=%s ism=%s username=@%s", uid, u.full_name, u.username)
         if os.getenv("SILENT_DENY", "1") != "1":
             await msg.reply_text(f"Kechirasiz, sizga ruxsat berilmagan. (ID: {uid})")
+        return
+    if msg.document and (msg.document.mime_type or "").lower() == "application/pdf":
+        await _pdf_flow(update, ctx)
         return
     text = (text_override if text_override is not None else (msg.text or msg.caption or "")).strip()
     if mode == "auto":
@@ -488,7 +537,7 @@ def main():
     app.add_handler(CommandHandler("ovoz", cmd_voice))
     app.add_handler(CommandHandler(["nazariya", "theory"], cmd_theory))
     app.add_handler(CommandHandler(["masala", "problem"], cmd_problem))
-    app.add_handler(MessageHandler((filters.TEXT & ~filters.COMMAND) | filters.PHOTO, handle))
+    app.add_handler(MessageHandler((filters.TEXT & ~filters.COMMAND) | filters.PHOTO | filters.Document.PDF, handle))
     app.add_error_handler(on_error)
     app.run_polling(drop_pending_updates=True)
 
