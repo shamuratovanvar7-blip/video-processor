@@ -285,6 +285,8 @@ Blok turlari ("type"):
  "anim": {"kind":"combustion|heating|electrolysis|atom|reaction","h":330,"left":"CH₄ + 2O₂","right":"CO₂ + 2H₂O","reagents":["CH4","O2","O2"],"products":["CO2","H2O","H2O"],"label":"qisqa yozuv"} — HARAKATDAGI sahna (slayd oxirigacha to'xtamaydi):
      combustion = YONISH (alanga yonadi; "left"/"right" — reaksiya chap/o'ng tomoni, "reagents"/"products" — molekulalar: H2, O2, N2, CH4, CO2, H2O), heating = QIZDIRISH (olov, qaynash, termometr), electrolysis = ELEKTROLIZ (suv, H₂/O₂ pufakchalari), atom = ATOM (yadro va aylanuvchi elektronlar), reaction = umumiy reaksiya (molekulalar to'qnashib mahsulot hosil qiladi), decomposition = QIZDIRILGANDA PARCHALANISH (probirka olovda, gaz chiqadi; \"left\":\"CaCO₃\",\"right\":\"CaO + CO₂\",\"gas\":\"CO2\"), rate = REAKSIYA TEZLIGI (ikki idish: past va yuqori harorat/konsentratsiya, zarralar to'qnashuvi; \"left\":\"20 °C\",\"right\":\"60 °C\"), dissolve = ERITMALAR (kristall suvda ionlarga ajraladi; \"label\":\"NaCl suvda eriydi\").
      Mavzu yonish, qizdirish, elektroliz, atom tuzilishi yoki reaksiya haqida bo'lsa, MAVJUD slaydlarning kamida birida mos "anim" blokini qo'y (matn blokidan keyin, "h" 300-380).
+ "table": {"header":["Xususiyat","C–C","C=C"],"rows":[["Gibridlanish","sp³","sp²"],...],"size":22,"say":"jadval mazmunini ovozli, so'zma-so'z o'qiladigan matn"} — sahifadagi JADVAL (qatorlar ketma-ket chiziladi). Jadval hujayralari so'zma-so'z; "say" da jadvalni qator-qator o'qib ber (formulalarni so'z bilan). 8 qatordan ko'p bo'lsa, ikkiga bo'l.
+ "figure": {"photo":2,"crop":[x0,y0,x1,y1],"h":300,"say":"chizma haqida bir-ikki gap"} — sahifadagi CHIZMA/SXEMA/tuzilish formulasi rasmini sahifa rasmidan qirqib ko'rsatadi ("photo" — foydalanuvchi yuborgan rasm/sahifaning raqami, 1 dan; "crop" 0..1000, chap-yuqori -> o'ng-past). Faqat chizmani qirq, matn bloklarini va jadvallarni qirqma (ular uchun text/table). Chizma sarlavhasini (sariq lenta) "bar" bilan ber.
  "icons": {"h":250,"groups":[{"name":"Guruh nomi yoki \"\"","items":[{"label":"Daraxt","icon":"daraxt"}]}]} — rasmlar. "icon" faqat shulardan: daraxt, quyon, tog, suv, stakan, kolba, probirka, qoshiq, shar, ruchka, yer, quyosh, havo. Sahifadagi chizmaga mos kelmasa icons blokini qo'yma.
 Slayd balandligi 720: sarlavha 150 gacha band; bloklar balandligi yig'indisi <= 540. "icons" h: 200-270; matn bloki 1 qator ~ 80, 2 qator ~ 120, 3 qator ~ 165.
 Ovozli matn matndan avtomatik olinadi (yulduzchalarsiz). Til: o'zbek (lotin).
@@ -297,6 +299,35 @@ Foydalanuvchi sahifalarning matnini (yoki rasmlarini) yuboradi. Kitobdagi alohid
 FAQAT bitta JSON qaytar: {"topics":[{"title":"Mavzu nomi (qisqa)","pages":[boshlanish_sahifa, tugash_sahifa]}, ...]}
 Sahifa raqamlari 1 dan boshlanadi. Mavzular ketma-ket, o'zaro kesishmasin. Bir mavzu odatda 1-4 sahifa; uzunroq bo'lsa bir nechta mavzuga bo'l. Sarlavha sahifada qanday yozilgan bo'lsa shunday (o'zbek lotin).
 """
+
+
+def apply_page_figs(d, images):
+    """pages[].beats[] ichidagi {"type":"figure","photo":N,"crop":[x0,y0,x1,y1]} bo'yicha rasm bo'laklarini qirqadi."""
+    from io import BytesIO
+    from PIL import Image, ImageOps
+    out = []
+    for pg in d.get("pages", []):
+        for bt in pg.get("beats", []) or []:
+            if bt.get("type") != "figure":
+                continue
+            ph, box = bt.get("photo"), bt.get("crop")
+            bt["img"] = None
+            if not (isinstance(ph, int) and 1 <= ph <= len(images)):
+                continue
+            try:
+                im = ImageOps.exif_transpose(Image.open(BytesIO(images[ph - 1]))).convert("RGB")
+                if isinstance(box, list) and len(box) == 4:
+                    w, h = im.size
+                    x0, y0, x1, y1 = [max(0.0, min(1000.0, float(c))) for c in box]
+                    if x1 - x0 > 10 and y1 - y0 > 10:
+                        im = im.crop((int(x0 * w / 1000), int(y0 * h / 1000), int(x1 * w / 1000), int(y1 * h / 1000)))
+                b = BytesIO()
+                im.save(b, "JPEG", quality=92)
+                out.append(b.getvalue())
+                bt["img"] = len(out) - 1
+            except Exception:  # noqa: BLE001
+                bt["img"] = None
+    return out
 
 
 def pdf_outline(page_texts=None, images=None):
@@ -356,6 +387,7 @@ def page_plan(text, subject=None, captions=None, images=None):
                 raise ValueError("pages yo'q")
             d["theme"] = "whiteboard"
             d["mode"] = "theory"
+            d["_images"] = apply_page_figs(d, images or [])
             d["_usage"] = {"input": tin, "output": tout}
             return d
         except Exception as e:  # noqa: BLE001

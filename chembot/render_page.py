@@ -58,7 +58,8 @@ def clean_say(text):
 class Beat:
     """Bitta blok: matn kartasi / lenta / sariq quti / piktogrammalar."""
 
-    def __init__(self, spec, y, acc):
+    def __init__(self, spec, y, acc, images=None):
+        self.images = images or []
         self.spec = spec
         self.kind = spec.get("type", "text")
         self.acc = acc
@@ -105,6 +106,43 @@ class Beat:
             self.size = sp.get("size", 30)
             self.h = 58
             self.nwords = len(sp.get("text", "").split())
+        elif self.kind == "table":
+            self.size = sp.get("size", 22)
+            rows = sp.get("rows", [])
+            self.rowh = self.size * 1.75
+            self.h = int((len(rows) + 1) * self.rowh + 28)
+            self.nrows = len(rows)
+            f = RR.F("b", self.size)
+            cols = max(len(sp.get("header", [])), max((len(r) for r in rows), default=0)) or 1
+            wmax = [f.getlength(str((sp.get("header") or [""] * cols)[c] if c < len(sp.get("header") or []) else "")) for c in range(cols)]
+            for r in rows:
+                for c in range(min(cols, len(r))):
+                    wmax[c] = max(wmax[c], f.getlength(str(r[c])))
+            tot = sum(wmax) + cols * 34
+            avail = w - 24
+            if tot > avail:   # sig'maydi: shrift kichraytiriladi
+                self.size = max(int(self.size * avail / tot), 13)
+                self.rowh = self.size * 1.75
+                self.h = int((len(rows) + 1) * self.rowh + 28)
+                f = RR.F("b", self.size)
+                wmax = [wm * avail / tot for wm in wmax]
+                tot = avail
+            self.colw = [wm + (avail - sum(wm_ for wm_ in wmax)) / cols for wm in wmax]
+            self.tcols = cols
+        elif self.kind == "figure":
+            idx = sp.get("img")
+            self.im = None
+            if isinstance(idx, int) and 0 <= idx < len(self.images):
+                from io import BytesIO
+                self.im = Image.open(BytesIO(self.images[idx])).convert("RGB")
+            maxh = sp.get("h", 330)
+            if self.im is not None:
+                k = min((w - 36) / self.im.width, (maxh - 28) / self.im.height)
+                self.fw, self.fh = int(self.im.width * k), int(self.im.height * k)
+                self.im = self.im.resize((self.fw, self.fh), Image.LANCZOS)
+                self.h = self.fh + 28
+            else:
+                self.h = 40
         elif self.kind == "anim":
             self.h = sp.get("h", 330)
         elif self.kind == "icons":
@@ -156,6 +194,44 @@ class Beat:
             if cur_xy and lp < 1 and int(t_b * 3) % 2 == 0:
                 cxx, cyy = cur_xy
                 d.rounded_rectangle((cxx, cyy - self.size * 0.55, cxx + 4, cyy + self.size * 0.55), 2, fill=(kc if self.kind != "quote" else acc) + (255,))
+            return
+        if self.kind == "table":
+            hdr, rows = sp.get("header", []), sp.get("rows", [])
+            shown = self.nrows * min(lp / 0.95, 1)
+            pa = RR.ease(t_b / 0.4)
+            d.rounded_rectangle((x0, y, x1, y + h), 22, fill=(255, 255, 255, int(26 * pa)), outline=(255, 255, 255, int(110 * pa)), width=3)
+            f_h, f_c = RR.F("xb", self.size), RR.F("b", self.size)
+            ty = y + 14
+            d.rounded_rectangle((x0 + 12, ty, x1 - 12, ty + self.rowh), 10, fill=(acc[0], acc[1], acc[2], int(215 * pa)))
+            xx = x0 + 12
+            for c in range(self.tcols):
+                if c < len(hdr):
+                    d.text((xx + 17, ty + self.rowh / 2), str(hdr[c]), font=f_h, fill=(10, 20, 40, int(255 * pa)), anchor="lm")
+                xx += self.colw[c]
+            for ri, r in enumerate(rows):
+                a_ = min(max(shown - ri, 0.0), 1.0)
+                if a_ <= 0:
+                    break
+                ry = ty + self.rowh * (ri + 1)
+                if ri % 2 == 0:
+                    d.rectangle((x0 + 12, ry, x1 - 12, ry + self.rowh), fill=(255, 255, 255, int(20 * a_)))
+                d.line((x0 + 12, ry + self.rowh, x1 - 12, ry + self.rowh), fill=(255, 255, 255, int(60 * a_)), width=1)
+                xx = x0 + 12
+                for c in range(min(self.tcols, len(r))):
+                    d.text((xx + 17, ry + self.rowh / 2), str(r[c]), font=f_c if c else f_h, fill=(255, 255, 255, int(255 * a_)), anchor="lm")
+                    xx += self.colw[c]
+            return
+        if self.kind == "figure":
+            if self.im is None:
+                return
+            pa = RR.ease(t_b / 0.6)
+            cx0 = (x0 + x1) / 2 - self.fw / 2 - 12
+            d.rounded_rectangle((cx0, y, cx0 + self.fw + 24, y + h), 20, fill=(255, 255, 255, int(245 * pa)))
+            if pa > 0.05:
+                tmp = self.im.copy()
+                if pa < 1:
+                    tmp = Image.blend(Image.new("RGB", tmp.size, (255, 255, 255)), tmp, pa)
+                img.paste(tmp, (int(cx0 + 12), int(y + 14)))
             return
         if self.kind == "anim":
             p = RR.ease(t_b / 0.5)
@@ -210,7 +286,7 @@ class PageSlide(WbSlide):
     fps = 24
     sync_full = True
 
-    def __init__(self, pal, title, num, beats_spec, dur=None):
+    def __init__(self, pal, title, num, beats_spec, dur=None, images=None):
         self.pal, self.title, self.num = pal, title, num
         acc = PALS[pal][2]
         for shrink in (1.0, 0.88, 0.78, 0.68):
@@ -222,7 +298,7 @@ class PageSlide(WbSlide):
                     sp["size"] = max(int(sp["size"] * shrink), 20)
                 if "h" in sp:
                     sp["h"] = int(sp["h"] * shrink)
-                b = Beat(sp, y, acc)
+                b = Beat(sp, y, acc, images)
                 self.beats.append(b)
                 y += b.h + 18
             self.overflow = y - 18 > PH - 20
@@ -341,5 +417,5 @@ def build_slides(data):
             out.append(cover(sl.get("small", ""), sl.get("title", ""), sl.get("pal", "teal")))
             continue
         pal = sl.get("pal") if sl.get("pal") in PALS else pals[i % len(pals)]
-        out.append(PageSlide(pal, str(sl.get("title", "")).upper(), sl.get("num"), sl.get("beats", [])))
+        out.append(PageSlide(pal, str(sl.get("title", "")).upper(), sl.get("num"), sl.get("beats", []), images=data.get("_images")))
     return out
