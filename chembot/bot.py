@@ -375,11 +375,28 @@ def _pdf_pages(raw, spec, maxn=4):
     return imgs, a, c, n
 
 
+_pdfs = {}  # uid -> {"t": vaqt, "raw": bytes, "topics": [...], "lay": ...}
+
+
+def _pdf_render(raw, a, c, dpi=130):
+    import pymupdf as fitz
+    doc = fitz.open(stream=raw, filetype="pdf")
+    return [doc[i].get_pixmap(dpi=dpi).tobytes("jpeg") for i in range(a - 1, min(c, doc.page_count))]
+
+
+def _pdf_scan(raw, maxpages=60):
+    import pymupdf as fitz
+    doc = fitz.open(stream=raw, filetype="pdf")
+    n = doc.page_count
+    texts = [doc[i].get_text() for i in range(min(n, maxpages))]
+    return n, texts
+
+
 async def _pdf_flow(update, ctx):
-    msg = update.message
+    msg, uid = update.message, update.effective_user.id
     d = msg.document
     if d.file_size and d.file_size > 18 * 1024 * 1024:
-        await msg.reply_text("PDF juda katta (18 MB dan oshmasin). Kerakli sahifalarni ajratib yuboring.")
+        await msg.reply_text("PDF juda katta (18 MB dan oshmasin). Kerakli bo'limni ajratib yuboring.")
         return
     cap = (msg.caption or "").strip()
     mr = re.match(r"^\s*(reels|albom)\b[\s:.,\-–—]*(.*)$", cap, re.I | re.S)
@@ -389,14 +406,56 @@ async def _pdf_flow(update, ctx):
     try:
         f = await d.get_file()
         raw = bytes(await f.download_as_bytearray())
-        imgs, a, c, n = await asyncio.to_thread(_pdf_pages, raw, rest)
+        n, texts = await asyncio.to_thread(_pdf_scan, raw)
+        if rest and re.search(r"\d", rest):      # sahifa raqami berilgan: mavzularga bo'lmasdan shu sahifalar
+            imgs, a, c, n = await asyncio.to_thread(_pdf_pages, raw, rest)
+            await status.edit_text(f"📄 PDF: {n} sahifadan {a}–{c} olindi. Video tayyorlanmoqda...")
+            await _reels_build(update, ctx, "", imgs, [""] * len(imgs), lay)
+            return
+        has_text = sum(len((t or "").strip()) > 80 for t in texts) >= max(1, len(texts) // 2)
+        if has_text:
+            topics, u = await asyncio.to_thread(solver.pdf_outline, texts, None)
+        else:
+            sm = await asyncio.to_thread(_pdf_render, raw, 1, 14, 60)
+            topics, u = await asyncio.to_thread(solver.pdf_outline, None, sm)
+        _stat["requests"] += 1
+        _stat["input"] += u.get("input", 0)
+        _stat["output"] += u.get("output", 0)
     except Exception as e:  # noqa: BLE001
         log.exception("pdf xatolik")
-        await status.edit_text(f"PDF ni o'qib bo'lmadi: {type(e).__name__}: {str(e)[:150]}")
+        await status.edit_text(f"PDF ni o'qib bo'lmadi: {type(e).__name__}: {str(e)[:200]}")
         return
-    await status.edit_text(f"📄 PDF: {n} sahifadan {a}–{c} olindi. Video tayyorlanmoqda...")
-    text = re.sub(r"(?:\bbet\b|\bsahifa\b)?\s*\d+\s*(?:[-–]\s*\d+)?", "", rest, count=1).strip(" :.,-")
-    await _reels_build(update, ctx, text, imgs, [""] * len(imgs), lay)
+    topics = topics[:30]
+    _pdfs[uid] = {"t": time.time(), "raw": raw, "topics": topics, "lay": lay, "n": n}
+    lines = [f"{i}. {t['title']} ({t['pages'][0]}–{t['pages'][1]}-bet)" for i, t in enumerate(topics, 1)]
+    await status.edit_text(f"📄 PDF: {n} sahifa, {len(topics)} ta mavzu topildi:\n\n" + "\n".join(lines)
+                           + "\n\nQaysi mavzudan video yasaymiz? Raqam yozing (masalan: 2 yoki 1,3) yoki «hammasi».")
+
+
+async def _pdf_pick(update, ctx, text):
+    msg, uid = update.message, update.effective_user.id
+    sess = _pdfs.get(uid)
+    if not sess or time.time() - sess["t"] > 3600:
+        return False
+    low = text.lower().strip(" .!")
+    if low in ("hammasi", "barchasi", "hamma"):
+        idx = list(range(1, len(sess["topics"]) + 1))
+    elif re.fullmatch(r"\d+(\s*[,; ]\s*\d+)*", low):
+        idx = [int(x) for x in re.findall(r"\d+", low)]
+    else:
+        return False
+    idx = [i for i in idx if 1 <= i <= len(sess["topics"])][:6]
+    if not idx:
+        await msg.reply_text("Bunday raqamli mavzu yo'q. Ro'yxatdagi raqamni yozing.")
+        return True
+    for i in idx:
+        tp = sess["topics"][i - 1]
+        a, c = int(tp["pages"][0]), int(tp["pages"][1])
+        c = min(c, a + 3)
+        imgs = await asyncio.to_thread(_pdf_render, sess["raw"], a, c)
+        await msg.reply_text(f"🎬 {i}. {tp['title']} — video tayyorlanmoqda...")
+        await _reels_build(update, ctx, f"Faqat shu mavzu: {tp['title']}", imgs, [""] * len(imgs), sess["lay"])
+    return True
 
 
 async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", text_override=None):
@@ -415,6 +474,8 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode="auto", te
         await _pdf_flow(update, ctx)
         return
     text = (text_override if text_override is not None else (msg.text or msg.caption or "")).strip()
+    if mode == "auto" and text and not msg.photo and await _pdf_pick(update, ctx, text):
+        return
     if mode == "auto":
         mr = re.match(r"^\s*(reels|albom)\b[\s:.,\-–—]*(.*)$", text, re.I | re.S)
         _s = _reels.get(uid)

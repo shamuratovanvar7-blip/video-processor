@@ -292,6 +292,40 @@ AGAR foydalanuvchi faqat MAVZU NOMINI yozsa (sahifa matni ham, rasm ham yo'q): o
 """
 
 
+OUTLINE_SYSTEM = """Sen darslik PDF fayli mazmunini MAVZULARGA bo'luvchi yordamchisan.
+Foydalanuvchi sahifalarning matnini (yoki rasmlarini) yuboradi. Kitobdagi alohida MAVZULARni (bo'lim/paragraf sarlavhalari) ajrat va har biri qaysi sahifalarda ekanini yoz.
+FAQAT bitta JSON qaytar: {"topics":[{"title":"Mavzu nomi (qisqa)","pages":[boshlanish_sahifa, tugash_sahifa]}, ...]}
+Sahifa raqamlari 1 dan boshlanadi. Mavzular ketma-ket, o'zaro kesishmasin. Bir mavzu odatda 1-4 sahifa; uzunroq bo'lsa bir nechta mavzuga bo'l. Sarlavha sahifada qanday yozilgan bo'lsa shunday (o'zbek lotin).
+"""
+
+
+def pdf_outline(page_texts=None, images=None):
+    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip())
+    blocks = []
+    if page_texts:
+        for i, t in enumerate(page_texts, 1):
+            blocks.append({"type": "text", "text": f"--- {i}-sahifa ---\n{(t or '').strip()[:700]}"})
+    for i, raw_img in enumerate(images or [], 1):
+        blocks.append({"type": "text", "text": f"{i}-sahifa:"})
+        blocks.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                   "data": base64.b64encode(_jpeg(raw_img, 900)).decode()}})
+    blocks.append({"type": "text", "text": "Mavzularga bo'l."})
+    last = None
+    for _ in range(2):
+        msg = client.messages.create(model=MODEL, max_tokens=2500, system=OUTLINE_SYSTEM,
+                                     messages=[{"role": "user", "content": blocks}])
+        raw = "".join(b.text for b in msg.content if b.type == "text")
+        try:
+            d = _extract_json(raw)
+            tp = [t for t in d.get("topics", []) if isinstance(t.get("pages"), list) and len(t["pages"]) == 2]
+            if not tp:
+                raise ValueError("mavzu yo'q")
+            return tp, {"input": msg.usage.input_tokens, "output": msg.usage.output_tokens}
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise RuntimeError(f"Mavzularni aniqlab bo'lmadi: {last}")
+
+
 def page_plan(text, subject=None, captions=None, images=None):
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip())
     parts = []
