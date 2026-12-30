@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import render as R
+import render_anim
 import render_icons
 import render_reels as RR
 from render_whiteboard import WbSlide, new
@@ -104,6 +105,8 @@ class Beat:
             self.size = sp.get("size", 30)
             self.h = 58
             self.nwords = len(sp.get("text", "").split())
+        elif self.kind == "anim":
+            self.h = sp.get("h", 330)
         elif self.kind == "icons":
             self.groups = sp.get("groups", [])
             self.h = sp.get("h", 300)
@@ -153,6 +156,17 @@ class Beat:
             if cur_xy and lp < 1 and int(t_b * 3) % 2 == 0:
                 cxx, cyy = cur_xy
                 d.rounded_rectangle((cxx, cyy - self.size * 0.55, cxx + 4, cyy + self.size * 0.55), 2, fill=(kc if self.kind != "quote" else acc) + (255,))
+            return
+        if self.kind == "anim":
+            p = RR.ease(t_b / 0.5)
+            d.rounded_rectangle((x0, y, x1, y + h), 26, fill=(8, 12, 30, int(150 * p)), outline=(255, 255, 255, int(110 * p)), width=3)
+            fn = render_anim.ANIMS.get(str(sp.get("kind", "reaction")).lower(), render_anim.reaction)
+            sub = img.crop((x0 + 6, y + 6, x1 - 6, y + h - 6))
+            sd = ImageDraw.Draw(sub, "RGBA")
+            fn(sub, sd, 0, 0, sub.width, sub.height, t_b, acc, sp)
+            if p < 1:
+                sub = Image.blend(img.crop((x0 + 6, y + 6, x1 - 6, y + h - 6)), sub, p)
+            img.paste(sub, (x0 + 6, y + 6))
             return
         if self.kind == "icons":
             ng = len(self.groups)
@@ -218,10 +232,13 @@ class PageSlide(WbSlide):
         d = dur or max(5.0, min(26.0, len(say) * 0.072))
         super().__init__([(new(), d)], say=say, hold=1.2)
         self.size = (PW, PH)
-        tot = float(sum(max(len(b.say), 8) for b in self.beats))
+        tot = float(sum(max(len(b.say), 8) for b in self.beats if b.kind != "anim")) or 1.0
         acc_ = 0.0
         self.spans = []
         for b in self.beats:
+            if b.kind == "anim":   # harakatdagi sahna slayd boshidan (matn boshlangach) oxirigacha to'xtamay ishlaydi
+                self.spans.append((0.08, 1.0))
+                continue
             w = max(len(b.say), 8) / tot
             self.spans.append((acc_, acc_ + w))
             acc_ += w
