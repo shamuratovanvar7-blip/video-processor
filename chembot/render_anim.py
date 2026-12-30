@@ -224,3 +224,110 @@ def reaction(img, d, x0, y0, x1, y1, t, acc, sp):
 
 ANIMS = {"combustion": combustion, "yonish": combustion, "heating": heating, "qizdirish": heating,
          "electrolysis": electrolysis, "elektroliz": electrolysis, "atom": atom, "reaction": reaction, "reaksiya": reaction}
+
+
+# ---------------------------------------------------------------- qizdirib parchalanish (probirka)
+def decomposition(img, d, x0, y0, x1, y1, t, acc, sp):
+    cx = (x0 + x1) / 2
+    base = y1 - 22
+    tx0, tx1, ty0, ty1 = cx - 52, cx + 52, y0 + 80, base - 120
+    RR.glass(img, d, tx0, ty0, tx1, ty1, 50, None, None, 170)
+    # qattiq modda (kukun) — qizdirilgach asta rangi o'zgaradi
+    k = min(1.0, (t % 14) / 10.0)
+    col = (int(235 - 90 * k), int(235 - 20 * k), int(240 - 120 * k))
+    rnd = random.Random(5)
+    for i in range(46):
+        px = tx0 + 14 + rnd.random() * (tx1 - tx0 - 28)
+        py = ty1 - 14 - rnd.random() * 42
+        r = 5 + rnd.random() * 4
+        d.ellipse((px - r, py - r, px + r, py + r), fill=col + (255,))
+    # gaz ko'tariladi
+    for i in range(7):
+        ph = (t * 0.32 + i / 7.0) % 1.0
+        gx = cx + math.sin(t * 2 + i * 2.3) * 22
+        gy = ty1 - 50 - ph * (ty1 - y0 + 10)
+        if ph * k > 0.02:
+            molecule(img, d, sp.get("gas", "CO2"), gx + (i % 2) * 90 - 45, gy, max((y1 - y0) * 0.045, 9), rot=t + i)
+    # tutqich va gorelka
+    d.rectangle((tx1 + 4, ty1 - 40, tx1 + 86, ty1 - 30), fill=(150, 156, 172, 255))
+    RR.glow(img, cx, base - 40, 120, ORG, 0.5)
+    d.rectangle((cx - 12, base - 36, cx + 12, base), fill=(110, 116, 132, 255))
+    flame(d, cx, base - 34, 0.85, t, 5)
+    d.rounded_rectangle((cx - 60, base, cx + 60, base + 12), 6, fill=(70, 76, 92, 255))
+    if sp.get("left"):
+        RR.chip(img, d, x0 + 150, y0 + 28, sp["left"], (60, 90, 190), 26)
+    if sp.get("right"):
+        RR.chip(img, d, x1 - 150, y0 + 28, sp["right"], (30, 150, 100), 26)
+    d.text((cx, y0 + 28), "t° →", font=RR.F("xb", 38), fill=(255, 190, 120, 240), anchor="mm")
+
+
+# ---------------------------------------------------------------- reaksiya tezligi (sovuq va issiq)
+def _tri(x, L):
+    x = x % (2 * L)
+    return x if x < L else 2 * L - x
+
+
+def rate(img, d, x0, y0, x1, y1, t, acc, sp):
+    w = (x1 - x0) / 2 - 18
+    for side, (n, spd, tag, col) in enumerate(((7, 36.0, sp.get("left", "Past harorat"), (70, 140, 255)),
+                                                 (15, 120.0, sp.get("right", "Yuqori harorat"), (255, 110, 70)))):
+        bx0 = x0 + 10 + side * (w + 16)
+        by0, by1 = y0 + 62, y1 - 12
+        d.rounded_rectangle((bx0, by0, bx0 + w, by1), 18, fill=(255, 255, 255, 18), outline=col + (200,), width=3)
+        RR.chip(img, d, bx0 + w / 2, y0 + 30, tag, col, 26)
+        rnd = random.Random(11 + side)
+        P, r = [], 11
+        for i in range(n):
+            ang = rnd.random() * math.tau
+            sx, sy = rnd.random() * (w - 4 * r), rnd.random() * (by1 - by0 - 4 * r)
+            vx, vy = math.cos(ang) * spd * (0.7 + rnd.random() * 0.6), math.sin(ang) * spd * (0.7 + rnd.random() * 0.6)
+            px = bx0 + 2 * r + _tri(sx + vx * t, w - 4 * r)
+            py = by0 + 2 * r + _tri(sy + vy * t, by1 - by0 - 4 * r)
+            P.append((px, py, i % 2))
+        for i, (px, py, kind) in enumerate(P):
+            for j in range(i + 1, len(P)):
+                qx, qy, _ = P[j]
+                if (px - qx) ** 2 + (py - qy) ** 2 < (2.3 * r) ** 2:
+                    RR.glow(img, (px + qx) / 2, (py + qy) / 2, 36, (255, 235, 140), 0.9)
+        for px, py, kind in P:
+            RR.ball(img, d, px, py, r, (90, 160, 255) if kind == 0 else (255, 120, 90), gl=False)
+
+
+# ---------------------------------------------------------------- erish (kristall eritmada)
+def dissolve(img, d, x0, y0, x1, y1, t, acc, sp):
+    cx = (x0 + x1) / 2
+    gx0, gx1, gy0, gy1 = cx - 200, cx + 200, y0 + 50, y1 - 14
+    RR.glass(img, d, gx0, gy0, gx1, gy1, 30, gy0 + 40, (110, 185, 245), 150)
+    cyc = 12.0
+    tt = t % cyc
+    rows, cols = 4, 6
+    s = 16
+    ions = []
+    for r_ in range(rows):
+        for c_ in range(cols):
+            ions.append((r_, c_))
+    rnd = random.Random(3)
+    order = sorted(range(len(ions)), key=lambda i: -ions[i][0] * 10 + rnd.random() * 12)
+    for rank, i in enumerate(order):
+        r_, c_ = ions[i]
+        lx = cx - cols * s + c_ * 2 * s
+        ly = gy1 - 30 - r_ * 2 * s
+        t_rel = 1.2 + rank * 0.28
+        col = (170, 90, 230) if (r_ + c_) % 2 == 0 else (60, 200, 130)
+        if tt < t_rel:
+            px, py = lx, ly
+        else:
+            k = tt - t_rel
+            px = lx + math.sin(k * 1.3 + i) * (18 + 26 * min(k, 4)) + (i % 5 - 2) * k * 6
+            py = ly - min(k * 26, 150) + math.cos(k * 1.7 + i * 0.7) * 14
+            px = max(gx0 + 24, min(gx1 - 24, px))
+            py = max(gy0 + 54, min(gy1 - 24, py))
+        RR.ball(img, d, px, py, s * 0.92, col, gl=False)
+    if sp.get("label"):
+        RR.chip(img, d, x0 + 150, y0 + 28, sp["label"], (60, 100, 190), 26)
+    if sp.get("right"):
+        RR.chip(img, d, x1 - 150, y0 + 28, sp["right"], (30, 150, 100), 26)
+
+
+ANIMS.update({"decomposition": decomposition, "parchalanish": decomposition, "qizdirish_reaksiya": decomposition,
+              "rate": rate, "tezlik": rate, "dissolve": dissolve, "eritma": dissolve, "erish": dissolve})
